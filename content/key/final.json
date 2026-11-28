@@ -13,6 +13,22 @@
 "verif": "źródła",
 "alt": null
 },
+"3": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "nieustalone",
+"stanNote": "Pytanie dotyczy PN-EN 12845 w wydaniu z daty egzaminu (2015 r.: PN-EN 12845+A2:2010, potem :2015-10), dziś wycofanego; aktualne jest PN-EN 12845+A2:2026-09 (EN 12845:2015+A2:2026). Treści aktualnego wydania nie sprawdzono – brak tekstu w korpusie; w EN 12845:2015 wymaganie to jest w pkt 5.3 „Oddzielenie ogniowe”.",
+"topic": "U4",
+"basis": "PN-EN 12845, rozdz. 5 „Zakres ochrony tryskaczowej”, pkt 5.3 – oddzielenie przestrzeni chronionej od niechronionej (min. 60 min)",
+"quote": "",
+"expl": "Wg PN-EN 12845 (pkt 5.3) przegroda między przestrzenią chronioną tryskaczami a niechronioną ma mieć odporność ogniową wymaganą przepisami dla oddzieleń przeciwpożarowych, ale nie mniejszą niż 60 min. 30 min to za mało, a 120 min to wartość wynikająca z niektórych przepisów krajowych, nie minimum normy. Wartość przyjęta z wiedzy fachowej i spisu treści normy (DIN); tekstu normy nie ma w korpusie, a streszczenie tego nie omawia.",
+"norms": [
+"PN-EN 12845"
+],
+"verif": "źródła",
+"alt": null
+},
 "5": {
 "ans": "b",
 "ansNow": "=",
@@ -40,6 +56,37 @@
 "quote": "§ 101. 1. W pasie dzielącym jezdnie autostrady należy wykonać przejazdy awaryjne na jezdnię przeznaczoną dla przeciwnego kierunku ruchu, w odstępach nie większych niż 4 km, z wyłączeniem tuneli, mostów i wiaduktów.",
 "expl": "Przejazdy awaryjne przez pas dzielący wykonuje się w odstępach nie większych niż 4 km, z wyłączeniem tuneli, mostów i wiaduktów (stąd „co do zasady”). Obowiązujące rozporządzenie o drogach publicznych z 2022 r. utrzymało tę wartość: odległość między sąsiednimi przejazdami awaryjnymi nie większa niż 4 km, a długość użytkowa przejazdu min. 75 m na drogach klasy A i S.",
 "norms": [],
+"verif": "źródła",
+"alt": null
+},
+"8": {
+"ans": "b",
+"ansNow": "=",
+"conf": "niska",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 214, § 227 ust. 4 pkt 1 i § 237 ust. 6 pkt 1 WT (rozp. MI z 12.04.2002)",
+"quote": "§ 214. W budynkach wyposażonych w stałe samoczynne urządzenia gaśnicze wodne, z wyjątkiem budynków ZL II",
+"expl": "Wszystkie trzy ułatwienia WT wiąże ze „stałymi samoczynnymi urządzeniami gaśniczymi wodnymi”: obniżenie klasy odporności pożarowej (§ 214, wyłączone tylko ZL II oraz budynki W i WW), +100% powierzchni strefy ZL (§ 227 ust. 4 pkt 1) i +50% długości przejścia ewakuacyjnego (§ 237 ust. 6 pkt 1). Urządzenie mgłowe jest urządzeniem wodnym, więc z dosłownego tekstu wszystkie trzy są dozwolone i żadna opcja nie jest poprawna wprost. Wątpliwość: wskazano b jako odpowiedź obu ekspertów, ale stary klucz podaje c; przy nauce traktuj to pytanie jako niejednoznaczne.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"9": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "U4",
+"basis": "PN-EN 12845-2 (tryskacze ESFR i CMSA); ESFR = Early Suppression Fast Response",
+"quote": "Część 2: Projektowanie i instalacja systemów tryskaczy ESFR oraz CMSA",
+"expl": "ESFR (Early Suppression Fast Response) to tryskacze wczesnego tłumienia o szybkiej reakcji – projektuje się je po to, by pożar stłumić/ugasić w zarodku, a nie tylko kontrolować. Kontrolę pożaru (control mode) realizują tryskacze standardowe i CMSA, dlatego odpowiedź a jest błędna; cel ESFR jest określony w normach (PN-EN 12845-2, NFPA 13), więc c również odpada.",
+"norms": [
+"PN-EN 12845-2",
+"PN-EN 12845"
+],
 "verif": "źródła",
 "alt": null
 },
@@ -86,6 +133,22 @@
 "quote": "5. Instalacje gazowe zasilane gazem płynnym mogą być wykonywane tylko w budynkach niskich.",
 "expl": "Hala o wysokości 12,70 m to budynek średniowysoki (SW: ponad 12 m do 25 m), a instalacje zasilane gazem płynnym (także promienniki) wolno wykonywać wyłącznie w budynkach niskich (do 12 m). Decyduje wysokość budynku, nie wysokość zawieszenia promienników (odp. a), a opinia komendanta wojewódzkiego PSP (odp. c) dotyczy instalacji gazowych w budynkach powyżej 25 m (§ 157 ust. 4) i nie znosi zakazu z ust. 5.",
 "norms": [],
+"verif": "źródła",
+"alt": null
+},
+"14": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "nieustalone",
+"stanNote": "Pytanie powołuje się na PN-EN 12845 (wydanie z daty egzaminu, wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09 – jego treści nie sprawdzono (brak tekstu w korpusie).",
+"topic": "U4",
+"basis": "PN-EN 12845, rozdz. „Rozstawienie tryskaczy” – minimalna odległość między tryskaczami",
+"quote": "",
+"expl": "Norma wymaga, aby odległość między tryskaczami nie była mniejsza niż 2 m, z wyjątkami, np. przy przeszkodach czy w regałach albo gdy tryskacze rozdziela przegroda; zbyt bliskie tryskacze mogłyby się wzajemnie schładzać i zraszać, co opóźnia ich zadziałanie. 3 m nie jest wartością normową, a „50% maksymalnej odległości” to wymyślona reguła. Streszczenie normy podaje, że minimalna odległość „generalnie nie powinna być mniejsza niż 2m”.",
+"norms": [
+"PN-EN 12845"
+],
 "verif": "źródła",
 "alt": null
 },
@@ -207,6 +270,20 @@
 "norms": [
 "PN-EN 1838"
 ],
+"verif": "źródła",
+"alt": null
+},
+"33": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 237 ust. 1 pkt 3, ust. 5, ust. 6 pkt 1 i ust. 7 WT",
+"quote": "",
+"expl": "Jednokondygnacyjna strefa PM ma bazowo 100 m przejścia bez względu na obciążenie ogniowe; za wysokość pomieszczenia ponad 5 m dolicza się 25%, a za tryskacze 50%, i te powiększenia się sumują: 100 × 1,75 = 175 m. Oddymianie nie daje dodatku, bo § 237 ust. 6 pkt 2 wymaga uruchamiania przez system wykrywania dymu, a tu klapy otwiera wyzwalacz termiczny. 225 m wymagałoby tego dodatku, a 150 m pomija dodatek za wysokość.",
+"norms": [],
 "verif": "źródła",
 "alt": null
 },
@@ -342,6 +419,20 @@
 "verif": "źródła",
 "alt": null
 },
+"47": {
+"ans": "a",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "S1",
+"basis": "§ 47 ust. 2 rozp. MKiŚ z 24.07.2023 (wcześniej § 47 ust. 2 rozp. MG z 21.11.2005 – brzmienie identyczne)",
+"quote": "2. Zapas środka pianotwórczego powinien wystarczać na okres co najmniej trzydziestominutowego jego zużycia, a zapas",
+"expl": "Środek pianotwórczy liczy się na co najmniej 30 minut jego zużycia. Dwugodzinny okres dotyczy zapasu wody do gaszenia pożaru największego zbiornika i jego obwałowania, czyli to inny element tego samego przepisu, stąd pomyłka w odpowiedzi c. Odpowiedź b nie ma oparcia w przepisie.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "49": {
 "ans": "b",
 "ansNow": "=",
@@ -355,6 +446,20 @@
 "norms": [
 "PKN-CEN/TS 54-14"
 ],
+"verif": "źródła",
+"alt": null
+},
+"52": {
+"ans": "b",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 227 ust. 4 pkt 1 WT",
+"quote": "1)     stałych samoczynnych urządzeń gaśniczych wodnych – o 100%;",
+"expl": "Powierzchnię strefy ZL można powiększyć o 100% przy stałych samoczynnych urządzeniach gaśniczych wodnych (tryskaczowe są tylko jednym z rodzajów, mieszczą się tu też np. mgłowe), z wyjątkiem wielokondygnacyjnych budynków W i WW. Dowolne SUG (np. gazowe) nie dają tego ułatwienia, a zawężenie do tryskaczy jest niezgodne z brzmieniem przepisu.",
+"norms": [],
 "verif": "źródła",
 "alt": null
 },
@@ -453,6 +558,23 @@
 "quote": "6. Projektant dokonuje kwalifikacji zamierzonego odstąpienia od projektu",
 "expl": "Kwalifikacji zamierzonego odstąpienia (istotne albo nieistotne) dokonuje zawsze projektant, także gdy dotyczy ono warunków ochrony przeciwpożarowej. Rzeczoznawca (odp. a) uzgadnia odstąpienie od projektowanych warunków ochrony ppoż. (art. 36a ust. 5b pkt 2 lit. a), ale go nie kwalifikuje, a organ administracji architektoniczno-budowlanej (odp. c) wydaje decyzję o zmianie pozwolenia tylko przy odstąpieniu istotnym.",
 "norms": [],
+"verif": "źródła",
+"alt": null
+},
+"71": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "U4",
+"basis": "PN-EN 12845-2 (tryskacze ESFR i CMSA); ESFR = Early Suppression Fast Response",
+"quote": "Część 2: Projektowanie i instalacja systemów tryskaczy ESFR oraz CMSA",
+"expl": "ESFR (Early Suppression Fast Response) to tryskacze wczesnego tłumienia o szybkiej reakcji – projektuje się je po to, by pożar stłumić/ugasić w zarodku, a nie tylko kontrolować. Kontrolę pożaru (control mode) realizują tryskacze standardowe i CMSA, dlatego odpowiedź a jest błędna; cel ESFR jest określony w normach (PN-EN 12845-2, NFPA 13), więc c również odpada.",
+"norms": [
+"PN-EN 12845-2",
+"PN-EN 12845"
+],
 "verif": "źródła",
 "alt": null
 },
@@ -601,15 +723,15 @@
 "90": {
 "ans": "b",
 "ansNow": "=",
-"conf": "wysoka",
+"conf": "średnia",
 "stan": "aktualne",
 "stanNote": "",
 "topic": "W3",
-"basis": "§ 237 ust. 1 pkt 1 i ust. 5 WT (w dacie egzaminu ust. 4)",
-"quote": "W pomieszczeniach o wysokości przekraczającej 5 m długość przejść, o których mowa w ust. 1 i 2, może być powiększona o 25%.",
-"expl": "ZL: 40 m, a wysokość pomieszczenia ponad 5 m pozwala powiększyć przejście o 25% – do 50 m. Urządzenie gaśnicze gazowe nie jest „stałym samoczynnym urządzeniem gaśniczym wodnym”, więc nie daje dodatkowych 50%.",
+"basis": "§ 237 ust. 1 pkt 1, ust. 5 i ust. 6 WT",
+"quote": "",
+"expl": "W strefie ZL przejście ewakuacyjne ma bazowo 40 m; pomieszczenie wyższe niż 5 m daje +25%, czyli 50 m. Urządzenie gaśnicze gazowe nie jest „stałym samoczynnym urządzeniem gaśniczym wodnym”, więc dodatek 50% z § 237 ust. 6 pkt 1 nie przysługuje (60 m byłoby błędem). 40 m pomija dodatek za wysokość.",
 "norms": [],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "94": {
@@ -684,6 +806,20 @@
 "verif": "źródła",
 "alt": null
 },
+"102": {
+"ans": "b",
+"ansNow": "=",
+"conf": "niska",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 214, § 227 ust. 4 pkt 1 i § 237 ust. 6 pkt 1 WT (rozp. MI z 12.04.2002)",
+"quote": "§ 214. W budynkach wyposażonych w stałe samoczynne urządzenia gaśnicze wodne, z wyjątkiem budynków ZL II",
+"expl": "To samo pytanie co id 8. WT przyznają przy stałych samoczynnych urządzeniach gaśniczych wodnych (mgła wodna jest takim urządzeniem) wszystkie trzy ułatwienia: obniżenie klasy odporności pożarowej (§ 214), +100% powierzchni strefy ZL (§ 227 ust. 4 pkt 1) i +50% długości przejścia (§ 237 ust. 6 pkt 1). Przepisy nie wskazują opcji, której mgła „nie upoważnia”; b to wybór ekspertów, stary klucz podaje c – pytanie niejednoznaczne.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "103": {
 "ans": "a",
 "ansNow": "=",
@@ -728,6 +864,22 @@
 "verif": "źródła",
 "alt": null
 },
+"107": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "nieustalone",
+"stanNote": "Pytanie dotyczy PN-EN 12845 (egzaminacyjnie wyd. 2015-10/+A1:2020); aktualne jest PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+"topic": "U4",
+"basis": "PN-EN 12845 pkt 9.3.4 (zbiorniki o zmniejszonej pojemności uzupełniane z sieci) – obliczenie",
+"quote": "",
+"expl": "Zapotrzebowanie: 1800 dm3/min × 60 min = 108 m3; dopływ z wodociągu w czasie działania: 10 dm3/s × 3600 s = 36 m3; zbiornik pośredni musi pokryć różnicę 108 − 36 = 72 m3. 108 m3 pomija uzupełnianie, a 36 m3 to tylko objętość dopływu.",
+"norms": [
+"PN-EN 12845"
+],
+"verif": "źródła",
+"alt": null
+},
 "108": {
 "ans": "c",
 "ansNow": "=",
@@ -757,6 +909,34 @@
 "norms": [
 "PN-EN 1838"
 ],
+"verif": "źródła",
+"alt": null
+},
+"110": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 228 ust. 1 (tabela) i § 229 ust. 1–2 WT",
+"quote": "",
+"expl": "Dla strefy PM bez pomieszczeń zagrożonych wybuchem, 500 < Q ≤ 1000 MJ/m2, w budynku wysokim tabela § 228 dopuszcza 2500 m2. Tryskacze (+100%) i oddymianie (+50%) stosowane łącznie dają +150%, czyli 2500 × 2,5 = 6250 m2. 7500 m2 to błędne zsumowanie, a 2500 m2 pomija ułatwienia; § 229 nie wyłącza budynków W, w odróżnieniu od § 227 ust. 4 dla ZL.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"111": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 237 ust. 1 pkt 3, ust. 5, ust. 6 pkt 1 i ust. 7 WT",
+"quote": "",
+"expl": "Strefa PM o Q = 500 MJ/m2 „nie przekracza 500”, więc w budynku wielokondygnacyjnym ma bazowo 100 m, a nie 75 m. Kondygnacje mają po 6 m, czyli ponad 5 m (+25%), i są tryskacze (+50%); sumowanie daje 100 × 1,75 = 175 m. 131,25 m (75 × 1,75) wynika z błędnego przyjęcia Q > 500, a 150 m pomija dodatek za wysokość.",
+"norms": [],
 "verif": "źródła",
 "alt": null
 },
@@ -844,6 +1024,23 @@
 "verif": "źródła",
 "alt": null
 },
+"119": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "U4",
+"basis": "PN-EN 12845-2 (tryskacze ESFR i CMSA); ESFR = Early Suppression Fast Response",
+"quote": "Część 2: Projektowanie i instalacja systemów tryskaczy ESFR oraz CMSA",
+"expl": "ESFR (Early Suppression Fast Response) to tryskacze wczesnego tłumienia o szybkiej reakcji – projektuje się je po to, by pożar stłumić/ugasić w zarodku, a nie tylko kontrolować. Kontrolę pożaru (control mode) realizują tryskacze standardowe i CMSA, dlatego odpowiedź a jest błędna; cel ESFR jest określony w normach (PN-EN 12845-2, NFPA 13), więc c również odpada.",
+"norms": [
+"PN-EN 12845-2",
+"PN-EN 12845"
+],
+"verif": "źródła",
+"alt": null
+},
 "120": {
 "ans": "a",
 "ansNow": "=",
@@ -888,6 +1085,20 @@
 "verif": "źródła",
 "alt": null
 },
+"123": {
+"ans": "b",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "X1",
+"basis": "Załącznik nr 1 pkt 2 (grupa II, kategoria 2) rozp. MR z 6.06.2016 (ATEX)",
+"quote": "Urządzenia tej kategorii przeznaczone są do użytku w przestrzeniach, w których zachodzi prawdopodobieństwo spo-",
+"expl": "Kategoria 2 grupy II odpowiada przestrzeniom, w których atmosfera wybuchowa występuje sporadycznie (strefy 1/21) i zapewnia wysoki poziom zabezpieczenia. Opis „stale, często lub przez długi czas” dotyczy kategorii 1 (strefy 0/20), a „mało prawdopodobne, krótko” dotyczy kategorii 3 (strefy 2/22).",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "124": {
 "ans": "a",
 "ansNow": "=",
@@ -915,6 +1126,22 @@
 "quote": "4. Średnice nominalne przewodów zasilających, w milimetrach, na których instaluje się hydranty wewnętrzne i zawory 52, powinny wynosić co najmniej: 1) DN 25 ‒ dla hydrantów 25; 2) DN 50 ‒ dla hydrantów 33 i 52; 3) DN 80 ‒ dla zaworów 52 na nawodnionych pionach w budynkach wysokich i wysokościowych.",
 "expl": "Przewody zasilające hydranty 33 (wąż półsztywny 33 mm) muszą mieć średnicę co najmniej DN 50 — tak samo jak dla hydrantów 52. DN 25 wystarcza tylko dla hydrantów 25, a DN 80 jest wymagane dla zaworów 52 na nawodnionych pionach w budynkach wysokich i wysokościowych. DN 32 i DN 40 nie występują w przepisie.",
 "norms": [],
+"verif": "źródła",
+"alt": null
+},
+"127": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "nieustalone",
+"stanNote": "Pytanie cytuje PN-EN 12845:2015-10 (wycofaną); aktualne jest PN-EN 12845+A2:2026-09. Treści aktualnego wydania nie sprawdzono – brak tekstu w korpusie.",
+"topic": "U4",
+"basis": "PN-EN 12845:2015, pkt 10.2 – pompownia (pomieszczenie pomp ma być chronione tryskaczami)",
+"quote": "",
+"expl": "PN-EN 12845 wymaga, by pomieszczenie pomp tryskaczowych było chronione tryskaczami, a oprócz tego wydzielone przegrodami o wymaganej odporności ogniowej. Norma nie przewiduje wyłączenia pompowni z ochrony: ani bezwarunkowo (a), ani przy SSP i oddzieleniu REI 120 (b – warunek wymyślony). Wymaganie przyjęte z wiedzy fachowej; streszczenie w korpusie mówi tylko, że tryskacze chronią wszystkie przestrzenie poza dopuszczalnymi wyłączeniami, a pompowni wśród nich nie wymienia.",
+"norms": [
+"PN-EN 12845"
+],
 "verif": "źródła",
 "alt": null
 },
@@ -1020,6 +1247,22 @@
 "verif": "źródła",
 "alt": null
 },
+"143": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "nieustalone",
+"stanNote": "Definicja według PN-EN 12845 (wydanie z daty egzaminu, wycofane); aktualne jest PN-EN 12845+A2:2026-09. Treści aktualnego wydania nie sprawdzono – brak tekstu w korpusie.",
+"topic": "U4",
+"basis": "PN-EN 12845, pkt 3 Terminy i definicje – przyspieszacz (urządzenie przyspieszające zadziałanie zaworu kontrolno-alarmowego suchego)",
+"quote": "",
+"expl": "Wg PN-EN 12845 przyspieszacz to urządzenie, które przyspiesza zadziałanie zaworu kontrolno-alarmowego suchego: wykrywa spadek ciśnienia powietrza po otwarciu tryskacza i szybciej otwiera zawór. Nie skraca czasu otwarcia tryskaczy, bo ten zależy od ich elementu termoczułego, więc a i c są błędne. Streszczenie w korpusie opisuje sekcję suchą zgodnie z tym: spadek ciśnienia otwiera zawór.",
+"norms": [
+"PN-EN 12845"
+],
+"verif": "źródła",
+"alt": null
+},
 "144": {
 "ans": "b",
 "ansNow": "=",
@@ -1080,6 +1323,50 @@
 "verif": "źródła",
 "alt": null
 },
+"149": {
+"ans": "a",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 8 pkt 2, § 228 ust. 1 (tabela) i § 229 ust. 1 pkt 1 WT",
+"quote": "",
+"expl": "Budynek o wysokości 25 m jest średniowysoki (SW: ponad 12 do 25 m włącznie), a nie wysoki. Dla strefy z pomieszczeniem zagrożonym wybuchem, 1000 < Q ≤ 2000 MJ/m2, w budynku N/SW tabela dopuszcza 1000 m2; tryskacze dają +100%, czyli 2000 m2. „Nie dopuszcza się” dotyczy budynku W lub WW, a 1000 m2 pomija ułatwienie.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"157": {
+"ans": "a",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "S1",
+"basis": "§ 47 ust. 2 rozp. MKiŚ z 24.07.2023 (wcześniej § 47 ust. 2 rozp. MG z 21.11.2005 – brzmienie identyczne)",
+"quote": "2. Zapas środka pianotwórczego powinien wystarczać na okres co najmniej trzydziestominutowego jego zużycia, a zapas",
+"expl": "Środek pianotwórczy liczy się na co najmniej 30 minut jego zużycia. Dwugodzinny okres dotyczy zapasu wody do gaszenia pożaru największego zbiornika (i obwałowania), stąd pomyłka w odpowiedzi c. Zapas środka nie jest powiązany z zapasem wody (odpowiedź b).",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"158": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "nieustalone",
+"stanNote": "Pytanie dotyczy PN-EN 12845 (egzaminacyjnie wyd. 2015-10/+A1:2020); aktualne jest PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+"topic": "U4",
+"basis": "PN-EN 12845 pkt 9.3.4 (zbiorniki o zmniejszonej pojemności uzupełniane z sieci) – obliczenie",
+"quote": "",
+"expl": "Zapotrzebowanie: 1800 dm3/min × 60 min = 108 m3; dopływ z wodociągu w czasie działania: 10 dm3/s × 3600 s = 36 m3; zbiornik pośredni musi pokryć różnicę 108 − 36 = 72 m3. 108 m3 pomija uzupełnianie, a 36 m3 to tylko objętość dopływu.",
+"norms": [
+"PN-EN 12845"
+],
+"verif": "źródła",
+"alt": null
+},
 "159": {
 "ans": "a",
 "ansNow": "=",
@@ -1104,6 +1391,20 @@
 "basis": "§ 2 pkt 3 rozp. MSWiA z 2.12.2015 (uchylone); obecnie § 2 pkt 4 rozp. MSWiA z 5.08.2023",
 "quote": "b)   rozwiązania organizacyjne niezbędne do właściwego funkcjonowania projektowanych zabezpieczeń.",
 "expl": "Definicja scenariusza pożarowego wymienia jako uwzględniane „przede wszystkim” zarówno sposób funkcjonowania i współdziałania urządzeń przeciwpożarowych, innych technicznych środków zabezpieczenia i urządzeń użytkowych (lit. a), jak i rozwiązania organizacyjne niezbędne do działania zabezpieczeń (lit. b). Wybór tylko jednego elementu jest niepełny; definicja w rozporządzeniu z 2023 r. ma tę samą treść.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"161": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "S6",
+"basis": "§ 4 ust. 2 pkt 6 rozp. MEN z 31.08.2017 w sprawie rodzajów innych form wychowania przedszkolnego… (t.j. Dz.U. 2020 poz. 1520); analogicznie § 4 pkt 6 rozp. MEN z 25.08.2017 (Dz.U. 2020 poz. 1531)",
+"quote": "6) lokal jest wyposażony w gaśnicę o skuteczności gaśniczej co najmniej 21 A, zgodnie z wymaganiami określonymi w przepisach dotyczących ochrony przeciwpożarowej budynków, innych obiektów budowlanych i terenów, niezależnie od gaśnic zastosowanych w strefie pożarowej, w której znajduje się lokal;",
+"expl": "Punkt przedszkolny w strefie, która nie spełnia wymagań ZL II, może działać, jeśli spełnia warunki z § 4 ust. 2 rozporządzenia o innych formach wychowania przedszkolnego. Jednym z nich jest własna gaśnica o skuteczności co najmniej 21 A, niezależnie od gaśnic strefy (pkt 6). Tryskacze tego nie znoszą, a przepis określa skuteczność gaśniczą, nie rodzaj i masę proszku, więc a jest błędne, a c odpada.",
 "norms": [],
 "verif": "źródła",
 "alt": null
@@ -1135,6 +1436,36 @@
 "quote": "budowlanym są wyroby budowlane, z wyłączeniem wyrobów, o których mowa",
 "expl": "Jednostkowe zastosowanie nie obejmuje wyrobów objętych normą zharmonizowaną (lub z europejską oceną techniczną), które wprowadza się do obrotu zgodnie z rozporządzeniem 305/2011, także gdy służą bezpieczeństwu pożarowemu. Odp. b jest błędna przez „w każdym przypadku”, a odp. a wymyśla związek z rozwiązaniami zamiennymi z art. 6a, którego ustawa nie przewiduje.",
 "norms": [],
+"verif": "źródła",
+"alt": null
+},
+"165": {
+"ans": "a",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "S1",
+"basis": "§ 46 ust. 1 rozp. MKiŚ z 24.07.2023 (wcześniej § 46 ust. 1 rozp. MG z 21.11.2005 – brzmienie identyczne)",
+"quote": "wych I i II klasy, a także produktów naftowych III klasy podgrzewanych powyżej temperatury zapłonu powinny być wypo-",
+"expl": "Produkty III klasy wymagają urządzeń pianowych tylko wtedy, gdy są podgrzewane powyżej temperatury zapłonu; ropa i produkty I i II klasy wymagają ich zawsze. Pojemności z odpowiedzi b i c nie są tu kryterium: pojemność (3200 m3 dla dachu stałego, 10 000 m3 dla pływającego) decyduje tylko, czy urządzenie ma być stałe czy półstałe (§ 46 ust. 2–3).",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"166": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "nieustalone",
+"stanNote": "Pytanie dotyczy PN-EN 12845 (egzaminacyjnie wyd. 2015-10/+A1:2020); aktualne jest PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+"topic": "U4",
+"basis": "PN-EN 12845 rozdz. 3 (termin: punkt projektowy) i pkt 13.2 (instalacje wstępnie obliczone)",
+"quote": "W przypadku instalacji tryskaczowych wstępnie obliczonych możemy częściowe dobierać średnice z załączonych tabel.",
+"expl": "Punkt projektowy to punkt na przewodzie rozdzielczym sekcji wstępnie obliczonej: za nim średnice dobiera się z tablic, przed nim – obliczeniami hydraulicznymi. Opis a to ogólnie węzeł obliczeniowy, b – punkt pracy pompy; żaden nie jest definicją normową.",
+"norms": [
+"PN-EN 12845"
+],
 "verif": "źródła",
 "alt": null
 },
@@ -1220,6 +1551,22 @@
 "expl": "Pkt 4.2 normy podaje minimalną głębokość zbiornika 2 m, a pkt 4.3 dla zbiornika niezabezpieczonego przed zamarzaniem każe podwyższyć normalny poziom wody o 1 m i zapewnić odpowietrzenie w lodzie; klucz zakłada, że komisja, dodając ten warunek do pytania, zsumowała obie wartości: 2 m + 1 m = 3 m (1 m to sam dodatek, 2 m – wartość ogólna). Wątpliwość: wartość 3 m w normie nie występuje, a podwyższenie o 1 m dotyczy normalnego poziomu wody wyznaczanego z wymaganej pojemności (pkt 3.16), nie minimalnej głębokości, więc dosłownie norma daje 2 m także dla takiego zbiornika – pytanie sporne.",
 "norms": [
 "PN-B-02857"
+],
+"verif": "źródła",
+"alt": null
+},
+"177": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
+"topic": "U4",
+"basis": "PN-EN 12845, pkt 6.2 (LH tylko dla pomieszczeń ≤ 126 m2) i pkt 12.2 tabl. 19 (powierzchnia na tryskacz)",
+"quote": "",
+"expl": "Klasa LH dotyczy tylko pomieszczeń do 126 m2 z obudową o odporności ogniowej co najmniej 30 min. Biuro open space większe niż 126 m2 kwalifikuje się do OH1, gdzie maksymalna powierzchnia na tryskacz wynosi 12 m2. 21 m2 to wartość dla LH, a 9 m2 dla HHP/HHS.",
+"norms": [
+"PN-EN 12845"
 ],
 "verif": "źródła",
 "alt": null
@@ -1340,6 +1687,22 @@
 "verif": "źródła",
 "alt": null
 },
+"197": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "nieustalone",
+"stanNote": "Pytanie dotyczy PN-EN 12845 (wydanie z daty egzaminu, dziś wycofane); aktualne jest PN-EN 12845+A2:2026-09, którego treści nie dało się sprawdzić (brak tekstu normy w korpusie); odpowiedź ustalona wg wcześniejszych wydań.",
+"topic": "U4",
+"basis": "PN-EN 12845, zbiornik o zmniejszonej pojemności (zbiornik pośredni uzupełniany): V = (Q_wymag − Q_dopływu) × t",
+"quote": "",
+"expl": "Zapotrzebowanie: 1200 dm3/min × 60 min = 72 m3; dopływ z sieci: 5 l/s = 300 dm3/min × 60 min = 18 m3; zbiornik pośredni musi zmieścić różnicę 72 − 18 = 54 m3. 72 m3 pomija dopływ, a 36 m3 to błędnie odliczony dopływ (np. podwójnie). Norma stawia dodatkowo minimalne pojemności takich zbiorników zależne od klasy zagrożenia.",
+"norms": [
+"PN-EN 12845"
+],
+"verif": "źródła",
+"alt": null
+},
 "198": {
 "ans": "b",
 "ansNow": "=",
@@ -1353,6 +1716,20 @@
 "norms": [
 "PN-B-02857"
 ],
+"verif": "źródła",
+"alt": null
+},
+"199": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 227 ust. 1 i ust. 4 WT 2002",
+"quote": "Przy jednoczesnym stosowaniu urządzeń wymienionych w pkt 1 i 2 dopuszcza się powiększenie powierzchni stref pożaro-",
+"expl": "Strefa ZL I w budynku SW: 5000 m2; urządzenie na mgłę wodną to stałe samoczynne urządzenie gaśnicze wodne (+100%), a oddymianie uruchamiane systemem wykrywania dymu daje kolejne +100%; razem +200%, czyli 15 000 m2. 10 000 m2 to tylko jedno powiększenie; zwiększenie nie przysługuje jedynie w budynkach wielokondygnacyjnych W i WW.",
+"norms": [],
 "verif": "źródła",
 "alt": null
 },
@@ -1409,6 +1786,38 @@
 "quote": "zajmowana powierzchnia [m2]",
 "expl": "Dla składów i magazynów z gazami palnymi i cieczami o temperaturze zapłonu do 100 °C poza budynkami ilość wody określa tabela nr 4 wyłącznie według zajmowanej powierzchni w m2. Objętość [m3] jest kryterium tabeli nr 3 (zbiorniki), a gęstość obciążenia ogniowego i powierzchnia strefy – tabeli nr 2 (obiekty produkcyjne i magazynowe).",
 "norms": [],
+"verif": "źródła",
+"alt": null
+},
+"207": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono wtórne opisy załącznika E PN-EN 12845 (wyd. 2004–2015/2020); aktualne wydanie PN-EN 12845+A2:2026-09 — treści nie zweryfikowano (brak tekstu normy w korpusie).",
+"topic": "U4",
+"basis": "PN-EN 12845, zał. E (wymagania specjalne dla urządzeń w budynkach wysokościowych) — źródła wtórne",
+"quote": "",
+"expl": "Załącznik E normy (urządzenia, w których różnica wysokości między najwyżej i najniżej położonym tryskaczem przekracza 45 m) wymaga projektowania co najmniej wg klasy OH3. Biura same w sobie to LH/OH1, więc odpowiedzi LH i OH2 opisują zwykłą klasyfikację przeznaczenia, a nie wymaganie dla budynku wysokościowego. Pewność średnia: potwierdzone w źródłach wtórnych, bez tekstu normy.",
+"norms": [
+"PN-EN 12845"
+],
+"verif": "źródła",
+"alt": null
+},
+"208": {
+"ans": "a",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono wtórne opisy tablicy czułości tryskaczy (pkt 14.5.1, tabl. 38 w wyd. 2015+A1); aktualne wydanie PN-EN 12845+A2:2026-09 — treści nie zweryfikowano.",
+"topic": "U4",
+"basis": "PN-EN 12845, pkt 14.5.1 i tablica czułości tryskaczy (wyd. 2015) — źródła wtórne",
+"quote": "",
+"expl": "Sekcja z przewodami wypełnionymi powietrzem lub gazem obojętnym to sekcja sucha (powietrzna); wg tablicy czułości normy nie stosuje się w niej tryskaczy szybkiego reagowania (RTI < 50), dopuszczalne są tryskacze normalnego 'A' i specjalnego reagowania. Opcje b i c to właśnie te dopuszczalne zakresy RTI. Pewność średnia: potwierdzone w źródłach wtórnych, bez tekstu normy.",
+"norms": [
+"PN-EN 12845"
+],
 "verif": "źródła",
 "alt": null
 },
@@ -1526,6 +1935,22 @@
 "quote": "dzeń alarmowych akustycznych służących alarmowaniu użytkowników tego obiektu, poza służbami dozoru lub ochrony.",
 "expl": "Gdzie zastosowano DSO, nie stosuje się innych akustycznych pożarowych urządzeń alarmowych do alarmowania użytkowników — wyjątek dotyczy wyłącznie służb dozoru lub ochrony. Przepis nie przewiduje wyjątku dla pomieszczenia objętego pożarem ani dla stref handlowych.",
 "norms": [],
+"verif": "źródła",
+"alt": null
+},
+"220": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "U4",
+"basis": "Zależność wypływu z tryskacza Q = K·√p (PN-EN 12845, obliczenia hydrauliczne)",
+"quote": "",
+"expl": "Wypływ z tryskacza oblicza się ze wzoru Q = K√p, gdzie p to ciśnienie bezpośrednio przed (na) tryskaczu, a K – jego współczynnik wypływu. Ciśnienie w zaworze kontrolno-alarmowym jest wyższe o straty w rurociągach, a RTI opisuje czułość termiczną, nie wydajność.",
+"norms": [
+"PN-EN 12845"
+],
 "verif": "źródła",
 "alt": null
 },
@@ -1666,11 +2091,11 @@
 "stan": "aktualne",
 "stanNote": "",
 "topic": "W2",
-"basis": "§ 230 ust. 2 WT",
-"quote": "W budynku jednokondygnacyjnym wielkości stref pożarowych PM, z wyjątkiem garażu, nie ogranicza się, pod warunkiem zastosowania stałych samoczynnych urządzeń gaśniczych wodnych i samoczynnych urządzeń oddymiających.",
-"expl": "W budynku jednokondygnacyjnym wielkości stref pożarowych PM (poza garażem) nie ogranicza się przy jednoczesnym zastosowaniu stałych samoczynnych urządzeń gaśniczych wodnych i samoczynnych urządzeń oddymiających – niezależnie od Q. Pułapka: 150% z § 229 ust. 2 to reguła ogólna, m.in. dla budynków wielokondygnacyjnych.",
+"basis": "§ 230 ust. 2 WT 2002",
+"quote": "runkiem zastosowania stałych samoczynnych urządzeń gaśniczych wodnych i samoczynnych urządzeń oddymiających.",
+"expl": "W budynku jednokondygnacyjnym wielkości stref pożarowych PM (poza garażem) nie ogranicza się przy zastosowaniu SUG wodnych i samoczynnych urządzeń oddymiających, niezależnie od gęstości obciążenia ogniowego. Powiększenie o 150% (§ 229 ust. 2) to reguła ogólna, a o 100% to tylko jedno z urządzeń.",
 "norms": [],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "237": {
@@ -1694,11 +2119,11 @@
 "stan": "aktualne",
 "stanNote": "",
 "topic": "W5",
-"basis": "§ 278 ust. 2 pkt 1 i ust. 3 WT w zw. z § 237 ust. 6 pkt 1",
+"basis": "§ 278 ust. 2 pkt 1 i ust. 3 w zw. z § 237 ust. 6 pkt 1 WT 2002",
 "quote": "W przypadku zastosowania instalacji wentylacji oddymiającej strumieniowej nie stosuje się § 237 ust. 6 pkt 2.",
-"expl": "Garaż zamknięty: 40 m, a stałe samoczynne urządzenia gaśnicze wodne dają +50%, czyli 60 m. Przy wentylacji oddymiającej strumieniowej nie stosuje się powiększenia o 50% za samoczynne urządzenia oddymiające (§ 278 ust. 3 zd. 2), dlatego 80 m jest błędne.",
+"expl": "Garaż podziemny jest garażem zamkniętym, więc przejście od stanowiska postojowego do wyjścia ewakuacyjnego może mieć 40 m (§ 278 ust. 2 pkt 1). Tryskacze pozwalają powiększyć je o 50% do 60 m (§ 237 ust. 6 pkt 1), ale przy wentylacji oddymiającej strumieniowej nie przysługuje dodatkowe +50% za urządzenia oddymiające, więc 80 m jest błędne; 40 m pomija premię za tryskacze.",
 "norms": [],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "240": {
@@ -1724,11 +2149,11 @@
 "stan": "aktualne",
 "stanNote": "",
 "topic": "W1",
-"basis": "§ 214 pkt 2 WT (w zw. z § 212 ust. 3)",
-"quote": "przyjęcie klasy „E” odporności pożarowej dla budynku jednokondygnacyjnego.",
-"expl": "Z tabeli § 212 dla jednokondygnacyjnego budynku PM przy 2000 < Q ≤ 4000 MJ/m2 wynika klasa „B”, ale ochrona SUG wodnymi pozwala przyjąć klasę „E” dla budynku jednokondygnacyjnego. Wyłączenie w § 214 obejmuje tylko budynki ZL II oraz WIELOkondygnacyjne wysokie i wysokościowe – jednokondygnacyjny budynek wysoki z niego korzysta.",
+"basis": "§ 214 pkt 2 WT 2002 (w związku z § 212 ust. 4)",
+"quote": "2)   przyjęcie klasy „E” odporności pożarowej dla budynku jednokondygnacyjnego.",
+"expl": "Bez urządzeń wymagana byłaby klasa B (jednokondygnacyjny, 2000 < Q ≤ 4000). Budynek jest jednokondygnacyjny, więc nie należy do wyłączonych „wielokondygnacyjnych W i WW” i przy SUG wodnych § 214 pkt 2 pozwala przyjąć klasę E; klasa C wynikałaby tylko z obniżenia o jedną klasę (pkt 1).",
 "norms": [],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "242": {
@@ -1870,12 +2295,12 @@
 "stan": "aktualne",
 "stanNote": "",
 "topic": "W2",
-"basis": "§ 271 ust. 1–3 i 7 WT",
-"quote": "Odległość od ściany zewnętrznej budynku lub jej części do ściany zewnętrznej drugiego budynku może być zmniejszona o 25%, w stosunku do określonej w ust. 1–5, jeżeli we wszystkich strefach pożarowych budynku, przylegających odpowiednio do tej ściany lub jej części, są stosowane stałe urządzenia gaśnicze wodne.",
-"expl": "Tabela: ZL – PM (1000 < Q ≤ 4000) = 15 m; ściany rozprzestrzeniające ogień jednego budynku +50% = 22,5 m (spełnia też min. 20 m przy pomieszczeniu zagrożonym wybuchem). SUG wodne (dowolne, nie tylko tryskaczowe) tylko w jednym budynku dają zmniejszenie o 25%: 22,5 × 0,75 = 16,875 m; 70% > 65% powierzchni w klasie (E), więc bez zwiększeń z ust. 4–5.",
+"basis": "§ 271 ust. 1, 2, 3 i 7 WT 2002",
+"quote": "szona o 25%, w stosunku do określonej w ust. 1–5, jeżeli we wszystkich strefach pożarowych budynku, przylegających od-",
+"expl": "ZL – PM (1000 < Q ≤ 4000): 15 m; ściana ZL rozprzestrzeniająca ogień: +50% = 22,5 m (pomieszczenie zagrożone wybuchem wymaga min. 20 m, co jest spełnione). Ściany mają E na 70% (> 65%), więc bez zwiększeń z ust. 4–5. SUG wodne (także inne niż tryskaczowe) tylko w budynku PM: −25% → 16,875 m; −50% wymagałoby urządzeń w obu budynkach.",
 "norms": [],
-"verif": "sporne",
-"alt": "a"
+"verif": "źródła",
+"alt": null
 },
 "260": {
 "ans": "b",
@@ -1913,46 +2338,60 @@
 "ans": "b",
 "ansNow": "=",
 "conf": "średnia",
-"stan": "aktualne",
-"stanNote": "",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono wtórne cytaty postanowienia o przestrzeniach ukrytych (wyd. 2004 pkt 5.4 i 2015+A1); aktualne wydanie PN-EN 12845+A2:2026-09 — treści nie zweryfikowano.",
 "topic": "U4",
-"basis": "PN-EN 12845, rozdz. 5 – ochrona przestrzeni ukrytych przy dachu i podłodze",
+"basis": "PN-EN 12845, postanowienie o przestrzeniach ukrytych (pkt 5.4 wyd. 2004 / odpowiednik w wyd. 2015) — źródła wtórne",
 "quote": "",
-"expl": "Przestrzenie ukryte wymagające ochrony projektuje się jak LH, gdy główna klasa zagrożenia to LH, a we wszystkich pozostałych przypadkach jak OH1. Dla budynku OH2 jest to więc OH1, a nie klasa samego budynku.",
+"expl": "Ochronę przestrzeni ukrytych (pod dachem, nad sufitem podwieszonym) projektuje się jako LH, gdy główna klasa zagrożenia to LH, a we wszystkich innych przypadkach jako OH1. Dlatego przy budynku OH2 przestrzeń ukryta to OH1, a nie klasa budynku (OH2) ani LH. Pewność średnia: zasada zgodnie cytowana w źródłach wtórnych, bez tekstu normy.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "264": {
 "ans": "a",
 "ansNow": "=",
 "conf": "średnia",
-"stan": "aktualne",
-"stanNote": "",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
 "topic": "U4",
-"basis": "PN-EN 12845, rozdz. 3 (definicja przyspieszacza) i rozdz. 11 (sekcje powietrzne)",
+"basis": "PN-EN 12845, pkt dot. sekcji powietrznych (przyspieszacze/ekshaustery)",
 "quote": "",
-"expl": "Przyspieszacz reaguje na początkowy spadek ciśnienia powietrza po otwarciu tryskacza i skraca opóźnienie zadziałania zaworu kontrolno-alarmowego powietrznego, a w konsekwencji alarmu i dopływu wody. Nie ma wpływu na czas otwarcia tryskaczy ani na pracę pomp.",
+"expl": "Przyspieszacz reaguje na spadek ciśnienia powietrza po otwarciu tryskacza i przyspiesza otwarcie zaworu suchego. Dzięki temu woda szybciej dociera do sieci i do hydraulicznego (turbinowego) dzwonu alarmowego. Nie skraca czasu otwarcia samych tryskaczy, który zależy od ich czułości (RTI), ani nie dotyczy pomp.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "266": {
 "ans": "a",
 "ansNow": "=",
-"conf": "wysoka",
+"conf": "średnia",
 "stan": "aktualne",
 "stanNote": "",
 "topic": "W3",
-"basis": "§ 237 ust. 1 pkt 3 oraz ust. 5–7 WT",
-"quote": "w strefach pożarowych PM, o obciążeniu ogniowym nieprzekraczającym 500 MJ/m2, w budynku o więcej niż jednej kondygnacji nadziemnej oraz w strefach pożarowych PM w budynku o jednej kondygnacji nadziemnej bez względu na wielkość obciążenia ogniowego – 100 m.",
-"expl": "Strefa PM o Q ≤ 500 MJ/m2 w budynku wielokondygnacyjnym: 100 m; SUG wodne +50% = 150 m. Klapy otwierane termicznie nie są „uruchamiane za pomocą systemu wykrywania dymu”, więc nie dają kolejnych 50%, a wysokość do 5 m nie daje 25%.",
+"basis": "§ 237 ust. 1 pkt 3, ust. 5–7 WT 2002",
+"quote": "2)   samoczynnych urządzeń oddymiających uruchamianych za pomocą systemu wykrywania dymu – o 50%.",
+"expl": "PM ≤ 500 MJ/m2 w budynku wielokondygnacyjnym: 100 m; tryskacze +50% = 150 m. Klapy otwierane pod wpływem ciepła nie są urządzeniami oddymiającymi uruchamianymi przez system wykrywania dymu, a wysokość do 5 m wyklucza +25%, dlatego 200 m i 225 m są błędne; położenie na ostatniej kondygnacji nie ma znaczenia.",
 "norms": [],
-"verif": "zgodne",
+"verif": "źródła",
+"alt": null
+},
+"267": {
+"ans": "b",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "S4",
+"basis": "§ 36 ust. 1 i 2 rozp. MSWiA z 19.02.2020 (odpady)",
+"quote": "§ 36. 1. Magazyn ciekłych odpadów palnych wyposaża się w stałe lub półstałe urządzenia gaśnicze pianowe.",
+"expl": "Magazyn ciekłych odpadów palnych wyposaża się w stałe lub półstałe urządzenia pianowe. Rezygnacja z nich w zamian za okno/otwór do podania piany jest możliwa tylko dla magazynów do 200 m2, a 300 m2 przekracza ten próg; półstałe są dopuszczalne.",
+"norms": [],
+"verif": "źródła",
 "alt": null
 },
 "271": {
@@ -2130,15 +2569,15 @@
 "295": {
 "ans": "c",
 "ansNow": "=",
-"conf": "wysoka",
+"conf": "średnia",
 "stan": "aktualne",
 "stanNote": "",
 "topic": "W3",
-"basis": "§ 256 ust. 3 (tabela, odnośnik 1) i ust. 4 pkt 1 WT",
-"quote": "Dla dojścia najkrótszego, przy czym dopuszcza się dla drugiego dojścia długość większą o 100% od najkrótszego.",
-"expl": "ZL II przy co najmniej dwóch dojściach: 40 m dla dojścia najkrótszego; SUG wodne +50% = 60 m; drugie dojście może być dłuższe o 100% od najkrótszego, czyli 120 m. Pułapka: 60 m to limit dojścia najkrótszego, a 80 m to drugie dojście bez tryskaczy.",
+"basis": "§ 256 ust. 3 (tabela, odnośnik 1) i ust. 4 WT 2002",
+"quote": "1)   Dla dojścia najkrótszego, przy czym dopuszcza się dla drugiego dojścia długość większą o 100% od najkrótszego. Dojścia te nie mogą",
+"expl": "Szpital to ZL II: przy dwóch dojściach najkrótsze 40 m, z tryskaczami +50% = 60 m. Drugie dojście może być dłuższe o 100% od najkrótszego, czyli 120 m; 60 m to długość najkrótszego, a 80 m to błędne podwojenie wartości bazowej.",
 "norms": [],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "297": {
@@ -2292,31 +2731,31 @@
 "ansNow": "=",
 "conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 11 – sekcje powietrzne",
+"basis": "PN-EN 12845+A1:2020-05, pkt 11.2 (sekcje powietrzne)",
 "quote": "",
-"expl": "Sekcje powietrzne stosuje się tylko tam, gdzie możliwe są uszkodzenia spowodowane mrozem albo gdzie temperatura przekracza 70 °C (np. suszarnie). Pułapka: odpowiedź b pomija przypadek wysokiej temperatury.",
+"expl": "Sekcje powietrzne stosuje się wyłącznie tam, gdzie grozi zamarzanie wody, oraz tam, gdzie temperatura przekracza 70 °C (np. suszarnie). Odpowiedź b pomija przypadek wysokiej temperatury, a c jest błędna, bo norma ogranicza stosowanie sekcji powietrznych.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "313": {
 "ans": "a",
 "ansNow": "=",
 "conf": "średnia",
-"stan": "aktualne",
-"stanNote": "",
+"stan": "nieustalone",
+"stanNote": "Pytanie dotyczy PN-EN 12845 (wydanie z daty egzaminu, dziś wycofane); aktualne jest PN-EN 12845+A2:2026-09, którego treści nie dało się sprawdzić (brak tekstu normy w korpusie); odpowiedź ustalona wg wcześniejszych wydań.",
 "topic": "U4",
-"basis": "PN-EN 12845, rozdz. 7 – kryteria projektowania hydraulicznego",
-"quote": "",
-"expl": "Od klasy zagrożenia pożarowego zależą oba parametry: projektowa intensywność zraszania i powierzchnia działania (np. LH 2,25 mm/min i 84 m2; OH1 5 mm/min i 72 m2; OH3 5 mm/min i 216 m2).",
+"basis": "PN-EN 12845, hydrauliczne kryteria projektowe (intensywność zraszania i powierzchnia działania wg klasy zagrożenia)",
+"quote": "W zależności od klasy zagrożenia pożarowego, rodzaju urządzenia tryskaczowego wodnego lub powietrznego zostały określone minimalne intensywności zraszania i obliczeniowe powierzchnie działania instalacji tryskaczowej.",
+"expl": "Dla każdej klasy zagrożenia (LH, OH1–OH4, HHP, HHS) norma podaje parę wartości: minimalną intensywność zraszania (od 2,25 mm/min) i powierzchnię działania (od 84 m2 wzwyż). Klasa wpływa więc na obie wielkości, a nie tylko na jedną z nich.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "314": {
@@ -2324,33 +2763,33 @@
 "ansNow": "=",
 "conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 12 – położenie tryskaczy względem stropu",
+"basis": "PN-EN 12845+A1:2020-05, pkt 12.4 (odległość tryskaczy od stropu)",
 "quote": "",
-"expl": "Tryskacze instaluje się nie niżej niż 0,3 m pod spodem stropów palnych oraz nie niżej niż 0,45 m pod stropami lub dachami niepalnymi (klasy A1/A2). Pułapka: 0,45 m dotyczy stropów niepalnych.",
+"expl": "Deflektor tryskacza powinien być nie niżej niż 0,3 m pod stropem palnym i nie niżej niż 0,45 m pod stropem niepalnym. Wartość 0,45 m dotyczy stropów niepalnych; norma nie zakazuje montażu tryskaczy pod stropami palnymi.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "315": {
 "ans": "b",
 "ansNow": "=",
-"conf": "niska",
+"conf": "średnia",
 "stan": "aktualne",
 "stanNote": "",
 "topic": "U5",
-"basis": "PN-EN 15004-1 (definicje gazów gaśniczych) i PN-EN 15004-2 (FK-5-1-12)",
+"basis": "PN-EN 15004-1 (podział na chlorowcopochodne i obojętne środki gaśnicze) i PN-EN 15004-2 (FK-5-1-12) — źródła wtórne",
 "quote": "",
-"expl": "FK-5-1-12 (fluoroketon, C6F12O) jest w PN-EN 15004 zaliczany do gazów gaśniczych będących chlorowcopochodnymi węglowodorów (zamienników halonów), podobnie jak HFC-227ea. Gazy obojętne to IG-01, IG-100, IG-55 i IG-541.",
+"expl": "W normach PN-EN 15004 / ISO 14520 FK-5-1-12 (fluoroketon, Novec 1230) należy do chlorowcopochodnych środków gaśniczych (halocarbon agents), zamienników halonów; gazy obojętne to IG-01, IG-100, IG-55, IG-541. Odpowiedź c kusi, bo chemicznie to ketonowa pochodna, a nie halogenowany węglowodór w ścisłym sensie, ale norma klasyfikuje go jako środek chlorowcopochodny. Pewność średnia: bez tekstu normy.",
 "norms": [
 "PN-EN 15004-1",
 "PN-EN 15004-2"
 ],
-"verif": "sporne",
-"alt": "c"
+"verif": "źródła",
+"alt": null
 },
 "318": {
 "ans": "a",
@@ -2391,11 +2830,11 @@
 "stan": "aktualne",
 "stanNote": "",
 "topic": "W1",
-"basis": "§ 214 pkt 2 WT (w zw. z § 212 ust. 3)",
-"quote": "przyjęcie klasy „E” odporności pożarowej dla budynku jednokondygnacyjnego.",
-"expl": "Jednokondygnacyjny budynek PM przy Q > 4000 MJ/m2 wymagałby klasy „A”, ale w budynku jednokondygnacyjnym chronionym SUG wodnymi dopuszcza się klasę „E” – bez względu na wysokość (18 m) i gęstość obciążenia ogniowego. Wyłączenie dotyczy tylko ZL II i wielokondygnacyjnych W/WW.",
+"basis": "§ 214 pkt 2 WT 2002 (w związku z § 212 ust. 4)",
+"quote": "2)   przyjęcie klasy „E” odporności pożarowej dla budynku jednokondygnacyjnego.",
+"expl": "Bez SUG jednokondygnacyjny budynek PM o Q > 4000 MJ/m2 wymagałby klasy A. Przy SUG wodnych § 214 pkt 2 dopuszcza klasę E dla budynku jednokondygnacyjnego (wyłączone są tylko budynki ZL II oraz wielokondygnacyjne W i WW); wysokość 18 m nie ma znaczenia.",
 "norms": [],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "324": {
@@ -2405,12 +2844,12 @@
 "stan": "aktualne",
 "stanNote": "",
 "topic": "W2",
-"basis": "§ 228 ust. 1 (tabela) i § 229 ust. 1 pkt 1 WT",
-"quote": "Dopuszcza się powiększenie powierzchni stref pożarowych, o których mowa w § 228, pod warunkiem ich ochrony:",
-"expl": "Strefa PM „pozostała” przy 1000 < Q ≤ 2000 MJ/m2 w budynku wielokondygnacyjnym W/WW: 1000 m2 (Q = 2000 należy do tego przedziału). Samoczynne urządzenie zraszaczowe jest SUG wodnym, więc strefę można powiększyć o 100% – do 2000 m2; § 229 (inaczej niż § 227 ust. 4 dla ZL) nie wyłącza budynków wysokich i wysokościowych.",
+"basis": "§ 228 ust. 1 i § 229 ust. 1 pkt 1 WT 2002",
+"quote": "1)     stałymi samoczynnymi urządzeniami gaśniczymi wodnymi – o 100%;",
+"expl": "Strefa PM 1000 < Q ≤ 2000 bez wybuchu w budynku WW: 1000 m2. Urządzenie zraszaczowe samoczynne jest stałym samoczynnym urządzeniem gaśniczym wodnym, a § 229 (inaczej niż § 227 ust. 4 dla ZL) nie wyłącza budynków W i WW, więc dopuszczalne jest 2000 m2. Gwiazdka (niedopuszczalne) dotyczy tylko Q > 2000 MJ/m2.",
 "norms": [],
-"verif": "sporne",
-"alt": "b"
+"verif": "źródła",
+"alt": null
 },
 "326": {
 "ans": "b",
@@ -2419,11 +2858,11 @@
 "stan": "aktualne",
 "stanNote": "",
 "topic": "W1",
-"basis": "§ 216 ust. 2 pkt 1 WT",
-"quote": "elementów budynku o jednej kondygnacji nadziemnej ZL IV oraz PM, o maksymalnej gęstości obciążenia ogniowego strefy pożarowej do 500 MJ/m2;",
-"expl": "Elementy budynku co do zasady muszą być nierozprzestrzeniające ognia, ale w budynku PM o jednej kondygnacji nadziemnej i Q do 500 MJ/m2 dopuszcza się elementy słabo rozprzestrzeniające ogień. Wysokość 15 m i tryskacze to dane mylące – wyjątek z pkt 1 nie zależy od wysokości (inaczej niż pkt 2 dla budynku PM niskiego do 1000 MJ/m2).",
+"basis": "§ 216 ust. 2 pkt 1 WT 2002",
+"quote": "1)     elementów budynku o jednej kondygnacji nadziemnej ZL IV oraz PM, o maksymalnej gęstości obciążenia ogniowego",
+"expl": "Zasadą jest stosowanie elementów nierozprzestrzeniających ognia, ale w jednokondygnacyjnym budynku PM o Q ≤ 500 MJ/m2 wszystkie elementy mogą być słabo rozprzestrzeniające ogień. Tryskacze nie zmieniają tego wymagania; wariant c odpowiada innej sytuacji (§ 216 ust. 2 pkt 2 – budynek niski PM do 1000 MJ/m2).",
 "norms": [],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "327": {
@@ -2475,14 +2914,14 @@
 "stan": "aktualne",
 "stanNote": "",
 "topic": "U4",
-"basis": "PN-EN 12845 / PN-EN 12259-1 – klasy czułości termicznej tryskaczy (RTI, C)",
+"basis": "PN-EN 12259-1 (klasy czułości tryskaczy); PN-EN 12845 pkt dot. czułości tryskaczy",
 "quote": "",
-"expl": "Szybkie reagowanie: RTI ≤ 50 i C ≤ 1,0; specjalne: 50 < RTI ≤ 80 i C ≤ 1,0; standardowe A: 80 < RTI ≤ 200 i C ≤ 2,0. RTI = 60 przy C = 0,5 to grupa specjalnego reagowania.",
+"expl": "Tryskacz szybkiego reagowania ma RTI ≤ 50 i C ≤ 1, specjalnego reagowania 50 < RTI ≤ 80 i C ≤ 1, normalnego reagowania (A) RTI 80–200. RTI = 60 przy C = 0,5 mieści się w przedziale specjalnego reagowania.",
 "norms": [
-"PN-EN 12845",
-"PN-EN 12259-1"
+"PN-EN 12259-1",
+"PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "338": {
@@ -2546,15 +2985,15 @@
 "ansNow": "=",
 "conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 11 – wielkość sekcji wodnych",
+"basis": "PN-EN 12845+A1:2020, tabl. maksymalnej powierzchni chronionej przez jedną sekcję",
 "quote": "",
-"expl": "Maksymalna powierzchnia chroniona przez jedną sekcję wodną (jedno stanowisko kontrolno-alarmowe): LH – 10 000 m2, OH – 12 000 m2, HH – 9 000 m2.",
+"expl": "Dla sekcji wodnej (i wstępnie sterowanej) maksymalna powierzchnia na jeden zawór kontrolno-alarmowy wynosi: LH 10 000 m2, OH 12 000 m2 (łącznie z LH), HHP/HHS 9 000 m2. 12 000 m2 to wartość dla OH, a 8 000 m2 nie występuje dla LH.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "347": {
@@ -2623,16 +3062,16 @@
 "ans": "a",
 "ansNow": "=",
 "conf": "średnia",
-"stan": "aktualne",
-"stanNote": "Cytowane wydanie +A1:2020-05 jest wycofane (aktualne: PN-EN 12845+A2:2026-09); jednostka intensywności zraszania (mm/min) jest pojęciem podstawowym i nie zależy od wydania.",
+"stan": "nieustalone",
+"stanNote": "Pytanie dotyczy PN-EN 12845 (wydanie z daty egzaminu, dziś wycofane); aktualne jest PN-EN 12845+A2:2026-09, którego treści nie dało się sprawdzić (brak tekstu normy w korpusie); odpowiedź ustalona wg wcześniejszych wydań.",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), definicja intensywności zraszania",
-"quote": "",
-"expl": "Intensywność zraszania to objętość wody na jednostkę powierzchni w jednostce czasu: dm3/(m2·min), czyli mm/min. dm3/min to jednostka natężenia przepływu, a dm3/m2 nie zawiera czasu.",
+"basis": "PN-EN 12845+A1:2020, definicja projektowej intensywności zraszania",
+"quote": "Intensywność zraszania to minimalna ilość wody w mm/min, według którego projektowana jest instalacja tryskaczowa .",
+"expl": "Intensywność zraszania to natężenie wypływu (dm3/min) podzielone przez powierzchnię (m2), co daje dm3/(min·m2) = mm/min. dm3/min to samo natężenie przepływu, a dm3/m2 nie zawiera czasu.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "355": {
@@ -2676,6 +3115,20 @@
 "norms": [
 "PN-EN 671-1"
 ],
+"verif": "źródła",
+"alt": null
+},
+"360": {
+"ans": "c",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "S4",
+"basis": "§ 35 ust. 2 rozp. MSWiA z 19.02.2020 (Dz.U. poz. 296)",
+"quote": "odpadów palnych, jeżeli w strefie pożarowej z odpadami stałymi gęstość obciążenia ogniowego przekracza 4000 MJ/m2 na",
+"expl": "Stałe urządzenia gaśnicze wodne lub pianowe wymagane są w strefie z odpadami stałymi o Q > 2000 MJ/m2 i powierzchni > 2000 m2 (§ 35 ust. 1), a stosuje się je do ochrony lokalnej obszarów magazynowania, gdy Q przekracza 4000 MJ/m2 na przynajmniej jednej dowolnie wybranej jednostce 500 m2 (§ 35 ust. 2). Odp. a myli próg powierzchni („do 2000 m2” zamiast „przekraczającej 2000 m2”), odp. b miesza próg oddymiania (1000 m2) z błędnym opisem jednostki powierzchni.",
+"norms": [],
 "verif": "źródła",
 "alt": null
 },
@@ -2746,11 +3199,11 @@
 "stan": "aktualne",
 "stanNote": "",
 "topic": "W2",
-"basis": "§ 228 ust. 1 WT (tabela, kol. 5) – nie stosuje się § 229",
-"quote": "Nie dopuszcza się takich przypadków.",
-"expl": "Dla stref PM o 2000 < Q ≤ 4000 MJ/m2 w budynku wielokondygnacyjnym wysokim lub wysokościowym tabela zawiera gwiazdkę: takich przypadków nie dopuszcza się. Skoro nie ma dopuszczalnej powierzchni, nie ma czego powiększać o 100% czy 150%.",
+"basis": "§ 228 ust. 1 (tabela, kol. 5) i § 229 WT 2002",
+"quote": "*    Nie dopuszcza się takich przypadków.",
+"expl": "W tabeli § 228 dla budynków wysokich (W) i wysokościowych (WW) przy 2000 < Q ≤ 4000 MJ/m2 jest gwiazdka – takich stref PM nie dopuszcza się. Powiększenia z § 229 (100% za tryskacze, 150% za tryskacze i oddymianie) dotyczą tylko stref dopuszczalnych w tabeli, więc odp. a i b są błędne. WT 2002 utraciły moc 21.09.2026 i traktowane są jako przepisy odniesienia.",
 "norms": [],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "371": {
@@ -2832,15 +3285,15 @@
 "ansNow": "=",
 "conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna jest PN-EN 12845+A2:2026-09, której treści nie dało się sprawdzić (brak tekstu w korpusie); odpowiedź ustalona wg wydania 2015+A1:2020 (z pamięci/streszczenia).",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 5 – przestrzenie ukryte przy dachu i podłodze",
+"basis": "PN-EN 12845+A1:2020, pkt 5 (przestrzenie ukryte przy dachu i podłodze)",
 "quote": "",
-"expl": "Przestrzenie ukryte przy dachu lub podłodze wyższe niż 0,8 m chroni się tryskaczami zawsze; przy wysokości do 0,8 m – tylko gdy zawierają materiały palne lub są wykonane z materiałów palnych.",
+"expl": "Przestrzenie ukryte nad sufitem podwieszonym lub pod podłogą podniesioną należy chronić tryskaczami, gdy ich wysokość przekracza 0,8 m (mniejsze można pominąć, jeżeli nie zawierają materiałów palnych). Wartości 0,5 m i 1 m nie występują w tym wymaganiu normy.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "381": {
@@ -2862,15 +3315,15 @@
 "ansNow": "=",
 "conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna jest PN-EN 12845+A2:2026-09, której treści nie dało się sprawdzić (brak tekstu w korpusie); odpowiedź ustalona wg wydania 2015+A1:2020 (z pamięci/streszczenia).",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 11 – tryskacze w regałach a stanowisko kontrolno-alarmowe",
+"basis": "PN-EN 12845+A1:2020, rozdz. 10 / 12 (tryskacze w regałach – zasilanie)",
 "quote": "",
-"expl": "Jeżeli w sekcji jest więcej niż 50 tryskaczy w poziomach pośrednich (w regałach), nie powinny one być zasilane z tego samego stanowiska kontrolno-alarmowego co tryskacze przy dachu lub stropie. Graniczna liczba to 50.",
+"expl": "Tryskacze regałowe w poziomach pośrednich mogą być zasilane z tego samego zaworu kontrolno-alarmowego co tryskacze stropowe tylko, gdy jest ich nie więcej niż 50; powyżej tej liczby wymagana jest osobna sekcja. 100 i 500 to wartości nieprawidłowe (500 kojarzy się z innymi limitami liczby tryskaczy na sekcję).",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "384": {
@@ -2920,15 +3373,15 @@
 "ansNow": "=",
 "conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna jest PN-EN 12845+A2:2026-09, której treści nie dało się sprawdzić (brak tekstu w korpusie); odpowiedź ustalona wg wydania 2015+A1:2020 (z pamięci/streszczenia).",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 8 – zasilanie wodą, minimalny czas działania",
-"quote": "",
-"expl": "Minimalny czas działania zasilania wodą: LH – 30 min, OH – 60 min, HHP i HHS – 90 min. Czas nie jest wyznaczany z obliczeniowego czasu trwania pożaru.",
+"basis": "PN-EN 12845+A1:2020, pkt 9.2 (minimalny czas działania zasilania wodą)",
+"quote": "W zależności od klasy zagrożenia pożarowego źródło zasilania musi zaopatrywać w wodę instalację w czasie od 30 do 90 minut.",
+"expl": "Czas działania zasilania wodą wynosi: LH 30 min, OH 60 min, HHP i HHS 90 min; streszczenie normy podaje zakres 30–90 min zależnie od klasy. 60 min dotyczy OH, a norma nie wiąże czasu z obliczeniowym czasem trwania pożaru.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "389": {
@@ -3077,6 +3530,20 @@
 "verif": "źródła",
 "alt": null
 },
+"409": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "S4",
+"basis": "§ 35 i § 37 ust. 1 rozp. MSWiA z 19.02.2020 (Dz.U. poz. 296)",
+"quote": "ni przekraczającej 1000 m2, która znajduje się w budynku, wyposaża się w samoczynne urządzenia oddymiające.",
+"expl": "Strefa 2500 m2 (> 1000 m2) wymaga samoczynnych urządzeń oddymiających, gdy Q > 1000 MJ/m2 (§ 37 ust. 1); jeżeli Q przekracza 1000 MJ/m2 na każdej jednostce 500 m2, przekracza je też w całej strefie, więc odp. c jest prawdziwa. Stałe urządzenia gaśnicze wymagane są dopiero przy Q > 2000 MJ/m2 (odp. a podaje 1000), a ochrona lokalna – przy Q > 4000 MJ/m2 na jednostce 500 m2 (odp. b podaje 2000).",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "410": {
 "ans": "a",
 "ansNow": "=",
@@ -3120,20 +3587,20 @@
 "alt": null
 },
 "415": {
-"ans": "a",
+"ans": "b",
 "ansNow": "=",
 "conf": "niska",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna jest PN-EN 12845+A2:2026-09. Źródło wtórne omawiające A2:2026 podaje te same wartości (LH 90 s; OH i HH 60 s), ale tekstu żadnego wydania normy nie sprawdzono.",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 11 – sekcje powietrzne i sekcje tandemowe (czas do wypływu wody)",
+"basis": "PN-EN 12845+A1:2020, pkt 11.2.2 (sekcje suche), 11.3.2 (zmienne) i tablica 18 – maks. czas od otwarcia jednego tryskacza (zaworu testowego) do wypływu wody w sekcjach powietrznych i tandemowych; ustalone wyłącznie ze źródeł wtórnych",
 "quote": "",
-"expl": "Norma wiąże wielkość sekcji powietrznych (w tym tandemowych) z maksymalnym czasem od otwarcia tryskacza do wypływu wody; z pamięci jest to 60 s. Wartość dla klasy LH należy potwierdzić w tekście normy – odpowiedź niepewna.",
+"expl": "Według źródeł wtórnych tablica 18 normy (od wydania 2015) ogranicza czas od otwarcia jednego tryskacza do wypływu wody w sekcjach wypełnionych powietrzem, także tandemowych, do 90 s dla LH oraz 60 s dla OH i HH. Kuszące 60 s to wartość dla OH i HH (i zbliżona do limitów NFPA 13), a 120 s w tablicy nie występuje. PYTANIE SPORNE: obaj eksperci i stary klucz wskazali a (60 s), ale z pamięci; za b przemawiają zgodne, lecz tylko wtórne źródła (referat konferencyjny o zmianach EN 12845:2015, polskie omówienie projektu normy, prezentacja szkoleniowa). Tekstu tablicy 18 nie sprawdzono – przed egzaminem zweryfikuj w normie.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
-"alt": null
+"verif": "sporne",
+"alt": "a"
 },
 "416": {
 "ans": "a",
@@ -3207,20 +3674,34 @@
 "verif": "sporne",
 "alt": "b"
 },
+"426": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "S1",
+"basis": "§ 47 ust. 1 rozp. MKiŚ z 24.07.2023 (wcześniej § 47 ust. 1 rozp. MG z 21.11.2005)",
+"quote": "§ 47. 1. Środkiem gaśniczym stosowanym w urządzeniach gaśniczych pianowych powinna być piana ciężka, zgodnie",
+"expl": "W bazach paliw środkiem gaśniczym w urządzeniach pianowych ma być piana ciężka, a pianę ciężką definiuje się jako pianę o liczbie spienienia mniejszej niż 20 (średnia 20–200, lekka ≥ 200). Rozporządzenie nie podaje liczby wprost – wynika ona z klasyfikacji pian, stąd pewność średnia.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "428": {
 "ans": "c",
 "ansNow": "=",
 "conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna jest PN-EN 12845+A2:2026-09, której treści nie dało się sprawdzić (brak tekstu w korpusie); odpowiedź ustalona wg wydania 2015+A1:2020 (z pamięci/streszczenia).",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 10 – pompy z silnikiem wysokoprężnym, zbiornik paliwa",
-"quote": "",
-"expl": "Zapas paliwa ma wystarczać na pracę silnika przy pełnym obciążeniu przez: 3 h dla LH, 4 h dla OH i 6 h dla HHP oraz HHS.",
+"basis": "PN-EN 12845+A1:2020, pkt 10.9 (pompy z silnikiem wysokoprężnym – zbiornik paliwa)",
+"quote": "Zbiornik paliwa dla silnika spalinowego przy maksymalnym obciążeniu powinien wystarczyć na 3h w przypadku zagrożenia LH i 6h w przypadku HHP i HHS.",
+"expl": "Zbiornik paliwa silnika pompy ma wystarczyć na pracę przy pełnym obciążeniu przez 3 h dla LH i OH oraz 6 h dla HHP i HHS. 2 h i 4 h to wartości błędne; 3 h dotyczy niższych klas zagrożenia.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "429": {
@@ -3272,18 +3753,18 @@
 "433": {
 "ans": "b",
 "ansNow": "=",
-"conf": "niska",
+"conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 9 – zbiorniki ciśnieniowe (hydrofory)",
+"basis": "PN-EN 12845+A1:2020, rozdz. 9 (hydrofory — minimalna objętość wody)",
 "quote": "",
-"expl": "Minimalna ilość wody w hydroforze stanowiącym pojedyncze zasilanie wynosi 15 m3 dla LH i 23 m3 dla OH1. 23 m3 to wartość dla OH1, a nie dla LH.",
+"expl": "Minimalna objętość wody w hydroforze wynosi 15 m3 dla LH i 23 m3 dla OH1. 23 m3 to wartość dla OH1, a 6 m3 nie jest wartością normy.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "sporne",
-"alt": "a"
+"verif": "źródła",
+"alt": null
 },
 "436": {
 "ans": "b",
@@ -3434,6 +3915,20 @@
 "verif": "źródła",
 "alt": null
 },
+"452": {
+"ans": "c",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "S1",
+"basis": "§ 3 ust. 1 pkt 2, § 46 ust. 2 i § 51 ust. 1 pkt 1 rozp. MKiŚ z 24.07.2023 (tak samo rozp. MG z 21.11.2005)",
+"quote": "2. Stałe urządzenia gaśnicze pianowe należy stosować dla zbiorników o dachu stałym o pojemności ponad 3200 m3 oraz",
+"expl": "Produkt o temperaturze zapłonu 23°C to II klasa (21–55°C). Zbiornik z dachem stałym ponad 3200 m3 wymaga stałych urządzeń pianowych (§ 46 ust. 2), a zbiorniki naziemne z dachem stałym dla produktów I i II klasy – stałych urządzeń zraszaczowych (§ 51 ust. 1 pkt 1). Półstałe urządzenia pianowe dopuszcza się tylko do 10 000 m3 przy zawodowej straży (§ 46 ust. 6), a półstałych zraszaczy przepis nie przewiduje.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "453": {
 "ans": "c",
 "ansNow": "=",
@@ -3467,15 +3962,15 @@
 "ansNow": "=",
 "conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna jest PN-EN 12845+A2:2026-09, której treści nie dało się sprawdzić (brak tekstu w korpusie); odpowiedź ustalona wg wydania 2015+A1:2020 (z pamięci/streszczenia).",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 9 – kombinowane źródła zasilania wodą",
+"basis": "PN-EN 12845+A1:2020, pkt 9.6.4 (kombinowane zasilania wodą)",
 "quote": "",
-"expl": "Kombinowane źródła zasilania (wspólne dla więcej niż jednego stałego urządzenia gaśniczego) muszą być źródłami pojedynczymi o zwiększonej niezawodności albo podwójnymi. Zwykłe pojedyncze źródło nie wystarcza.",
+"expl": "Zasilania kombinowane, obsługujące kilka urządzeń gaśniczych (np. tryskacze i hydranty), muszą być zasilaniami o zwiększonej niezawodności albo podwójnymi. Samo pojedyncze zasilanie (odp. a) nie wystarcza, a odp. c niepotrzebnie wyklucza zasilanie o zwiększonej niezawodności.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "460": {
@@ -3555,19 +4050,19 @@
 "467": {
 "ans": "c",
 "ansNow": "=",
-"conf": "niska",
+"conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu. Aktualnie tryskacze ESFR i CMSA reguluje też PN-EN 12845-2:2025-05.",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); wymagania dla ESFR są dziś w PN-EN 12845-2:2025-05, a główna norma ma wydanie PN-EN 12845+A2:2026-09. Źródła wtórne podają dla EN 12845-2 tę samą wartość (300 °C przez co najmniej 5 min), ale tekstu aktualnego wydania nie sprawdzono.",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), załącznik dot. tryskaczy ESFR – wymagania dla dachu/sufitu",
+"basis": "PN-EN 12845+A1:2020, wymagania dla tryskaczy ESFR – świetliki (odpowiednik: EN 12845-2, pkt 5.2.x „Skylights”); weryfikacja przez źródła wtórne",
 "quote": "",
-"expl": "W przestrzeni chronionej tryskaczami ESFR świetliki powinny leżeć w płaszczyźnie sufitu i wytrzymywać temperaturę 300 °C przez co najmniej 5 min, aby nie zaburzały pracy tryskaczy. Odpowiedź z pamięci – szczegół do potwierdzenia w tekście normy.",
+"expl": "Świetliki w stropie nad strefą chronioną tryskaczami ESFR muszą wytrzymać temperaturę 300 °C przez co najmniej 5 min, żeby nie zniszczyły się przed zadziałaniem tryskaczy. „30 °C powyżej” to reguła doboru temperatury zadziałania tryskacza względem najwyższej temperatury otoczenia, nie wymaganie dla świetlików. B300 30 to klasa dachu przy ogniu zewnętrznym.",
 "norms": [
 "PN-EN 12845",
 "PN-EN 12845-2"
 ],
-"verif": "sporne",
-"alt": "b"
+"verif": "źródła",
+"alt": null
 },
 "474": {
 "ans": "c",
@@ -3784,15 +4279,15 @@
 "ansNow": "=",
 "conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna jest PN-EN 12845+A2:2026-09, której treści nie dało się sprawdzić (brak tekstu w korpusie); odpowiedź ustalona wg wydania 2015+A1:2020 (z pamięci/streszczenia).",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 9 – zbiorniki ciśnieniowe (hydrofory), napełnianie powietrzem i wodą",
+"basis": "PN-EN 12845+A1:2020, pkt 9.4 (hydrofory – automatyczne uzupełnianie)",
 "quote": "",
-"expl": "Hydrofor będący pojedynczym zasilaniem musi mieć automatyczne utrzymywanie ciśnienia powietrza i poziomu wody, a urządzenia te muszą całkowicie napełnić zbiornik i wytworzyć wymagane ciśnienie w czasie nie dłuższym niż 8 godzin.",
+"expl": "Urządzenia hydroforu stosowanego jako pojedyncze zasilanie muszą automatycznie utrzymywać ciśnienie powietrza i poziom wody oraz całkowicie napełnić hydrofor i odtworzyć ciśnienie w czasie nie dłuższym niż 8 h. 4 h i 12 h to wartości nieprawidłowe.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "508": {
@@ -3872,19 +4367,19 @@
 "alt": null
 },
 "514": {
-"ans": "b",
+"ans": "c",
 "ansNow": "=",
-"conf": "niska",
+"conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna jest PN-EN 12845+A2:2026-09, której tekstu nie sprawdzono.",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), wymagania dot. przyłączania tryskaczy do przewodów",
+"basis": "PN-EN 12845+A1:2020, rozdz. 12 (usytuowanie tryskaczy – przyłączanie do przewodów); weryfikacja przez źródło wtórne odtwarzające tekst normy",
 "quote": "",
-"expl": "Wg normy tryskaczy nie przyłącza się bezpośrednio do przewodów o średnicy większej niż 65 mm – stosuje się odgałęzienia. Odpowiedź z pamięci; wariant „50 mm dla przewodów z izolacją” wymaga sprawdzenia w tekście normy.",
+"expl": "Tryskaczy wiszących nie przyłącza się bezpośrednio do przewodu o średnicy większej niż 80 mm. Dla tryskaczy stojących granica wynosi 65 mm, a dla przewodu z izolacją 50 mm, stąd kuszące odpowiedzi a i b. Na większych przewodach stosuje się odgałęzienie: odległość deflektora od krawędzi przewodu ma wynosić co najmniej 1,5 jego średnicy.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "515": {
@@ -3892,15 +4387,15 @@
 "ansNow": "=",
 "conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna jest PN-EN 12845+A2:2026-09, której treści nie dało się sprawdzić (brak tekstu w korpusie); odpowiedź ustalona wg wydania 2015+A1:2020 (z pamięci/streszczenia).",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 9 – zbiorniki zapasu wody, czas uzupełniania",
+"basis": "PN-EN 12845+A1:2020, pkt 9.3 (zbiorniki pełnej pojemności – ponowne napełnienie)",
 "quote": "",
-"expl": "Źródło wody musi być w stanie ponownie napełnić zbiornik pełnej pojemności w czasie nie dłuższym niż 36 godzin. Nie jest to 24 h ani częściowe napełnienie w 48 h.",
+"expl": "Źródło wody powinno ponownie napełnić zbiornik pełnej pojemności w czasie nie dłuższym niż 36 h. 24 h nie jest wymaganiem normy, a „50% w 48 h” nie występuje w tym przepisie.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "zgodne",
+"verif": "źródła",
 "alt": null
 },
 "516": {
@@ -3998,15 +4493,15 @@
 "ansNow": "=",
 "conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna jest PN-EN 12845+A2:2026-09, której treści nie dało się sprawdzić (brak tekstu w korpusie); odpowiedź ustalona wg wydania 2015+A1:2020 (z pamięci/streszczenia).",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 11 – tryskacze w regałach a stanowisko kontrolno-alarmowe",
+"basis": "PN-EN 12845+A1:2020, rozdz. 10 / 12 (tryskacze w regałach – zasilanie)",
 "quote": "",
-"expl": "Kryterium jest liczba tryskaczy w poziomach pośrednich: gdy przekracza 50, wymagają one własnego stanowiska kontrolno-alarmowego, odrębnego od tryskaczy stropowych. Liczba poziomów ani intensywność zraszania nie mają tu znaczenia.",
+"expl": "Tryskacze regałowe w poziomach pośrednich mogą być zasilane z tej samej stacji kontrolno-alarmowej co tryskacze stropowe tylko do 50 tryskaczy w regałach; powyżej 50 potrzebna jest odrębna sekcja. Kryterium nie zależy od liczby poziomów ani od intensywności zraszania tryskaczy stropowych.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "jednokrotne",
+"verif": "źródła",
 "alt": null
 },
 "525": {
@@ -4246,15 +4741,15 @@
 "ansNow": "=",
 "conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu.",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna jest PN-EN 12845+A2:2026-09, której treści nie dało się sprawdzić (brak tekstu w korpusie); odpowiedź ustalona wg wydania 2015+A1:2020 (z pamięci/streszczenia).",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 12 – tryskacze przyścienne",
+"basis": "PN-EN 12845+A1:2020, rozdz. 12 (tryskacze przyścienne)",
 "quote": "",
-"expl": "Tryskacze przyścienne instaluje się tylko pod płaskimi sufitami; nie wolno ich stosować w sekcjach HH, w obszarach magazynowania OH ani powyżej sufitów podwieszonych.",
+"expl": "Tryskacze przyścienne wolno stosować w LH i OH (bez obszarów magazynowania), wyłącznie pod płaskimi, gładkimi sufitami. Odp. a jest błędna, bo nie dopuszcza się ich w obszarach magazynowania, a c – bo nad sufitami podwieszonymi stosuje się tryskacze stojące lub wiszące.",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "jednokrotne",
+"verif": "źródła",
 "alt": null
 },
 "542": {
@@ -4422,15 +4917,15 @@
 "ansNow": "=",
 "conf": "średnia",
 "stan": "nieustalone",
-"stanNote": "Pytanie cytuje wydanie PN-EN 12845+A1:2020-05 (wycofane); aktualne wydanie to PN-EN 12845+A2:2026-09. Odpowiedź ustalono wg wydania cytowanego w pytaniu – wartość/regułę należy sprawdzić w aktualnym wydaniu. (W pytaniu numer normy podano omyłkowo jako „PN-EN 12845-1+A1:2020”.)",
+"stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna jest PN-EN 12845+A2:2026-09, której treści nie dało się sprawdzić (brak tekstu w korpusie); odpowiedź ustalona wg wydania 2015+A1:2020 (z pamięci/streszczenia).",
 "topic": "U4",
-"basis": "PN-EN 12845 (cyt. wyd. +A1:2020-05), rozdz. 12 – temperatura znamionowa zadziałania tryskaczy",
+"basis": "PN-EN 12845+A1:2020, rozdz. 14 (dobór temperatury zadziałania tryskaczy)",
 "quote": "",
-"expl": "Dobiera się tryskacze o temperaturze zadziałania bliskiej najwyższej spodziewanej temperaturze otoczenia, ale wyższej od niej o co najmniej 30 °C (np. typowe 68 °C przy otoczeniu do ok. 38 °C).",
+"expl": "Znamionowa temperatura zadziałania tryskacza ma być bliska najwyższej spodziewanej temperatury otoczenia powiększonej o co najmniej 30°C. 25°C to za mało, a 35°C nie jest wartością z normy (w pytaniu omyłkowo „12845-1”).",
 "norms": [
 "PN-EN 12845"
 ],
-"verif": "jednokrotne",
+"verif": "źródła",
 "alt": null
 },
 "554": {

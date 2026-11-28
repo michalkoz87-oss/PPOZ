@@ -60,6 +60,9 @@ def main():
         alt, r, verif = None, None, None
         if j:
             r, verif = clean(j), 'źródła'
+            # arbiter odwrócił zgodną odpowiedź A i B bez pewnego źródła: pokazujemy to jako spór
+            if a and b and a['ans'] == b['ans'] and a['ans'] != r['ans'] and r['conf'] == 'niska':
+                verif, alt = 'sporne', a['ans']
         elif a and b:
             if a['ans'] == b['ans']:
                 r = clean(a if RANK.get(a.get('conf'), 0) >= RANK.get(b.get('conf'), 0) else b)
@@ -91,6 +94,8 @@ def main():
             rs = clean(s)
             if r is None:
                 verif = 'źródła' if (rs['conf'] == 'wysoka' and rs['quote']) else 'jednokrotne'
+            elif rs['ans'] == r['ans'] and verif == 'sporne' and not (rs['conf'] == 'wysoka' and rs['quote']):
+                rs['conf'] = 'niska'  # sceptyk utrzymał odpowiedź sporną bez pewnego źródła: spór i alt zostają
             elif rs['ans'] != r['ans']:
                 stats['sceptyk:zmiana odpowiedzi'] += 1
                 if rs['conf'] == 'wysoka' and rs['quote']:
