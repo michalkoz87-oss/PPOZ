@@ -1,0 +1,382 @@
+[
+ {
+  "id": 354,
+  "ans": "a",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
+  "topic": "U4",
+  "basis": "PN-EN 12845, pkt 3 (definicja intensywności zraszania) i tabl. 3",
+  "src": "normy/streszczenie_PN-EN_12845_2015.txt",
+  "quote": "Intensywność zraszania to minimalna ilość wody w mm/min",
+  "expl": "Intensywność zraszania to natężenie wypływu wody (dm3/min) podzielone przez powierzchnię chronioną (m2), czyli w praktyce mm/min (1 dm3/(min·m2) = 1 mm/min). dm3/min to natężenie przepływu, a dm3/m2 to sama ilość wody bez odniesienia do czasu.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 344,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, tabl. maksymalnej powierzchni chronionej przez jedną sekcję",
+  "src": "",
+  "quote": "",
+  "expl": "Dla sekcji wodnej (i wstępnie sterowanej) maksymalna powierzchnia na jeden zawór kontrolno-alarmowy wynosi: LH 10 000 m2, OH 12 000 m2 (łącznie z LH), HHP/HHS 9 000 m2. 12 000 m2 to wartość dla OH, a 8 000 m2 nie występuje dla LH.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 336,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "U4",
+  "basis": "PN-EN 12259-1 (klasy czułości tryskaczy); PN-EN 12845 pkt dot. czułości tryskaczy",
+  "src": "",
+  "quote": "",
+  "expl": "Tryskacz szybkiego reagowania ma RTI ≤ 50 i C ≤ 1, specjalnego reagowania 50 < RTI ≤ 80 i C ≤ 1, normalnego reagowania (A) RTI 80–200. RTI = 60 przy C = 0,5 mieści się w przedziale specjalnego reagowania.",
+  "norms": [
+   "PN-EN 12259-1",
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 326,
+  "ans": "b",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W1",
+  "basis": "§ 212 ust. 4 i § 216 ust. 2 pkt 1 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "elementów budynku o jednej kondygnacji nadziemnej ZL IV oraz PM, o maksymalnej gęstości obciążenia ogniowego",
+  "expl": "Jednokondygnacyjny budynek PM z Q ≤ 500 MJ/m2 ma klasę „E”, a § 216 ust. 2 pkt 1 pozwala w nim na elementy słabo rozprzestrzeniające ogień. Tryskacze nie zmieniają tego wymagania (są tu dystraktorem); odpowiedź c miesza z § 216 ust. 2 pkt 2 dot. budynków niskich PM do 1000 MJ/m2.",
+  "norms": []
+ },
+ {
+  "id": 324,
+  "ans": "a",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W2",
+  "basis": "§ 228 ust. 1 i § 229 ust. 1 pkt 1 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "stałymi samoczynnymi urządzeniami gaśniczymi wodnymi – o 100%;",
+  "expl": "Dla strefy PM 1000 < Q ≤ 2000 MJ/m2 bez zagrożenia wybuchem w budynku W/WW tabela § 228 dopuszcza 1000 m2. Stałe samoczynne urządzenie zraszaczowe jest urządzeniem gaśniczym wodnym, więc § 229 pozwala powiększyć strefę o 100% (do 2000 m2); § 229, inaczej niż § 227 ust. 4 dla ZL, nie wyłącza budynków W i WW. „Nie dopuszcza się” dotyczy tylko Q > 2000 MJ/m2 w budynkach W/WW.",
+  "norms": []
+ },
+ {
+  "id": 323,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W1",
+  "basis": "§ 212 ust. 4 i § 214 pkt 2 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "przyjęcie klasy „E” odporności pożarowej dla budynku jednokondygnacyjnego.",
+  "expl": "Bez tryskaczy jednokondygnacyjny PM z Q > 4000 MJ/m2 wymaga klasy „A”. Budynek ma 18 m, czyli jest SW, a wyłączenie w § 214 dotyczy tylko wielokondygnacyjnych budynków W i WW (oraz ZL II), więc przy stałych samoczynnych urządzeniach gaśniczych wodnych można przyjąć klasę „E” dla budynku jednokondygnacyjnego. „B” wynikałoby z obniżenia o jedną klasę (pkt 1), ale pkt 2 idzie dalej.",
+  "norms": []
+ },
+ {
+  "id": 315,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "U5",
+  "basis": "PN-EN 15004-1 (definicja środka gaśniczego chlorowcopochodnego); PN-EN 15004-2 (FK-5-1-12)",
+  "src": "",
+  "quote": "",
+  "expl": "FK-5-1-12 (fluoroketon, Novec 1230) jest w normach EN 15004 / ISO 14520 zaliczany do chlorowcopochodnych środków gaśniczych (halocarbon agents), zamienników halonów. Gazy obojętne to IG-01, IG-100, IG-55 i IG-541 (argon, azot i ich mieszaniny z CO2).",
+  "norms": [
+   "PN-EN 15004-1",
+   "PN-EN 15004-2"
+  ]
+ },
+ {
+  "id": 314,
+  "ans": "a",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020-05, pkt 12.4 (odległość tryskaczy od stropu)",
+  "src": "",
+  "quote": "",
+  "expl": "Deflektor tryskacza powinien być nie niżej niż 0,3 m pod stropem palnym i nie niżej niż 0,45 m pod stropem niepalnym. Wartość 0,45 m dotyczy stropów niepalnych; norma nie zakazuje montażu tryskaczy pod stropami palnymi.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 313,
+  "ans": "a",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
+  "topic": "U4",
+  "basis": "PN-EN 12845, pkt 7.1, tabl. 3 (kryteria projektowe dla LH, OH, HHP)",
+  "src": "normy/streszczenie_PN-EN_12845_2015.txt",
+  "quote": "W zależności od klasy zagrożenia pożarowego, rodzaju urządzenia tryskaczowego wodnego lub powietrznego zostały określone minimalne intensywności zraszania i obliczeniowe powierzchnie działania",
+  "expl": "Każda klasa zagrożenia ma przypisaną parę wartości: projektową intensywność zraszania i powierzchnię działania, np. LH 2,25 mm/min i 84 m2, a OH3 5,0 mm/min i 216 m2. Klasa wpływa więc na obie wielkości, a odpowiedzi b i c są fałszywe.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 312,
+  "ans": "a",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020-05, pkt 11.2 (sekcje powietrzne)",
+  "src": "",
+  "quote": "",
+  "expl": "Sekcje powietrzne stosuje się wyłącznie tam, gdzie grozi zamarzanie wody, oraz tam, gdzie temperatura przekracza 70 °C (np. suszarnie). Odpowiedź b pomija przypadek wysokiej temperatury, a c jest błędna, bo norma ogranicza stosowanie sekcji powietrznych.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 295,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W3",
+  "basis": "§ 256 ust. 3 (tabela, przypis 1) i ust. 4 pkt 1 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "Dla dojścia najkrótszego, przy czym dopuszcza się dla drugiego dojścia długość większą o 100% od najkrótszego.",
+  "expl": "Szpital to ZL II, więc przy co najmniej 2 dojściach najkrótsze może mieć 40 m. Tryskacze w strefie dają +50%, czyli 60 m, a drugie, dłuższe dojście może być o 100% dłuższe od najkrótszego, czyli 120 m. Wartość 60 m to dojście najkrótsze, a 80 m to błędne podwojenie 40 m.",
+  "norms": []
+ },
+ {
+  "id": 267,
+  "ans": "b",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "S4",
+  "basis": "§ 36 rozp. MSWiA z 19.02.2020 (odpady)",
+  "src": "akty/odpady_ppoz_2020.txt",
+  "quote": "Magazyn ciekłych odpadów palnych wyposaża się w stałe lub półstałe urządzenia gaśnicze pianowe.",
+  "expl": "Magazyn ciekłych odpadów palnych wyposaża się w stałe lub półstałe urządzenia pianowe. Zwolnienie z obowiązku przy oknie lub otworze umożliwiającym podanie piany dotyczy tylko magazynów do 200 m2, a ten ma 300 m2, więc odpowiedź a nie ma zastosowania. Półstałe są dopuszczone wprost.",
+  "norms": []
+ },
+ {
+  "id": 266,
+  "ans": "a",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W3",
+  "basis": "§ 237 ust. 1 pkt 3, ust. 5 i ust. 6 pkt 1 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "stałych samoczynnych urządzeń gaśniczych wodnych – o 50%;",
+  "expl": "W wielokondygnacyjnym budynku PM z Q ≤ 500 MJ/m2 przejście może mieć 100 m, a tryskacze dodają 50%, co daje 150 m. Klapy otwierane pod wpływem ciepła nie są urządzeniami uruchamianymi przez system wykrywania dymu, więc nie dają kolejnych +50%. Przy wysokości do 5 m nie przysługuje też +25%. 200 m i 225 m wynikałyby z bezprawnego doliczenia tych premii.",
+  "norms": []
+ },
+ {
+  "id": 264,
+  "ans": "a",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
+  "topic": "U4",
+  "basis": "PN-EN 12845, pkt dot. sekcji powietrznych (przyspieszacze/ekshaustery)",
+  "src": "",
+  "quote": "",
+  "expl": "Przyspieszacz reaguje na spadek ciśnienia powietrza po otwarciu tryskacza i przyspiesza otwarcie zaworu suchego. Dzięki temu woda szybciej dociera do sieci i do hydraulicznego (turbinowego) dzwonu alarmowego. Nie skraca czasu otwarcia samych tryskaczy, który zależy od ich czułości (RTI), ani nie dotyczy pomp.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 263,
+  "ans": "b",
+  "conf": "niska",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
+  "topic": "U4",
+  "basis": "PN-EN 12845, pkt 6 / zał. A (klasyfikacja przestrzeni ukrytych)",
+  "src": "",
+  "quote": "",
+  "expl": "Według normy przestrzenie ukryte (nad sufitem podwieszonym, pod dachem), jeśli wymagają ochrony, projektuje się co najmniej jak dla OH1, a nie według klasy pomieszczenia poniżej. Odpowiedź ustalona z pamięci, bez tekstu normy, dlatego pewność niska.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 259,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W2",
+  "basis": "§ 271 ust. 1, 2, 3 i 7 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "Odległość od ściany zewnętrznej budynku lub jej części do ściany zewnętrznej drugiego budynku może być zmniej-",
+  "expl": "Z tabeli ZL–PM (1000 < Q ≤ 4000) wynika 15 m, a ściana ZL rozprzestrzeniająca ogień daje +50%, czyli 22,5 m; to więcej niż minimum 20 m z ust. 3 (pomieszczenie zagrożone wybuchem). Ściany mają E na 70% > 65%, więc ust. 4 nie działa. Tylko budynek PM ma stałe urządzenia gaśnicze wodne (dowolnego rodzaju, nie tylko tryskacze), więc ust. 7 pozwala zmniejszyć odległość o 25%: 22,5 × 0,75 = 16,875 m.",
+  "norms": []
+ },
+ {
+  "id": 241,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W1",
+  "basis": "§ 212 ust. 4 i § 214 pkt 2 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "oraz wielokondygnacyjnych budynków wysokich (W) i wysokościowych (WW), dopuszcza się:",
+  "expl": "Jednokondygnacyjny PM z 2000 < Q ≤ 4000 MJ/m2 wymaga klasy „B”. Wyłączenie budynków W i WW w § 214 dotyczy tylko budynków wielokondygnacyjnych, więc jednokondygnacyjny budynek wysoki z tryskaczami może mieć klasę „E”. „C” to tylko obniżenie o jedną klasę (pkt 1).",
+  "norms": []
+ },
+ {
+  "id": 238,
+  "ans": "b",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W5",
+  "basis": "§ 277 ust. 2 pkt 1 i ust. 3 oraz § 237 ust. 6 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "W przypadku zastosowania instalacji wentylacji oddymiającej strumieniowej nie stosuje się § 237 ust. 6 pkt 2.",
+  "expl": "Garaż podziemny jest zamknięty, więc przejście może mieć 40 m, a tryskacze dodają 50%, co daje 60 m. Przy wentylacji oddymiającej strumieniowej nie stosuje się premii za urządzenia oddymiające (§ 237 ust. 6 pkt 2), więc 80 m jest niedopuszczalne. 60 m to też wartość podstawowa dla garażu otwartego.",
+  "norms": []
+ },
+ {
+  "id": 236,
+  "ans": "c",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W2",
+  "basis": "§ 230 ust. 2 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "runkiem zastosowania stałych samoczynnych urządzeń gaśniczych wodnych i samoczynnych urządzeń oddymiających.",
+  "expl": "W budynku jednokondygnacyjnym PM przy jednoczesnym zastosowaniu stałych samoczynnych urządzeń gaśniczych wodnych i samoczynnych urządzeń oddymiających powierzchni strefy nie ogranicza się, niezależnie od Q. Powiększenie o 150% (§ 229 ust. 2) to reguła ogólna, którą przepis szczególny dla budynków jednokondygnacyjnych wyprzedza.",
+  "norms": []
+ },
+ {
+  "id": 220,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "U4",
+  "basis": "Zależność Q = K·√p (PN-EN 12845, pkt dot. obliczeń hydraulicznych)",
+  "src": "",
+  "quote": "",
+  "expl": "Wypływ z tryskacza oblicza się ze wzoru Q = K·√p, gdzie p to ciśnienie bezpośrednio przed tryskaczem, a K to jego współczynnik wypływu. Ciśnienie w zaworze kontrolno-alarmowym jest wyższe o straty w sieci, a RTI opisuje czułość termiczną, nie wydajność.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 208,
+  "ans": "a",
+  "conf": "niska",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
+  "topic": "U4",
+  "basis": "PN-EN 12845, pkt dot. doboru czułości tryskaczy w sekcjach powietrznych",
+  "src": "",
+  "quote": "",
+  "expl": "W sekcjach powietrznych (wypełnionych powietrzem lub gazem obojętnym) norma dopuszcza tryskacze normalnego lub specjalnego reagowania, ale nie szybkiego reagowania (RTI < 50). Opóźnione napełnianie sieci wodą powodowałoby otwarcie zbyt wielu tryskaczy. Odpowiedź ustalona z pamięci, bez tekstu normy.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 207,
+  "ans": "c",
+  "conf": "niska",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
+  "topic": "U4",
+  "basis": "PN-EN 12845, zał. E (wymagania dla instalacji w budynkach wysokościowych)",
+  "src": "",
+  "quote": "",
+  "expl": "Załącznik E normy wymaga, aby instalacje w budynkach wysokościowych projektować co najmniej dla OH3, choć zwykłe biura to LH lub OH1. LH i OH2 to klasy właściwe dla biur w zwykłych budynkach. Odpowiedź ustalona z pamięci, bez tekstu normy.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 199,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W2",
+  "basis": "§ 227 ust. 1 i ust. 4 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "Przy jednoczesnym stosowaniu urządzeń wymienionych w pkt 1 i 2 dopuszcza się powiększenie powierzchni stref pożaro-",
+  "expl": "Strefa ZL I w wielokondygnacyjnym budynku SW może mieć 5000 m2. Mgła wodna jest stałym samoczynnym urządzeniem gaśniczym wodnym, więc razem z oddymianiem uruchamianym systemem wykrywania dymu daje +200%, czyli 15 000 m2. Wyłączenie z ust. 4 dotyczy tylko budynków W i WW. 10 000 m2 to +100% (jedno urządzenie), a 12 500 m2 nie wynika z przepisu.",
+  "norms": []
+ },
+ {
+  "id": 197,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
+  "topic": "U4",
+  "basis": "PN-EN 12845, pkt 9.3.4 (zbiornik o zmniejszonej pojemności)",
+  "src": "",
+  "quote": "",
+  "expl": "Pełna pojemność to 1200 dm3/min × 60 min = 72 m3. Zbiornik o zmniejszonej pojemności można pomniejszyć o dopływ z wodociągu: 5 l/s = 300 dm3/min, więc (1200 − 300) × 60 = 54 m3. 72 m3 pomija dopływ, a 36 m3 nie wynika z obliczenia.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 177,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono tylko streszczenie PN-EN 12845:2015 (materiał pomocniczy) i nieczytelny plik VdS CEA 4001; aktualne wydanie to PN-EN 12845+A2:2026-09, którego treści nie dało się zweryfikować.",
+  "topic": "U4",
+  "basis": "PN-EN 12845, pkt 6.2 (LH tylko dla pomieszczeń ≤ 126 m2) i pkt 12.2 tabl. 19 (powierzchnia na tryskacz)",
+  "src": "",
+  "quote": "",
+  "expl": "Klasa LH dotyczy tylko pomieszczeń do 126 m2 z obudową o odporności ogniowej co najmniej 30 min. Biuro open space większe niż 126 m2 kwalifikuje się do OH1, gdzie maksymalna powierzchnia na tryskacz wynosi 12 m2. 21 m2 to wartość dla LH, a 9 m2 dla HHP/HHS.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ }
+]
