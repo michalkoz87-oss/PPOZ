@@ -193,7 +193,7 @@
   "topic": "U4",
   "front": "W jakiej jednostce wyraża się intensywność zraszania tryskaczy?",
   "back": "mm/min.",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 4",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 4",
   "conf": "średnia",
   "week": 12
  },
@@ -202,7 +202,7 @@
   "topic": "U4",
   "front": "Jak oblicza się intensywność zraszania?",
   "back": "Wypływ z grupy tryskaczy w l/min dzielony przez powierzchnię chronioną w m².",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 4",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 4",
   "conf": "średnia",
   "week": 12
  },
@@ -211,7 +211,7 @@
   "topic": "U4",
   "front": "Czy klasa zagrożenia wpływa na powierzchnię działania?",
   "back": "Tak, wpływa na intensywność zraszania i na powierzchnię działania.",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 4",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 4",
   "conf": "średnia",
   "week": 12
  },
@@ -220,7 +220,7 @@
   "topic": "U4",
   "front": "Jaka jest najmniejsza intensywność zraszania według opracowania PN-EN 12845?",
   "back": "2,25 mm/min dla LH.",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 4",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 4",
   "conf": "średnia",
   "week": 12
  },
@@ -229,7 +229,7 @@
   "topic": "U4",
   "front": "Jaka jest największa intensywność zraszania według opracowania PN-EN 12845?",
   "back": "12,5 mm/min dla HHP.",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 4",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 4",
   "conf": "średnia",
   "week": 12
  },
@@ -238,7 +238,7 @@
   "topic": "U4",
   "front": "W jakim zakresie mieszczą się powierzchnie działania według opracowania PN-EN 12845?",
   "back": "Od 84 do 325 m².",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 4",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 4",
   "conf": "średnia",
   "week": 12
  },
@@ -247,7 +247,7 @@
   "topic": "U4",
   "front": "W jakim przedziale mieści się wymagany czas działania zasilania wodą?",
   "back": "Od 30 do 90 min, zależnie od klasy zagrożenia.",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 5",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 5",
   "conf": "średnia",
   "week": 12
  },
@@ -255,8 +255,8 @@
   "id": "T12-29",
   "topic": "U4",
   "front": "Na ile godzin ma wystarczyć paliwo pompy spalinowej dla HHP i HHS?",
-  "back": "Na 6 h pracy przy pełnym obciążeniu.",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 6",
+  "back": "Na 6 h pracy przy maksymalnym obciążeniu.",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 6",
   "conf": "średnia",
   "week": 12
  },
@@ -264,8 +264,8 @@
   "id": "T12-30",
   "topic": "U4",
   "front": "Na ile godzin ma wystarczyć paliwo pompy spalinowej dla LH?",
-  "back": "Na 3 h pracy przy pełnym obciążeniu.",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 6",
+  "back": "Na 3 h pracy przy maksymalnym obciążeniu.",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 6",
   "conf": "średnia",
   "week": 12
  },
@@ -273,8 +273,8 @@
   "id": "T12-31",
   "topic": "U4",
   "front": "Jaka jest generalnie minimalna odległość między tryskaczami?",
-  "back": "2 m, z dopuszczalnymi wyjątkami.",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 8",
+  "back": "Generalnie nie mniej niż 2 m.",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 8",
   "conf": "średnia",
   "week": 12
  },
@@ -283,7 +283,7 @@
   "topic": "U4",
   "front": "Do jakiej klasy zagrożenia opracowanie zalicza kina i teatry?",
   "back": "OH4.",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 3",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 3",
   "conf": "średnia",
   "week": 12
  },
@@ -292,7 +292,7 @@
   "topic": "U4",
   "front": "Do jakiej klasy zagrożenia opracowanie zalicza szkoły i biura?",
   "back": "LH.",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 3",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 3",
   "conf": "średnia",
   "week": 12
  },
@@ -301,7 +301,7 @@
   "topic": "U4",
   "front": "Do jakiej klasy zagrożenia opracowanie zalicza parkingi?",
   "back": "OH2.",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 3",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 3",
   "conf": "średnia",
   "week": 12
  },
@@ -310,7 +310,7 @@
   "topic": "U4",
   "front": "Czym wypełnione są przewody sekcji suchej?",
   "back": "Powietrzem lub gazem obojętnym; stosuje się ją tam, gdzie temperatura spada poniżej zera.",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 7",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 7",
   "conf": "średnia",
   "week": 12
  },
@@ -319,7 +319,7 @@
   "topic": "U4",
   "front": "Co odróżnia sekcję wstępnie sterowaną z podwójnym zabezpieczeniem?",
   "back": "Zawór otwiera się dopiero przy jednoczesnym spadku ciśnienia w przewodach i zadziałaniu detekcji.",
-  "ref": "streszczenie PN-EN 12845:2015, pkt 7",
+  "ref": "streszczenie PN-EN 12845:2015 (wyd. wycofane; aktualne PN-EN 12845+A2:2026-09), pkt 7",
   "conf": "średnia",
   "week": 12
  },
