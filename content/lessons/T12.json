@@ -1,0 +1,308 @@
+{
+ "intro": "Lekcja obejmuje obowiązek stosowania stałych urządzeń gaśniczych z § 27 rozporządzenia MSWiA z 7.06.2010 (t.j. Dz. U. 2023 poz. 822, zm. 2024 poz. 1716 i 2026 poz. 1276, które § 27 nie zmieniają) oraz podstawy projektowania urządzeń tryskaczowych według PN-EN 12845: klasy zagrożenia LH, OH, HHP, HHS, intensywność zraszania, powierzchnię działania i rozmieszczenie tryskaczy. Tekstu PN-EN 12845 nie ma w korpusie; aktualne jest wydanie PN-EN 12845+A2:2026-09 (wycofane m.in. 2015-10 i 2020-05), a jedynym materiałem jest opracowanie streszczające wydanie 2015, dlatego wartości normowe podano z pewnością najwyżej średnią i ze stanem nieustalonym, a wiele szczegółów, o które pytała komisja (powierzchnia na tryskacz, odległości od stropu, przestrzenie ukryte, RTI, wielkość sekcji), opisano tylko jako „o to pytano”, bez wartości. Plik wytycznych VdS CEA 4001 w korpusie jest nieczytelny (uszkodzone kodowanie tekstu) i nie został wykorzystany. Uważaj na różne progi § 27 i § 28 dla tych samych obiektów oraz na to, że § 27 ust. 2 mówi o urządzeniach wodnych, a nie wyłącznie tryskaczowych.",
+ "sections": [
+  {
+   "h": "Gdzie stałe urządzenie gaśnicze jest obowiązkowe (§ 27 ust. 1)",
+   "text": "§ 27 ust. 1 dotyczy stałych urządzeń gaśniczych związanych na stałe z obiektem, zawierających zapas środka gaśniczego i uruchamianych samoczynnie we wczesnej fazie rozwoju pożaru. Przepis nie przesądza rodzaju środka gaśniczego, więc w tych obiektach dopuszczalne są np. urządzenia gazowe.\nObiekty wskazuje się imiennie przez wyznaczenie przez organ, a nie przez próg powierzchni czy liczby osób:\n- archiwa wyznaczone przez Naczelnego Dyrektora Archiwów Państwowych (pkt 1),\n- muzea oraz zabytki budowlane wyznaczone przez Generalnego Konserwatora Zabytków w uzgodnieniu z Komendantem Głównym PSP (pkt 2),\n- ośrodki elektronicznego przetwarzania danych o znaczeniu krajowym (pkt 3).\nGdy urządzenie gazowe lub z innym środkiem mogącym wpływać na zdrowie ludzi chroni strefę lub pomieszczenie, zapewnia się warunki bezpieczeństwa dla przebywających tam osób zgodnie z Polskimi Normami dotyczącymi tych urządzeń (§ 27 ust. 3)."
+  },
+  {
+   "h": "Gdzie wymagane jest stałe samoczynne urządzenie gaśnicze wodne (§ 27 ust. 2)",
+   "text": "§ 27 ust. 2 wymaga urządzeń wodnych, czyli przepis nie ogranicza się do tryskaczy (wodne mogą być np. mgłowe lub zraszaczowe, o ile spełniają cechę samoczynności). Progi liczy się dla strefy pożarowej ZL I, nie dla całego budynku. Dla porównania podano progi systemu sygnalizacji pożarowej z § 28 ust. 1.",
+   "table": {
+    "head": [
+     "Obiekt",
+     "Urządzenie gaśnicze wodne (§ 27 ust. 2)",
+     "SSP (§ 28 ust. 1)"
+    ],
+    "rows": [
+     [
+      "Budynek handlowy lub wystawowy jednokondygnacyjny",
+      "strefa ZL I powyżej 8000 m² (pkt 1 lit. a)",
+      "strefa powyżej 5000 m² (pkt 1 lit. a)"
+     ],
+     [
+      "Budynek handlowy lub wystawowy wielokondygnacyjny",
+      "strefa ZL I powyżej 5000 m² (pkt 1 lit. b)",
+      "strefa powyżej 2500 m² (pkt 1 lit. b)"
+     ],
+     [
+      "Budynek z miejscami gastronomicznymi",
+      "powyżej 600 miejsc (pkt 2)",
+      "powyżej 300 miejsc (pkt 4)"
+     ],
+     [
+      "Budynek użyteczności publicznej wysokościowy",
+      "zawsze (pkt 3)",
+      "—"
+     ],
+     [
+      "Budynek zamieszkania zbiorowego wysokościowy",
+      "zawsze (pkt 4)",
+      "—"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Wyjątki, rozwiązania zamienne i wymagania formalne",
+   "text": "- Wymagań § 27 ust. 1 i 2 nie stosuje się do obiektów wzniesionych przed 17 stycznia 1993 r. (§ 44 pkt 1).\n- W obiektach istniejących wymagań § 27 ust. 2 pkt 1 nie stosuje się do budynków handlowych i wystawowych jednokondygnacyjnych ze strefą ZL I powyżej 8000 m², lecz nie większą niż 10 000 m², oraz wielokondygnacyjnych ze strefą ZL I powyżej 5000 m², lecz nie większą niż 8000 m² (§ 44 pkt 4).\n- Od § 27 ust. 1 i 2 można odstąpić przez rozwiązanie zamienne: ekspertyza rzeczoznawcy, szczególnie uzasadnione uwarunkowania lokalne, uzgodnienie z właściwym komendantem wojewódzkim PSP i niepogorszenie warunków ochrony (§ 1 ust. 2). § 27 ust. 3 nie jest wymieniony w § 1 ust. 2.\n- Stałe urządzenia gaśnicze są urządzeniami przeciwpożarowymi (§ 2 ust. 1 pkt 9), więc wykonuje się je według projektu uzgodnionego przez rzeczoznawcę, a dopuszcza do użytkowania po próbach i badaniach (§ 3 ust. 1).\n- Przeglądy i konserwację prowadzi się według Polskich Norm, dokumentacji techniczno-ruchowej i instrukcji producenta (§ 3 ust. 2), w okresach ustalonych przez producenta, nie rzadziej niż raz w roku (§ 3 ust. 3)."
+  },
+  {
+   "h": "Klasy zagrożenia pożarowego według PN-EN 12845 (pewność średnia)",
+   "text": "Według streszczenia wydania 2015 budynek i jego pomieszczenia kwalifikuje się do klas zagrożenia LH (małe), OH1–OH4 (średnie), HHP1–HHP4 (duże, produkcja i przetwarzanie) oraz HHS1–HHS4 (duże, magazynowanie). Przykłady obiektów poniżej pochodzą z opracowania, nie z tekstu normy; aktualne wydanie PN-EN 12845+A2:2026-09 nie zostało sprawdzone.",
+   "table": {
+    "head": [
+     "Klasa",
+     "Przykłady wg streszczenia (pkt 3)"
+    ],
+    "rows": [
+     [
+      "LH",
+      "szkoły, biura, więzienia"
+     ],
+     [
+      "OH1",
+      "fabryki cementu, szpitale, hotele"
+     ],
+     [
+      "OH2",
+      "produkcja wyrobów metalowych, piekarnie, parkingi"
+     ],
+     [
+      "OH3",
+      "fabryki samochodów, dworce kolejowe, fabryki cukru, centra handlowe"
+     ],
+     [
+      "OH4",
+      "kina, teatry, hale koncertowe, fabryki sklejki"
+     ],
+     [
+      "HHP1",
+      "drukarnie, produkcja zapałek"
+     ],
+     [
+      "HHP2",
+      "zajezdnie autobusów, fabryki dywanów"
+     ],
+     [
+      "HHP3",
+      "produkcja opon gumowych, produkcja tworzyw sztucznych"
+     ],
+     [
+      "HHP4",
+      "produkcja wyrobów pirotechnicznych"
+     ],
+     [
+      "HHS1–HHS4",
+      "magazynowanie m.in. piwa, akumulatorów, materiałów biurowych, opon"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Intensywność zraszania, powierzchnia działania i zasilanie wodą (pewność średnia)",
+   "text": "Według streszczenia (pkt 4) minimalną intensywność zraszania i obliczeniową powierzchnię działania ustala się zależnie od klasy zagrożenia oraz rodzaju urządzenia (wodne, powietrzne, mieszane); klasa wpływa więc na obie wielkości.\n- Intensywność zraszania wyraża się w mm/min i oblicza jako ilość wody z grupy tryskaczy w l/min podzieloną przez powierzchnię chronioną w m².\n- Powierzchnia działania to maksymalna powierzchnia, na której w razie pożaru zadziałają tryskacze.\n- Zakres intensywności według opracowania: od 2,25 mm/min (LH) do 12,5 mm/min (HHP); powierzchnie działania od 84 do 325 m².\n- Kryteria zależą też od wysokości budynku, kategorii, sposobu i wysokości składowania materiałów.\nZasilanie wodą (pkt 5) ma zapewnić wymagane natężenie i ciśnienie przez czas od 30 do 90 minut, zależnie od klasy zagrożenia. Zbiornik paliwa pompy spalinowej ma wystarczyć przy pełnym obciążeniu na 3 h dla LH i 6 h dla HHP i HHS, a silnik elektryczny zasila się z dwóch niezależnych źródeł albo z jednego źródła gwarantowanego (pkt 6). Konkretnych wartości intensywności i powierzchni dla poszczególnych klas opracowanie nie podaje."
+  },
+  {
+   "h": "Rozmieszczenie tryskaczy, sekcje i przewody (pewność średnia)",
+   "text": "- Odległość między tryskaczami generalnie nie powinna być mniejsza niż 2 m (streszczenie, pkt 8); przy rozmieszczaniu uwzględnia się przeszkody i konstrukcje ograniczające rozkład wody.\n- Sekcja mokra: przewody stale wypełnione wodą, do pomieszczeń bez ryzyka zamarzania; sekcja sucha (powietrzna): przewody wypełnione powietrzem lub gazem obojętnym, do pomieszczeń, gdzie temperatura spada poniżej zera; sekcja zalewowa: tryskacze (zraszacze) otwarte, uruchomienie linią pneumatyczną, hydrauliczną lub czujkami; sekcje wstępnie sterowane bez zabezpieczenia, z pojedynczym i z podwójnym zabezpieczeniem (pkt 7).\n- Sieć wstępnie obliczona pozwala dobrać część średnic z tablic, sieć całkowicie obliczona wymaga obliczeń hydraulicznych; straty nie mniejsze niż ze wzoru Hazena-Williamsa; prędkość przepływu nie powinna przekraczać 6–10 m/s zależnie od miejsca (pkt 9).\n- Rur i kształtek poniżej 50 mm nie łączy się spawaniem w miejscu montażu, chyba że spawarką automatyczną (pkt 11).\nNorma nie ma zastosowania m.in. do instalacji zraszaczowych oraz tryskaczy na statkach, w samolotach, pojazdach i w górnictwie (streszczenie, zakres)."
+  },
+  {
+   "h": "O to pytano na egzaminie, bez wartości w korpusie",
+   "text": "Pytania z PN-EN 12845 (wydania 2015-10 i +A1:2020) dotyczyły m.in. poniższych zagadnień. Odpowiedzi trzeba ustalić z tekstu normy dostępnego na egzaminie; lekcja nie podaje ich jako pewnych.\n- maksymalna powierzchnia chroniona przez jeden tryskacz w biurze open space powyżej 126 m²,\n- klasa zagrożenia dla przestrzeni biurowych w budynku wysokościowym i dla przestrzeni ukrytych nad sufitem w budynku OH2,\n- wysokość przestrzeni ukrytych, od której wymagają ochrony, oraz minimalna odległość tryskaczy od palnych stropów,\n- odporność ogniowa oddzielenia przestrzeni chronionej od niechronionej i ochrona pompowni,\n- maksymalna powierzchnia sekcji wodnej LH na jedno stanowisko kontrolno-alarmowe, liczba tryskaczy regałowych na wspólnym zaworze,\n- czułość RTI wykluczona w sekcjach z gazem obojętnym, klasyfikacja tryskacza o RTI 60 i C 0,5, temperatura zadziałania względem temperatury otoczenia,\n- funkcja przyspieszacza w sekcji powietrznej, punkt projektowy, natężenie wypływu z K i ciśnienia przed tryskaczem,\n- czas działania zasilania dla HHP, pojemność zbiornika pośredniego i hydroforu, czas ponownego napełnienia zbiornika."
+  }
+ ],
+ "keyValues": [
+  {
+   "label": "Archiwa ze stałym urządzeniem gaśniczym",
+   "value": "wyznaczone przez Naczelnego Dyrektora Archiwów Państwowych",
+   "ref": "§ 27 ust. 1 pkt 1"
+  },
+  {
+   "label": "Muzea i zabytki ze stałym urządzeniem gaśniczym",
+   "value": "wyznaczone przez Generalnego Konserwatora Zabytków w uzgodnieniu z Komendantem Głównym PSP",
+   "ref": "§ 27 ust. 1 pkt 2"
+  },
+  {
+   "label": "Ośrodki EPD ze stałym urządzeniem gaśniczym",
+   "value": "o znaczeniu krajowym",
+   "ref": "§ 27 ust. 1 pkt 3"
+  },
+  {
+   "label": "Urządzenie wodne: handel jednokondygnacyjny",
+   "value": "strefa ZL I powyżej 8000 m²",
+   "ref": "§ 27 ust. 2 pkt 1 lit. a"
+  },
+  {
+   "label": "Urządzenie wodne: handel wielokondygnacyjny",
+   "value": "strefa ZL I powyżej 5000 m²",
+   "ref": "§ 27 ust. 2 pkt 1 lit. b"
+  },
+  {
+   "label": "Urządzenie wodne: gastronomia",
+   "value": "powyżej 600 miejsc",
+   "ref": "§ 27 ust. 2 pkt 2"
+  },
+  {
+   "label": "Urządzenie wodne: budynek UP wysokościowy",
+   "value": "zawsze",
+   "ref": "§ 27 ust. 2 pkt 3"
+  },
+  {
+   "label": "Urządzenie wodne: zamieszkanie zbiorowe wysokościowe",
+   "value": "zawsze",
+   "ref": "§ 27 ust. 2 pkt 4"
+  },
+  {
+   "label": "Data graniczna dla obiektów istniejących",
+   "value": "§ 27 ust. 1 i 2 nie stosuje się do obiektów wzniesionych przed 17.01.1993",
+   "ref": "§ 44 pkt 1"
+  },
+  {
+   "label": "Zwolnienie istniejących: handel jednokondygnacyjny",
+   "value": "strefa ZL I powyżej 8000 m² do 10 000 m²",
+   "ref": "§ 44 pkt 4 lit. a"
+  },
+  {
+   "label": "Zwolnienie istniejących: handel wielokondygnacyjny",
+   "value": "strefa ZL I powyżej 5000 m² do 8000 m²",
+   "ref": "§ 44 pkt 4 lit. b"
+  },
+  {
+   "label": "Rozwiązanie zamienne dla § 27",
+   "value": "dopuszczalne dla ust. 1 i 2, w uzgodnieniu z komendantem wojewódzkim PSP",
+   "ref": "§ 1 ust. 2"
+  },
+  {
+   "label": "Przeglądy urządzeń gaśniczych",
+   "value": "w okresach producenta, nie rzadziej niż raz w roku",
+   "ref": "§ 3 ust. 3"
+  },
+  {
+   "label": "Jednostka intensywności zraszania",
+   "value": "mm/min (pewność średnia)",
+   "ref": "streszczenie PN-EN 12845:2015, pkt 4"
+  },
+  {
+   "label": "Zakres intensywności zraszania",
+   "value": "od 2,25 mm/min (LH) do 12,5 mm/min (HHP) (pewność średnia)",
+   "ref": "streszczenie PN-EN 12845:2015, pkt 4"
+  },
+  {
+   "label": "Zakres powierzchni działania",
+   "value": "od 84 do 325 m² (pewność średnia)",
+   "ref": "streszczenie PN-EN 12845:2015, pkt 4"
+  },
+  {
+   "label": "Czas działania zasilania wodą",
+   "value": "od 30 do 90 min zależnie od klasy (pewność średnia)",
+   "ref": "streszczenie PN-EN 12845:2015, pkt 5"
+  },
+  {
+   "label": "Paliwo pompy spalinowej LH",
+   "value": "na 3 h pracy przy pełnym obciążeniu (pewność średnia)",
+   "ref": "streszczenie PN-EN 12845:2015, pkt 6"
+  },
+  {
+   "label": "Paliwo pompy spalinowej HHP i HHS",
+   "value": "na 6 h pracy przy pełnym obciążeniu (pewność średnia)",
+   "ref": "streszczenie PN-EN 12845:2015, pkt 6"
+  },
+  {
+   "label": "Minimalna odległość między tryskaczami",
+   "value": "generalnie nie mniej niż 2 m (pewność średnia)",
+   "ref": "streszczenie PN-EN 12845:2015, pkt 8"
+  },
+  {
+   "label": "Prędkość przepływu w przewodach",
+   "value": "nie więcej niż 6–10 m/s zależnie od miejsca (pewność średnia)",
+   "ref": "streszczenie PN-EN 12845:2015, pkt 9"
+  },
+  {
+   "label": "Spawanie na budowie",
+   "value": "nie dla rur i kształtek poniżej 50 mm, chyba że spawarką automatyczną (pewność średnia)",
+   "ref": "streszczenie PN-EN 12845:2015, pkt 11"
+  }
+ ],
+ "traps": [
+  "§ 27 ust. 2 wymaga stałych samoczynnych urządzeń gaśniczych wodnych, a nie wyłącznie tryskaczowych, więc odpowiedź ograniczona do tryskaczy jest zbyt wąska.",
+  "Próg dla budynku handlowego jednokondygnacyjnego wynosi powyżej 8000 m² strefy ZL I dla urządzeń wodnych, a 5000 m² dotyczy SSP (§ 27 ust. 2 pkt 1 lit. a, § 28 ust. 1 pkt 1 lit. a).",
+  "Próg dla budynku wielokondygnacyjnego wynosi powyżej 5000 m² strefy ZL I dla urządzeń wodnych, a 2500 m² dotyczy SSP (§ 27 ust. 2 pkt 1 lit. b, § 28 ust. 1 pkt 1 lit. b).",
+  "Gastronomia wymaga urządzeń wodnych powyżej 600 miejsc, a SSP już powyżej 300 miejsc (§ 27 ust. 2 pkt 2, § 28 ust. 1 pkt 4).",
+  "Archiwa, muzea i zabytki podlegają § 27 ust. 1 tylko wtedy, gdy zostały wyznaczone przez wskazany organ, a nie z samej funkcji obiektu (§ 27 ust. 1 pkt 1–2).",
+  "§ 27 ust. 1 nie przesądza rodzaju środka gaśniczego, a przy środkach mogących szkodzić ludziom trzeba zapewnić warunki bezpieczeństwa według Polskich Norm (§ 27 ust. 1 i 3).",
+  "Obowiązku z § 27 ust. 1 i 2 nie stosuje się do obiektów wzniesionych przed 17 stycznia 1993 r. (§ 44 pkt 1).",
+  "Od § 27 ust. 1 i 2 można odstąpić rozwiązaniem zamiennym, ale § 27 ust. 3 nie jest wymieniony w § 1 ust. 2.",
+  "Według opracowania normy klasa zagrożenia wpływa zarówno na intensywność zraszania, jak i na powierzchnię działania (streszczenie PN-EN 12845:2015, pkt 4; pytano o to w wydaniu 2020).",
+  "Intensywność zraszania wyraża się w mm/min, a nie w dm³/min, bo jest to przepływ odniesiony do powierzchni (streszczenie PN-EN 12845:2015, pkt 4).",
+  "Pytania cytują wycofane wydania PN-EN 12845 (2015-10, +A1:2020-05), a aktualne jest PN-EN 12845+A2:2026-09, więc odpowiedź normową trzeba sprawdzić w tekście wydania podanego w pytaniu (NORMY_AKTUALNE)."
+ ],
+ "oral": [
+  {
+   "q": "Projektowany jest wielokondygnacyjny budynek handlowy ze strefą pożarową ZL I o powierzchni 6200 m² i restauracją na 450 miejsc. Czy wymagane są stałe urządzenia gaśnicze i SSP?",
+   "points": [
+    "Strefa ZL I powyżej 5000 m² w budynku wielokondygnacyjnym wymaga stałego samoczynnego urządzenia gaśniczego wodnego (§ 27 ust. 2 pkt 1 lit. b).",
+    "Restauracja na 450 miejsc sama nie wymaga urządzenia wodnego, bo próg wynosi powyżej 600 miejsc (§ 27 ust. 2 pkt 2).",
+    "SSP jest wymagany, bo strefa przekracza 2500 m² (§ 28 ust. 1 pkt 1 lit. b), a gastronomia przekracza 300 miejsc (§ 28 ust. 1 pkt 4).",
+    "Urządzenie wykonuje się według projektu uzgodnionego przez rzeczoznawcę i dopuszcza do użytkowania po próbach i badaniach (§ 3 ust. 1)."
+   ]
+  },
+  {
+   "q": "Istniejące centrum handlowe z 2005 r., jednokondygnacyjne, ma strefę ZL I o powierzchni 9500 m² bez urządzeń gaśniczych. Właściciel pyta, czy musi je zainstalować.",
+   "points": [
+    "Dla nowych budynków strefa ZL I powyżej 8000 m² wymaga urządzenia wodnego (§ 27 ust. 2 pkt 1 lit. a).",
+    "Dla obiektów istniejących wymagania § 27 ust. 2 pkt 1 nie stosuje się do strefy ZL I powyżej 8000 m², lecz nie większej niż 10 000 m² w budynku jednokondygnacyjnym (§ 44 pkt 4 lit. a), więc obowiązku nie ma.",
+    "Data 17.01.1993 z § 44 pkt 1 nie ma tu zastosowania, bo budynek jest późniejszy.",
+    "Przy zmianie powierzchni strefy powyżej 10 000 m² zwolnienie z § 44 pkt 4 lit. a przestaje obejmować obiekt."
+   ]
+  },
+  {
+   "q": "Muzeum regionalne w zabytkowym pałacu chce chronić magazyn zbiorów urządzeniem gazowym. Kiedy jest to obowiązkowe i co trzeba zapewnić?",
+   "points": [
+    "Obowiązek wynika z § 27 ust. 1 pkt 2 tylko dla muzeów i zabytków wyznaczonych przez Generalnego Konserwatora Zabytków w uzgodnieniu z Komendantem Głównym PSP.",
+    "Przepis wymaga urządzenia związanego na stałe z obiektem, z zapasem środka i uruchamianego samoczynnie we wczesnej fazie pożaru, bez wskazania środka (§ 27 ust. 1).",
+    "Przy gazie mogącym wpływać na zdrowie ludzi zapewnia się warunki bezpieczeństwa osób zgodnie z Polskimi Normami (§ 27 ust. 3).",
+    "Dla obiektu wzniesionego przed 17.01.1993 wymaganie § 27 ust. 1 nie ma zastosowania (§ 44 pkt 1)."
+   ]
+  },
+  {
+   "q": "Inwestor hotelu wysokościowego proponuje zamiast tryskaczy urządzenie mgłowe wodne, a alternatywnie rezygnację z urządzenia gaśniczego. Jak ocenisz obie propozycje?",
+   "points": [
+    "Hotel jest budynkiem zamieszkania zbiorowego; jako wysokościowy wymaga stałego samoczynnego urządzenia gaśniczego wodnego (§ 27 ust. 2 pkt 4).",
+    "Przepis wymaga urządzenia wodnego, a nie tryskaczowego, więc samoczynne urządzenie mgłowe wodne mieści się w wymaganiu (§ 27 ust. 2).",
+    "Rezygnacja jest możliwa tylko w trybie rozwiązania zamiennego: ekspertyza rzeczoznawcy, uwarunkowania lokalne, uzgodnienie z komendantem wojewódzkim PSP i niepogorszenie warunków (§ 1 ust. 2).",
+    "Przeglądy i konserwacja nie rzadziej niż raz w roku (§ 3 ust. 3)."
+   ]
+  },
+  {
+   "q": "Na podstawie projektu instalacji tryskaczowej omów, od czego zależą intensywność zraszania i powierzchnia działania oraz jak sprawdzisz klasę zagrożenia.",
+   "points": [
+    "Klasę zagrożenia (LH, OH1–OH4, HHP1–HHP4, HHS1–HHS4) ustala się dla budynku i jego pomieszczeń według PN-EN 12845 (streszczenie wydania 2015, pkt 3; pewność średnia).",
+    "Intensywność (mm/min) i powierzchnia działania zależą od klasy, rodzaju sekcji, wysokości budynku oraz kategorii, sposobu i wysokości składowania (streszczenie, pkt 4).",
+    "Według opracowania intensywności mieszczą się od 2,25 mm/min (LH) do 12,5 mm/min (HHP), a powierzchnie działania od 84 do 325 m²; konkretne wartości trzeba odczytać z tablic normy.",
+    "Należy sprawdzić, które wydanie normy przyjął projektant; aktualne jest PN-EN 12845+A2:2026-09 (NORMY_AKTUALNE)."
+   ]
+  },
+  {
+   "q": "W hali magazynowej z nieogrzewaną częścią zaprojektowano sekcję mokrą i pompę spalinową. Jakie elementy projektu zakwestionujesz lub sprawdzisz?",
+   "points": [
+    "W przestrzeniach, gdzie temperatura spada poniżej zera, stosuje się sekcję suchą (powietrzną) wypełnioną powietrzem lub gazem obojętnym (streszczenie PN-EN 12845:2015, pkt 7; pewność średnia).",
+    "Zbiornik paliwa pompy spalinowej dla HHS ma wystarczyć na 6 h pracy przy pełnym obciążeniu (streszczenie, pkt 6).",
+    "Zasilanie wodą ma zapewnić wymagane natężenie i ciśnienie przez czas zależny od klasy, w przedziale 30–90 min (streszczenie, pkt 5).",
+    "Odstępy między tryskaczami generalnie nie mniejsze niż 2 m i uwzględnienie przeszkód (streszczenie, pkt 8)."
+   ]
+  }
+ ],
+ "selfCheck": [
+  "Jakie trzy cechy musi mieć stałe urządzenie gaśnicze z § 27 ust. 1?",
+  "Kto wyznacza archiwa, a kto muzea i zabytki objęte obowiązkiem stałego urządzenia gaśniczego?",
+  "Czym różnią się progi powierzchni dla urządzeń wodnych i dla SSP w budynkach handlowych?",
+  "Dlaczego § 27 ust. 2 nie wymaga wprost tryskaczy?",
+  "Jakie dwa zwolnienia dla obiektów istniejących przewiduje § 44 w odniesieniu do § 27?",
+  "Które ustępy § 27 można zastąpić rozwiązaniem zamiennym i jakie są warunki?",
+  "Jak oblicza się intensywność zraszania i w jakiej jednostce się ją wyraża?",
+  "Od czego według opracowania zależą intensywność zraszania i powierzchnia działania?",
+  "Czym różni się sekcja wstępnie sterowana z pojedynczym zabezpieczeniem od sekcji z podwójnym zabezpieczeniem?",
+  "Które wydanie PN-EN 12845 jest aktualne i które wydania cytowano w pytaniach?"
+ ]
+}

@@ -1,0 +1,335 @@
+[
+ {
+  "id": "T12-01",
+  "topic": "U4",
+  "front": "Jakie urządzenie gaśnicze jest wymagane w wyznaczonych archiwach?",
+  "back": "Stałe urządzenie gaśnicze związane z obiektem, z zapasem środka, uruchamiane samoczynnie we wczesnej fazie pożaru.",
+  "ref": "§ 27 ust. 1 pkt 1",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-02",
+  "topic": "U4",
+  "front": "Kto wyznacza archiwa objęte obowiązkiem stałego urządzenia gaśniczego?",
+  "back": "Naczelny Dyrektor Archiwów Państwowych.",
+  "ref": "§ 27 ust. 1 pkt 1",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-03",
+  "topic": "U4",
+  "front": "Kto wyznacza muzea i zabytki objęte obowiązkiem stałego urządzenia gaśniczego?",
+  "back": "Generalny Konserwator Zabytków w uzgodnieniu z Komendantem Głównym PSP.",
+  "ref": "§ 27 ust. 1 pkt 2",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-04",
+  "topic": "U4",
+  "front": "Jakie ośrodki elektronicznego przetwarzania danych wymagają stałego urządzenia gaśniczego?",
+  "back": "Ośrodki o znaczeniu krajowym.",
+  "ref": "§ 27 ust. 1 pkt 3",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-05",
+  "topic": "U4",
+  "front": "Czy § 27 ust. 1 określa rodzaj środka gaśniczego?",
+  "back": "Nie; wymaga zapasu środka i samoczynnego uruchamiania we wczesnej fazie pożaru, bez wskazania środka.",
+  "ref": "§ 27 ust. 1",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-06",
+  "topic": "U4",
+  "front": "Od jakiej powierzchni strefy ZL I jednokondygnacyjny budynek handlowy wymaga urządzenia gaśniczego wodnego?",
+  "back": "Powyżej 8000 m².",
+  "ref": "§ 27 ust. 2 pkt 1 lit. a",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-07",
+  "topic": "U4",
+  "front": "Od jakiej powierzchni strefy ZL I wielokondygnacyjny budynek handlowy wymaga urządzenia gaśniczego wodnego?",
+  "back": "Powyżej 5000 m².",
+  "ref": "§ 27 ust. 2 pkt 1 lit. b",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-08",
+  "topic": "U4",
+  "front": "Od ilu miejsc gastronomicznych budynek wymaga urządzenia gaśniczego wodnego?",
+  "back": "Powyżej 600 miejsc.",
+  "ref": "§ 27 ust. 2 pkt 2",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-09",
+  "topic": "U4",
+  "front": "Czy budynek użyteczności publicznej wysokościowy wymaga urządzenia gaśniczego wodnego?",
+  "back": "Tak, zawsze.",
+  "ref": "§ 27 ust. 2 pkt 3",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-10",
+  "topic": "U4",
+  "front": "Czy budynek zamieszkania zbiorowego wysokościowy wymaga urządzenia gaśniczego wodnego?",
+  "back": "Tak, zawsze.",
+  "ref": "§ 27 ust. 2 pkt 4",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-11",
+  "topic": "U4",
+  "front": "Czy § 27 ust. 2 wymaga wyłącznie tryskaczy?",
+  "back": "Nie; wymaga stałych samoczynnych urządzeń gaśniczych wodnych.",
+  "ref": "§ 27 ust. 2",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-12",
+  "topic": "U4",
+  "front": "Czy próg § 27 ust. 2 pkt 1 liczy się dla budynku, czy dla strefy?",
+  "back": "Dla strefy pożarowej zakwalifikowanej do ZL I.",
+  "ref": "§ 27 ust. 2 pkt 1",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-13",
+  "topic": "U4",
+  "front": "Co trzeba zapewnić przy urządzeniu gazowym mogącym wpływać na zdrowie ludzi?",
+  "back": "Warunki bezpieczeństwa osób w chronionym pomieszczeniu zgodnie z Polskimi Normami dla tych urządzeń.",
+  "ref": "§ 27 ust. 3",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-14",
+  "topic": "U4",
+  "front": "Do obiektów wzniesionych przed jaką datą nie stosuje się § 27 ust. 1 i 2?",
+  "back": "Przed 17 stycznia 1993 r.",
+  "ref": "§ 44 pkt 1",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-15",
+  "topic": "U4",
+  "front": "Do jakiej powierzchni strefy ZL I istniejący jednokondygnacyjny budynek handlowy jest zwolniony z § 27 ust. 2 pkt 1?",
+  "back": "Powyżej 8000 m², lecz nie więcej niż 10 000 m².",
+  "ref": "§ 44 pkt 4 lit. a",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-16",
+  "topic": "U4",
+  "front": "Do jakiej powierzchni strefy ZL I istniejący wielokondygnacyjny budynek handlowy jest zwolniony z § 27 ust. 2 pkt 1?",
+  "back": "Powyżej 5000 m², lecz nie więcej niż 8000 m².",
+  "ref": "§ 44 pkt 4 lit. b",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-17",
+  "topic": "U4",
+  "front": "Czy od § 27 ust. 1 i 2 można odstąpić rozwiązaniem zamiennym?",
+  "back": "Tak, na podstawie ekspertyzy rzeczoznawcy w uzgodnieniu z komendantem wojewódzkim PSP.",
+  "ref": "§ 1 ust. 2",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-18",
+  "topic": "U4",
+  "front": "Czy stałe urządzenie gaśnicze jest urządzeniem przeciwpożarowym w rozumieniu rozporządzenia?",
+  "back": "Tak; definicja wymienia stałe i półstałe urządzenia gaśnicze.",
+  "ref": "§ 2 ust. 1 pkt 9",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-19",
+  "topic": "U4",
+  "front": "Kto uzgadnia projekt stałego urządzenia gaśniczego?",
+  "back": "Rzeczoznawca do spraw zabezpieczeń przeciwpożarowych.",
+  "ref": "§ 3 ust. 1",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-20",
+  "topic": "U4",
+  "front": "Jak często co najmniej przeprowadza się przeglądy stałych urządzeń gaśniczych?",
+  "back": "W okresach producenta, nie rzadziej niż raz w roku.",
+  "ref": "§ 3 ust. 3",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-21",
+  "topic": "U4",
+  "front": "Od ilu miejsc gastronomicznych wymagany jest SSP, dla porównania z § 27?",
+  "back": "Powyżej 300 miejsc (urządzenie wodne powyżej 600).",
+  "ref": "§ 28 ust. 1 pkt 4",
+  "conf": "wysoka",
+  "week": 12
+ },
+ {
+  "id": "T12-22",
+  "topic": "U4",
+  "front": "W jakiej jednostce wyraża się intensywność zraszania tryskaczy?",
+  "back": "mm/min.",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 4",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-23",
+  "topic": "U4",
+  "front": "Jak oblicza się intensywność zraszania?",
+  "back": "Wypływ z grupy tryskaczy w l/min dzielony przez powierzchnię chronioną w m².",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 4",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-24",
+  "topic": "U4",
+  "front": "Czy klasa zagrożenia wpływa na powierzchnię działania?",
+  "back": "Tak, wpływa na intensywność zraszania i na powierzchnię działania.",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 4",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-25",
+  "topic": "U4",
+  "front": "Jaka jest najmniejsza intensywność zraszania według opracowania PN-EN 12845?",
+  "back": "2,25 mm/min dla LH.",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 4",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-26",
+  "topic": "U4",
+  "front": "Jaka jest największa intensywność zraszania według opracowania PN-EN 12845?",
+  "back": "12,5 mm/min dla HHP.",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 4",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-27",
+  "topic": "U4",
+  "front": "W jakim zakresie mieszczą się powierzchnie działania według opracowania PN-EN 12845?",
+  "back": "Od 84 do 325 m².",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 4",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-28",
+  "topic": "U4",
+  "front": "W jakim przedziale mieści się wymagany czas działania zasilania wodą?",
+  "back": "Od 30 do 90 min, zależnie od klasy zagrożenia.",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 5",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-29",
+  "topic": "U4",
+  "front": "Na ile godzin ma wystarczyć paliwo pompy spalinowej dla HHP i HHS?",
+  "back": "Na 6 h pracy przy pełnym obciążeniu.",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 6",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-30",
+  "topic": "U4",
+  "front": "Na ile godzin ma wystarczyć paliwo pompy spalinowej dla LH?",
+  "back": "Na 3 h pracy przy pełnym obciążeniu.",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 6",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-31",
+  "topic": "U4",
+  "front": "Jaka jest generalnie minimalna odległość między tryskaczami?",
+  "back": "2 m, z dopuszczalnymi wyjątkami.",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 8",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-32",
+  "topic": "U4",
+  "front": "Do jakiej klasy zagrożenia opracowanie zalicza kina i teatry?",
+  "back": "OH4.",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 3",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-33",
+  "topic": "U4",
+  "front": "Do jakiej klasy zagrożenia opracowanie zalicza szkoły i biura?",
+  "back": "LH.",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 3",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-34",
+  "topic": "U4",
+  "front": "Do jakiej klasy zagrożenia opracowanie zalicza parkingi?",
+  "back": "OH2.",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 3",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-35",
+  "topic": "U4",
+  "front": "Czym wypełnione są przewody sekcji suchej?",
+  "back": "Powietrzem lub gazem obojętnym; stosuje się ją tam, gdzie temperatura spada poniżej zera.",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 7",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-36",
+  "topic": "U4",
+  "front": "Co odróżnia sekcję wstępnie sterowaną z podwójnym zabezpieczeniem?",
+  "back": "Zawór otwiera się dopiero przy jednoczesnym spadku ciśnienia w przewodach i zadziałaniu detekcji.",
+  "ref": "streszczenie PN-EN 12845:2015, pkt 7",
+  "conf": "średnia",
+  "week": 12
+ },
+ {
+  "id": "T12-37",
+  "topic": "U4",
+  "front": "Które wydanie PN-EN 12845 jest aktualne?",
+  "back": "PN-EN 12845+A2:2026-09; wydania 2015-10 i 2020-05 są wycofane.",
+  "ref": "NORMY_AKTUALNE.md, PN-EN 12845",
+  "conf": "wysoka",
+  "week": 12
+ }
+]
