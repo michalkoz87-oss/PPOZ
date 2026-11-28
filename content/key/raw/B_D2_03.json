@@ -1,0 +1,296 @@
+[
+ {
+  "id": 553,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, rozdz. 14 (dobór temperatury zadziałania tryskaczy)",
+  "src": "",
+  "quote": "",
+  "expl": "Temperatura znamionowa zadziałania tryskacza powinna być bliska, lecz nie niższa niż najwyższa spodziewana temperatura otoczenia powiększona o 30 °C. 25 °C to za mało (ryzyko fałszywych zadziałań), a 35 °C nie jest wartością normy.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 541,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, rozdz. 12 (tryskacze przyścienne)",
+  "src": "",
+  "quote": "",
+  "expl": "Tryskacze przyścienne wolno stosować w klasach LH i OH, ale tylko pod płaskimi, gładkimi sufitami. Nie stosuje się ich w obszarach magazynowania (odpowiedź a) ani w przestrzeniach nad sufitem podwieszonym (odpowiedź c).",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 524,
+  "ans": "a",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, wymagania dla tryskaczy w regałach (zasilanie z zaworu kontrolno-alarmowego)",
+  "src": "",
+  "quote": "",
+  "expl": "Tryskacze w poziomach pośrednich regałów mogą być zasilane z tego samego zaworu kontrolno-alarmowego co tryskacze stropowe tylko wtedy, gdy jest ich nie więcej niż 50; powyżej 50 wymagana jest odrębna stacja. Liczba poziomów i intensywność zraszania nie są kryterium tego wymagania.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 515,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, rozdz. 9 (zbiorniki z pełnym zapasem wody — uzupełnianie)",
+  "src": "",
+  "quote": "",
+  "expl": "Źródło wody powinno ponownie napełnić zbiornik z pełnym zapasem wody w czasie nie dłuższym niż 36 h. 24 h i „50% w 48 h” nie są wartościami normy.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 514,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, rozdz. 12/13 (przyłączanie tryskaczy do przewodów)",
+  "src": "",
+  "quote": "",
+  "expl": "Tryskaczy wiszących nie przyłącza się bezpośrednio do przewodów o średnicy większej niż 80 mm. Wartość 65 mm (50 mm dla przewodów z izolacją) dotyczy tryskaczy stojących — stąd kuszące odpowiedzi a i b.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 507,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, rozdz. 9 (hydrofory)",
+  "src": "",
+  "quote": "",
+  "expl": "Urządzenia uzupełniające hydrofor stanowiący pojedyncze zasilanie powinny w pełni napełnić go wodą i wytworzyć wymagane ciśnienie w ciągu nie więcej niż 8 h. 4 h i 12 h nie są wartościami normy.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 467,
+  "ans": "c",
+  "conf": "niska",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, wymagania dla ochrony tryskaczami ESFR (świetliki w płaszczyźnie sufitu)",
+  "src": "",
+  "quote": "",
+  "expl": "Świetliki w stropie chronionym tryskaczami ESFR nie mogą otwierać się ani odpadać we wczesnej fazie pożaru, bo zaburzają zadziałanie tryskaczy; norma wymaga od nich odporności na temperaturę 300 °C przez co najmniej 5 min. Klasa B300 30 i kryterium „+30 °C przez 10 min” nie są wymaganiami normy (odczyt niepotwierdzony tekstem).",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 458,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, rozdz. 9 (kombinowane źródła zasilania wodą)",
+  "src": "",
+  "quote": "",
+  "expl": "Zasilanie kombinowane, obsługujące więcej niż jedno urządzenie gaśnicze (np. tryskacze i hydranty), musi mieć podwyższoną niezawodność: pojedyncze o zwiększonej niezawodności albo podwójne. Zwykłe pojedyncze zasilanie (a) nie wystarcza, a ograniczenie do samego podwójnego (c) jest zbyt wąskie.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 433,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, rozdz. 9 (hydrofory — minimalna objętość wody)",
+  "src": "",
+  "quote": "",
+  "expl": "Minimalna objętość wody w hydroforze wynosi 15 m3 dla LH i 23 m3 dla OH1. 23 m3 to wartość dla OH1, a 6 m3 nie jest wartością normy.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 428,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, rozdz. 10 (pompy z silnikiem spalinowym — zapas paliwa)",
+  "src": "normy/streszczenie_PN-EN_12845_2015.txt",
+  "quote": "Zbiornik paliwa dla silnika spalinowego przy maksymalnym obciążeniu powinien wystarczyć na 3h",
+  "expl": "Zbiornik paliwa powinien wystarczać na pracę silnika przy pełnym obciążeniu przez 3 h dla LH i OH oraz 6 h dla HHP i HHS. 2 h i 4 h nie są wartościami normy.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 415,
+  "ans": "a",
+  "conf": "niska",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, rozdz. 11 (sekcje suche, naprzemienne i tandemowe — czas do wypływu wody)",
+  "src": "",
+  "quote": "",
+  "expl": "Dla sekcji z przewodami wypełnionymi powietrzem czas od otwarcia jednego tryskacza do wypływu wody nie powinien przekraczać 60 s w klasach LH i OH (45 s w HHP i HHS). 90 s i 120 s to wartości zbyt długie (odczyt niepotwierdzony tekstem normy).",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 388,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, rozdz. 9 (czas działania zasilania wodą)",
+  "src": "normy/streszczenie_PN-EN_12845_2015.txt",
+  "quote": "źródło zasilania musi zaopatrywać w wodę instalację w czasie od 30 do 90 minut",
+  "expl": "Minimalny czas działania zasilania wynosi 30 min dla LH, 60 min dla OH oraz 90 min dla HHP i HHS. 60 min to wartość dla OH; czas nie wynika z obliczeniowego czasu trwania pożaru.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 382,
+  "ans": "a",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, wymagania dla tryskaczy w regałach (zasilanie z zaworu kontrolno-alarmowego)",
+  "src": "",
+  "quote": "",
+  "expl": "Tryskacze w poziomach pośrednich regałów mogą być zasilane z tego samego zaworu kontrolno-alarmowego co tryskacze stropowe, jeżeli jest ich nie więcej niż 50. 100 i 500 to wartości zbyt wysokie.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 378,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna PN-EN 12845+A2:2026-09 — treści aktualnego wydania nie sprawdzono (brak tekstu w korpusie).",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, rozdz. 5 (przestrzenie ukryte)",
+  "src": "",
+  "quote": "",
+  "expl": "Przestrzenie ukryte nad sufitem podwieszonym lub pod podłogą podniesioną chroni się tryskaczami, jeżeli ich wysokość przekracza 0,8 m (z wyjątkami, np. przestrzeni niepalnych bez materiałów palnych). 0,5 m i 1 m nie są progiem normy.",
+  "norms": [
+   "PN-EN 12845"
+  ]
+ },
+ {
+  "id": 452,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "S1",
+  "basis": "§ 46 ust. 2 i 6 oraz § 51 ust. 1 pkt 1 w zw. z § 2 (klasy produktów) rozp. MKiŚ z 24.07.2023 (wcześniej tak samo rozp. MG z 21.11.2005)",
+  "src": "akty/bazy_paliw_2023.txt",
+  "quote": "Stałe urządzenia gaśnicze pianowe należy stosować dla zbiorników o dachu stałym o pojemności ponad 3200 m3 oraz",
+  "expl": "Produkt o temperaturze zapłonu 23 °C należy do II klasy (21–55 °C). Zbiornik z dachem stałym ponad 3200 m3 wymaga stałych urządzeń pianowych (wyjątek dla półstałych sięga tylko 10 000 m3), a każdy zbiornik naziemny z dachem stałym na produkty I i II klasy — stałych urządzeń zraszaczowych. Odpowiedzi z urządzeniami „półstałymi” są więc błędne.",
+  "norms": []
+ },
+ {
+  "id": 426,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "S1",
+  "basis": "§ 47 ust. 1 rozp. MKiŚ z 24.07.2023 (wcześniej § 47 ust. 1 rozp. MG z 21.11.2005)",
+  "src": "akty/bazy_paliw_2023.txt",
+  "quote": "Środkiem gaśniczym stosowanym w urządzeniach gaśniczych pianowych powinna być piana ciężka, zgodnie",
+  "expl": "Rozporządzenie wymaga piany ciężkiej, a piana ciężka to piana o liczbie spienienia mniejszej niż 20. Liczby od 20 do 200 oznaczają pianę średnią, a 200 i więcej — lekką.",
+  "norms": []
+ },
+ {
+  "id": 409,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "S4",
+  "basis": "§ 35 i § 37 ust. 1 rozp. MSWiA z 19.02.2020 (odpady)",
+  "src": "akty/odpady_ppoz_2020.txt",
+  "quote": "ni przekraczającej 1000 m2, która znajduje się w budynku, wyposaża się w samoczynne urządzenia oddymiające.",
+  "expl": "Strefa w budynku powyżej 1000 m2 o gęstości obciążenia ogniowego powyżej 1000 MJ/m2 wymaga samoczynnych urządzeń oddymiających; jeżeli każda jednostka 500 m2 przekracza 1000 MJ/m2, warunek ten jest spełniony. Stałe urządzenia gaśnicze wymagane są dopiero powyżej 2000 MJ/m2 (a), a ochrona lokalna — przy przekroczeniu 4000 MJ/m2, nie 2000 MJ/m2 (b).",
+  "norms": []
+ },
+ {
+  "id": 370,
+  "ans": "c",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W2",
+  "basis": "§ 228 ust. 1 (tabela) i § 229 WT z 12.04.2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "*    Nie dopuszcza się takich przypadków.",
+  "expl": "Według tabeli w § 228 dla strefy PM o Q w przedziale 2000–4000 MJ/m2 w budynku wielokondygnacyjnym wysokim (W) i wysokościowym oznaczono „*” — takiej strefy nie dopuszcza się. Powiększenie o 100% lub 150% z § 229 dotyczy tylko stref dopuszczalnych, więc tu nie ma zastosowania.",
+  "norms": []
+ },
+ {
+  "id": 360,
+  "ans": "c",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "S4",
+  "basis": "§ 35 ust. 1 i 2 rozp. MSWiA z 19.02.2020 (odpady)",
+  "src": "akty/odpady_ppoz_2020.txt",
+  "quote": "odpadów palnych, jeżeli w strefie pożarowej z odpadami stałymi gęstość obciążenia ogniowego przekracza 4000 MJ/m2 na",
+  "expl": "Urządzenia stosuje się w strefie powyżej 2000 MJ/m2 i powyżej 2000 m2 (a mówi „do 2000 m2”) oraz do ochrony lokalnej, gdy na jednostce 500 m2 powierzchni magazynowania gęstość przekracza 4000 MJ/m2. Odpowiedź b miesza progi strefy z innych paragrafów i błędnie podaje „mniejszej niż 500 m2”.",
+  "norms": []
+ }
+]
