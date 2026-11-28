@@ -1,0 +1,19 @@
+[
+ {
+  "id": 415,
+  "ans": "b",
+  "conf": "niska",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Pytanie cytuje PN-EN 12845+A1:2020-05 (wycofana); aktualna jest PN-EN 12845+A2:2026-09. Źródło wtórne omawiające A2:2026 podaje te same wartości (LH 90 s; OH i HH 60 s), ale tekstu żadnego wydania normy nie sprawdzono.",
+  "topic": "U4",
+  "basis": "PN-EN 12845+A1:2020, pkt 11.2.2 (sekcje suche), 11.3.2 (zmienne) i tablica 18 – maks. czas od otwarcia jednego tryskacza (zaworu testowego) do wypływu wody w sekcjach powietrznych i tandemowych; ustalone wyłącznie ze źródeł wtórnych",
+  "src": "",
+  "quote": "",
+  "expl": "Według źródeł wtórnych tablica 18 normy (od wydania 2015) ogranicza czas od otwarcia jednego tryskacza do wypływu wody w sekcjach wypełnionych powietrzem, także tandemowych, do 90 s dla LH oraz 60 s dla OH i HH. Kuszące 60 s to wartość dla OH i HH (i zbliżona do limitów NFPA 13), a 120 s w tablicy nie występuje. PYTANIE SPORNE: obaj eksperci i stary klucz wskazali a (60 s), ale z pamięci; za b przemawiają zgodne, lecz tylko wtórne źródła (referat konferencyjny o zmianach EN 12845:2015, polskie omówienie projektu normy, prezentacja szkoleniowa). Tekstu tablicy 18 nie sprawdzono – przed egzaminem zweryfikuj w normie.",
+  "norms": [
+   "PN-EN 12845"
+  ],
+  "verdict": "Sprawdzone krytycznie odwrócenie a → b przez arbitra. Zgodność A, B i starego klucza (oldKey a, oldConf niska) nie jest niezależna: wszyscy podawali 60 s z pamięci, bez źródła, a 60 s to też typowa wartość NFPA 13 dla LH, co tłumaczy wspólny błąd. Niezależne wyszukiwanie potwierdziło w kilku odrębnych źródłach wtórnych: „EN 12845 od wydania 2015 wymaga dla sekcji suchych i zmiennych maks. 90 s w LH, 60 s w OH i HH” (referat IFireSS 2017) oraz że tablica 18 dotyczy sekcji „powietrznych i tandemowych” (polski projekt/omówienie PN-EN 12845). Pełnych tekstów normy nie dało się pobrać (hosty zablokowane w sieci sesji). Zostaje b, ale z pewnością niską i opisem sporu, aby aplikacja oznaczyła pytanie jako sporne."
+ }
+]
