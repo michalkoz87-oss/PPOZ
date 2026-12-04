@@ -1,0 +1,300 @@
+[
+ {
+  "id": 252,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W3",
+  "basis": "§ 237 ust. 2, 5, 6 pkt 2 i 7 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "powinna przekraczać 40 m.",
+  "expl": "W pomieszczeniu zagrożonym wybuchem w strefie PM przejście ewakuacyjne nie może przekraczać 40 m (§ 237 ust. 2). Samoczynne oddymianie uruchamiane systemem wykrywania dymu daje +50% → 60 m; dodatek +25% przysługuje dopiero przy wysokości PRZEKRACZAJĄCEJ 5 m, więc przy 5 m nie przysługuje (70 m byłoby błędne).",
+  "norms": []
+ },
+ {
+  "id": 262,
+  "ans": "c",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W2",
+  "basis": "§ 227 ust. 4 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "w wielokondygnacyjnych budynkach wysokich (W) i wysokościowych (WW), pod warunkiem zastosowania:",
+  "expl": "Powiększenie stref ZL o 100% za tryskacze lub samoczynne oddymianie (§ 227 ust. 4) wyłączono dla stref w wielokondygnacyjnych budynkach W i WW. 50% to wartość z § 229 dla stref PM, a 100% dotyczy ZL w budynkach niższych.",
+  "norms": []
+ },
+ {
+  "id": 269,
+  "ans": "c",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono wycofaną PN-B-02877-4:2001 (z Az1:2006); aktualne wydanie PN-B-02877-4:2025-07 – treści nie zweryfikowano.",
+  "topic": "U6",
+  "basis": "pkt 3.1.3 PN-B-02877-4:2001",
+  "src": "normy/PN-B-02877-4_2001_WYCOFANA.txt",
+  "quote": "Odległość między klapami dymowymi a krawędzią budynku nie może być większa niż 10 m na dachach o nachyleniu < 12° oraz 20 m na dachach o nachyleniu > 12°.",
+  "expl": "Norma wiąże maksymalną odległość klap od krawędzi budynku z nachyleniem dachu: 10 m do 12°, 20 m powyżej 12°. Przy 13° obowiązuje 20 m; 10 m dotyczy dachów płaskich i mało nachylonych.",
+  "norms": [
+   "PN-B-02877-4"
+  ]
+ },
+ {
+  "id": 294,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W3",
+  "basis": "§ 256 ust. 2, § 249 ust. 1, § 212 ust. 3 i § 216 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "klatki schodowej, zamykanej drzwiami o klasie odporności ogniowej co najmniej E I 30, wyposażonej w urządzenia zapo-",
+  "expl": "ZL III w budynku N nie jest objęta § 245, więc nie wymaga się drzwi dymoszczelnych ani samoczynnego uruchamiania urządzeń (odp. a i c zawyżają). Klatka łącząca odrębne strefy ma być zamykana drzwiami EI 30 i mieć urządzenia zapobiegające zadymieniu lub usuwające dym (§ 256 ust. 2), a jej obudowa – klasę jak dla stropu (§ 249 ust. 1); dla 2-kondygnacyjnego ZL III dopuszcza się klasę „D”, tj. co najmniej REI 30.",
+  "norms": []
+ },
+ {
+  "id": 296,
+  "ans": "c",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W5",
+  "basis": "§ 278 ust. 1 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "stalację wentylacji oddymiającej lub ma powierzchnię przekraczającą 1500 m2, należy zapewnić co najmniej dwa wyjścia",
+  "expl": "Dwa wyjścia ze strefy garażu są wymagane, gdy ma ona >25 stanowisk i NIE ma wentylacji oddymiającej albo gdy jej powierzchnia PRZEKRACZA 1500 m2. Tu jest instalacja oddymiająca, a 1500 m2 nie przekracza progu, więc wystarczy 1 wyjście (przy zachowaniu długości przejścia z § 278 ust. 2).",
+  "norms": []
+ },
+ {
+  "id": 316,
+  "ans": "b",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono wycofaną PN-EN 12101-6:2007 (EN 12101-6:2005); aktualne są PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09 (wymagania projektowe przeniesiono do cz. 13) – treści nie zweryfikowano.",
+  "topic": "U6",
+  "basis": "pkt 7.4.2.3 uwaga 1 PN-EN 12101-6:2007",
+  "src": "normy/PN-EN_12101-6_2007_projekt_WYCOFANA.txt",
+  "quote": "we wczesnym etapie projektowania i dla celów projektowych można stosować maksymalną różnicę ciśnień 60 Pa.",
+  "expl": "Gdy nie znamy jeszcze siły samozamykacza, norma pozwala przyjąć do projektu maksymalną różnicę ciśnień 60 Pa (siła otwarcia drzwi ≤ 100 N). 50 Pa to typowa minimalna różnica dla klatki/schronu, a 70 Pa nie występuje jako wartość domyślna.",
+  "norms": [
+   "PN-EN 12101-6"
+  ]
+ },
+ {
+  "id": 317,
+  "ans": "a",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono wycofaną PN-EN 12101-6:2007 (EN 12101-6:2005); aktualne są PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09 (wymagania projektowe przeniesiono do cz. 13) – treści nie zweryfikowano.",
+  "topic": "U6",
+  "basis": "pkt 8.2.2 PN-EN 12101-6:2007",
+  "src": "normy/PN-EN_12101-6_2007_projekt_WYCOFANA.txt",
+  "quote": "powinna być nie mniejsza niż 50 Pa.",
+  "expl": "„Bezpieczne pomieszczenie dla ewakuowanych” to schron w rozumieniu normy (3.1.30); pkt 8.2.2 wymaga różnicy ciśnień między schronem a pomieszczeniem użytkowym co najmniej 50 Pa. Norma więc to reguluje (odp. c błędna), a 80 Pa nie jest wartością normy.",
+  "norms": [
+   "PN-EN 12101-6"
+  ]
+ },
+ {
+  "id": 320,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono wycofaną PN-B-02877-4:2001 (z Az1:2006); aktualne wydanie PN-B-02877-4:2025-07 – treści nie zweryfikowano.",
+  "topic": "U6",
+  "basis": "pkt 7 PN-B-02877-4:2001",
+  "src": "normy/PN-B-02877-4_2001_WYCOFANA.txt",
+  "quote": "na klatkach schodowych należy przewidywać przy wejściu do budynku i na najwyższej kondygnacji oraz na co trzeciej kondygnacji",
+  "expl": "Przyciski ręcznego oddymiania klatki: przy wejściu (kondygnacja 1), na najwyższej (8) i na co trzeciej kondygnacji (3 i 6) – razem 4. Wynik 3 pomija przyciski pośrednie, 5 dodaje zbędny przycisk.",
+  "norms": [
+   "PN-B-02877-4"
+  ]
+ },
+ {
+  "id": 321,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W2",
+  "basis": "§ 218 ust. 1, 2 i 4 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "4. Dopuszcza się sytuowanie wylotów kanałów wentylacyjnych i spalinowych od urządzeń gazowych oraz rur wenty-",
+  "expl": "W pasie 8 m dachu budynku niższego przy ścianie z otworami budynku wyższego § 218 ust. 4 dopuszcza tylko wyloty kanałów wentylacyjnych i spalinowych od urządzeń gazowych oraz wywiewki kanalizacyjne – nie kanały dymowe. Zwolnienie z ust. 2 wymaga okien w odległości ≥10 m od dachu, a tu okna są bliżej; warunek 8 m od okna nie istnieje w przepisie.",
+  "norms": []
+ },
+ {
+  "id": 322,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W3",
+  "basis": "§ 243 ust. 1 i 2 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "§ 243. 1. Korytarze stanowiące drogę ewakuacyjną w strefach pożarowych ZL powinny być podzielone na odcinki nie",
+  "expl": "Podział korytarzy na odcinki ≤50 m dotyczy tylko stref ZL (nie PM) i nie dotyczy korytarzy z rozwiązaniami zabezpieczającymi przed zadymieniem. Odp. a i b błędnie obejmują strefy PM, a odp. a dodatkowo pomija wyjątek z ust. 2.",
+  "norms": []
+ },
+ {
+  "id": 340,
+  "ans": "a",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono wycofaną PN-EN 12101-6:2007 (EN 12101-6:2005); aktualne są PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09 (wymagania projektowe przeniesiono do cz. 13) – treści nie zweryfikowano.",
+  "topic": "U6",
+  "basis": "pkt 5.2.2.4 PN-EN 12101-6:2007",
+  "src": "normy/PN-EN_12101-6_2007_projekt_WYCOFANA.txt",
+  "quote": "5.2.2.4 Punkt dostarczania powietrza nie powinien być umieszczany w zasięgu 3 m od końcowych drzwi",
+  "expl": "Norma zakazuje umieszczania punktu nawiewu w odległości do 3 m od końcowych drzwi wyjściowych (aby powietrze nie uciekało przez otwarte wyjście). 11 m to próg wysokości budynku dla pojedynczego punktu nawiewu, nie odległość od drzwi.",
+  "norms": [
+   "PN-EN 12101-6"
+  ]
+ },
+ {
+  "id": 345,
+  "ans": "b",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "Rozp. z 2000 r. uchylono 21.09.2022; następca – rozp. MI z 24.06.2022 (drogi publiczne), zał. nr 3 pkt 104 – utrzymuje minimum F400 120.",
+  "topic": "S2",
+  "basis": "§ 321b ust. 2 rozp. MTiGM z 30.05.2000 (uchylone); obecnie zał. nr 3 pkt 104 rozp. MI z 24.06.2022",
+  "src": "akty/doi_2000_uchylone.txt",
+  "quote": "klasa ta nie może być mniejsza niż F400 120.",
+  "expl": "Wentylatory oddymiające w tunelu muszą mieć klasę F wynikającą z obliczeniowej temperatury dymu, ale nie mniejszą niż F400 120. Przepis nie przewiduje odstępstwa „na podstawie analizy” (odp. c), a F600 60 to inna, nie minimalna wartość.",
+  "norms": [
+   "PN-EN 12101-3"
+  ]
+ },
+ {
+  "id": 346,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono wycofaną PN-B-02877-4:2001 (z Az1:2006); aktualne wydanie PN-B-02877-4:2025-07 – treści nie zweryfikowano.",
+  "topic": "U6",
+  "basis": "rozdz. 5 PN-B-02877-4:2001",
+  "src": "normy/PN-B-02877-4_2001_WYCOFANA.txt",
+  "quote": "W wyjątkowych przypadkach wysokość kurtyny może być zmniejszona do 1,0 m (dla przypadku niskich pomieszczeń, o wysokości od 3 m do 5 m).",
+  "expl": "Zasadniczo kurtyna ma mieć co najmniej 2,0 m, ale w niskich pomieszczeniach o wysokości 3–5 m można ją zmniejszyć do 1,0 m. Hala 5 m mieści się w tym przedziale, więc minimum to 1 m; 0,5 m norma nie przewiduje.",
+  "norms": [
+   "PN-B-02877-4"
+  ]
+ },
+ {
+  "id": 348,
+  "ans": "a",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono wycofaną PN-B-02877-4:2001 (z Az1:2006); aktualne wydanie PN-B-02877-4:2025-07 – treści nie zweryfikowano.",
+  "topic": "U6",
+  "basis": "pkt 3.1.2 PN-B-02877-4:2001 w brzmieniu Az1:2006",
+  "src": "normy/PN-B-02877-4_2001_Az1_2006_WYCOFANA.txt",
+  "quote": "REI 240 (rysunek 1)  7,0 m;",
+  "expl": "Zmiana Az1:2006 rozróżnia ściany oddzielenia: REI 120/REI 60 – minimum 5,0 m, REI 240 – minimum 7,0 m od klapy. 5 m to wartość dla ścian REI 60/120 (w wersji 2001 – dla ścian oddzielenia w ogóle), więc dla REI 240 poprawne jest 7 m.",
+  "norms": [
+   "PN-B-02877-4"
+  ]
+ },
+ {
+  "id": 364,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W2",
+  "basis": "§ 218 ust. 1 i 4 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "4. Dopuszcza się sytuowanie wylotów kanałów wentylacyjnych i spalinowych od urządzeń gazowych oraz rur wenty-",
+  "expl": "Wyjątek § 218 ust. 4 obejmuje tylko kanały wentylacyjne, spalinowe od urządzeń gazowych i wywiewki pionów kanalizacyjnych – wyloty kanałów dymowych w pasie 8 m od ściany z oknami budynku wyższego są niedopuszczalne. Przepis nie zna warunku „8 m od okna” (odp. b).",
+  "norms": []
+ },
+ {
+  "id": 369,
+  "ans": "c",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "nieustalone",
+  "stanNote": "Sprawdzono wycofaną PN-EN 12101-6:2007 (EN 12101-6:2005); aktualne są PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09 (wymagania projektowe przeniesiono do cz. 13) – treści nie zweryfikowano.",
+  "topic": "U6",
+  "basis": "pkt 5.2.2.2 PN-EN 12101-6:2007",
+  "src": "normy/PN-EN_12101-6_2007_projekt_WYCOFANA.txt",
+  "quote": "5.2.2.2 W budynkach o wysokości poniżej 11 m dopuszczalny jest pojedynczy punkt dostarczania powietrza",
+  "expl": "Pojedynczy punkt nawiewu na klatkę jest dopuszczalny tylko w budynkach niższych niż 11 m; od 11 m punkty rozmieszcza się co najwyżej co 3 kondygnacje. Norma europejska nie odwołuje się do polskiej kategorii „N” ani do 15 m.",
+  "norms": [
+   "PN-EN 12101-6"
+  ]
+ },
+ {
+  "id": 372,
+  "ans": "a",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W3",
+  "basis": "§ 237 ust. 1 pkt 3, ust. 4, 5, 6 pkt 2 i 7 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "projektowa długość przejścia ewakuacyjnego nie może być większa niż 80% długości określonej w ust. 1 i 2.",
+  "expl": "PM w budynku jednokondygnacyjnym: 100 m bez względu na obciążenie ogniowe; +25% za wysokość >5 m i +50% za samoczynne oddymianie (sumują się) → 175 m; przy nieokreślonym zagospodarowaniu tylko 80% → 140 m. 175 m pomija redukcję 80%, a 150 m pomija dodatek za wysokość.",
+  "norms": []
+ },
+ {
+  "id": 376,
+  "ans": "c",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W5",
+  "basis": "§ 278 ust. 1–3 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "ust. 6 i 7. W przypadku zastosowania instalacji wentylacji oddymiającej strumieniowej nie stosuje się § 237 ust. 6 pkt 2.",
+  "expl": "Garaż ma wentylację oddymiającą i nie przekracza 1500 m2, więc wystarczy 1 wyjście (§ 278 ust. 1). Przejście do wyjścia w garażu zamkniętym ≤40 m, a przy wentylacji strumieniowej nie wolno go wydłużyć o 50% za oddymianie – stąd warunek 40 m w odp. c.",
+  "norms": []
+ },
+ {
+  "id": 393,
+  "ans": "b",
+  "conf": "wysoka",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "S4",
+  "basis": "§ 37 ust. 1 rozp. MSWiA z 19.02.2020 (odpady)",
+  "src": "akty/odpady_ppoz_2020.txt",
+  "quote": "§ 37. 1. Strefę pożarową z odpadami stałymi o gęstości obciążenia ogniowego przekraczającej 1000 MJ/m2 i powierzch-",
+  "expl": "Samoczynne urządzenia oddymiające są obowiązkowe w strefie z odpadami stałymi w budynku, gdy jednocześnie Q > 1000 MJ/m2 i powierzchnia > 1000 m2. Progi 500/4000 i 2000/2000 nie występują w rozporządzeniu.",
+  "norms": []
+ },
+ {
+  "id": 401,
+  "ans": "c",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W3",
+  "basis": "§ 245 pkt 2, § 256 ust. 2 i § 280 ust. 1 WT 2002",
+  "src": "akty/wt_2002.txt",
+  "quote": "§ 280. 1. Połączenie garażu z budynkiem wymaga zastosowania przedsionka przeciwpożarowego zamykanego",
+  "expl": "Klatka łączy strefy ZL IV, ZL III (lokale w budynku SW – § 245: drzwi dymoszczelne i urządzenia przeciwdymne) i garaż, więc pełni rolę wyjścia do innej strefy: drzwi co najmniej EI 30 (§ 256 ust. 2) oraz dymoszczelne na każdej kondygnacji. Połączenie z garażem wymaga przedsionka zamykanego drzwiami EI 30 (§ 280), więc drzwi E 30 z odp. a są za słabe, a odp. b pomija EI 30 na kondygnacjach nadziemnych.",
+  "norms": []
+ }
+]

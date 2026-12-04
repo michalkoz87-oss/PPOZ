@@ -1,0 +1,504 @@
+{
+ "intro": "Lekcja obejmuje grawitacyjne odprowadzanie dymu i ciepła: wymagania WT 2002 dla klatek schodowych i dróg ewakuacyjnych (§ 245–247, § 253), wymagania dla instalacji wentylacji oddymiającej i klas klap dymowych (§ 270), garaże (§ 277) oraz zasady projektowania klap dymowych według PN-B-02877-4:2001 ze zmianą Az1:2006. WT 2002 utraciły moc 21.09.2026 bez następcy, a ich ostatnie brzmienie traktujemy jako przepisy odniesienia; PN-B-02877-4:2001 i Az1:2006 są wycofane (aktualna PN-B-02877-4:2025-07), ale według nich pisano pytania z lat 2015–2025. Tekstów PN-B-02877-4:2025-07 oraz PN-EN 12101-1, 12101-2 i 12101-3 nie ma w korpusie, więc pytania z tych norm podano wyłącznie jako „o to pytano”, bez rozstrzygania. Uważaj na odległości klap od ścian, które zmiana Az1 zamieniła miejscami (REI 240 – 7 m, REI 60/120 – 5 m), oraz na posługiwanie się tekstem normy z 2001 r. w roboczym wydaniu, w którym zgubiły się znaki ≤ i ≥.",
+ "sections": [
+  {
+   "h": "Gdzie WT wymagają usuwania dymu lub ochrony przed zadymieniem",
+   "text": "WT rozróżniają urządzenia zapobiegające zadymieniu (nadciśnienie, czyli systemy różnicowania ciśnień – omawiane w części 2) oraz urządzenia służące do usuwania dymu (oddymianie, w tym grawitacyjne klapy dymowe). Tam, gdzie przepis mówi „zapobiegające zadymieniu lub służące do usuwania dymu”, projektant wybiera; tam, gdzie mówi tylko „zapobiegające zadymieniu”, klapa dymowa nie wystarczy.\n- Klatki schodowe ewakuacyjne w strefie ZL II w budynku N, w strefach ZL I, II, III, V w budynku SW oraz w strefie PM powyżej 500 MJ/m² lub z pomieszczeniem zagrożonym wybuchem w budynku N lub SW: obudowane, zamykane drzwiami dymoszczelnymi, z urządzeniami zapobiegającymi zadymieniu lub służącymi do usuwania dymu uruchamianymi samoczynnie przez system wykrywania dymu (§ 245).\n- Budynek W i WW: ewakuacja do co najmniej dwóch klatek oddzielonych przedsionkiem przeciwpożarowym (§ 246 ust. 1); klatki i przedsionki dla stref innych niż ZL IV i PM w budynku W oraz w każdym WW – tylko urządzenia zapobiegające zadymieniu (§ 246 ust. 2); dla PM w budynku W – zapobiegające zadymieniu lub samoczynne oddymiające (§ 246 ust. 3).\n- Klatki tylko dla ZL IV w budynku W i WW bez przedsionków: mieszkania oddzielone drzwiami EI 30, klatka zamykana drzwiami dymoszczelnymi, urządzenia zapobiegające zadymieniu lub samoczynne oddymiające (§ 246 ust. 5).\n- Poziome drogi ewakuacyjne w budynku W i WW w strefach innych niż ZL IV, pasaże z lokalami handlowymi i usługowymi oraz przekryte dziedzińce: rozwiązania zabezpieczające przed zadymieniem (§ 247 ust. 1 i 2).\n- Kondygnacja podziemna z pomieszczeniem dla ponad 100 osób: usuwanie dymu z tego pomieszczenia i z dróg ewakuacyjnych (§ 247 ust. 3).\n- Szyb dźwigu dla ekip ratowniczych: urządzenia zapobiegające zadymieniu (§ 253 ust. 4).",
+   "table": {
+    "head": [
+     "Obiekt",
+     "Wymaganie",
+     "Podstawa"
+    ],
+    "rows": [
+     [
+      "Klatka ewakuacyjna: ZL II w N; ZL I, II, III, V w SW; PM >500 MJ/m² lub z pom. zagrożonym wybuchem w N i SW",
+      "drzwi dymoszczelne + urządzenia zapobiegające zadymieniu lub usuwające dym, samoczynne od wykrywania dymu",
+      "§ 245"
+     ],
+     [
+      "Klatki i przedsionki w W (strefy inne niż ZL IV i PM) oraz w WW",
+      "urządzenia zapobiegające zadymieniu",
+      "§ 246 ust. 2"
+     ],
+     [
+      "Klatki i przedsionki w W dla strefy PM",
+      "zapobiegające zadymieniu lub samoczynne oddymiające od wykrywania dymu",
+      "§ 246 ust. 3"
+     ],
+     [
+      "Klatki wyłącznie dla ZL IV w W i WW bez przedsionków",
+      "drzwi dymoszczelne + zapobiegające zadymieniu lub samoczynne oddymiające",
+      "§ 246 ust. 5"
+     ],
+     [
+      "Poziome drogi ewakuacyjne w W i WW (poza ZL IV)",
+      "rozwiązania zabezpieczające przed zadymieniem",
+      "§ 247 ust. 1"
+     ],
+     [
+      "Pasaż z lokalami handlowymi i usługowymi, przekryty dziedziniec",
+      "rozwiązania zabezpieczające przed zadymieniem dróg ewakuacyjnych",
+      "§ 247 ust. 2"
+     ],
+     [
+      "Kondygnacja podziemna z pomieszczeniem dla ponad 100 osób",
+      "usuwanie dymu z pomieszczenia i z dróg ewakuacyjnych",
+      "§ 247 ust. 3"
+     ],
+     [
+      "Szyb dźwigu dla ekip ratowniczych",
+      "urządzenia zapobiegające zadymieniu",
+      "§ 253 ust. 4"
+     ],
+     [
+      "Strefa garażu zamkniętego bez bezpośredniego wjazdu/wyjazdu lub ponad 1500 m²",
+      "wentylacja oddymiająca uruchamiana przez system wykrywania dymu",
+      "§ 277 ust. 4"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Wymagania WT dla instalacji wentylacji oddymiającej (§ 270)",
+   "text": "Instalacja wentylacji oddymiającej ma usuwać dym z intensywnością zapewniającą, że w czasie potrzebnym do ewakuacji na chronionych przejściach i drogach nie wystąpi zadymienie ani temperatura uniemożliwiające bezpieczną ewakuację, oraz mieć stały dopływ powietrza uzupełniającego (§ 270 ust. 1). Klasy elementów zależą od tego, czy element obsługuje jedną strefę pożarową, czy więcej stref; wartości odporności ogniowej odnosi się do klasy stropu z § 216.\nW garażu z powiększoną strefą dzięki urządzeniom tryskaczowym (§ 277 ust. 2 pkt 1) przewody oddymiające muszą spełniać § 270 ust. 2 tylko w kryterium E (§ 277 ust. 5).",
+   "table": {
+    "head": [
+     "Element",
+     "Wymagana klasa",
+     "Podstawa"
+    ],
+    "rows": [
+     [
+      "Przewód oddymiający – jedna strefa",
+      "E600 S (jak strop wg § 216); E300 S, gdy obliczona temperatura dymu nie przekracza 300°C",
+      "§ 270 ust. 2 pkt 1"
+     ],
+     [
+      "Przewód oddymiający – więcej niż jedna strefa",
+      "E I S (jak strop wg § 216)",
+      "§ 270 ust. 2 pkt 2"
+     ],
+     [
+      "Klapa odcinająca – jedna strefa",
+      "uruchamiana automatycznie, E600 S AA; E300 S AA przy dymie do 300°C",
+      "§ 270 ust. 3 pkt 1"
+     ],
+     [
+      "Klapa odcinająca – więcej stref",
+      "uruchamiana automatycznie, E I S AA",
+      "§ 270 ust. 3 pkt 2"
+     ],
+     [
+      "Wentylator oddymiający – dym powyżej 400°C",
+      "F600 60",
+      "§ 270 ust. 4 pkt 1"
+     ],
+     [
+      "Wentylator oddymiający – pozostałe przypadki",
+      "F400 120; inne klasy, jeśli wynika to z analizy temperatury dymu i bezpieczeństwa ekip",
+      "§ 270 ust. 4 pkt 2"
+     ],
+     [
+      "Klapa dymowa grawitacyjna otwierana automatycznie",
+      "B300 30",
+      "§ 270 ust. 5 pkt 1"
+     ],
+     [
+      "Klapa dymowa grawitacyjna otwierana wyłącznie ręcznie",
+      "B600 30",
+      "§ 270 ust. 5 pkt 2"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "PN-B-02877-4:2001 – zasada obliczeń powierzchni czynnej",
+   "text": "Norma (wycofana, aktualna PN-B-02877-4:2025-07) dotyczy klap w dachach budynków jednokondygnacyjnych i na najwyższych kondygnacjach budynków wielokondygnacyjnych (p. 1.1). Tok obliczeń: wysokość H (dach płaski – w świetle, nachylony – średnia w świetle, p. 2.2), pożądana warstwa wolna od dymu d, czas oddymiania t0, grupa projektowa GP z tablicy 2, wskaźnik α z tablicy 3 i Acz = α·AR (p. 2.6).\n- d mieści się w granicach 0,5H–0,9H, ale nie mniej niż 2,5 m (p. 2.3).\n- Przy AR do 1600 m²: d = H – hk; dla kurtyny hk ≥ 0,5H przyjmuje się d = 0,5H (p. 2.3, Az1 pkt 7).\n- Przy AR powyżej 1600 m² stosuje się skorygowaną dskor (wzór (2) w brzmieniu Az1); dskor nie wyżej niż 0,9H (p. 2.3).\n- Powierzchnia przestrzeni poddachowej pojedynczej strefy dymowej nie może przekroczyć 2600 m² – Az1 pkt 2 zmieniła wartość 4000 m² z p. 2.3.\n- Dodatkowy podział kurtynami hk < 0,5H na pola poniżej 1600 m² pozwala zmniejszyć dskor o 0,5hk, nie poniżej 0,5H (p. 2.3).\n- Gdy klapa nie ma zbadanej powierzchni czynnej, przelicza się ją na geometryczną; bez danych przyjmuje się cv = 0,6 (p. 2.7).",
+   "table": {
+    "head": [
+     "Składnik czasu",
+     "Wartość",
+     "Podstawa"
+    ],
+    "rows": [
+     [
+      "Czas alarmowania t1",
+      "5 min; z SSP można przyjąć 0",
+      "p. 2.4.1"
+     ],
+     [
+      "Czas dojazdu t2",
+      "średnio 10 min; z zakładową strażą 5 min; niekorzystne 15 min; nadzwyczaj niekorzystne 20 min",
+      "p. 2.4.1"
+     ],
+     [
+      "Czas zwłoki tz",
+      "z SSP 0; bez SSP 5 min",
+      "p. 2.4.2"
+     ],
+     [
+      "Czas ewakuacji te",
+      "10 min dla obiektów zgodnych z przepisami",
+      "p. 2.4.2"
+     ],
+     [
+      "t0 – magazyny",
+      "równy tr = t1 + t2",
+      "p. 2.4"
+     ],
+     [
+      "t0 – produkcja i ZL",
+      "większa z wartości tr i tce",
+      "p. 2.4"
+     ],
+     [
+      "Grupy projektowe",
+      "7 grup (GP 1–7) wg t0 i szybkości rozprzestrzeniania pożaru; z reguły szybkość średnia",
+      "p. 1.2.3, p. 2.5"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Rozmieszczenie i liczba klap dymowych",
+   "text": "Klapy rozmieszcza się równomiernie; przy materiałach skoncentrowanych na małej powierzchni – tylko nad nią (p. 3.1.1). Odstępy liczy się od zewnętrznej krawędzi klapy (p. 3.1.2). Wartości odległości od ścian oddzielenia podano w brzmieniu zmiany Az1:2006, która zamieniła je względem tekstu z 2001 r.\nWiększa liczba małych klap jest korzystniejsza niż mniejsza liczba dużych, a każdy sektor wydzielony kurtynami ma mieć co najmniej jedną klapę (p. 3.2). Przy nachyleniu dachu co najmniej 12° środek geometryczny klapy ma leżeć powyżej wysokości H (p. 3.1.5).",
+   "table": {
+    "head": [
+     "Parametr",
+     "Wartość",
+     "Podstawa"
+    ],
+    "rows": [
+     [
+      "Od ścian oddzielenia REI 120 lub REI 60 (L1)",
+      "co najmniej 5,0 m",
+      "p. 3.1.2 w brzmieniu Az1 pkt 4"
+     ],
+     [
+      "Od ścian oddzielenia REI 240 (L2)",
+      "co najmniej 7,0 m",
+      "p. 3.1.2 w brzmieniu Az1 pkt 4"
+     ],
+     [
+      "Od ściany wyższego budynku bez otworów, nierozprzestrzeniającej ognia, EI 30 (L3)",
+      "2,5 m; w przeciwnym razie 8,0 m",
+      "p. 3.1.2, Az1 pkt 4"
+     ],
+     [
+      "Od ścian zewnętrznych (L4)",
+      "2,5 m",
+      "p. 3.1.2"
+     ],
+     [
+      "Maks. odległość klapy od krawędzi budynku",
+      "10 m przy nachyleniu poniżej 12°; 20 m przy nachyleniu powyżej 12°",
+      "p. 3.1.3"
+     ],
+     [
+      "Odległość między klapami",
+      "nie mniej niż suma dłuższych boków (średnic) obu klap i nie więcej niż 20 m",
+      "p. 3.1.4"
+     ],
+     [
+      "Liczba klap",
+      "co najmniej 1 na 200 m² przy dachu do 12°; 1 na 400 m² przy dachu stromszym",
+      "p. 3.2"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Wymagania specjalne, kurtyny i napływ powietrza",
+   "text": "Rozdział 4 normy podaje wskaźniki powierzchni czynnej dla pomieszczeń szczególnych, niezależne od tablicy 3. Kurtyny dymowe wykonuje się z materiałów niepalnych (np. płyty gipsowo-kartonowe, blacha stalowa), przylegają do spodu dachu, a ich wysokość nie powinna być mniejsza niż 2,0 m; wyjątkowo 1,0 m w niskich pomieszczeniach o wysokości 3–5 m (rozdz. 5). Geometryczna powierzchnia otworów napływowych w dolnej części pomieszczenia ma być co najmniej o 30% większa od sumy powierzchni klap w największym polu dymowym; wolno wliczyć okna i drzwi otwierane od zewnątrz (rozdz. 6).",
+   "table": {
+    "head": [
+     "Miejsce",
+     "Wymaganie",
+     "Podstawa"
+    ],
+    "rows": [
+     [
+      "Klatka schodowa w budynku N i SW",
+      "Acz co najmniej 5% rzutu klatki; jeden otwór co najmniej 1,0 m²",
+      "p. 4.1"
+     ],
+     [
+      "Klatka schodowa w budynku W",
+      "Acz nie mniej niż 7,5% rzutu; jeden otwór co najmniej 1,5 m²",
+      "p. 4.1"
+     ],
+     [
+      "Pozioma droga ewakuacyjna",
+      "1 klapa na każde 10 m długości; Acz jednej klapy co najmniej 0,9 m²; uzupełnianie powietrza",
+      "p. 4.2"
+     ],
+     [
+      "Szyb dźwigu",
+      "Acz co najmniej 2,5% rzutu szybu; otwór co najmniej 0,5 m²",
+      "p. 4.3"
+     ],
+     [
+      "Sala zbiorowego użytku",
+      "Acz 3% rzutu podłogi",
+      "p. 4.4"
+     ],
+     [
+      "Scena do 150 m²",
+      "co najmniej 3% rzutu pudła sceny; powyżej 150 m² – wzór (6)",
+      "p. 4.5"
+     ],
+     [
+      "Magazyn wysokiego składowania",
+      "nie mniej niż 3% rzutu podłogi",
+      "p. 4.6"
+     ],
+     [
+      "Pasaż",
+      "długość przestrzeni poddachowej nie więcej niż 60 m; przyległe lokale bez klap dolicza się do AR",
+      "p. 4.7"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Otwieranie klap dymowych",
+   "text": "Każda klapa ma urządzenie wyzwalające; automatyczne otwarcie od wyzwalacza termicznego albo od SSP z czujkami dymu, przy czym wyzwalacz termiczny jest niedopuszczalny na klatkach schodowych (rozdz. 7). Centrala sterująca ma pokazywać otwarcie klap i sektor dachu.\n- Pomieszczenia z urządzeniami gaśniczymi pianowymi, CO2 lub halonowymi: klapy wyłącznie z wyzwalaniem ręcznym.\n- Pomieszczenia z tryskaczami, gdy celem jest ewakuacja: klapy otwierają się automatycznie przed zadziałaniem tryskaczy, z możliwością ręcznego otwarcia sektorami przez osobę upoważnioną.\n- Magazyny z tryskaczami lub przy dojeździe straży do 5 min: dopuszcza się otwieranie ręczne.\n- Klatki schodowe i szyby dźwigów: uruchamianie automatyczne i ręczne; przyciski na klatce przy wejściu do budynku, na najwyższej kondygnacji i na co trzeciej kondygnacji; w szybie dźwigu na najniższej i najwyższej kondygnacji nadziemnej.\nKlasa klapy według WT zależy od sposobu otwierania: B300 30 dla otwieranych automatycznie (także gdy mają dodatkowo otwieranie ręczne), B600 30 dla otwieranych wyłącznie ręcznie (§ 270 ust. 5)."
+  },
+  {
+   "h": "Ulgi za samoczynne urządzenia oddymiające i powiązania z innymi przepisami",
+   "text": "Oddymianie pojawia się w pytaniach także jako warunek ulg. Samoczynne urządzenia oddymiające uruchamiane systemem wykrywania dymu pozwalają powiększyć strefy ZL o 100%, z wyjątkiem stref w wielokondygnacyjnych budynkach W i WW (§ 227 ust. 4 pkt 2); strefy PM o 50% (§ 229 ust. 1 pkt 2); w budynku jednokondygnacyjnym lub na ostatniej kondygnacji strefy PM o 100%, jeśli brak pomieszczeń zagrożonych wybuchem, a elementy są nierozprzestrzeniające ognia (§ 230 ust. 1). Przejścia ewakuacyjne wydłuża się o 50% (§ 237 ust. 6 pkt 2), a dojścia ewakuacyjne o 50% przy ochronie drogi ewakuacyjnej (§ 256 ust. 4 pkt 2).\nW dachu ze świetlikami lub klapami dymowymi ścianę oddzielenia odległą od nich poziomo o mniej niż 5 m wyprowadza się co najmniej 0,3 m ponad ich górną krawędź; zwolnienie dotyczy tylko świetlików nieotwieranych E 30, nie klap (§ 235 ust. 4). Wolno stosować klapy dymowe z materiałów łatwo zapalnych w dachach i stropodachach (§ 216 ust. 6).\nTeksty PN-EN 12101-1 (kurtyny), PN-EN 12101-2 (klapy) i PN-EN 12101-3 (wentylatory) nie są dostępne w korpusie. Pytano o klasę kurtyny dla wyższych temperatur (DH, D600 albo D), o to, jakie wymagania spełnia kurtyna DA, i o znaczenie parametru Re klapy według PN-EN 12101-2:2017. Z PN-B-02877-4:2025-07 pytano o napływ powietrza kompensacyjnego do klatki w budynku SW, o powierzchnię efektywną otworu napływowego i o maksymalną odległość między elementami ograniczającymi strefę dymową w magazynie przy ASD do 4000 m². Tych odpowiedzi nie rozstrzygamy bez tekstu normy."
+  }
+ ],
+ "keyValues": [
+  {
+   "label": "Klapa dymowa otwierana automatycznie",
+   "value": "B300 30",
+   "ref": "§ 270 ust. 5 pkt 1 WT"
+  },
+  {
+   "label": "Klapa dymowa otwierana wyłącznie ręcznie",
+   "value": "B600 30",
+   "ref": "§ 270 ust. 5 pkt 2 WT"
+  },
+  {
+   "label": "Przewód oddymiający jednej strefy",
+   "value": "E600 S, przy dymie do 300°C E300 S",
+   "ref": "§ 270 ust. 2 pkt 1 WT"
+  },
+  {
+   "label": "Przewód oddymiający kilku stref",
+   "value": "E I S",
+   "ref": "§ 270 ust. 2 pkt 2 WT"
+  },
+  {
+   "label": "Wentylator oddymiający przy dymie powyżej 400°C",
+   "value": "F600 60",
+   "ref": "§ 270 ust. 4 pkt 1 WT"
+  },
+  {
+   "label": "Wentylator oddymiający w pozostałych przypadkach",
+   "value": "F400 120 (inne po analizie)",
+   "ref": "§ 270 ust. 4 pkt 2 WT"
+  },
+  {
+   "label": "Usuwanie dymu na kondygnacji podziemnej",
+   "value": "pomieszczenie dla ponad 100 osób",
+   "ref": "§ 247 ust. 3 WT"
+  },
+  {
+   "label": "Garaż: oddymianie od wykrywania dymu",
+   "value": "brak bezpośredniego wjazdu/wyjazdu lub strefa ponad 1500 m²",
+   "ref": "§ 277 ust. 4 WT"
+  },
+  {
+   "label": "Ściana oddzielenia przy klapach",
+   "value": "przy odległości poniżej 5 m – 0,3 m ponad górną krawędź klap",
+   "ref": "§ 235 ust. 4 WT"
+  },
+  {
+   "label": "Warstwa wolna od dymu d",
+   "value": "0,5H–0,9H, nie mniej niż 2,5 m",
+   "ref": "p. 2.3 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Próg korekty dskor",
+   "value": "AR powyżej 1600 m²",
+   "ref": "p. 2.3 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Maks. powierzchnia jednej strefy dymowej",
+   "value": "2600 m² (wcześniej 4000 m²)",
+   "ref": "Az1:2006 pkt 2 do p. 2.3"
+  },
+  {
+   "label": "Współczynnik cv bez danych",
+   "value": "0,6",
+   "ref": "p. 2.7 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Czas alarmowania t1 / z SSP",
+   "value": "5 min / 0",
+   "ref": "p. 2.4.1 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Czas dojazdu t2 (średni)",
+   "value": "10 min",
+   "ref": "p. 2.4.1 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Odległość klapy od ściany oddzielenia REI 240",
+   "value": "7,0 m",
+   "ref": "p. 3.1.2 w brzmieniu Az1:2006"
+  },
+  {
+   "label": "Odległość klapy od ściany oddzielenia REI 60/REI 120",
+   "value": "5,0 m",
+   "ref": "p. 3.1.2 w brzmieniu Az1:2006"
+  },
+  {
+   "label": "Od ściany wyższego budynku (bez otworów, NRO, EI 30)",
+   "value": "2,5 m; w innym przypadku 8,0 m",
+   "ref": "p. 3.1.2 w brzmieniu Az1:2006"
+  },
+  {
+   "label": "Maks. odległość klapy od krawędzi budynku",
+   "value": "10 m (poniżej 12°), 20 m (powyżej 12°)",
+   "ref": "p. 3.1.3 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Maks. odległość między klapami",
+   "value": "20 m",
+   "ref": "p. 3.1.4 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Liczba klap",
+   "value": "1 na 200 m² (dach do 12°), 1 na 400 m² (dach stromszy)",
+   "ref": "p. 3.2 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Klatka schodowa N i SW",
+   "value": "Acz ≥ 5% rzutu, otwór ≥ 1,0 m²",
+   "ref": "p. 4.1 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Klatka schodowa W",
+   "value": "Acz ≥ 7,5% rzutu, otwór ≥ 1,5 m²",
+   "ref": "p. 4.1 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Szyb dźwigu",
+   "value": "Acz ≥ 2,5% rzutu, otwór ≥ 0,5 m²",
+   "ref": "p. 4.3 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Pozioma droga ewakuacyjna",
+   "value": "1 klapa na 10 m, Acz klapy ≥ 0,9 m²",
+   "ref": "p. 4.2 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Sale zbiorowego użytku, magazyny wysokiego składowania",
+   "value": "3% rzutu podłogi",
+   "ref": "p. 4.4 i 4.6 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Wysokość kurtyny dymowej",
+   "value": "≥ 2,0 m; wyjątkowo 1,0 m dla pomieszczeń 3–5 m",
+   "ref": "rozdz. 5 PN-B-02877-4:2001"
+  },
+  {
+   "label": "Otwory napływowe",
+   "value": "o co najmniej 30% większe od sumy klap w największym polu",
+   "ref": "rozdz. 6 PN-B-02877-4:2001"
+  }
+ ],
+ "traps": [
+  "Klapa otwierana automatycznie i dodatkowo ręcznie ma klasę B300 30; B600 30 dotyczy tylko klap otwieranych wyłącznie ręcznie (§ 270 ust. 5 WT).",
+  "Według Az1:2006 od ściany oddzielenia REI 240 klapa ma być oddalona o 7 m, a od ściany REI 60 lub REI 120 o 5 m; tekst normy z 2001 r. miał te wartości przypisane inaczej (p. 3.1.2 w brzmieniu Az1 pkt 4).",
+  "Przy ścianie wyższego budynku bez otworów, nierozprzestrzeniającej ognia i EI 30 wystarczy 2,5 m, w każdym innym przypadku 8 m (p. 3.1.2, Az1 pkt 4).",
+  "Granica 12° rozdziela 10 m i 20 m odległości od krawędzi budynku oraz 200 m² i 400 m² na jedną klapę; przy dachu 13° obowiązuje 20 m, przy 2° jedna klapa na 200 m² (p. 3.1.3 i 3.2 PN-B-02877-4:2001).",
+  "Maksymalna powierzchnia strefy dymowej po zmianie Az1 to 2600 m², a nie 4000 m² z pierwotnego p. 2.3 (Az1:2006 pkt 2).",
+  "Wyzwalacz termiczny jest niedopuszczalny na klatkach schodowych; klapy klatek i szybów dźwigowych muszą mieć uruchamianie automatyczne i ręczne (rozdz. 7 PN-B-02877-4:2001).",
+  "Zwolnienie z wyprowadzenia ściany oddzielenia 0,3 m ponad krawędź dotyczy świetlików nieotwieranych E 30, a nie klap dymowych (§ 235 ust. 4 WT).",
+  "W budynku W i WW klatki dla stref ZL innych niż ZL IV wymagają urządzeń zapobiegających zadymieniu; same klapy dymowe nie wystarczą (§ 246 ust. 2 WT).",
+  "§ 245 obejmuje w budynku niskim tylko strefę ZL II (i PM powyżej 500 MJ/m² lub z pomieszczeniem zagrożonym wybuchem), a strefy ZL I, III, V dopiero w budynku SW (§ 245 pkt 1–3 WT).",
+  "W wielokondygnacyjnym budynku W lub WW samoczynne urządzenia oddymiające nie dają powiększenia strefy ZL, a w strefie PM dają tylko 50%, nie 100% (§ 227 ust. 4, § 229 ust. 1 pkt 2 WT).",
+  "Kurtyna dymowa ma mieć co najmniej 2 m, a 1 m dopuszcza się wyjątkowo tylko w pomieszczeniach o wysokości 3–5 m; pytanie o „minimalną” wysokość w hali 5 m odwołuje się do tego wyjątku (rozdz. 5 PN-B-02877-4:2001).",
+  "Na kondygnacji podziemnej obowiązek usuwania dymu z pomieszczenia i dróg ewakuacyjnych powstaje przy pomieszczeniu dla ponad 100 osób, np. dyskoteka dla 200 osób (§ 247 ust. 3 WT)."
+ ],
+ "oral": [
+  {
+   "q": "Hala magazynowa jednokondygnacyjna, dach płaski 3°, wysokość w świetle 8 m, jedna strefa dymowa 3000 m², bez SSP, typowy dojazd straży. Oceń założenia projektu oddymiania grawitacyjnego.",
+   "points": [
+    "Strefa dymowa 3000 m² przekracza 2600 m² dopuszczone po zmianie Az1; trzeba podzielić przestrzeń kurtynami (Az1:2006 pkt 2, p. 2.3).",
+    "Dla magazynu t0 = tr = t1 + t2 = 5 + 10 = 15 min bez SSP (p. 2.4, 2.4.1).",
+    "GP z tablicy 2 dla t0 do 15 min i szybkości średniej to 4; szybkość ustala się z tablicy 5 wg grupy materiału M i opakowania Op (p. 2.5, rozdz. 8).",
+    "Przy AR powyżej 1600 m² stosuje się dskor, nie wyżej niż 0,9H; d nie mniej niż 2,5 m (p. 2.3).",
+    "Liczba klap co najmniej 1 na 200 m², odległość do krawędzi do 10 m, między klapami do 20 m (p. 3.1.3, 3.1.4, 3.2).",
+    "Otwory napływowe w dolnej części o co najmniej 30% większe od sumy klap w największym polu (rozdz. 6).",
+    "Klapy B300 30 przy otwieraniu automatycznym (§ 270 ust. 5 WT)."
+   ]
+  },
+  {
+   "q": "Budynek mieszkalny 8-kondygnacyjny (SW) z jedną klatką; projektant przewiduje klapę dymową w dachu klatki otwieraną czujką termiczną i jeden przycisk przy wejściu. Co zakwestionujesz?",
+   "points": [
+    "Budynek mieszkalny do 9 kondygnacji to SW (§ 8 pkt 2 WT); obowiązek z § 245 dotyczy ZL I, II, III, V w SW – trzeba ustalić kategorię i ewentualne inne podstawy.",
+    "Wyzwalacz termiczny jest niedopuszczalny na klatkach schodowych; wymagane uruchamianie od czujek dymu i ręczne (rozdz. 7 PN-B-02877-4:2001).",
+    "Przyciski: przy wejściu, na najwyższej kondygnacji i na co trzeciej kondygnacji – jeden przycisk nie wystarcza (rozdz. 7).",
+    "Acz co najmniej 5% rzutu klatki, jeden otwór co najmniej 1,0 m² (p. 4.1).",
+    "Klasa klapy B300 30 (§ 270 ust. 5 pkt 1 WT); konieczny napływ powietrza uzupełniającego (§ 270 ust. 1 pkt 2 WT)."
+   ]
+  },
+  {
+   "q": "W dachu budynku z dwiema strefami PM rozdzielonymi ścianą oddzielenia REI 240 projekt przewiduje klapy dymowe 4 m od tej ściany. Oceń rozwiązanie.",
+   "points": [
+    "Według normy klapa powinna być oddalona od ściany oddzielenia REI 240 o co najmniej 7 m (p. 3.1.2 w brzmieniu Az1).",
+    "Niezależnie od normy WT wymagają wyprowadzenia ściany oddzielenia co najmniej 0,3 m ponad górną krawędź klap położonych bliżej niż 5 m (§ 235 ust. 4 WT).",
+    "Zwolnienie z § 235 ust. 4 obejmuje tylko świetliki nieotwierane E 30, nie klapy.",
+    "Norma jest wycofana (aktualna PN-B-02877-4:2025-07), więc w opinii należy wskazać wydanie przyjęte w projekcie."
+   ]
+  },
+  {
+   "q": "Jakie klasy odporności ogniowej powinny mieć elementy mechanicznej instalacji oddymiania obsługującej dwie strefy pożarowe w garażu podziemnym?",
+   "points": [
+    "Przewody obsługujące więcej niż jedną strefę: E I S jak strop wg § 216 (§ 270 ust. 2 pkt 2 WT).",
+    "Klapy odcinające: uruchamiane automatycznie, E I S AA (§ 270 ust. 3 pkt 2 WT).",
+    "Wentylatory: F600 60 przy dymie powyżej 400°C, w pozostałych przypadkach F400 120 lub inna klasa po analizie (§ 270 ust. 4 WT).",
+    "Instalacja wymagana, gdy strefa nie ma bezpośredniego wjazdu lub wyjazdu albo przekracza 1500 m² (§ 277 ust. 4 WT).",
+    "Przy strefie powiększonej dzięki urządzeniom tryskaczowym przewody wystarczy sprawdzić w kryterium E (§ 277 ust. 5 WT)."
+   ]
+  },
+  {
+   "q": "Biurowiec wysoki (W) ZL III: inwestor proponuje oddymianie klatek schodowych klapami dymowymi zamiast nadciśnienia. Czy to zgodne z przepisami?",
+   "points": [
+    "W budynku W dla stref innych niż ZL IV i PM klatki i przedsionki muszą mieć urządzenia zapobiegające zadymieniu (§ 246 ust. 2 WT).",
+    "Alternatywa „lub samoczynne urządzenia oddymiające” dotyczy tylko strefy PM w budynku W i klatek wyłącznie dla ZL IV (§ 246 ust. 3 i 5 WT).",
+    "Klatki oddziela się przedsionkami przeciwpożarowymi (§ 246 ust. 1 WT).",
+    "Odstępstwo możliwe tylko w trybie rozwiązania zamiennego z ekspertyzą rzeczoznawcy."
+   ]
+  },
+  {
+   "q": "Jak ustalisz wymaganą powierzchnię czynną klap w hali produkcyjnej z SSP, gdy producent nie podał powierzchni czynnej klap?",
+   "points": [
+    "t0 to większa z wartości tr i tce (p. 2.4); z SSP t1 = 0 i tz = 0 (p. 2.4.1, 2.4.2).",
+    "tr = t2 (np. 10 min), tce = te = 10 min dla obiektu zgodnego z przepisami (p. 2.4.2).",
+    "Szybkość rozprzestrzeniania z tablicy 4 według technologii, GP z tablicy 2 (p. 2.5, rozdz. 8).",
+    "α z tablicy 3 dla d lub dskor, Acz = α·AR (p. 2.6).",
+    "Bez zbadanej powierzchni czynnej przelicza się na geometryczną z cv = 0,6 (p. 2.7).",
+    "Obliczenia dokumentuje się kartą z załącznika A (p. 2.6)."
+   ]
+  }
+ ],
+ "selfCheck": [
+  "Kiedy klapa dymowa ma klasę B300 30, a kiedy B600 30?",
+  "Które klatki schodowe w budynku SW wymagają urządzeń zapobiegających zadymieniu lub usuwających dym według § 245?",
+  "Czym różni się wymaganie § 246 ust. 2 od § 246 ust. 3?",
+  "Jak zmiana Az1:2006 zmieniła odległości klap od ścian oddzielenia przeciwpożarowego?",
+  "Jaka jest maksymalna powierzchnia strefy dymowej po zmianie Az1 i ile wynosiła wcześniej?",
+  "Z jakich składników liczy się t0 dla magazynu, a z jakich dla pomieszczenia produkcyjnego?",
+  "Ile klap przypada na powierzchnię dachu przy nachyleniu do 12° i powyżej?",
+  "Gdzie lokalizuje się przyciski ręcznego uruchamiania klap na klatce schodowej i w szybie dźwigu?",
+  "Jaki wskaźnik Acz przyjmuje się dla klatki schodowej budynku wysokiego i dla szybu dźwigu?",
+  "Kiedy garaż zamknięty musi mieć wentylację oddymiającą uruchamianą od wykrywania dymu?"
+ ]
+}
