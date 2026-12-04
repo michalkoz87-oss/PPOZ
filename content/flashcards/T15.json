@@ -1,0 +1,344 @@
+[
+ {
+  "id": "T15-01",
+  "topic": "U6",
+  "front": "Jakie urządzenia są wymagane w klatkach i przedsionkach budynku wysokiego dla stref innych niż ZL IV i PM?",
+  "back": "Urządzenia zapobiegające zadymieniu.",
+  "ref": "WT § 246 ust. 2",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-02",
+  "topic": "U6",
+  "front": "Czym można chronić klatki i przedsionki budynku wysokiego dla strefy PM?",
+  "back": "Urządzeniami zapobiegającymi zadymieniu lub samoczynnymi urządzeniami oddymiającymi uruchamianymi systemem wykrywania dymu.",
+  "ref": "WT § 246 ust. 3",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-03",
+  "topic": "U6",
+  "front": "Czy klatki w budynku wysokościowym (WW) mogą być chronione oddymianiem zamiast urządzeń zapobiegających zadymieniu?",
+  "back": "Nie, w WW wymagane są urządzenia zapobiegające zadymieniu (wyjątek § 246 ust. 5 dotyczy klatek wyłącznie dla ZL IV).",
+  "ref": "WT § 246 ust. 2 i 5",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-04",
+  "topic": "U6",
+  "front": "Jaka klasa odporności ogniowej drzwi mieszkań jest warunkiem klatki ZL IV bez przedsionków w budynku W lub WW?",
+  "back": "Co najmniej EI 30.",
+  "ref": "WT § 246 ust. 5 pkt 1",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-05",
+  "topic": "U6",
+  "front": "Co jest wymagane na poziomych drogach ewakuacyjnych w budynku W i WW poza ZL IV?",
+  "back": "Rozwiązania techniczno-budowlane zabezpieczające przed zadymieniem.",
+  "ref": "WT § 247 ust. 1",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-06",
+  "topic": "U6",
+  "front": "Od jakiej liczby osób pomieszczenie na kondygnacji podziemnej wymaga rozwiązań zapewniających usuwanie dymu?",
+  "back": "Ponad 100 osób.",
+  "ref": "WT § 247 ust. 3",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-07",
+  "topic": "U6",
+  "front": "Czym chroni się szyb dźwigu dla ekip ratowniczych przed dymem?",
+  "back": "Urządzeniami zapobiegającymi zadymieniu.",
+  "ref": "WT § 253 ust. 4",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-08",
+  "topic": "U6",
+  "front": "Jaki jest minimalny wymiar rzutu przedsionka przeciwpożarowego?",
+  "back": "1,4 x 1,4 m.",
+  "ref": "WT § 232 ust. 3",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-09",
+  "topic": "U6",
+  "front": "Jaką klasę ma wentylator oddymiający, gdy przewidywana temperatura dymu przekracza 400°C?",
+  "back": "F600 60.",
+  "ref": "WT § 270 ust. 4 pkt 1",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-10",
+  "topic": "U6",
+  "front": "Jaką klasę mają klapy odcinające oddymiania obsługujące więcej niż jedną strefę pożarową?",
+  "back": "E I S AA, co najmniej jak klasa stropu, uruchamiane automatycznie.",
+  "ref": "WT § 270 ust. 3 pkt 2",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-11",
+  "topic": "U6",
+  "front": "Jaką klasę ma klapa dymowa otwierana wyłącznie ręcznie?",
+  "back": "B600 30.",
+  "ref": "WT § 270 ust. 5 pkt 2",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-12",
+  "topic": "U6",
+  "front": "Do jakiej klasy systemu (PN-EN 12101-6:2007) należy system dla budynków z ryzykiem snu, np. hoteli?",
+  "back": "Klasa D.",
+  "ref": "PN-EN 12101-6:2007 pkt 4.5.1",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-13",
+  "topic": "U6",
+  "front": "Jaki przepływ przez otwarte drzwi przedsionek – pomieszczenie użytkowe wymaga klasa B (PN-EN 12101-6:2007)?",
+  "back": "Co najmniej 2 m/s.",
+  "ref": "PN-EN 12101-6:2007 pkt 4.3.2.2",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-14",
+  "topic": "U6",
+  "front": "Jaki przepływ przez otwarte drzwi przedsionek – strefa pożaru wymaga klasa F (PN-EN 12101-6:2007)?",
+  "back": "Co najmniej 1 m/s.",
+  "ref": "PN-EN 12101-6:2007 pkt 4.7.2.3",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-15",
+  "topic": "U6",
+  "front": "Jaki przepływ przez drzwi klatka – przedsionek na kondygnacji pożaru wymaga klasa F (PN-EN 12101-6:2007)?",
+  "back": "2 m/s.",
+  "ref": "PN-EN 12101-6:2007 pkt 4.7.2.2",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-16",
+  "topic": "U6",
+  "front": "Jaki przepływ przez otwarte drzwi wymaga klasa A (PN-EN 12101-6:2007)?",
+  "back": "Co najmniej 0,75 m/s.",
+  "ref": "PN-EN 12101-6:2007 pkt 4.2.2.1",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-17",
+  "topic": "U6",
+  "front": "Jaką minimalną różnicę ciśnień na zamkniętych drzwiach wymaga klasa A?",
+  "back": "50 Pa (tolerancja ±10% tylko w próbach odbiorczych).",
+  "ref": "PN-EN 12101-6:2007 pkt 4.2.2.2",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-18",
+  "topic": "U6",
+  "front": "Jaka różnica ciśnień obowiązuje w klasie C przy otwartych końcowych drzwiach wyjściowych?",
+  "back": "10 Pa.",
+  "ref": "PN-EN 12101-6:2007 tabl. 3",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-19",
+  "topic": "U6",
+  "front": "Jaka różnica ciśnień obowiązuje w klasach B i F na zamkniętych drzwiach przedsionek – powierzchnia użytkowa?",
+  "back": "45 Pa.",
+  "ref": "PN-EN 12101-6:2007 tabl. 2 i 6",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-20",
+  "topic": "U6",
+  "front": "Jaka jest maksymalna siła otwierania drzwi na drodze ewakuacyjnej w systemie różnicowania ciśnień?",
+  "back": "100 N, przyłożona do klamki.",
+  "ref": "PN-EN 12101-6:2007 pkt 7.4.2.3",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-21",
+  "topic": "U6",
+  "front": "Jaką maksymalną różnicę ciśnień można przyjąć do projektu, gdy nie znamy siły samozamykacza?",
+  "back": "60 Pa.",
+  "ref": "PN-EN 12101-6:2007 pkt 7.4.2.3 uwaga 1",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-22",
+  "topic": "U6",
+  "front": "Jaka różnica ciśnień jest wymagana między schronem a pomieszczeniem użytkowym (PN-EN 12101-6:2007)?",
+  "back": "Co najmniej 50 Pa.",
+  "ref": "PN-EN 12101-6:2007 pkt 8.2.2",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-23",
+  "topic": "U6",
+  "front": "Do jakiej wysokości budynku dopuszczalny jest pojedynczy punkt dostarczania powietrza do klatki?",
+  "back": "Poniżej 11 m.",
+  "ref": "PN-EN 12101-6:2007 pkt 5.2.2.2",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-24",
+  "topic": "U6",
+  "front": "Jaki jest maksymalny odstęp punktów nawiewu w klatce budynku o wysokości 11 m lub większej?",
+  "back": "Wysokość trzech kondygnacji.",
+  "ref": "PN-EN 12101-6:2007 pkt 5.2.2.3",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-25",
+  "topic": "U6",
+  "front": "W jakiej odległości od końcowych drzwi wyjściowych nie wolno umieszczać punktu nawiewu?",
+  "back": "W zasięgu 3 m.",
+  "ref": "PN-EN 12101-6:2007 pkt 5.2.2.4",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-26",
+  "topic": "U6",
+  "front": "W jakim czasie od wykrycia dymu system różnicowania ciśnień ma zostać uruchomiony?",
+  "back": "60 s.",
+  "ref": "PN-EN 12101-6:2007 pkt 11.4.2.3",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-27",
+  "topic": "U6",
+  "front": "Jaka wymiana powietrza w przedsionku jest alternatywą dla 1 m/s w klasie F?",
+  "back": "30 wymian na godzinę w przedsionku na kondygnacji pożaru.",
+  "ref": "PN-EN 12101-6:2007 pkt 4.7.2.4",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-28",
+  "topic": "U6",
+  "front": "Czy w przewodach nawiewnych systemu różnicowania ciśnień stosuje się przeciwpożarowe klapy odcinające?",
+  "back": "Nie; przewód przechodzący przez oddzielenie zabezpiecza się materiałem ogniochronnym.",
+  "ref": "PN-EN 12101-6:2007 pkt 11.8.2.9",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-29",
+  "topic": "U6",
+  "front": "Jak daleko od wlotu powietrza na dachu ma być wylot przewodu oddymiającego?",
+  "back": "Co najmniej 1 m wyżej i 5 m w poziomie.",
+  "ref": "PN-EN 12101-6:2007 pkt 11.8.2.7",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-30",
+  "topic": "U6",
+  "front": "Jaka jest dopuszczalna powierzchnia strefy pożarowej garażu zamkniętego z tryskaczami?",
+  "back": "10 000 m2 (5000 m2 powiększone o 100%).",
+  "ref": "WT § 277 ust. 1 i 2",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-31",
+  "topic": "U6",
+  "front": "Od jakiej powierzchni strefa garażu zamkniętego z bezpośrednim wjazdem wymaga wentylacji oddymiającej?",
+  "back": "Powyżej 1500 m2.",
+  "ref": "WT § 277 ust. 4",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-32",
+  "topic": "U6",
+  "front": "Kiedy garaż zamknięty wymaga tryskaczy ze względu na liczbę kondygnacji podziemnych?",
+  "back": "Gdy obejmuje więcej niż dwie kondygnacje podziemne lub leży poniżej drugiej kondygnacji podziemnej (nie dotyczy strefy z bezpośrednim wjazdem lub wyjazdem).",
+  "ref": "WT § 277 ust. 3",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-33",
+  "topic": "U6",
+  "front": "Ile wyjść ewakuacyjnych wymaga garaż o 1400 m2 i 45 stanowiskach z wentylacją oddymiającą?",
+  "back": "Wystarcza jedno, bo nie spełnia warunków § 278 ust. 1.",
+  "ref": "WT § 278 ust. 1",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-34",
+  "topic": "U6",
+  "front": "Czy przy wentylacji strumieniowej w garażu można wydłużyć przejście o 50% za oddymianie?",
+  "back": "Nie.",
+  "ref": "WT § 278 ust. 3",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-35",
+  "topic": "U6",
+  "front": "Jaka wymiana powietrza jest wymagana w ogrzewanym garażu nadziemnym do 10 stanowisk?",
+  "back": "Co najmniej 1,5-krotna na godzinę, wentylacja co najmniej grawitacyjna.",
+  "ref": "WT § 108 ust. 1 pkt 2",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-36",
+  "topic": "U6",
+  "front": "Jaki udział niezamykanych otworów w ścianach musi mieć każda kondygnacja garażu otwartego?",
+  "back": "Co najmniej 35% powierzchni ścian.",
+  "ref": "WT § 108 ust. 2 pkt 1",
+  "conf": "wysoka",
+  "week": 15
+ },
+ {
+  "id": "T15-37",
+  "topic": "U6",
+  "front": "Jaka powierzchnia czynna klap dymowych jest wymagana w klatce schodowej budynku wysokiego (PN-B-02877-4:2001)?",
+  "back": "Co najmniej 7,5% rzutu klatki, pojedynczy otwór co najmniej 1,5 m2.",
+  "ref": "PN-B-02877-4:2001 pkt 4.1",
+  "conf": "średnia",
+  "week": 15
+ },
+ {
+  "id": "T15-38",
+  "topic": "U6",
+  "front": "Gdzie lokalizuje się ręczne przyciski oddymiania klatki wg PN-B-02877-4:2001?",
+  "back": "Przy wejściu do budynku, na najwyższej kondygnacji i na co trzeciej kondygnacji.",
+  "ref": "PN-B-02877-4:2001 pkt 7",
+  "conf": "średnia",
+  "week": 15
+ }
+]

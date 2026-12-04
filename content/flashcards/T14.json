@@ -1,0 +1,362 @@
+[
+ {
+  "id": "T14-01",
+  "topic": "U6",
+  "front": "Jaką klasę powinna mieć klapa dymowa grawitacyjna otwierana automatycznie?",
+  "back": "B300 30.",
+  "ref": "§ 270 ust. 5 pkt 1 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-02",
+  "topic": "U6",
+  "front": "Jaką klasę powinna mieć klapa dymowa otwierana wyłącznie ręcznie?",
+  "back": "B600 30.",
+  "ref": "§ 270 ust. 5 pkt 2 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-03",
+  "topic": "U6",
+  "front": "Jaką klasę ma mieć przewód oddymiający obsługujący jedną strefę pożarową?",
+  "back": "E600 S jak strop wg § 216; E300 S, gdy obliczona temperatura dymu nie przekracza 300°C.",
+  "ref": "§ 270 ust. 2 pkt 1 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-04",
+  "topic": "U6",
+  "front": "Jaką klasę ma mieć przewód oddymiający obsługujący więcej niż jedną strefę?",
+  "back": "E I S jak strop wg § 216.",
+  "ref": "§ 270 ust. 2 pkt 2 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-05",
+  "topic": "U6",
+  "front": "Jaką klasę ma klapa odcinająca w przewodzie oddymiającym kilku stref?",
+  "back": "E I S AA, uruchamiana automatycznie.",
+  "ref": "§ 270 ust. 3 pkt 2 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-06",
+  "topic": "U6",
+  "front": "Jaką klasę ma wentylator oddymiający przy temperaturze dymu powyżej 400°C?",
+  "back": "F600 60.",
+  "ref": "§ 270 ust. 4 pkt 1 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-07",
+  "topic": "U6",
+  "front": "Jaką klasę ma wentylator oddymiający w pozostałych przypadkach?",
+  "back": "F400 120, a inne klasy po analizie temperatury dymu i bezpieczeństwa ekip.",
+  "ref": "§ 270 ust. 4 pkt 2 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-08",
+  "topic": "U6",
+  "front": "Od ilu osób w pomieszczeniu na kondygnacji podziemnej trzeba zapewnić usuwanie dymu z pomieszczenia i dróg ewakuacyjnych?",
+  "back": "Ponad 100 osób.",
+  "ref": "§ 247 ust. 3 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-09",
+  "topic": "U6",
+  "front": "Jakie urządzenia muszą mieć klatki i przedsionki w budynku W dla stref ZL innych niż ZL IV?",
+  "back": "Urządzenia zapobiegające zadymieniu.",
+  "ref": "§ 246 ust. 2 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-10",
+  "topic": "U6",
+  "front": "Jakie urządzenia dopuszcza się dla klatek w budynku W obsługujących strefę PM?",
+  "back": "Zapobiegające zadymieniu lub samoczynne urządzenia oddymiające uruchamiane systemem wykrywania dymu.",
+  "ref": "§ 246 ust. 3 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-11",
+  "topic": "U6",
+  "front": "Czy § 245 obejmuje klatkę ze strefy ZL III w budynku niskim?",
+  "back": "Nie, w budynku niskim § 245 obejmuje strefę ZL II (oraz wskazane strefy PM).",
+  "ref": "§ 245 pkt 1 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-12",
+  "topic": "U6",
+  "front": "Kiedy strefa garażu zamkniętego wymaga wentylacji oddymiającej od wykrywania dymu?",
+  "back": "Gdy nie ma bezpośredniego wjazdu lub wyjazdu z budynku albo przekracza 1500 m².",
+  "ref": "§ 277 ust. 4 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-13",
+  "topic": "U6",
+  "front": "Na jaką wysokość wyprowadza się ścianę oddzielenia odległą od klap dymowych o mniej niż 5 m?",
+  "back": "Co najmniej 0,3 m ponad górną krawędź klap.",
+  "ref": "§ 235 ust. 4 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-14",
+  "topic": "U6",
+  "front": "O ile samoczynne urządzenia oddymiające powiększają dopuszczalną strefę PM (§ 229)?",
+  "back": "O 50%.",
+  "ref": "§ 229 ust. 1 pkt 2 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-15",
+  "topic": "U6",
+  "front": "O ile samoczynne oddymianie od wykrywania dymu wydłuża przejście ewakuacyjne?",
+  "back": "O 50%.",
+  "ref": "§ 237 ust. 6 pkt 2 WT",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-16",
+  "topic": "U6",
+  "front": "W jakich granicach mieści się pożądana warstwa wolna od dymu d?",
+  "back": "Od 0,5H do 0,9H, nie mniej niż 2,5 m.",
+  "ref": "p. 2.3 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-17",
+  "topic": "U6",
+  "front": "Od jakiej powierzchni przestrzeni poddachowej stosuje się skorygowaną wysokość dskor?",
+  "back": "Powyżej 1600 m².",
+  "ref": "p. 2.3 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-18",
+  "topic": "U6",
+  "front": "Jaka jest maksymalna powierzchnia pojedynczej strefy dymowej po zmianie Az1?",
+  "back": "2600 m² (zamiast 4000 m²).",
+  "ref": "Az1:2006 pkt 2, p. 2.3 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-19",
+  "topic": "U6",
+  "front": "Jaki współczynnik cv przyjmuje się, gdy brak danych doświadczalnych?",
+  "back": "0,6.",
+  "ref": "p. 2.7 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-20",
+  "topic": "U6",
+  "front": "Jaki czas alarmowania t1 przyjmuje się bez SSP?",
+  "back": "5 min (z SSP można przyjąć 0).",
+  "ref": "p. 2.4.1 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-21",
+  "topic": "U6",
+  "front": "Jaki średni czas dojazdu straży t2 przyjmuje norma?",
+  "back": "10 min.",
+  "ref": "p. 2.4.1 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-22",
+  "topic": "U6",
+  "front": "Jak ustala się t0 dla pomieszczenia magazynowego?",
+  "back": "Jako przewidywany okres rozwoju pożaru tr = t1 + t2.",
+  "ref": "p. 2.4 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-23",
+  "topic": "U6",
+  "front": "Ile grup projektowych GP przewiduje norma?",
+  "back": "Siedem.",
+  "ref": "p. 1.2.3 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-24",
+  "topic": "U6",
+  "front": "Jaka jest minimalna odległość klapy od ściany oddzielenia REI 240?",
+  "back": "7,0 m.",
+  "ref": "p. 3.1.2 w brzmieniu PN-B-02877-4:2001/Az1:2006",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-25",
+  "topic": "U6",
+  "front": "Jaka jest minimalna odległość klapy od ściany oddzielenia REI 60 lub REI 120?",
+  "back": "5,0 m.",
+  "ref": "p. 3.1.2 w brzmieniu PN-B-02877-4:2001/Az1:2006",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-26",
+  "topic": "U6",
+  "front": "Jaka odległość klapy od ściany wyższego budynku bez otworów, nierozprzestrzeniającej ognia, EI 30?",
+  "back": "2,5 m (w innym przypadku 8,0 m).",
+  "ref": "p. 3.1.2 w brzmieniu PN-B-02877-4:2001/Az1:2006",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-27",
+  "topic": "U6",
+  "front": "Jaka maksymalna odległość klapy od krawędzi budynku przy dachu o nachyleniu 13°?",
+  "back": "20 m.",
+  "ref": "p. 3.1.3 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-28",
+  "topic": "U6",
+  "front": "Jaka maksymalna odległość klapy od krawędzi budynku przy dachu płaskim poniżej 12°?",
+  "back": "10 m.",
+  "ref": "p. 3.1.3 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-29",
+  "topic": "U6",
+  "front": "Jaka może być największa odległość między klapami dymowymi?",
+  "back": "20 m.",
+  "ref": "p. 3.1.4 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-30",
+  "topic": "U6",
+  "front": "Na ile m² dachu o nachyleniu do 12° przypada co najmniej jedna klapa?",
+  "back": "200 m².",
+  "ref": "p. 3.2 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-31",
+  "topic": "U6",
+  "front": "Jaki minimalny udział Acz w rzucie klatki schodowej w budynku wysokim?",
+  "back": "7,5%.",
+  "ref": "p. 4.1 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-32",
+  "topic": "U6",
+  "front": "Jaki minimalny udział Acz w rzucie klatki schodowej w budynku N i SW?",
+  "back": "5%.",
+  "ref": "p. 4.1 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-33",
+  "topic": "U6",
+  "front": "Jaka minimalna powierzchnia jednego otworu klapy na klatce w budynku N lub SW?",
+  "back": "1,0 m².",
+  "ref": "p. 4.1 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-34",
+  "topic": "U6",
+  "front": "Jaki minimalny udział Acz w rzucie szybu dźwigu?",
+  "back": "2,5% (otwór co najmniej 0,5 m²).",
+  "ref": "p. 4.3 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-35",
+  "topic": "U6",
+  "front": "Co ile metrów poziomej drogi ewakuacyjnej wymagana jest klapa dymowa?",
+  "back": "Co 10 m (Acz klapy co najmniej 0,9 m²).",
+  "ref": "p. 4.2 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-36",
+  "topic": "U6",
+  "front": "Jaka jest podstawowa minimalna wysokość kurtyny dymowej?",
+  "back": "2,0 m (wyjątkowo 1,0 m w pomieszczeniach 3–5 m).",
+  "ref": "rozdz. 5 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-37",
+  "topic": "U6",
+  "front": "O ile powierzchnia otworów napływowych ma przewyższać sumę klap w największym polu?",
+  "back": "O co najmniej 30%.",
+  "ref": "rozdz. 6 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-38",
+  "topic": "U6",
+  "front": "Czy klapę na klatce schodowej można wyzwalać wyzwalaczem termicznym?",
+  "back": "Nie, to rozwiązanie niedopuszczalne na klatkach schodowych.",
+  "ref": "rozdz. 7 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-39",
+  "topic": "U6",
+  "front": "Gdzie montuje się przyciski ręcznego otwierania klap w szybie dźwigu?",
+  "back": "Na najniższej i najwyższej kondygnacji nadziemnej.",
+  "ref": "rozdz. 7 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-40",
+  "topic": "U6",
+  "front": "Jakie wyzwalanie klap w pomieszczeniu z urządzeniem gaśniczym CO2?",
+  "back": "Wyłącznie ręczne.",
+  "ref": "rozdz. 7 PN-B-02877-4:2001",
+  "conf": "wysoka",
+  "week": 14
+ }
+]
