@@ -1,0 +1,17 @@
+[
+ {
+  "id": 503,
+  "ans": "b",
+  "conf": "średnia",
+  "ansNow": "=",
+  "stan": "aktualne",
+  "stanNote": "",
+  "topic": "W2",
+  "basis": "§ 8 pkt 2, § 228 ust. 1, § 229 ust. 1 pkt 2, § 230 ust. 1 rozp. MI z 12.04.2002 (WT)",
+  "src": "akty/wt_2002.txt",
+  "quote": "2)     samoczynnymi urządzeniami oddymiającymi – o 50%.",
+  "expl": "Budynek o wysokości 13 m jest średniowysoki (SW); dla strefy PM z pomieszczeniem zagrożonym wybuchem i 500 < Q ≤ 1000 MJ/m2 tabela § 228 ust. 1 (kolumna N i SW) daje 2000 m2, a samoczynne urządzenia oddymiające pozwalają powiększyć ją o 50% (§ 229 ust. 1 pkt 2), do 3000 m2. Powiększenie o 100% dla ostatniej kondygnacji (§ 230 ust. 1), które dałoby 4000 m2, wymaga braku pomieszczenia zagrożonego wybuchem, więc tu nie przysługuje; 2000 m2 pomija oddymianie.",
+  "norms": [],
+  "verdict": "Odpowiedź b potwierdzona (2000 m2 × 1,5 = 3000 m2; § 230 ust. 1 wyłączony przez pomieszczenie zagrożone wybuchem). Poprawka formalna: cytat w wersji B („samoczynnymi urządzeniami oddymiającymi – o 50%;”) nie występuje dosłownie w wt_2002.txt (w pliku linia kończy się kropką), dlatego ustalono cytat dosłowny z linii § 229 ust. 1 pkt 2 i doprecyzowano podstawę (§ 8 pkt 2 – SW)."
+ }
+]
