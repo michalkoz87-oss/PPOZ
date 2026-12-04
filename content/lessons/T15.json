@@ -1,5 +1,5 @@
 {
- "intro": "Lekcja obejmuje urządzenia zapobiegające zadymieniu dróg ewakuacyjnych, przede wszystkim systemy różnicowania ciśnień (klasy systemów, kryteria różnicy ciśnień, przepływu i siły otwierania drzwi, dostarczanie i odprowadzanie powietrza), wymagania WT z 12.04.2002 dla klatek schodowych, przedsionków i szybów dźwigów ratowniczych (§ 243, § 245–247, § 253, § 270) oraz wentylację i oddymianie garaży (§ 108, § 277, § 278). WT utraciły moc 21.09.2026 bez następcy, więc ich ostatnie brzmienie traktujemy jako przepisy odniesienia. Wartości z normy podano według PN-EN 12101-6 w wydaniu 2005/2007 (projekt roboczy polskiego tłumaczenia), które jest wycofane; aktualne są PN-EN 12101-6:2022-09 (zestawy urządzeń) i PN-EN 12101-13:2022-09 (projektowanie SRC, klasy 1–3), a tekstów tych wydań oraz PN-EN 12101-7, -8 i -10 nie ma w korpusie, więc wynikające z nich zagadnienia podano tylko jako „o to pytano”, bez wartości. Uważaj na pomylenie starych klas A–F z nowymi klasami 1–3 i na to, które drzwi są otwarte w danym kryterium.",
+ "intro": "Lekcja obejmuje urządzenia zapobiegające zadymieniu dróg ewakuacyjnych, przede wszystkim systemy różnicowania ciśnień (klasy systemów, kryteria różnicy ciśnień, przepływu i siły otwierania drzwi, dostarczanie i odprowadzanie powietrza), wymagania WT z 12.04.2002 dla klatek schodowych, przedsionków i szybów dźwigów ratowniczych (§ 243, § 245–247, § 253, § 270) oraz wentylację i oddymianie garaży (§ 108, § 277, § 278). WT utraciły moc 21.09.2026 bez następcy, więc ich ostatnie brzmienie traktujemy jako przepisy odniesienia. Wartości z normy podano według PN-EN 12101-6 w wydaniu 2005/2007 (projekt roboczy polskiego tłumaczenia), które jest wycofane; aktualne są PN-EN 12101-6:2022-09 (zestawy urządzeń) i PN-EN 12101-13:2022-09 (projektowanie SRC; oznaczenie klas cyframi 1–3 – do sprawdzenia w normie), a tekstów tych wydań oraz PN-EN 12101-7, -8 i -10 nie ma w korpusie, więc wynikające z nich zagadnienia podano tylko jako „o to pytano”, bez wartości. Uważaj na pomylenie starych klas A–F z nowymi klasami 1–3 i na to, które drzwi są otwarte w danym kryterium.",
  "sections": [
   {
    "h": "Kiedy WT wymagają ochrony przed zadymieniem",
@@ -38,7 +38,7 @@
      ],
      [
       "Korytarz ewakuacyjny w strefie ZL dłuższy niż 50 m",
-      "podział drzwiami dymoszczelnymi na odcinki do 50 m, chyba że zastosowano rozwiązania zabezpieczające przed zadymieniem",
+      "podział na odcinki do 50 m przegrodami z drzwiami dymoszczelnymi lub innymi urządzeniami zapobiegającymi rozprzestrzenianiu się dymu, chyba że zastosowano rozwiązania zabezpieczające przed zadymieniem",
       "§ 243 ust. 1 i 2"
      ],
      [
@@ -103,8 +103,8 @@
    }
   },
   {
-   "h": "Klasy systemów różnicowania ciśnień wg PN-EN 12101-6 (wyd. 2005/2007)",
-   "text": "Norma w tym wydaniu dzieli systemy podwyższania ciśnienia na klasy A–F według scenariusza ewakuacji (pkt 4.1, tablica 1). Dla każdej klasy określa kryterium przepływu powietrza przez otwarte drzwi i kryterium różnicy ciśnień na zamkniętych drzwiach; tolerancja ±10% służy tylko do oceny wyników prób odbiorczych, nie do obliczeń. We wszystkich klasach siła na klamce drzwi nie może przekraczać 100 N.\nW aktualnej PN-EN 12101-13:2022-09 klasy oznaczono cyframi 1–3 (pytano o nie w latach 2022–2025), ale tekstu tej normy nie sprawdzono, więc przyporządkowania i wartości dla klas 1–3 tutaj nie podajemy.",
+   "h": "Klasy systemów różnicowania ciśnień wg PN-EN 12101-6 (wyd. 2005/2007, wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
+   "text": "Norma w tym wydaniu dzieli systemy podwyższania ciśnienia na klasy A–F według scenariusza ewakuacji (pkt 4.1, tablica 1). Dla każdej klasy określa kryterium przepływu powietrza przez otwarte drzwi i kryterium różnicy ciśnień na zamkniętych drzwiach; tolerancja ±10% służy tylko do oceny wyników prób odbiorczych, nie do obliczeń. We wszystkich klasach siła na klamce drzwi nie może przekraczać 100 N.\nProjektowanie SRC przejęła PN-EN 12101-13:2022-09 (o tę normę pytano w wydaniu 2022); jej klasyfikacja (oznaczenie klas cyframi 1–3 – do sprawdzenia w normie) nie odpowiada literom A–F, a tekstu tej normy nie ma w korpusie, więc przyporządkowania i wartości tutaj nie podajemy.",
    "table": {
     "head": [
      "Klasa",
@@ -161,15 +161,15 @@
   },
   {
    "h": "Kryteria szczegółowe i ograniczenia ciśnienia",
-   "text": "- Siła potrzebna do otwarcia drzwi na drodze ewakuacyjnej, przyłożona do klamki, nie może przekroczyć 100 N (pkt 7.4.2.3); wszystkie drzwi do przestrzeni o podwyższonym ciśnieniu mają samozamykacze (pkt 7.4.2.2).\n- Gdy we wczesnej fazie projektu nie jest znana siła samozamykacza, można przyjąć maksymalną różnicę ciśnień 60 Pa (pkt 7.4.2.3, uwaga 1); na rysunkach przykładowych klapy upustowe w klatce ustawia się na zadziałanie przy 60 Pa (rysunek 8).\n- W klasie B i F przy przeciąganiu węża przez drzwi traktuje się je jako całkowicie otwarte, a przy drzwiach dwuskrzydłowych można założyć zamknięcie jednego (mniejszego) skrzydła (pkt 4.3.2.2 i 4.7.2.2).\n- W klasie F zamiast 1 m/s w drzwiach przedsionek – strefa pożaru można utrzymać wymianę powietrza 30 h-1 w przedsionku na kondygnacji pożaru (pkt 4.7.2.4).\n- Schron, czyli obszar oddzielony konstrukcją ognioodporną z bezpieczną drogą do wyjścia z kondygnacji (pkt 3.1.30), ma mieć co najmniej 50 Pa względem pomieszczenia użytkowego, a jego ciśnienie nie może różnić się od ciśnienia w klatce o więcej niż 5 Pa (pkt 8.2.2 i 8.2.3).\n- Droga ewakuacyjna połączona z pomieszczeniem, w którym ciśnienie podwyższa się z innych powodów niż pożar (sala komputerowa, medyczna), musi mieć ciśnienie wyższe o co najmniej 10 Pa (pkt 8.2.8).\n- W systemach obniżania ciśnienia projektuje się przepływ 0,75 m/s przez otwarte drzwi do strefy o obniżonym ciśnieniu (pkt 9.3.2.2), a wentylator wyciągowy ma usuwać dym o temperaturze 1000°C bez tryskaczy albo 300°C z tryskaczami (pkt 9.2.9)."
+   "text": "Wartości według wycofanej PN-EN 12101-6 (wyd. 2005/2007; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09).\n- Siła potrzebna do otwarcia drzwi na drodze ewakuacyjnej, przyłożona do klamki, nie może przekroczyć 100 N (pkt 7.4.2.3); wszystkie drzwi do przestrzeni o podwyższonym ciśnieniu mają samozamykacze (pkt 7.4.2.2).\n- Gdy we wczesnej fazie projektu nie jest znana siła samozamykacza, można przyjąć maksymalną różnicę ciśnień 60 Pa (pkt 7.4.2.3, uwaga 1); na rysunkach przykładowych klapy upustowe w klatce ustawia się na zadziałanie przy 60 Pa (rysunek 8).\n- W klasie B i F przy przeciąganiu węża przez drzwi traktuje się je jako całkowicie otwarte, a przy drzwiach dwuskrzydłowych można założyć zamknięcie jednego skrzydła w klasie B i mniejszego skrzydła w klasie F (pkt 4.3.2.2 i 4.7.2.2).\n- W klasie F zamiast 1 m/s w drzwiach przedsionek – strefa pożaru można utrzymać wymianę powietrza 30 h-1 w przedsionku na kondygnacji pożaru (pkt 4.7.2.4).\n- Schron, czyli obszar oddzielony konstrukcją ognioodporną z bezpieczną drogą do wyjścia z kondygnacji (pkt 3.1.30), ma mieć co najmniej 50 Pa względem pomieszczenia użytkowego, a jego ciśnienie nie może różnić się od ciśnienia w klatce o więcej niż 5 Pa (pkt 8.2.2 i 8.2.3).\n- Droga ewakuacyjna połączona z pomieszczeniem, w którym ciśnienie podwyższa się z innych powodów niż pożar (sala komputerowa, medyczna), musi mieć ciśnienie wyższe o co najmniej 10 Pa (pkt 8.2.8).\n- W systemach obniżania ciśnienia projektuje się przepływ 0,75 m/s przez otwarte drzwi do strefy o obniżonym ciśnieniu (pkt 9.3.2.2), a wentylator wyciągowy ma usuwać dym o temperaturze 1000°C bez tryskaczy albo 300°C z tryskaczami (pkt 9.2.9)."
   },
   {
    "h": "Dostarczanie i odprowadzanie powietrza, uruchamianie, zasilanie",
-   "text": "Każdy pionowy szyb ewakuacyjny lub przeciwpożarowy ma własny system podwyższania ciśnienia; powietrze do przedsionka doprowadza się przewodami niezależnymi od przewodów klatki (pkt 5.2.2.1).\n- Pojedynczy punkt dostarczania powietrza dla klatki jest dopuszczalny w budynkach o wysokości poniżej 11 m (pkt 5.2.2.2).\n- Od 11 m punkty rozmieszcza się równomiernie na całej wysokości klatki, w odstępach nie większych niż wysokość trzech kondygnacji (pkt 5.2.2.3).\n- Punkt dostarczania powietrza nie może być w zasięgu 3 m od końcowych drzwi wyjściowych (pkt 5.2.2.4).\n- Szyb dźwigu do 30 m wysokości ma jeden punkt dostarczania, każdy przedsionek ma jeden punkt (pkt 5.2.2.5 i 5.2.2.6).\n- Na kondygnacji pożaru trzeba zapewnić odprowadzenie powietrza z pomieszczenia użytkowego (otwory obwodowe, szyby pionowe albo wyciąg mechaniczny); w obliczeniach odprowadzania grawitacyjnego pomija się jeden bok budynku, ten z największą powierzchnią otworów (pkt 5.3.2.2 i 5.3.2.3).\n- System uruchamia się w ciągu 60 s od wykrycia dymu (pkt 11.4.2.3).\n- Wentylatory o zmiennej prędkości lub klapy sterowane ciśnieniem można stosować tylko wtedy, gdy w ciągu 3 s od otwarcia lub zamknięcia drzwi osiągają ponad 90% wymaganego strumienia (pkt 5.4.2.5).\n- Przy wlotach na dachu stosuje się dwa wloty skierowane w różne strony, każdy zdolny zapewnić pełny przepływ; wylot przewodu oddymiającego ma być co najmniej 1 m wyżej i 5 m w poziomie od wlotu (pkt 11.8.2.7). Wlot poza dachem wymaga czujki dymu wyłączającej system i przełącznika ręcznego dla straży (pkt 11.8.2.6).\n- W przewodach nawiewnych systemu różnicowania ciśnień nie stosuje się przeciwpożarowych klap odcinających (pkt 11.8.2.9).\n- Zasilanie: sieć zewnętrzna oraz generator albo oddzielna podstacja; zasilanie rezerwowe niezależne od zasilania reszty obiektu, zgodnie z prEN 12101-10 (pkt 11.6.1 i 11.6.2).\n- Instalacja HVAC w razie pożaru jest zatrzymywana sygnałem z SSP albo działa jako system oddymiający uruchamiany tym samym sygnałem i bez recyrkulacji (pkt 10.2.2.1)."
+   "text": "Według wycofanej PN-EN 12101-6 (wyd. 2005/2007; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09): każdy pionowy szyb ewakuacyjny lub przeciwpożarowy ma własny system podwyższania ciśnienia; powietrze do przedsionka doprowadza się przewodami niezależnymi od przewodów klatki (pkt 5.2.2.1).\n- Pojedynczy punkt dostarczania powietrza dla klatki jest dopuszczalny w budynkach o wysokości poniżej 11 m (pkt 5.2.2.2).\n- Od 11 m punkty rozmieszcza się równomiernie na całej wysokości klatki, w odstępach nie większych niż wysokość trzech kondygnacji (pkt 5.2.2.3).\n- Punkt dostarczania powietrza nie może być w zasięgu 3 m od końcowych drzwi wyjściowych (pkt 5.2.2.4).\n- Szyb dźwigu do 30 m wysokości ma jeden punkt dostarczania, każdy przedsionek ma jeden punkt (pkt 5.2.2.5 i 5.2.2.6).\n- Na kondygnacji pożaru trzeba zapewnić odprowadzenie powietrza z pomieszczenia użytkowego; jeżeli ekspertyza nie wykaże wystarczających otworów, stosuje się otwory obwodowe, szyby pionowe albo wyciąg mechaniczny (pkt 5.3.2.1 i 5.3.2.2). W obliczeniach odprowadzania grawitacyjnego pomija się jeden bok budynku, a przy nierównomiernym rozmieszczeniu otworów – bok z największą powierzchnią odprowadzania (pkt 5.3.2.3).\n- System uruchamia się w ciągu 60 s od wykrycia dymu (pkt 11.4.2.3).\n- Wentylatory o zmiennej prędkości lub klapy sterowane ciśnieniem można stosować tylko wtedy, gdy w ciągu 3 s od otwarcia lub zamknięcia drzwi osiągają ponad 90% wymaganego strumienia (pkt 5.4.2.5).\n- Przy wlotach na dachu stosuje się dwa wloty skierowane w różne strony, każdy zdolny zapewnić pełny przepływ; wylot przewodu oddymiającego ma być co najmniej 1 m wyżej i 5 m w poziomie od wlotu (pkt 11.8.2.7). Wlot, który nie znajduje się na poziomie dachu, wymaga czujki dymu wyłączającej system i przełącznika ręcznego dla straży (pkt 11.8.2.6).\n- W przewodach nawiewnych systemu różnicowania ciśnień nie stosuje się przeciwpożarowych klap odcinających (pkt 11.8.2.9).\n- Zasilanie: sieć zewnętrzna oraz generator albo oddzielna podstacja; zasilanie rezerwowe niezależne od podstawowego zasilania reszty obiektu, zgodnie z prEN 12101-10 (pkt 11.6.1, 11.6.2.1 i 11.6.2.2.6).\n- Instalacja HVAC w razie pożaru jest zatrzymywana sygnałem z SSP albo działa jako system oddymiający uruchamiany tym samym sygnałem i bez recyrkulacji (pkt 10.2.2.1)."
   },
   {
    "h": "Wentylacja i oddymianie garaży",
-   "text": "Garaż zamknięty wymaga wentylacji bytowej zależnej od rodzaju garażu (§ 108 ust. 1): naturalnej z otworami co najmniej 0,04 m2 na stanowisko w nieogrzewanych garażach nadziemnych, grawitacyjnej z 1,5-krotną wymianą na godzinę w ogrzewanych garażach do 10 stanowisk, w pozostałych mechanicznej sterowanej czujkami CO, a przy dopuszczeniu pojazdów na propan-butan w garażu poniżej terenu – mechanicznej sterowanej czujkami tego gazu. Garaż otwarty ma mieć na każdej kondygnacji niezamykane otwory co najmniej 35% powierzchni ścian, a odległość między przeciwległymi ścianami z otworami nie większą niż 100 m (§ 108 ust. 2).",
+   "text": "Garaż zamknięty wymaga wentylacji bytowej zależnej od rodzaju garażu (§ 108 ust. 1): naturalnej z otworami co najmniej 0,04 m2 na stanowisko w nieogrzewanych garażach nadziemnych, grawitacyjnej z 1,5-krotną wymianą na godzinę w ogrzewanych garażach nadziemnych lub częściowo zagłębionych do 10 stanowisk, w pozostałych mechanicznej sterowanej czujkami CO, a przy dopuszczeniu pojazdów na propan-butan w garażu poniżej terenu – mechanicznej sterowanej czujkami tego gazu. Garaż otwarty ma mieć na każdej kondygnacji niezamykane otwory co najmniej 35% powierzchni ścian, a odległość między przeciwległymi ścianami z otworami nie większą niż 100 m (§ 108 ust. 2).",
    "table": {
     "head": [
      "Zagadnienie",
@@ -199,7 +199,7 @@
      ],
      [
       "Dwa wyjścia ewakuacyjne",
-      "więcej niż 25 stanowisk i brak wentylacji oddymiającej albo powierzchnia powyżej 1500 m2; jednym może być wjazd lub wyjazd",
+      "strefa mająca więcej niż 25 stanowisk, która nie ma wentylacji oddymiającej lub ma powierzchnię powyżej 1500 m2; jednym z wyjść może być wjazd lub wyjazd",
       "§ 278 ust. 1"
      ],
      [
@@ -209,7 +209,7 @@
      ],
      [
       "Oddzielenie stref garażu podziemnego powyżej 1500 m2",
-      "zamknięcia co najmniej EI 30",
+      "możliwość oddzielenia w razie pożaru od siebie i od kondygnacji nadziemnej drzwiami, bramami lub innymi zamknięciami co najmniej EI 30",
       "§ 278 ust. 6"
      ]
     ]
@@ -217,94 +217,94 @@
   },
   {
    "h": "Powiązania z oddymianiem grawitacyjnym klatek (PN-B-02877-4:2001 z Az1:2006, wycofana)",
-   "text": "Gdy klatka jest chroniona oddymianiem grawitacyjnym zamiast różnicowania ciśnień, egzamin pytał według PN-B-02877-4:2001 (aktualna jest PN-B-02877-4:2025-07, tekstu nie sprawdzono).\n- Powierzchnia czynna klap na klatce: co najmniej 5% rzutu klatki w budynkach N i SW, co najmniej 7,5% w budynkach wysokich; pojedynczy otwór co najmniej 1,0 m2 (N, SW) lub 1,5 m2 (W) (pkt 4.1).\n- Szyb dźwigu: co najmniej 2,5% rzutu szybu, otwór co najmniej 0,5 m2 (pkt 4.3).\n- Klapy na klatkach i w szybach dźwigów otwierane automatycznie i ręcznie; wyzwalacze termiczne na klatkach są niedopuszczalne (pkt 7).\n- Przyciski ręcznego otwierania na klatce: przy wejściu do budynku, na najwyższej kondygnacji i na co trzeciej kondygnacji; w szybach dźwigów na najniższej i najwyższej kondygnacji nadziemnej (pkt 7).\n- Otwory napływu powietrza uzupełniającego: powierzchnia geometryczna co najmniej o 30% większa niż suma powierzchni klap (pkt 6)."
+   "text": "Gdy klatka jest chroniona oddymianiem grawitacyjnym zamiast różnicowania ciśnień, egzamin pytał według PN-B-02877-4:2001 (aktualna jest PN-B-02877-4:2025-07, tekstu nie sprawdzono). Zmiana Az1:2006 nie dotyczy pkt 4.1, 4.3, 6 i 7.\n- Powierzchnia czynna klap na klatce: co najmniej 5% rzutu klatki w budynkach N i SW, co najmniej 7,5% w budynkach wysokich (rzutu poziomego podłogi klatki); pojedynczy otwór pod klapę co najmniej 1,0 m2 (N, SW) lub 1,5 m2 (W) (pkt 4.1).\n- Szyb dźwigu: co najmniej 2,5% rzutu szybu, otwór co najmniej 0,5 m2 (pkt 4.3).\n- Klapy na klatkach i w szybach dźwigów otwierane automatycznie i ręcznie; wyzwalacze termiczne na klatkach są niedopuszczalne (pkt 7).\n- Przyciski ręcznego otwierania na klatce: przy wejściu do budynku, na najwyższej kondygnacji i na co trzeciej kondygnacji; w szybach dźwigów na najniższej i najwyższej kondygnacji nadziemnej (pkt 7).\n- Otwory napływu powietrza uzupełniającego: powierzchnia geometryczna co najmniej o 30% większa niż suma powierzchni klap (pkt 6)."
   }
  ],
  "keyValues": [
   {
    "label": "Siła otwierania drzwi na drodze ewakuacyjnej (klamka)",
    "value": "nie więcej niż 100 N",
-   "ref": "PN-EN 12101-6:2007 pkt 7.4.2.3"
+   "ref": "PN-EN 12101-6:2007 pkt 7.4.2.3 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Różnica ciśnień do wstępnego projektu, gdy nie znamy siły samozamykacza",
    "value": "maksymalnie 60 Pa",
-   "ref": "PN-EN 12101-6:2007 pkt 7.4.2.3 uwaga 1"
+   "ref": "PN-EN 12101-6:2007 pkt 7.4.2.3 uwaga 1 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Różnica ciśnień na zamkniętych drzwiach, klasa A, C, D, E",
    "value": "50 Pa",
-   "ref": "PN-EN 12101-6:2007 pkt 4.2.2.2, tabl. 3–5"
+   "ref": "PN-EN 12101-6:2007 pkt 4.2.2.2, tabl. 3–5 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Różnica ciśnień przy otwartych drzwiach wyjściowych, klasy C, D, E",
    "value": "10 Pa",
-   "ref": "PN-EN 12101-6:2007 tabl. 3–5"
+   "ref": "PN-EN 12101-6:2007 tabl. 3–5 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Klasa B i F: klatka lub szyb dźwigu – powierzchnia użytkowa",
    "value": "50 Pa",
-   "ref": "PN-EN 12101-6:2007 tabl. 2 i 6"
+   "ref": "PN-EN 12101-6:2007 tabl. 2 i 6 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Klasa B i F: zamknięte drzwi przedsionka – powierzchnia użytkowa",
    "value": "45 Pa",
-   "ref": "PN-EN 12101-6:2007 tabl. 2 i 6"
+   "ref": "PN-EN 12101-6:2007 tabl. 2 i 6 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Przepływ przez otwarte drzwi, klasy A, C, D, E",
    "value": "co najmniej 0,75 m/s",
-   "ref": "PN-EN 12101-6:2007 pkt 4.2.2.1, 4.4.2.1, 4.5.2.1, 4.6.2.1"
+   "ref": "PN-EN 12101-6:2007 pkt 4.2.2.1, 4.4.2.1, 4.5.2.1, 4.6.2.1 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Klasa B: drzwi przedsionek – pomieszczenie użytkowe na kondygnacji pożaru",
    "value": "co najmniej 2 m/s",
-   "ref": "PN-EN 12101-6:2007 pkt 4.3.2.2"
+   "ref": "PN-EN 12101-6:2007 pkt 4.3.2.2 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Klasa F: drzwi klatka – przedsionek na kondygnacji pożaru",
    "value": "2 m/s",
-   "ref": "PN-EN 12101-6:2007 pkt 4.7.2.2"
+   "ref": "PN-EN 12101-6:2007 pkt 4.7.2.2 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Klasa F: wszystkie otwarte drzwi przedsionek – strefa pożaru",
    "value": "co najmniej 1 m/s (alternatywnie 30 wymian/h w przedsionku)",
-   "ref": "PN-EN 12101-6:2007 pkt 4.7.2.3 i 4.7.2.4"
+   "ref": "PN-EN 12101-6:2007 pkt 4.7.2.3 i 4.7.2.4 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Schron (bezpieczne miejsce) – pomieszczenie użytkowe",
    "value": "co najmniej 50 Pa",
-   "ref": "PN-EN 12101-6:2007 pkt 8.2.2"
+   "ref": "PN-EN 12101-6:2007 pkt 8.2.2 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Pojedynczy punkt nawiewu do klatki",
    "value": "budynek o wysokości poniżej 11 m",
-   "ref": "PN-EN 12101-6:2007 pkt 5.2.2.2"
+   "ref": "PN-EN 12101-6:2007 pkt 5.2.2.2 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Odstęp punktów nawiewu w klatce od 11 m wysokości",
    "value": "nie więcej niż wysokość trzech kondygnacji",
-   "ref": "PN-EN 12101-6:2007 pkt 5.2.2.3"
+   "ref": "PN-EN 12101-6:2007 pkt 5.2.2.3 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Odległość punktu nawiewu od końcowych drzwi wyjściowych",
    "value": "nie w zasięgu 3 m",
-   "ref": "PN-EN 12101-6:2007 pkt 5.2.2.4"
+   "ref": "PN-EN 12101-6:2007 pkt 5.2.2.4 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Czas uruchomienia systemu od wykrycia dymu",
    "value": "60 s",
-   "ref": "PN-EN 12101-6:2007 pkt 11.4.2.3"
+   "ref": "PN-EN 12101-6:2007 pkt 11.4.2.3 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Reakcja wentylatora o zmiennej prędkości",
    "value": "ponad 90% strumienia w ciągu 3 s",
-   "ref": "PN-EN 12101-6:2007 pkt 5.4.2.5"
+   "ref": "PN-EN 12101-6:2007 pkt 5.4.2.5 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Wylot oddymiania względem wlotu powietrza na dachu",
    "value": "co najmniej 1 m wyżej i 5 m w poziomie",
-   "ref": "PN-EN 12101-6:2007 pkt 11.8.2.7"
+   "ref": "PN-EN 12101-6:2007 pkt 11.8.2.7 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)"
   },
   {
    "label": "Przedsionek przeciwpożarowy",
@@ -328,7 +328,7 @@
   },
   {
    "label": "Korytarz ewakuacyjny w ZL",
-   "value": "odcinki do 50 m drzwiami dymoszczelnymi",
+   "value": "odcinki do 50 m przegrodami z drzwiami dymoszczelnymi lub innymi urządzeniami zapobiegającymi rozprzestrzenianiu się dymu",
    "ref": "WT § 243 ust. 1"
   },
   {
@@ -343,7 +343,7 @@
   },
   {
    "label": "Dwa wyjścia z garażu",
-   "value": "ponad 25 stanowisk bez oddymiania albo powyżej 1500 m2",
+   "value": "strefa z ponad 25 stanowiskami, która nie ma wentylacji oddymiającej lub ma powyżej 1500 m2",
    "ref": "WT § 278 ust. 1"
   },
   {
@@ -354,11 +354,11 @@
  ],
  "traps": [
   "Klasa B wymaga 2 m/s w drzwiach między przedsionkiem a pomieszczeniem użytkowym, a klasa F 2 m/s w drzwiach między klatką a przedsionkiem i 1 m/s między przedsionkiem a strefą pożaru (PN-EN 12101-6:2007 pkt 4.3.2.2, 4.7.2.2, 4.7.2.3).",
-  "Wartość 60 Pa to dopuszczalna do wstępnego projektu maksymalna różnica ciśnień, a nie minimalne nadciśnienie; minimum na zamkniętych drzwiach to 50 Pa (PN-EN 12101-6:2007 pkt 7.4.2.3 i rozdz. 4).",
+  "Wartość 60 Pa to dopuszczalna do wstępnego projektu maksymalna różnica ciśnień, a nie minimalne nadciśnienie; minimum na zamkniętych drzwiach to 50 Pa, a w klasach B i F na drzwiach przedsionka 45 Pa (PN-EN 12101-6:2007 pkt 7.4.2.3 i rozdz. 4; wyd. wycofane, aktualne PN-EN 12101-13:2022-09).",
   "Pojedynczy punkt nawiewu jest dopuszczalny w budynkach o wysokości poniżej 11 m, a nie w budynkach niskich (N) czy do 15 m (PN-EN 12101-6:2007 pkt 5.2.2.2).",
   "Punkt nawiewu nie może być w zasięgu 3 m od końcowych drzwi wyjściowych, nie 5 m ani 11 m (PN-EN 12101-6:2007 pkt 5.2.2.4).",
   "Norma w wydaniu 2007 określa różnicę ciśnień dla schronu (tymczasowego bezpiecznego miejsca) – co najmniej 50 Pa, więc odpowiedź „norma nie określa” jest błędna (PN-EN 12101-6:2007 pkt 3.1.30 i 8.2.2).",
-  "Klasy A–F pochodzą z wycofanej PN-EN 12101-6:2007; pytania z PN-EN 12101-13:2022 używają klas 1–3 i nie wolno przenosić na nie liter (NORMY_AKTUALNE.md).",
+  "Klasy A–F pochodzą z wycofanej PN-EN 12101-6:2007; następcą w zakresie projektowania SRC jest PN-EN 12101-13:2022-09 i nie wolno przenosić na jej klasy liter A–F (NORMY_AKTUALNE.md; oznaczenie klas 1–3 – do sprawdzenia w normie).",
   "W budynku W klatki dla strefy PM mogą mieć zamiennie samoczynne urządzenia oddymiające, ale dla stref ZL innych niż ZL IV wymagane są urządzenia zapobiegające zadymieniu (WT § 246 ust. 2 i 3).",
   "Podział korytarza na odcinki 50 m drzwiami dymoszczelnymi dotyczy stref ZL i nie dotyczy korytarzy z rozwiązaniami techniczno-budowlanymi zabezpieczającymi przed zadymieniem (WT § 243 ust. 1 i 2).",
   "W garażu z wentylacją strumieniową nie wydłuża się przejścia o 50% za samoczynne urządzenia oddymiające (WT § 278 ust. 3 w zw. z § 237 ust. 6 pkt 2).",
@@ -374,7 +374,7 @@
     "Klatki i przedsionki dla strefy ZL V w budynku W wymagają urządzeń zapobiegających zadymieniu (WT § 246 ust. 2).",
     "Poziome drogi ewakuacyjne w W wymagają rozwiązań zabezpieczających przed zadymieniem (WT § 247 ust. 1).",
     "Przedsionek co najmniej 1,4 x 1,4 m, EI 60 (WT § 232 ust. 3).",
-    "W wydaniu PN-EN 12101-6:2007 budynek z ryzykiem snu to klasa D: 0,75 m/s przez otwarte drzwi, 50 Pa i 10 Pa (pkt 4.5); według aktualnej PN-EN 12101-13:2022 klasę trzeba ustalić z jej tekstu.",
+    "W wydaniu PN-EN 12101-6:2007 budynek z ryzykiem snu to klasa D: 0,75 m/s przez otwarte drzwi, 50 Pa i 10 Pa (pkt 4.5; wyd. wycofane); według aktualnej PN-EN 12101-13:2022 klasę trzeba ustalić z jej tekstu.",
     "Siła na klamce do 100 N, punkty nawiewu co najwyżej co trzy kondygnacje, nie bliżej niż 3 m od drzwi wyjściowych (pkt 7.4.2.3, 5.2.2.3, 5.2.2.4)."
    ]
   },
@@ -383,7 +383,7 @@
    "points": [
     "Kryterium różnicy ciśnień sprawdza się przy zamkniętych drzwiach (np. 50 Pa), a kryterium przepływu przy otwartych drzwiach (np. 0,75 m/s lub 2 m/s) (PN-EN 12101-6:2007 rozdz. 4).",
     "Powietrze przeciekające do pomieszczenia użytkowego musi wydostać się na zewnątrz, inaczej różnica ciśnień i przepływ nie powstaną (pkt 5.3.1, 5.3.2.1).",
-    "Metody: otwory obwodowe, szyby pionowe, wyciąg mechaniczny; przy obliczeniu grawitacyjnym pomija się bok o największej powierzchni otworów (pkt 5.3.2.2, 5.3.2.3).",
+    "Metody: otwory obwodowe, szyby pionowe, wyciąg mechaniczny; przy obliczeniu grawitacyjnym pomija się jeden bok budynku, a przy nierównomiernym rozmieszczeniu otworów bok o największej powierzchni odprowadzania (pkt 5.3.2.2, 5.3.2.3).",
     "Odprowadzenie uruchamia się tym samym sygnałem co resztę systemu (pkt 11.4.2.2)."
    ]
   },
@@ -399,10 +399,10 @@
   {
    "q": "Sprawdzasz projekt garażu podziemnego jednokondygnacyjnego o powierzchni 2000 m2 z wjazdem przez rampę z budynku. Jakie wymagania dotyczące wentylacji i oddymiania postawisz?",
    "points": [
-    "Strefa do 5000 m2, więc bez tryskaczy jest dopuszczalna (WT § 277 ust. 1).",
+    "Strefa do 5000 m2 nie wymaga powiększenia (WT § 277 ust. 1), a garaż jednokondygnacyjny nie podlega obowiązkowi tryskaczy z § 277 ust. 3.",
     "Powierzchnia powyżej 1500 m2, więc wymagana instalacja wentylacji oddymiającej uruchamiana systemem wykrywania dymu (WT § 277 ust. 4).",
     "Wentylacja bytowa mechaniczna sterowana czujkami CO, a przy dopuszczeniu LPG poniżej terenu – czujkami propan-butanu (WT § 108 ust. 1 pkt 3 i 4).",
-    "Co najmniej dwa wyjścia ewakuacyjne, jednym może być wjazd lub wyjazd (WT § 278 ust. 1); przejście do 40 m (§ 278 ust. 2 pkt 1).",
+    "Przy więcej niż 25 stanowiskach i powierzchni powyżej 1500 m2 co najmniej dwa wyjścia ewakuacyjne, jednym może być wjazd lub wyjazd (WT § 278 ust. 1); przejście do 40 m (§ 278 ust. 2 pkt 1).",
     "Przy wentylacji strumieniowej brak wydłużenia przejścia za oddymianie (§ 278 ust. 3).",
     "Klasy przewodów, klap i wentylatorów oddymiających wg § 270 ust. 2–4."
    ]
@@ -410,7 +410,7 @@
   {
    "q": "Jakie wymagania dotyczą szybu dźwigu dla ekip ratowniczych w zakresie ochrony przed zadymieniem?",
    "points": [
-    "Dźwig ratowniczy wymagany w ZL I, II, III, V z kondygnacją powyżej 25 m oraz w WW ZL IV (WT § 253 ust. 1).",
+    "Dźwig ratowniczy wymagany w ZL I, II, III, V z kondygnacją, której posadzka jest na wysokości powyżej 25 m nad terenem przy najniżej położonym wejściu, oraz w WW ZL IV (WT § 253 ust. 1).",
     "Dojście przez przedsionek przeciwpożarowy wg § 232 (WT § 253 ust. 2); szyb wyposażony w urządzenia zapobiegające zadymieniu (WT § 253 ust. 4).",
     "W klasie B i F szyb ma osobny system lub osobne przewody nawiewne, aby nie wtłaczać dymu między szybem a klatką; 50 Pa do powierzchni użytkowej (PN-EN 12101-6:2007 pkt 4.3.2.1, 4.7.2.1).",
     "Jeden punkt nawiewu dla szybu do 30 m (pkt 5.2.2.5)."
@@ -420,9 +420,9 @@
    "q": "Skąd system różnicowania ciśnień pobiera powietrze i jak zabezpieczyć go przed zassaniem dymu?",
    "points": [
     "Wlot ma zapewniać powietrze niezanieczyszczone dymem z budynku (PN-EN 12101-6:2007 pkt 5.1.2.1).",
-    "Wlot poza dachem: czujka dymu w przewodzie wyłączająca system i ręczny przełącznik dla straży (pkt 11.8.2.6).",
+    "Wlot nie na poziomie dachu: czujka dymu w przewodzie wyłączająca system i ręczny przełącznik dla straży (pkt 11.8.2.6).",
     "Wloty na dachu: dwa, skierowane w różne strony, każdy na pełny przepływ, z niezależnymi klapami; wylot oddymiania co najmniej 1 m wyżej i 5 m w poziomie (pkt 11.8.2.7).",
-    "Zasilanie podstawowe i rezerwowe niezależne od reszty obiektu (pkt 11.6.2)."
+    "Zasilanie z sieci oraz z generatora lub oddzielnej podstacji; zasilanie rezerwowe niezależne od podstawowego zasilania reszty obiektu (pkt 11.6.2.1 i 11.6.2.2.6)."
    ]
   }
  ],

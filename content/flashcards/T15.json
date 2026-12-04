@@ -84,7 +84,7 @@
   "id": "T15-10",
   "topic": "U6",
   "front": "Jaką klasę mają klapy odcinające oddymiania obsługujące więcej niż jedną strefę pożarową?",
-  "back": "E I S AA, co najmniej jak klasa stropu, uruchamiane automatycznie.",
+  "back": "E I S AA, czas co najmniej jak klasa odporności ogniowej stropu, uruchamiane automatycznie.",
   "ref": "WT § 270 ust. 3 pkt 2",
   "conf": "wysoka",
   "week": 15
@@ -103,7 +103,7 @@
   "topic": "U6",
   "front": "Do jakiej klasy systemu (PN-EN 12101-6:2007) należy system dla budynków z ryzykiem snu, np. hoteli?",
   "back": "Klasa D.",
-  "ref": "PN-EN 12101-6:2007 pkt 4.5.1",
+  "ref": "PN-EN 12101-6:2007 pkt 4.5.1 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -112,7 +112,7 @@
   "topic": "U6",
   "front": "Jaki przepływ przez otwarte drzwi przedsionek – pomieszczenie użytkowe wymaga klasa B (PN-EN 12101-6:2007)?",
   "back": "Co najmniej 2 m/s.",
-  "ref": "PN-EN 12101-6:2007 pkt 4.3.2.2",
+  "ref": "PN-EN 12101-6:2007 pkt 4.3.2.2 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -121,7 +121,7 @@
   "topic": "U6",
   "front": "Jaki przepływ przez otwarte drzwi przedsionek – strefa pożaru wymaga klasa F (PN-EN 12101-6:2007)?",
   "back": "Co najmniej 1 m/s.",
-  "ref": "PN-EN 12101-6:2007 pkt 4.7.2.3",
+  "ref": "PN-EN 12101-6:2007 pkt 4.7.2.3 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -130,7 +130,7 @@
   "topic": "U6",
   "front": "Jaki przepływ przez drzwi klatka – przedsionek na kondygnacji pożaru wymaga klasa F (PN-EN 12101-6:2007)?",
   "back": "2 m/s.",
-  "ref": "PN-EN 12101-6:2007 pkt 4.7.2.2",
+  "ref": "PN-EN 12101-6:2007 pkt 4.7.2.2 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -139,7 +139,7 @@
   "topic": "U6",
   "front": "Jaki przepływ przez otwarte drzwi wymaga klasa A (PN-EN 12101-6:2007)?",
   "back": "Co najmniej 0,75 m/s.",
-  "ref": "PN-EN 12101-6:2007 pkt 4.2.2.1",
+  "ref": "PN-EN 12101-6:2007 pkt 4.2.2.1 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -148,7 +148,7 @@
   "topic": "U6",
   "front": "Jaką minimalną różnicę ciśnień na zamkniętych drzwiach wymaga klasa A?",
   "back": "50 Pa (tolerancja ±10% tylko w próbach odbiorczych).",
-  "ref": "PN-EN 12101-6:2007 pkt 4.2.2.2",
+  "ref": "PN-EN 12101-6:2007 pkt 4.2.2.2 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -157,7 +157,7 @@
   "topic": "U6",
   "front": "Jaka różnica ciśnień obowiązuje w klasie C przy otwartych końcowych drzwiach wyjściowych?",
   "back": "10 Pa.",
-  "ref": "PN-EN 12101-6:2007 tabl. 3",
+  "ref": "PN-EN 12101-6:2007 tabl. 3 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -166,7 +166,7 @@
   "topic": "U6",
   "front": "Jaka różnica ciśnień obowiązuje w klasach B i F na zamkniętych drzwiach przedsionek – powierzchnia użytkowa?",
   "back": "45 Pa.",
-  "ref": "PN-EN 12101-6:2007 tabl. 2 i 6",
+  "ref": "PN-EN 12101-6:2007 tabl. 2 i 6 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -175,7 +175,7 @@
   "topic": "U6",
   "front": "Jaka jest maksymalna siła otwierania drzwi na drodze ewakuacyjnej w systemie różnicowania ciśnień?",
   "back": "100 N, przyłożona do klamki.",
-  "ref": "PN-EN 12101-6:2007 pkt 7.4.2.3",
+  "ref": "PN-EN 12101-6:2007 pkt 7.4.2.3 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -184,7 +184,7 @@
   "topic": "U6",
   "front": "Jaką maksymalną różnicę ciśnień można przyjąć do projektu, gdy nie znamy siły samozamykacza?",
   "back": "60 Pa.",
-  "ref": "PN-EN 12101-6:2007 pkt 7.4.2.3 uwaga 1",
+  "ref": "PN-EN 12101-6:2007 pkt 7.4.2.3 uwaga 1 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -193,7 +193,7 @@
   "topic": "U6",
   "front": "Jaka różnica ciśnień jest wymagana między schronem a pomieszczeniem użytkowym (PN-EN 12101-6:2007)?",
   "back": "Co najmniej 50 Pa.",
-  "ref": "PN-EN 12101-6:2007 pkt 8.2.2",
+  "ref": "PN-EN 12101-6:2007 pkt 8.2.2 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -202,7 +202,7 @@
   "topic": "U6",
   "front": "Do jakiej wysokości budynku dopuszczalny jest pojedynczy punkt dostarczania powietrza do klatki?",
   "back": "Poniżej 11 m.",
-  "ref": "PN-EN 12101-6:2007 pkt 5.2.2.2",
+  "ref": "PN-EN 12101-6:2007 pkt 5.2.2.2 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -211,7 +211,7 @@
   "topic": "U6",
   "front": "Jaki jest maksymalny odstęp punktów nawiewu w klatce budynku o wysokości 11 m lub większej?",
   "back": "Wysokość trzech kondygnacji.",
-  "ref": "PN-EN 12101-6:2007 pkt 5.2.2.3",
+  "ref": "PN-EN 12101-6:2007 pkt 5.2.2.3 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -220,7 +220,7 @@
   "topic": "U6",
   "front": "W jakiej odległości od końcowych drzwi wyjściowych nie wolno umieszczać punktu nawiewu?",
   "back": "W zasięgu 3 m.",
-  "ref": "PN-EN 12101-6:2007 pkt 5.2.2.4",
+  "ref": "PN-EN 12101-6:2007 pkt 5.2.2.4 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -229,7 +229,7 @@
   "topic": "U6",
   "front": "W jakim czasie od wykrycia dymu system różnicowania ciśnień ma zostać uruchomiony?",
   "back": "60 s.",
-  "ref": "PN-EN 12101-6:2007 pkt 11.4.2.3",
+  "ref": "PN-EN 12101-6:2007 pkt 11.4.2.3 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -238,7 +238,7 @@
   "topic": "U6",
   "front": "Jaka wymiana powietrza w przedsionku jest alternatywą dla 1 m/s w klasie F?",
   "back": "30 wymian na godzinę w przedsionku na kondygnacji pożaru.",
-  "ref": "PN-EN 12101-6:2007 pkt 4.7.2.4",
+  "ref": "PN-EN 12101-6:2007 pkt 4.7.2.4 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -247,7 +247,7 @@
   "topic": "U6",
   "front": "Czy w przewodach nawiewnych systemu różnicowania ciśnień stosuje się przeciwpożarowe klapy odcinające?",
   "back": "Nie; przewód przechodzący przez oddzielenie zabezpiecza się materiałem ogniochronnym.",
-  "ref": "PN-EN 12101-6:2007 pkt 11.8.2.9",
+  "ref": "PN-EN 12101-6:2007 pkt 11.8.2.9 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -256,7 +256,7 @@
   "topic": "U6",
   "front": "Jak daleko od wlotu powietrza na dachu ma być wylot przewodu oddymiającego?",
   "back": "Co najmniej 1 m wyżej i 5 m w poziomie.",
-  "ref": "PN-EN 12101-6:2007 pkt 11.8.2.7",
+  "ref": "PN-EN 12101-6:2007 pkt 11.8.2.7 (wyd. wycofane; aktualne PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09)",
   "conf": "średnia",
   "week": 15
  },
@@ -291,7 +291,7 @@
   "id": "T15-33",
   "topic": "U6",
   "front": "Ile wyjść ewakuacyjnych wymaga garaż o 1400 m2 i 45 stanowiskach z wentylacją oddymiającą?",
-  "back": "Wystarcza jedno, bo nie spełnia warunków § 278 ust. 1.",
+  "back": "§ 278 ust. 1 nie wymaga dwóch wyjść: strefa ma wentylację oddymiającą i nie przekracza 1500 m2.",
   "ref": "WT § 278 ust. 1",
   "conf": "wysoka",
   "week": 15
@@ -328,7 +328,7 @@
   "topic": "U6",
   "front": "Jaka powierzchnia czynna klap dymowych jest wymagana w klatce schodowej budynku wysokiego (PN-B-02877-4:2001)?",
   "back": "Co najmniej 7,5% rzutu klatki, pojedynczy otwór co najmniej 1,5 m2.",
-  "ref": "PN-B-02877-4:2001 pkt 4.1",
+  "ref": "PN-B-02877-4:2001 pkt 4.1 (wyd. wycofane; aktualne PN-B-02877-4:2025-07)",
   "conf": "średnia",
   "week": 15
  },
@@ -337,7 +337,7 @@
   "topic": "U6",
   "front": "Gdzie lokalizuje się ręczne przyciski oddymiania klatki wg PN-B-02877-4:2001?",
   "back": "Przy wejściu do budynku, na najwyższej kondygnacji i na co trzeciej kondygnacji.",
-  "ref": "PN-B-02877-4:2001 pkt 7",
+  "ref": "PN-B-02877-4:2001 pkt 7 (wyd. wycofane; aktualne PN-B-02877-4:2025-07)",
   "conf": "średnia",
   "week": 15
  }
