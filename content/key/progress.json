@@ -168,6 +168,29 @@
       "flashcards": 73,
       "note": "Bez narzędzia Workflow (osobni agenci). Tekstu PN-EN 12845 brak (plik w Dropboxie wymaga pobrania), VdS CEA 4001 z Dropboxa nieczytelny (zepsute kodowanie) i usunięty z korpusu; pytania normowe ze streszczenia, wiedzy i źródeł wtórnych, pewność najwyżej średnia, stan nieustalony. 415 sporne (arbiter 90 s wg źródeł wtórnych wobec zgodnych 60 s A i B); 8 i 102 nierozstrzygalne z WT (niska); 161 z rozp. MEN 2017 pobranego z ELI. Nowa reguła w merge_key: odwrócenie zgodnej odpowiedzi przez arbitra z niską pewnością = sporne.",
       "tokens": 2900000
+    },
+    "D3": {
+      "date": "2026-12-05",
+      "questions": 64,
+      "confirmed": 46,
+      "skipped": 18,
+      "disputed": 2,
+      "skepticChangedAns": 0,
+      "skepticFixed": 1,
+      "conf": {
+        "wysoka": 29,
+        "średnia": 17,
+        "niska": 0
+      },
+      "stanNieustalone": 12,
+      "changedVsOldKey": 14,
+      "lessons": [
+        "T14",
+        "T15"
+      ],
+      "flashcards": 78,
+      "note": "Bez narzędzia Workflow (osobni agenci). Arbiter: 454 (B, +50% do 20 m = 30 m), 26 (b, pewność średnia). Sceptyk niczego nie obalił, poprawił cytat w 503. Normy: PN-B-02877-4:2001 z Az1:2006 i PN-EN 12101-6:2007 (wycofane); brak PN-B-02877-4:2025, PN-EN 12101-1/-2/-8/-13, PN-EN 13501-2/-4. Bez klucza: 130, 138, 142, 172, 386, 396, 404, 427, 438, 447, 459, 472, 482, 494, 511, 522, 530, 545.",
+      "tokens": 2700000
     }
   }
 }

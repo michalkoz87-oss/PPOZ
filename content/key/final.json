@@ -152,6 +152,20 @@
 "verif": "źródła",
 "alt": null
 },
+"15": {
+"ans": "b",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "X1",
+"basis": "§ 37 ust. 2 rozp. MSWiA z 7.06.2010",
+"quote": "ficznej dokumentacji klasyfikacyjnej oraz wskazanie czynników mogących w nich zainicjować zapłon.",
+"expl": "Ocena zagrożenia wybuchem obejmuje: wskazanie pomieszczeń zagrożonych wybuchem, wyznaczenie stref z opracowaniem graficznej dokumentacji klasyfikacyjnej oraz wskazanie czynników mogących zainicjować zapłon. Zasięg fali nadciśnienia i ryzyko dla pracowników należą do dokumentu zabezpieczenia przed wybuchem (przepisy BHP), nie do oceny wg przepisów ppoż.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "16": {
 "ans": "a",
 "ansNow": "=",
@@ -210,6 +224,20 @@
 "verif": "źródła",
 "alt": null
 },
+"22": {
+"ans": "c",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 256 ust. 2, 3 i 7 WT 2002",
+"quote": "Dopuszczalną długość drogi od wyjścia z klatki schodowej, o której mowa w ust. 2, do wyjścia na zewnątrz budynku",
+"expl": "Długość drogi od wyjścia z takiej klatki do wyjścia na zewnątrz określa się jak dojście ewakuacyjne wg tabeli § 256 ust. 3; dla ZL I, II i V przy jednym dojściu jest to 10 m. 40 m to wartość dla co najmniej dwóch dojść, a 20 m to limit odcinka poziomego dla ZL III/ZL IV/PM.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "23": {
 "ans": "c",
 "ansNow": "=",
@@ -225,6 +253,37 @@
 "PN-N-01256-1",
 "PN-N-01256-4",
 "PN-N-01256-5"
+],
+"verif": "źródła",
+"alt": null
+},
+"25": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 249 ust. 6 w zw. z § 212 ust. 2 i § 216 ust. 1 WT 2002",
+"quote": "z § 216, jak dla stropu budynku z tą klatką schodową, w pasie terenu określonym zgodnie z § 271.",
+"expl": "Budynek mieszkalny 9-kondygnacyjny to SW, ZL IV → klasa odporności pożarowej „C”, w której strop ma REI 60. Ściana zewnętrzna obudowy klatki w narożu (zbyt blisko drugiego skrzydła wg § 271) musi mieć odporność jak strop, więc przeszklenia w tym pasie – co najmniej EI 60. EI 30 to klasa drzwi klatki, EI 120 dotyczy klasy „A”.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"26": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "U6",
+"basis": "Zasada działania wentylacji oddymiającej klatek schodowych (§ 245, § 270 ust. 1 WT 2002; PN-B-02877-4:2001 pkt 4.1 i 7 – klapy w szczycie klatki); siła wyporu dymu wg PN-EN 12101-6 (EN 12101-6:2005) pkt 0.2 i 0.3 – oddymianie (d) w odróżnieniu od różnicowania ciśnień (e, f)",
+"quote": "prowadzić do przemieszczania się dymu w górę między kondygnacjami w przypadku, gdy występują",
+"expl": "Instalacja oddymiająca nie zapobiega wpływowi dymu do klatki schodowej, tylko go z niej usuwa: dym z kondygnacji objętej pożarem wchodzi do klatki przy otwarciu drzwi i pod działaniem siły wyporu unosi się ku klapie lub wentylatorowi w szczycie klatki. Dlatego okresowo zadymiony jest odcinek klatki powyżej kondygnacji pożaru i to osoby z wyższych kondygnacji czasowo tracą możliwość ewakuacji (b). Osoby z kondygnacji pożaru wychodzą do klatki w pierwszej kolejności (a), a osoby z niższych kondygnacji schodzą poniżej strumienia dymu (c); żaden przepis nie formułuje tego wprost, stąd pewność średnia.",
+"norms": [
+"PN-B-02877-4",
+"PN-EN 12101-6"
 ],
 "verif": "źródła",
 "alt": null
@@ -389,6 +448,20 @@
 "verif": "źródła",
 "alt": null
 },
+"44": {
+"ans": "c",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "U6",
+"basis": "§ 270 ust. 5 pkt 2 WT 2002",
+"quote": "B600 30 – dla klap otwieranych wyłącznie w sposób ręczny.",
+"expl": "Klapy dymowe otwierane wyłącznie ręcznie muszą mieć klasę B600 30 (wyższa temperatura, bo otwiera się je później), a otwierane automatycznie – B300 30. Opcja b (B300 60) nie występuje w przepisie.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "45": {
 "ans": "a",
 "ansNow": "=",
@@ -446,6 +519,20 @@
 "norms": [
 "PKN-CEN/TS 54-14"
 ],
+"verif": "źródła",
+"alt": null
+},
+"50": {
+"ans": "b",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 256 ust. 3 (tabela, odnośnik 2) i ust. 7 WT 2002",
+"quote": "2)   W tym nie więcej niż 20 m na poziomej drodze ewakuacyjnej.",
+"expl": "Długość drogi od wyjścia z klatki (z § 256 ust. 2) na zewnątrz ustala się według tabeli z ust. 3: dla ZL III przy jednym dojściu 30 m, ale nie więcej niż 20 m na poziomej drodze ewakuacyjnej. Droga z klatki do wyjścia jest pozioma, więc decyduje limit 20 m; 10 m dotyczy ZL I, II i V.",
+"norms": [],
 "verif": "źródła",
 "alt": null
 },
@@ -589,6 +676,38 @@
 "quote": "5. Instalacje gazowe zasilane gazem płynnym mogą być wykonywane tylko w budynkach niskich.",
 "expl": "Hotel o wysokości 26 m to budynek wysoki (ponad 25 m), a instalację z indywidualną butlą gazu płynnego WT zaliczają do instalacji zasilanych gazem płynnym (§ 156 ust. 4), dopuszczalnych tylko w budynkach niskich. Limit dwóch butli z § 177 pkt 1 (odp. b) stosuje się tylko tam, gdzie gaz płynny w ogóle jest dopuszczony, a opinia komendanta wojewódzkiego PSP (odp. c) dotyczy instalacji gazowych w budynkach powyżej 25 m, nie gazu płynnego.",
 "norms": [],
+"verif": "źródła",
+"alt": null
+},
+"75": {
+"ans": "c",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "nieustalone",
+"stanNote": "Pytanie wg PN-EN 12101-6:2007 (EN 12101-6:2005, wycofana); dziś obowiązują PN-EN 12101-6:2022-09 (wyroby) i PN-EN 12101-13:2022-09 (projektowanie systemów różnicowania ciśnień) – ich treści nie sprawdzono (brak tekstu w korpusie).",
+"topic": "U6",
+"basis": "PN-EN 12101-6:2007, pkt 4.3.2.2 (system klasy B)",
+"quote": "Ilość dostarczanego powietrza powinna być wystarczająca do utrzymania minimalnego przepływu powietrza",
+"expl": "W systemie klasy B (ochrona działań straży) wymagana jest prędkość co najmniej 2 m/s przez otwarte drzwi między przedsionkiem a pomieszczeniem użytkowym na kondygnacji pożaru (pkt 4.3.2.2), bo gorące gazy w pełni rozwiniętego pożaru mają duże prędkości. 0,75 m/s to kryterium m.in. klas A/C/D/E, 1 m/s – kryterium klasy F.",
+"norms": [
+"PN-EN 12101-6"
+],
+"verif": "źródła",
+"alt": null
+},
+"77": {
+"ans": "b",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono PN-B-02877-4:2001 (+Az1:2006, które pkt 3.2 nie zmieniło) – wycofaną; aktualna jest PN-B-02877-4:2025-07, której treści nie sprawdzono (brak tekstu w korpusie).",
+"topic": "U6",
+"basis": "PN-B-02877-4:2001, pkt 3.2",
+"quote": "Na dach o nachyleniu ≤12° na każde 200 m2 powinna przypadać co najmniej jedna klapa dymowa",
+"expl": "Dach o nachyleniu 2° to dach o nachyleniu ≤ 12°, dla którego norma wymaga co najmniej jednej klapy na każde 200 m2 (pkt 3.2). 400 m2 dotyczy dachów o nachyleniu powyżej 12°; 100 m2 nie występuje.",
+"norms": [
+"PN-B-02877-4"
+],
 "verif": "źródła",
 "alt": null
 },
@@ -760,6 +879,20 @@
 "expl": "Palna izolacja cieplna w ścianie zewnętrznej budynku ZL II wymaga osłonięcia od wewnątrz okładziną niepalną o klasie EI 30 w budynku niskim i EI 60 w średniowysokim. Budynek o wysokości 9 m jest niski. Tego przepisu nie udało się odszukać w tekście, więc sprawdź go w § 216.",
 "norms": [],
 "verif": "jednokrotne",
+"alt": null
+},
+"98": {
+"ans": "a",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "U6",
+"basis": "§ 247 ust. 3 WT 2002",
+"quote": "budowli podziemnej z takim pomieszczeniem, należy zastosować rozwiązania techniczno-budowlane zapewniające usuwa-",
+"expl": "W kondygnacji podziemnej z pomieszczeniem dla ponad 100 osób (dyskoteka na 200 osób) wymagane są rozwiązania techniczno-budowlane zapewniające usuwanie dymu z tego pomieszczenia i z dróg ewakuacyjnych. „Zabezpieczające przed zadymieniem” dotyczy poziomych dróg w budynkach W/WW i pasaży (§ 247 ust. 1–2), a „urządzenia zapobiegające zadymieniu lub służące do usuwania dymu” – klatek schodowych.",
+"norms": [],
+"verif": "źródła",
 "alt": null
 },
 "99": {
@@ -1309,6 +1442,20 @@
 "verif": "źródła",
 "alt": null
 },
+"147": {
+"ans": "c",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 227 ust. 4 pkt 2 i § 237 ust. 6 pkt 2 WT 2002",
+"quote": "2)     samoczynnych urządzeń oddymiających uruchamianych za pomocą systemu wykrywania dymu – o 100%.",
+"expl": "Dla stref ZL samoczynne urządzenia oddymiające uruchamiane systemem wykrywania dymu pozwalają powiększyć strefę o 100% (§ 227 ust. 4), a długość przejścia ewakuacyjnego o 50% (§ 237 ust. 6). Obniżenie klasy odporności pożarowej o jedną daje tylko stałe urządzenie gaśnicze wodne (§ 214), a 50% dla strefy dotyczy stref PM (§ 229).",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "148": {
 "ans": "c",
 "ansNow": "=",
@@ -1333,6 +1480,20 @@
 "basis": "§ 8 pkt 2, § 228 ust. 1 (tabela) i § 229 ust. 1 pkt 1 WT",
 "quote": "",
 "expl": "Budynek o wysokości 25 m jest średniowysoki (SW: ponad 12 do 25 m włącznie), a nie wysoki. Dla strefy z pomieszczeniem zagrożonym wybuchem, 1000 < Q ≤ 2000 MJ/m2, w budynku N/SW tabela dopuszcza 1000 m2; tryskacze dają +100%, czyli 2000 m2. „Nie dopuszcza się” dotyczy budynku W lub WW, a 1000 m2 pomija ułatwienie.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"150": {
+"ans": "a",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 237 ust. 1 pkt 3, ust. 5 i ust. 6 pkt 2 WT 2002",
+"quote": "5. W pomieszczeniach o wysokości przekraczającej 5 m długość przejść, o których mowa w ust. 1 i 2, może być po-",
+"expl": "Wielokondygnacyjny budynek PM z Q ≤ 500 MJ/m2: przejście 100 m; oddymianie sterowane systemem wykrywania dymu: +50% → 150 m. Wysokość dokładnie 5 m nie „przekracza 5 m”, więc +25% nie przysługuje (175 m to pułapka); 225 m wymagałoby też tryskaczy.",
 "norms": [],
 "verif": "źródła",
 "alt": null
@@ -1555,6 +1716,20 @@
 "verif": "źródła",
 "alt": null
 },
+"176": {
+"ans": "b",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 235 ust. 4 WT 2002",
+"quote": "ponad górną ich krawędź na wysokość co najmniej 0,3 m, przy czym wymaganie to nie dotyczy świetlików nieotwieranych",
+"expl": "Ściany oddzielenia przeciwpożarowego bliżej niż 5 m od świetlików lub klap dymowych wyprowadza się na co najmniej 0,3 m ponad górną krawędź tych świetlików/klap. Wyjątek E 30 dotyczy tylko świetlików nieotwieranych, a nie klap dymowych (c błędne); 0,3 m ponad pokrycie to wymóg § 235 ust. 3 dla dachów rozprzestrzeniających ogień.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "177": {
 "ans": "b",
 "ansNow": "=",
@@ -1581,6 +1756,20 @@
 "basis": "§ 19 ust. 1 pkt 2 lit. b tiret pierwsze rozp. MSWiA z 7.06.2010",
 "quote": "obejmująca tylko pierwszą kondygnację nadziemną, a nad nią znajdują się wyłącznie strefy pożarowe ZL IV,",
 "expl": "W budynku średniowysokim strefa ZL III o powierzchni ponad 200 m2 wymaga hydrantów 25. Złagodzenie do progu 1000 m2 dotyczy tylko strefy obejmującej wyłącznie pierwszą kondygnację nadziemną z samymi strefami ZL IV powyżej – tu strefa obejmuje też kondygnację podziemną, więc wyjątek nie działa (c błędne). Hydranty 33 (b) przewidziano dla garaży.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"182": {
+"ans": "a",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 232 ust. 2 WT 2002",
+"quote": "stosuje się do otworów w ścianach oddzielenia przeciwpożarowego w garażu, które znajdują się na drogach manewrowych.",
+"expl": "Limit 15% powierzchni otworów w ścianie oddzielenia nie dotyczy jedynie otworów w ścianach oddzielenia w garażu znajdujących się na drogach manewrowych. Przepis nie przewiduje wyjątku dla galerii handlowych, a odpowiedź „bezwzględnie” jest błędna, bo wyjątek istnieje.",
 "norms": [],
 "verif": "źródła",
 "alt": null
@@ -1613,6 +1802,20 @@
 "verif": "źródła",
 "alt": null
 },
+"187": {
+"ans": "c",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 247 ust. 1 i § 243 ust. 2 WT 2002",
+"quote": "2. Wymaganie, o którym mowa w ust. 1, nie dotyczy korytarzy, na których zastosowano rozwiązania techniczno-bu-",
+"expl": "W budynku wysokim w strefach innych niż ZL IV obowiązkowe są rozwiązania zabezpieczające poziome drogi ewakuacyjne przed zadymieniem (§ 247 ust. 1), a na takich korytarzach nie wymaga się podziału na odcinki 50 m (§ 243 ust. 2). Dlatego odpowiedzi a i b są błędne, a przepisy nie określają też klasy dymoszczelności tych drzwi.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "188": {
 "ans": "b",
 "ansNow": "=",
@@ -1629,6 +1832,36 @@
 "verif": "źródła",
 "alt": null
 },
+"189": {
+"ans": "b",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "nieustalone",
+"stanNote": "Pytanie wg PN-EN 12101-6:2007 (EN 12101-6:2005, wycofana); dziś obowiązują PN-EN 12101-6:2022-09 (wyroby) i PN-EN 12101-13:2022-09 (projektowanie systemów różnicowania ciśnień) – ich treści nie sprawdzono (brak tekstu w korpusie).",
+"topic": "U6",
+"basis": "PN-EN 12101-6:2007, pkt 4.7.2.3 (system klasy F)",
+"quote": "powietrza 1 m/s przez wszystkie otwarte drzwi między przedsionkiem a strefą objętą pożarem, kiedy (patrz",
+"expl": "W systemie klasy F (ewakuacja i działania gaśnicze) przy kilku drzwiach z przedsionka do strefy pożaru wymagane jest co najmniej 1 m/s przez wszystkie otwarte drzwi (pkt 4.7.2.3). 2 m/s to kryterium dla jednych drzwi przedsionek–pomieszczenie w klasie B i w klasie F przy drzwiach klatka–przedsionek; 0,75 m/s – klasy A/C/D/E.",
+"norms": [
+"PN-EN 12101-6"
+],
+"verif": "źródła",
+"alt": null
+},
+"190": {
+"ans": "a",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 246 ust. 6 WT 2002",
+"quote": "nicznosanitarnych, prowadzące na drogi komunikacji ogólnej, powinny mieć klasę odporności ogniowej co najmniej E I 30.",
+"expl": "Hotel o wysokości 15 m to budynek średniowysoki ZL V, w którym drzwi z pomieszczeń (poza higienicznosanitarnymi) na drogi komunikacji ogólnej, np. hol z recepcją, muszą mieć co najmniej EI 30. Przepis nie wymaga dla nich dymoszczelności Sa, więc odpowiedź b stawia wymaganie nadmiarowe.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "191": {
 "ans": "c",
 "ansNow": "=",
@@ -1639,6 +1872,20 @@
 "basis": "§ 3 ust. 1 pkt 2 rozp. MSWiA z 24.07.2009 w sprawie przeciwpożarowego zaopatrzenia w wodę oraz dróg pożarowych",
 "quote": "2 500 m3 lub o powierzchni przekraczającej",
 "expl": "Dla budynku zamieszkania zbiorowego (hotel) poza jednostką osadniczą woda do zewnętrznego gaszenia jest wymagana, gdy kubatura brutto przekracza 2500 m3 lub powierzchnia przekracza 500 m2. Kubatura równa 2500 m3 progu nie „przekracza”, a 450 m2 < 500 m2, więc obowiązku nie ma; 10 i 20 dm3/s (a, b) to ilości z § 5 ust. 1, stosowane dopiero przy istniejącym obowiązku.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"193": {
+"ans": "a",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 256 ust. 2 i § 240 ust. 6 WT 2002 (§ 245 i § 246 ust. 5 nie dotyczą budynku SW ZL IV)",
+"quote": "klatki schodowej, zamykanej drzwiami o klasie odporności ogniowej co najmniej E I 30, wyposażonej w urządzenia zapo-",
+"expl": "Przy przekroczeniu dojścia klatkę traktuje się jak wyjście do innej strefy, jeśli jest obudowana i zamykana drzwiami EI 30 (samozamykającymi, § 240 ust. 6) oraz wyposażona w urządzenia przeciwdymowe. Drzwi dymoszczelne są wymagane tylko w przypadku z § 246 ust. 5 (budynki W/WW z ZL IV) oraz dla klatek z § 245 (ZL IV nie jest tam wymieniona), więc dla 5-kondygnacyjnego budynku ZL IV wystarczy EI 30 z samozamykaczem.",
 "norms": [],
 "verif": "źródła",
 "alt": null
@@ -2202,6 +2449,34 @@
 "verif": "źródła",
 "alt": null
 },
+"249": {
+"ans": "a",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "U6",
+"basis": "§ 270 ust. 5 pkt 1 WT 2002",
+"quote": "B300 30 – dla klap otwieranych automatycznie;",
+"expl": "Klapy otwierane automatycznie (także gdy mają dodatkowo otwieranie ręczne) muszą mieć klasę B300 30; B600 30 wymaga się tylko dla klap otwieranych wyłącznie ręcznie, bo otwiera się je później, przy wyższej temperaturze dymu. B400 30 nie występuje w przepisie.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"252": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 237 ust. 2, 5, 6 pkt 2 i 7 WT 2002",
+"quote": "powinna przekraczać 40 m.",
+"expl": "W pomieszczeniu zagrożonym wybuchem w strefie PM przejście ewakuacyjne nie może przekraczać 40 m (§ 237 ust. 2). Samoczynne oddymianie uruchamiane systemem wykrywania dymu daje +50% → 60 m; dodatek +25% przysługuje dopiero przy wysokości PRZEKRACZAJĄCEJ 5 m, więc przy 5 m nie przysługuje (70 m byłoby błędne).",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "253": {
 "ans": "b",
 "ansNow": "=",
@@ -2334,6 +2609,20 @@
 "verif": "źródła",
 "alt": null
 },
+"262": {
+"ans": "c",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 227 ust. 4 WT 2002",
+"quote": "w wielokondygnacyjnych budynkach wysokich (W) i wysokościowych (WW), pod warunkiem zastosowania:",
+"expl": "Powiększenie stref ZL o 100% za tryskacze lub samoczynne oddymianie (§ 227 ust. 4) wyłączono dla stref w wielokondygnacyjnych budynkach W i WW. 50% to wartość z § 229 dla stref PM, a 100% dotyczy ZL w budynkach niższych.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "263": {
 "ans": "b",
 "ansNow": "=",
@@ -2391,6 +2680,22 @@
 "quote": "§ 36. 1. Magazyn ciekłych odpadów palnych wyposaża się w stałe lub półstałe urządzenia gaśnicze pianowe.",
 "expl": "Magazyn ciekłych odpadów palnych wyposaża się w stałe lub półstałe urządzenia pianowe. Rezygnacja z nich w zamian za okno/otwór do podania piany jest możliwa tylko dla magazynów do 200 m2, a 300 m2 przekracza ten próg; półstałe są dopuszczalne.",
 "norms": [],
+"verif": "źródła",
+"alt": null
+},
+"269": {
+"ans": "c",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono wycofaną PN-B-02877-4:2001 (z Az1:2006); aktualne wydanie PN-B-02877-4:2025-07 – treści nie zweryfikowano.",
+"topic": "U6",
+"basis": "pkt 3.1.3 PN-B-02877-4:2001",
+"quote": "Odległość między klapami dymowymi a krawędzią budynku nie może być większa niż 10 m na dachach o nachyleniu < 12° oraz 20 m na dachach o nachyleniu > 12°.",
+"expl": "Norma wiąże maksymalną odległość klap od krawędzi budynku z nachyleniem dachu: 10 m do 12°, 20 m powyżej 12°. Przy 13° obowiązuje 20 m; 10 m dotyczy dachów płaskich i mało nachylonych.",
+"norms": [
+"PN-B-02877-4"
+],
 "verif": "źródła",
 "alt": null
 },
@@ -2566,6 +2871,20 @@
 "verif": "sporne",
 "alt": "b"
 },
+"294": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 256 ust. 2, § 249 ust. 1, § 212 ust. 3 i § 216 WT 2002",
+"quote": "klatki schodowej, zamykanej drzwiami o klasie odporności ogniowej co najmniej E I 30, wyposażonej w urządzenia zapo-",
+"expl": "ZL III w budynku N nie jest objęta § 245, więc nie wymaga się drzwi dymoszczelnych ani samoczynnego uruchamiania urządzeń (odp. a i c zawyżają). Klatka łącząca odrębne strefy ma być zamykana drzwiami EI 30 i mieć urządzenia zapobiegające zadymieniu lub usuwające dym (§ 256 ust. 2), a jej obudowa – klasę jak dla stropu (§ 249 ust. 1); dla 2-kondygnacyjnego ZL III dopuszcza się klasę „D”, tj. co najmniej REI 30.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "295": {
 "ans": "c",
 "ansNow": "=",
@@ -2576,6 +2895,20 @@
 "basis": "§ 256 ust. 3 (tabela, odnośnik 1) i ust. 4 WT 2002",
 "quote": "1)   Dla dojścia najkrótszego, przy czym dopuszcza się dla drugiego dojścia długość większą o 100% od najkrótszego. Dojścia te nie mogą",
 "expl": "Szpital to ZL II: przy dwóch dojściach najkrótsze 40 m, z tryskaczami +50% = 60 m. Drugie dojście może być dłuższe o 100% od najkrótszego, czyli 120 m; 60 m to długość najkrótszego, a 80 m to błędne podwojenie wartości bazowej.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"296": {
+"ans": "c",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W5",
+"basis": "§ 278 ust. 1 WT 2002",
+"quote": "stalację wentylacji oddymiającej lub ma powierzchnię przekraczającą 1500 m2, należy zapewnić co najmniej dwa wyjścia",
+"expl": "Dwa wyjścia ze strefy garażu są wymagane, gdy ma ona >25 stanowisk i NIE ma wentylacji oddymiającej albo gdy jej powierzchnia PRZEKRACZA 1500 m2. Tu jest instalacja oddymiająca, a 1500 m2 nie przekracza progu, więc wystarczy 1 wyjście (przy zachowaniu długości przejścia z § 278 ust. 2).",
 "norms": [],
 "verif": "źródła",
 "alt": null
@@ -2791,6 +3124,38 @@
 "verif": "źródła",
 "alt": null
 },
+"316": {
+"ans": "b",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono wycofaną PN-EN 12101-6:2007 (EN 12101-6:2005); aktualne są PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09 (wymagania projektowe przeniesiono do cz. 13) – treści nie zweryfikowano.",
+"topic": "U6",
+"basis": "pkt 7.4.2.3 uwaga 1 PN-EN 12101-6:2007",
+"quote": "we wczesnym etapie projektowania i dla celów projektowych można stosować maksymalną różnicę ciśnień 60 Pa.",
+"expl": "Gdy nie znamy jeszcze siły samozamykacza, norma pozwala przyjąć do projektu maksymalną różnicę ciśnień 60 Pa (siła otwarcia drzwi ≤ 100 N). 50 Pa to typowa minimalna różnica dla klatki/schronu, a 70 Pa nie występuje jako wartość domyślna.",
+"norms": [
+"PN-EN 12101-6"
+],
+"verif": "źródła",
+"alt": null
+},
+"317": {
+"ans": "a",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono wycofaną PN-EN 12101-6:2007 (EN 12101-6:2005); aktualne są PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09 (wymagania projektowe przeniesiono do cz. 13) – treści nie zweryfikowano.",
+"topic": "U6",
+"basis": "pkt 8.2.2 PN-EN 12101-6:2007",
+"quote": "powinna być nie mniejsza niż 50 Pa.",
+"expl": "„Bezpieczne pomieszczenie dla ewakuowanych” to schron w rozumieniu normy (3.1.30); pkt 8.2.2 wymaga różnicy ciśnień między schronem a pomieszczeniem użytkowym co najmniej 50 Pa. Norma więc to reguluje (odp. c błędna), a 80 Pa nie jest wartością normy.",
+"norms": [
+"PN-EN 12101-6"
+],
+"verif": "źródła",
+"alt": null
+},
 "318": {
 "ans": "a",
 "ansNow": "=",
@@ -2820,6 +3185,50 @@
 "norms": [
 "PN-EN 1838"
 ],
+"verif": "źródła",
+"alt": null
+},
+"320": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono wycofaną PN-B-02877-4:2001 (z Az1:2006); aktualne wydanie PN-B-02877-4:2025-07 – treści nie zweryfikowano.",
+"topic": "U6",
+"basis": "pkt 7 PN-B-02877-4:2001",
+"quote": "na klatkach schodowych należy przewidywać przy wejściu do budynku i na najwyższej kondygnacji oraz na co trzeciej kondygnacji",
+"expl": "Przyciski ręcznego oddymiania klatki: przy wejściu (kondygnacja 1), na najwyższej (8) i na co trzeciej kondygnacji (3 i 6) – razem 4. Wynik 3 pomija przyciski pośrednie, 5 dodaje zbędny przycisk.",
+"norms": [
+"PN-B-02877-4"
+],
+"verif": "źródła",
+"alt": null
+},
+"321": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 218 ust. 1, 2 i 4 WT 2002",
+"quote": "4. Dopuszcza się sytuowanie wylotów kanałów wentylacyjnych i spalinowych od urządzeń gazowych oraz rur wenty-",
+"expl": "W pasie 8 m dachu budynku niższego przy ścianie z otworami budynku wyższego § 218 ust. 4 dopuszcza tylko wyloty kanałów wentylacyjnych i spalinowych od urządzeń gazowych oraz wywiewki kanalizacyjne – nie kanały dymowe. Zwolnienie z ust. 2 wymaga okien w odległości ≥10 m od dachu, a tu okna są bliżej; warunek 8 m od okna nie istnieje w przepisie.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"322": {
+"ans": "c",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 243 ust. 1 i 2 WT 2002",
+"quote": "§ 243. 1. Korytarze stanowiące drogę ewakuacyjną w strefach pożarowych ZL powinny być podzielone na odcinki nie",
+"expl": "Podział korytarzy na odcinki ≤50 m dotyczy wyłącznie stref ZL i nie jest wymagany, gdy zastosowano rozwiązania techniczno-budowlane zabezpieczające przed zadymieniem. Odpowiedzi a i b obejmują też strefy PM, więc obie są błędne.",
+"norms": [],
 "verif": "źródła",
 "alt": null
 },
@@ -2952,6 +3361,22 @@
 "verif": "źródła",
 "alt": null
 },
+"340": {
+"ans": "a",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono wycofaną PN-EN 12101-6:2007 (EN 12101-6:2005); aktualne są PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09 (wymagania projektowe przeniesiono do cz. 13) – treści nie zweryfikowano.",
+"topic": "U6",
+"basis": "pkt 5.2.2.4 PN-EN 12101-6:2007",
+"quote": "5.2.2.4 Punkt dostarczania powietrza nie powinien być umieszczany w zasięgu 3 m od końcowych drzwi",
+"expl": "Norma zakazuje umieszczania punktu nawiewu w odległości do 3 m od końcowych drzwi wyjściowych (aby powietrze nie uciekało przez otwarte wyjście). 11 m to próg wysokości budynku dla pojedynczego punktu nawiewu, nie odległość od drzwi.",
+"norms": [
+"PN-EN 12101-6"
+],
+"verif": "źródła",
+"alt": null
+},
 "341": {
 "ans": "b",
 "ansNow": "=",
@@ -2996,6 +3421,38 @@
 "verif": "źródła",
 "alt": null
 },
+"345": {
+"ans": "b",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "Rozp. z 2000 r. uchylono 21.09.2022; następca – rozp. MI z 24.06.2022 (drogi publiczne), zał. nr 3 pkt 104 – utrzymuje minimum F400 120.",
+"topic": "S2",
+"basis": "§ 321b ust. 2 rozp. MTiGM z 30.05.2000 (uchylone); obecnie zał. nr 3 pkt 104 rozp. MI z 24.06.2022",
+"quote": "klasa ta nie może być mniejsza niż F400 120.",
+"expl": "Wentylatory oddymiające w tunelu muszą mieć klasę F wynikającą z obliczeniowej temperatury dymu, ale nie mniejszą niż F400 120. Przepis nie przewiduje odstępstwa „na podstawie analizy” (odp. c), a F600 60 to inna, nie minimalna wartość.",
+"norms": [
+"PN-EN 12101-3"
+],
+"verif": "źródła",
+"alt": null
+},
+"346": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono wycofaną PN-B-02877-4:2001 (z Az1:2006); aktualne wydanie PN-B-02877-4:2025-07 – treści nie zweryfikowano.",
+"topic": "U6",
+"basis": "rozdz. 5 PN-B-02877-4:2001",
+"quote": "W wyjątkowych przypadkach wysokość kurtyny może być zmniejszona do 1,0 m (dla przypadku niskich pomieszczeń, o wysokości od 3 m do 5 m).",
+"expl": "Zasadniczo kurtyna ma mieć co najmniej 2,0 m, ale w niskich pomieszczeniach o wysokości 3–5 m można ją zmniejszyć do 1,0 m. Hala 5 m mieści się w tym przedziale, więc minimum to 1 m; 0,5 m norma nie przewiduje.",
+"norms": [
+"PN-B-02877-4"
+],
+"verif": "źródła",
+"alt": null
+},
 "347": {
 "ans": "c",
 "ansNow": "=",
@@ -3007,6 +3464,22 @@
 "quote": "dla hydrantu 52 ‒ 2,5 dm3/s",
 "expl": "Minimalna wydajność hydrantu 52 mierzona na wylocie prądownicy wynosi 2,5 dm3/s (§ 22 ust. 1 pkt 3), czyli 2,5 × 60 = 150 dm3/min. Odpowiedź a podaje właściwą liczbę w złej jednostce (dm3/min zamiast dm3/s), a 120 dm3/min to tylko 2,0 dm3/s.",
 "norms": [],
+"verif": "źródła",
+"alt": null
+},
+"348": {
+"ans": "a",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono wycofaną PN-B-02877-4:2001 (z Az1:2006); aktualne wydanie PN-B-02877-4:2025-07 – treści nie zweryfikowano.",
+"topic": "U6",
+"basis": "pkt 3.1.2 PN-B-02877-4:2001 w brzmieniu Az1:2006",
+"quote": "REI 240 (rysunek 1)  7,0 m;",
+"expl": "Zmiana Az1:2006 rozróżnia ściany oddzielenia: REI 120/REI 60 – minimum 5,0 m, REI 240 – minimum 7,0 m od klapy. 5 m to wartość dla ścian REI 60/120 (w wersji 2001 – dla ścian oddzielenia w ogóle), więc dla REI 240 poprawne jest 7 m.",
+"norms": [
+"PN-B-02877-4"
+],
 "verif": "źródła",
 "alt": null
 },
@@ -3148,6 +3621,20 @@
 "verif": "źródła",
 "alt": null
 },
+"364": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 218 ust. 1 i 4 WT 2002",
+"quote": "4. Dopuszcza się sytuowanie wylotów kanałów wentylacyjnych i spalinowych od urządzeń gazowych oraz rur wenty-",
+"expl": "Wyjątek § 218 ust. 4 obejmuje tylko kanały wentylacyjne, spalinowe od urządzeń gazowych i wywiewki pionów kanalizacyjnych – wyloty kanałów dymowych w pasie 8 m od ściany z oknami budynku wyższego są niedopuszczalne. Przepis nie zna warunku „8 m od okna” (odp. b).",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "366": {
 "ans": "b",
 "ansNow": "=",
@@ -3192,6 +3679,22 @@
 "verif": "źródła",
 "alt": null
 },
+"369": {
+"ans": "c",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono wycofaną PN-EN 12101-6:2007 (EN 12101-6:2005); aktualne są PN-EN 12101-6:2022-09 i PN-EN 12101-13:2022-09 (wymagania projektowe przeniesiono do cz. 13) – treści nie zweryfikowano.",
+"topic": "U6",
+"basis": "pkt 5.2.2.2 PN-EN 12101-6:2007",
+"quote": "5.2.2.2 W budynkach o wysokości poniżej 11 m dopuszczalny jest pojedynczy punkt dostarczania powietrza",
+"expl": "Pojedynczy punkt nawiewu na klatkę jest dopuszczalny tylko w budynkach niższych niż 11 m; od 11 m punkty rozmieszcza się co najwyżej co 3 kondygnacje. Norma europejska nie odwołuje się do polskiej kategorii „N” ani do 15 m.",
+"norms": [
+"PN-EN 12101-6"
+],
+"verif": "źródła",
+"alt": null
+},
 "370": {
 "ans": "c",
 "ansNow": "=",
@@ -3219,6 +3722,20 @@
 "norms": [
 "PN-B-02852"
 ],
+"verif": "źródła",
+"alt": null
+},
+"372": {
+"ans": "a",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 237 ust. 1 pkt 3, ust. 4, 5, 6 pkt 2 i 7 WT 2002",
+"quote": "projektowa długość przejścia ewakuacyjnego nie może być większa niż 80% długości określonej w ust. 1 i 2.",
+"expl": "PM w budynku jednokondygnacyjnym: 100 m bez względu na obciążenie ogniowe; +25% za wysokość >5 m i +50% za samoczynne oddymianie (sumują się) → 175 m; przy nieokreślonym zagospodarowaniu tylko 80% → 140 m. 175 m pomija redukcję 80%, a 150 m pomija dodatek za wysokość.",
+"norms": [],
 "verif": "źródła",
 "alt": null
 },
@@ -3265,6 +3782,20 @@
 "norms": [],
 "verif": "sporne",
 "alt": "b"
+},
+"376": {
+"ans": "c",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W5",
+"basis": "§ 278 ust. 1–3 WT 2002",
+"quote": "ust. 6 i 7. W przypadku zastosowania instalacji wentylacji oddymiającej strumieniowej nie stosuje się § 237 ust. 6 pkt 2.",
+"expl": "Garaż ma wentylację oddymiającą i nie przekracza 1500 m2, więc wystarczy 1 wyjście (§ 278 ust. 1). Przejście do wyjścia w garażu zamkniętym ≤40 m, a przy wentylacji strumieniowej nie wolno go wydłużyć o 50% za oddymianie – stąd warunek 40 m w odp. c.",
+"norms": [],
+"verif": "źródła",
+"alt": null
 },
 "377": {
 "ans": "b",
@@ -3440,6 +3971,20 @@
 "verif": "źródła",
 "alt": null
 },
+"393": {
+"ans": "b",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "S4",
+"basis": "§ 37 ust. 1 rozp. MSWiA z 19.02.2020 (odpady)",
+"quote": "§ 37. 1. Strefę pożarową z odpadami stałymi o gęstości obciążenia ogniowego przekraczającej 1000 MJ/m2 i powierzch-",
+"expl": "Samoczynne urządzenia oddymiające są obowiązkowe w strefie z odpadami stałymi w budynku, gdy jednocześnie Q > 1000 MJ/m2 i powierzchnia > 1000 m2. Progi 500/4000 i 2000/2000 nie występują w rozporządzeniu.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "394": {
 "ans": "b",
 "ansNow": "=",
@@ -3513,6 +4058,20 @@
 "norms": [
 "PN-B-02857"
 ],
+"verif": "źródła",
+"alt": null
+},
+"401": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 245 pkt 2, § 256 ust. 2 i § 280 ust. 1 WT 2002",
+"quote": "§ 280. 1. Połączenie garażu z budynkiem wymaga zastosowania przedsionka przeciwpożarowego zamykanego",
+"expl": "Klatka łączy strefy ZL IV, ZL III (lokale w budynku SW – § 245: drzwi dymoszczelne i urządzenia przeciwdymne) i garaż, więc pełni rolę wyjścia do innej strefy: drzwi co najmniej EI 30 (§ 256 ust. 2) oraz dymoszczelne na każdej kondygnacji. Połączenie z garażem wymaga przedsionka zamykanego drzwiami EI 30 (§ 280), więc drzwi E 30 z odp. a są za słabe, a odp. b pomija EI 30 na kondygnacjach nadziemnych.",
+"norms": [],
 "verif": "źródła",
 "alt": null
 },
@@ -3943,6 +4502,20 @@
 "verif": "źródła",
 "alt": null
 },
+"454": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 256 ust. 3 (tabela, ZL IV, przypis 2) i ust. 4 rozp. MI z 12.04.2002 (WT)",
+"quote": "2)   W tym nie więcej niż 20 m na poziomej drodze ewakuacyjnej.",
+"expl": "Budynek mieszkalny wielorodzinny to ZL IV: przy jednym dojściu 60 m, w tym nie więcej niż 20 m na poziomej drodze ewakuacyjnej (§ 256 ust. 3, przypis 2). Ochrona jednym rodzajem samoczynnych urządzeń z § 256 ust. 4 (gaśniczych albo oddymiających uruchamianych systemem wykrywania dymu) pozwala powiększyć długość dojścia o 50%, czyli odcinek poziomy do 30 m. 20 m to wartość bez urządzeń, a 40 m (+100%) wymaga jednoczesnego zastosowania obu rodzajów urządzeń; opis w pytaniu jest nieprecyzyjny (miesza oba warunki), ale wskazuje jedno zabezpieczenie.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "457": {
 "ans": "b",
 "ansNow": "=",
@@ -4031,6 +4604,20 @@
 "verif": "źródła",
 "alt": null
 },
+"464": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 271 ust. 1 i 5 w zw. z § 212 ust. 4 i § 216 ust. 1 WT",
+"quote": "PM 1000 < Q ≤ 4000                               15         15          15                15                  20",
+"expl": "Z tabeli § 271 ust. 1 dla PM 1000 < Q ≤ 4000 i budynku ZL odległość bazowa wynosi 15 m. Niski budynek PM z Q = 3000 MJ/m2 wymaga klasy „B”, czyli ściany zewnętrznej EI 60, więc ściana EI 30 nie ma wymaganej klasy (E) na żadnej części powierzchni i zgodnie z § 271 ust. 5 odległość zwiększa się o 100%, do 30 m. Budynek mieszkalny niski (klasa „D”) z EI 30 spełnia wymaganie, więc 15 m i 20 m to wartości kuszące, ale za małe.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "465": {
 "ans": "a",
 "ansNow": "=",
@@ -4060,6 +4647,22 @@
 "norms": [
 "PN-EN 12845",
 "PN-EN 12845-2"
+],
+"verif": "źródła",
+"alt": null
+},
+"470": {
+"ans": "a",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "nieustalone",
+"stanNote": "Sprawdzono PN-B-02877-4:2001 z Az1:2006 (pkt 3.1.2, oba wydania wycofane); aktualne jest wydanie PN-B-02877-4:2025-07, którego treści nie dało się sprawdzić.",
+"topic": "U6",
+"basis": "PN-B-02877-4:2001 pkt 3.1.2 w brzmieniu Az1:2006 (zmiana F 0,5 na EI 30)",
+"quote": "· między budynkami o różnej wysokości L3, jeżeli ściana budynku wyższego jest pozbawiona otworów, stanowi element nie rozprzestrzeniający ognia oraz odporność ogniowa tej ściany jest nie mniejsza niż F0,5 (rysunek 3),",
+"expl": "Pkt 3.1.2 normy (po zmianie Az1, która zastąpiła F 0,5 klasą EI 30) wymaga odstępu L3 klap dymowych od ściany wyższego budynku wynoszącego 2,5 m, gdy ściana jest bez otworów, nierozprzestrzeniająca ognia i ma co najmniej EI 30. Wartość 8 m obowiązuje w przeciwnym razie, a 5 m to odstęp od ściany oddzielenia przeciwpożarowego REI 60/120.",
+"norms": [
+"PN-B-02877-4"
 ],
 "verif": "źródła",
 "alt": null
@@ -4125,6 +4728,20 @@
 "verif": "źródła",
 "alt": null
 },
+"483": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 223 ust. 1 i § 224 ust. 1 WT (dotyczą budynków wielokondygnacyjnych); § 216 ust. 7, § 215 WT",
+"quote": "§ 223. 1. W ścianach zewnętrznych budynku wielokondygnacyjnego, z zastrzeżeniem § 224, powinny być pasy między-",
+"expl": "Pasy międzykondygnacyjne o wysokości 0,8 m (§ 223) lub 1,2 m nad strefą PM o Q > 1000 MJ/m2 (§ 224) wymagane są tylko w ścianach zewnętrznych budynków wielokondygnacyjnych. Antresola nie jest kondygnacją, a budynek jest jednokondygnacyjny, więc pas nie jest wymagany; strop antresoli dla ponad 10 osób musi jedynie spełniać wymagania co najmniej klasy „D” (§ 216 ust. 7). Odpowiedź 1,2 m kusi ze względu na Q > 4000 MJ/m2, ale § 224 także dotyczy wyłącznie budynków wielokondygnacyjnych.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "484": {
 "ans": "c",
 "ansNow": "=",
@@ -4183,6 +4800,20 @@
 "verif": "źródła",
 "alt": null
 },
+"490": {
+"ans": "b",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W5",
+"basis": "§ 277 ust. 1 i 2 pkt 1 WT",
+"quote": "2. Powierzchnia, o której mowa w ust. 1, może być powiększona o 100%, jeżeli jest spełniony jeden z poniższych wa-",
+"expl": "Strefa pożarowa garażu zamkniętego może mieć do 5000 m2, a przy ochronie stałymi samoczynnymi urządzeniami gaśniczymi wodnymi powiększa się ją o 100%, czyli do 10 000 m2. Wentylacja oddymiająca (§ 277 ust. 4) jest w garażu obowiązkowa i nie daje dodatkowego powiększenia, więc 12 500 m2 jest błędne, a 5000 m2 pomija tryskacze.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "491": {
 "ans": "c",
 "ansNow": "=",
@@ -4227,6 +4858,34 @@
 "verif": "źródła",
 "alt": null
 },
+"497": {
+"ans": "b",
+"ansNow": "=",
+"conf": "wysoka",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W3",
+"basis": "§ 246 ust. 2 WT; § 211 ust. 1 WT (wyłącza tylko § 245 pkt 2 dla ZL V)",
+"quote": "pożarowych innych niż ZL IV i PM oraz w budynku wysokościowym (WW), powinny być wyposażone w urządzenia za-",
+"expl": "Budynek o wysokości 28 m jest wysoki (W), a dla stref innych niż ZL IV i PM (tu ZL V) klatki schodowe i przedsionki muszą mieć urządzenia zapobiegające zadymieniu (§ 246 ust. 2). Zwolnienie dla budynków dla osadzonych w § 211 ust. 1 dotyczy tylko § 245 pkt 2 (budynki średniowysokie), a nie § 246. Wariant z „urządzeniami służącymi do usuwania dymu” to brzmienie § 245 dla budynków N/SW.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"499": {
+"ans": "c",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W1",
+"basis": "§ 212 ust. 4, § 214, § 216 ust. 1 i 7 WT",
+"quote": "7. Strop tworzący w pomieszczeniu dodatkowy poziom – antresolę, przeznaczoną do użytku dla więcej niż 10 osób,",
+"expl": "Budynek o wysokości 27 m jest wysoki (W); dla PM o Q 1000–2000 MJ/m2 w budynku wysokim wymagana jest klasa „B”, a strop w klasie „B” to REI 60. Obniżenia klasy z § 214 (tryskacze) nie stosuje się do wielokondygnacyjnych budynków wysokich, więc REI 30 i REI 15 są błędne; strop antresoli dla ponad 10 osób musi spełniać wymaganie klasy budynku (§ 216 ust. 7).",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
 "500": {
 "ans": "c",
 "ansNow": "=",
@@ -4237,6 +4896,20 @@
 "basis": "§ 24 ust. 2, ust. 3 pkt 1 i pkt 3 lit. a–b oraz ust. 5 rozp. MSWiA z 7.06.2010",
 "quote": "Warunkiem zastosowania dopuszczeń, o których mowa w ust. 3 pkt 3 i ust. 4, jest wyprowadzenie w elewacjach",
 "expl": "Biurowiec W (ZL III) ze strefami 1500 m2 > 750 m2 nie korzysta z § 24 ust. 3 pkt 1, więc zapas podstawowy wynosi 100 m3; zbiornik 30 m3 mieści się w zmniejszeniu do 25 m3 przy zasilaniu z sieci ≥ 15 dm3/s (ust. 3 pkt 3 lit. b), a przy 10 dm3/s minimum to 50 m3. Warunkiem każdego zmniejszenia z ust. 3 pkt 3 jest jednak nasada 75 mm na elewacji od strony drogi pożarowej (ust. 5), której odpowiedź b nie wymienia – dlatego zamierzona jest odpowiedź c.",
+"norms": [],
+"verif": "źródła",
+"alt": null
+},
+"503": {
+"ans": "b",
+"ansNow": "=",
+"conf": "średnia",
+"stan": "aktualne",
+"stanNote": "",
+"topic": "W2",
+"basis": "§ 8 pkt 2, § 228 ust. 1, § 229 ust. 1 pkt 2, § 230 ust. 1 rozp. MI z 12.04.2002 (WT)",
+"quote": "2)     samoczynnymi urządzeniami oddymiającymi – o 50%.",
+"expl": "Budynek o wysokości 13 m jest średniowysoki (SW); dla strefy PM z pomieszczeniem zagrożonym wybuchem i 500 < Q ≤ 1000 MJ/m2 tabela § 228 ust. 1 (kolumna N i SW) daje 2000 m2, a samoczynne urządzenia oddymiające pozwalają powiększyć ją o 50% (§ 229 ust. 1 pkt 2), do 3000 m2. Powiększenie o 100% dla ostatniej kondygnacji (§ 230 ust. 1), które dałoby 4000 m2, wymaga braku pomieszczenia zagrożonego wybuchem, więc tu nie przysługuje; 2000 m2 pomija oddymianie.",
 "norms": [],
 "verif": "źródła",
 "alt": null
