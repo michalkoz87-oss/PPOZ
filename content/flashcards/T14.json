@@ -139,7 +139,7 @@
   "topic": "U6",
   "front": "W jakich granicach mieści się pożądana warstwa wolna od dymu d?",
   "back": "Od 0,5H do 0,9H, nie mniej niż 2,5 m.",
-  "ref": "p. 2.3 PN-B-02877-4:2001",
+  "ref": "p. 2.3 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -148,7 +148,7 @@
   "topic": "U6",
   "front": "Od jakiej powierzchni przestrzeni poddachowej stosuje się skorygowaną wysokość dskor?",
   "back": "Powyżej 1600 m².",
-  "ref": "p. 2.3 PN-B-02877-4:2001",
+  "ref": "p. 2.3 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -157,7 +157,7 @@
   "topic": "U6",
   "front": "Jaka jest maksymalna powierzchnia pojedynczej strefy dymowej po zmianie Az1?",
   "back": "2600 m² (zamiast 4000 m²).",
-  "ref": "Az1:2006 pkt 2, p. 2.3 PN-B-02877-4:2001",
+  "ref": "p. 2.3 PN-B-02877-4:2001 w brzmieniu Az1:2006 pkt 2 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -166,7 +166,7 @@
   "topic": "U6",
   "front": "Jaki współczynnik cv przyjmuje się, gdy brak danych doświadczalnych?",
   "back": "0,6.",
-  "ref": "p. 2.7 PN-B-02877-4:2001",
+  "ref": "p. 2.7 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -175,7 +175,7 @@
   "topic": "U6",
   "front": "Jaki czas alarmowania t1 przyjmuje się bez SSP?",
   "back": "5 min (z SSP można przyjąć 0).",
-  "ref": "p. 2.4.1 PN-B-02877-4:2001",
+  "ref": "p. 2.4.1 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -184,7 +184,7 @@
   "topic": "U6",
   "front": "Jaki średni czas dojazdu straży t2 przyjmuje norma?",
   "back": "10 min.",
-  "ref": "p. 2.4.1 PN-B-02877-4:2001",
+  "ref": "p. 2.4.1 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -193,7 +193,7 @@
   "topic": "U6",
   "front": "Jak ustala się t0 dla pomieszczenia magazynowego?",
   "back": "Jako przewidywany okres rozwoju pożaru tr = t1 + t2.",
-  "ref": "p. 2.4 PN-B-02877-4:2001",
+  "ref": "p. 2.4 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -202,7 +202,7 @@
   "topic": "U6",
   "front": "Ile grup projektowych GP przewiduje norma?",
   "back": "Siedem.",
-  "ref": "p. 1.2.3 PN-B-02877-4:2001",
+  "ref": "p. 1.2.3 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -211,7 +211,7 @@
   "topic": "U6",
   "front": "Jaka jest minimalna odległość klapy od ściany oddzielenia REI 240?",
   "back": "7,0 m.",
-  "ref": "p. 3.1.2 w brzmieniu PN-B-02877-4:2001/Az1:2006",
+  "ref": "p. 3.1.2 w brzmieniu PN-B-02877-4:2001/Az1:2006 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -220,16 +220,16 @@
   "topic": "U6",
   "front": "Jaka jest minimalna odległość klapy od ściany oddzielenia REI 60 lub REI 120?",
   "back": "5,0 m.",
-  "ref": "p. 3.1.2 w brzmieniu PN-B-02877-4:2001/Az1:2006",
+  "ref": "p. 3.1.2 w brzmieniu PN-B-02877-4:2001/Az1:2006 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
  {
   "id": "T14-26",
   "topic": "U6",
-  "front": "Jaka odległość klapy od ściany wyższego budynku bez otworów, nierozprzestrzeniającej ognia, EI 30?",
+  "front": "Jaka odległość klapy od ściany wyższego budynku bez otworów, nierozprzestrzeniającej ognia, o odporności co najmniej EI 30?",
   "back": "2,5 m (w innym przypadku 8,0 m).",
-  "ref": "p. 3.1.2 w brzmieniu PN-B-02877-4:2001/Az1:2006",
+  "ref": "p. 3.1.2 w brzmieniu PN-B-02877-4:2001/Az1:2006 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -238,7 +238,7 @@
   "topic": "U6",
   "front": "Jaka maksymalna odległość klapy od krawędzi budynku przy dachu o nachyleniu 13°?",
   "back": "20 m.",
-  "ref": "p. 3.1.3 PN-B-02877-4:2001",
+  "ref": "p. 3.1.3 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -247,7 +247,7 @@
   "topic": "U6",
   "front": "Jaka maksymalna odległość klapy od krawędzi budynku przy dachu płaskim poniżej 12°?",
   "back": "10 m.",
-  "ref": "p. 3.1.3 PN-B-02877-4:2001",
+  "ref": "p. 3.1.3 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -256,7 +256,7 @@
   "topic": "U6",
   "front": "Jaka może być największa odległość między klapami dymowymi?",
   "back": "20 m.",
-  "ref": "p. 3.1.4 PN-B-02877-4:2001",
+  "ref": "p. 3.1.4 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -265,7 +265,7 @@
   "topic": "U6",
   "front": "Na ile m² dachu o nachyleniu do 12° przypada co najmniej jedna klapa?",
   "back": "200 m².",
-  "ref": "p. 3.2 PN-B-02877-4:2001",
+  "ref": "p. 3.2 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -274,7 +274,7 @@
   "topic": "U6",
   "front": "Jaki minimalny udział Acz w rzucie klatki schodowej w budynku wysokim?",
   "back": "7,5%.",
-  "ref": "p. 4.1 PN-B-02877-4:2001",
+  "ref": "p. 4.1 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -283,7 +283,7 @@
   "topic": "U6",
   "front": "Jaki minimalny udział Acz w rzucie klatki schodowej w budynku N i SW?",
   "back": "5%.",
-  "ref": "p. 4.1 PN-B-02877-4:2001",
+  "ref": "p. 4.1 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -292,7 +292,7 @@
   "topic": "U6",
   "front": "Jaka minimalna powierzchnia jednego otworu klapy na klatce w budynku N lub SW?",
   "back": "1,0 m².",
-  "ref": "p. 4.1 PN-B-02877-4:2001",
+  "ref": "p. 4.1 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -301,7 +301,7 @@
   "topic": "U6",
   "front": "Jaki minimalny udział Acz w rzucie szybu dźwigu?",
   "back": "2,5% (otwór co najmniej 0,5 m²).",
-  "ref": "p. 4.3 PN-B-02877-4:2001",
+  "ref": "p. 4.3 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -310,7 +310,7 @@
   "topic": "U6",
   "front": "Co ile metrów poziomej drogi ewakuacyjnej wymagana jest klapa dymowa?",
   "back": "Co 10 m (Acz klapy co najmniej 0,9 m²).",
-  "ref": "p. 4.2 PN-B-02877-4:2001",
+  "ref": "p. 4.2 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -319,7 +319,7 @@
   "topic": "U6",
   "front": "Jaka jest podstawowa minimalna wysokość kurtyny dymowej?",
   "back": "2,0 m (wyjątkowo 1,0 m w pomieszczeniach 3–5 m).",
-  "ref": "rozdz. 5 PN-B-02877-4:2001",
+  "ref": "rozdz. 5 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -328,7 +328,7 @@
   "topic": "U6",
   "front": "O ile powierzchnia otworów napływowych ma przewyższać sumę klap w największym polu?",
   "back": "O co najmniej 30%.",
-  "ref": "rozdz. 6 PN-B-02877-4:2001",
+  "ref": "rozdz. 6 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -337,7 +337,7 @@
   "topic": "U6",
   "front": "Czy klapę na klatce schodowej można wyzwalać wyzwalaczem termicznym?",
   "back": "Nie, to rozwiązanie niedopuszczalne na klatkach schodowych.",
-  "ref": "rozdz. 7 PN-B-02877-4:2001",
+  "ref": "rozdz. 7 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -346,7 +346,7 @@
   "topic": "U6",
   "front": "Gdzie montuje się przyciski ręcznego otwierania klap w szybie dźwigu?",
   "back": "Na najniższej i najwyższej kondygnacji nadziemnej.",
-  "ref": "rozdz. 7 PN-B-02877-4:2001",
+  "ref": "rozdz. 7 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  },
@@ -355,7 +355,7 @@
   "topic": "U6",
   "front": "Jakie wyzwalanie klap w pomieszczeniu z urządzeniem gaśniczym CO2?",
   "back": "Wyłącznie ręczne.",
-  "ref": "rozdz. 7 PN-B-02877-4:2001",
+  "ref": "rozdz. 7 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
   "conf": "wysoka",
   "week": 14
  }
