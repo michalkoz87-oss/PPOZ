@@ -17,7 +17,7 @@ Pliki tekstowe w katalogu `akty/` (konwersja PDF→tekst, układ zachowany; tabe
 
 ## UWAGA: WZORY W akty/wt_2026.txt
 
-Wzory matematyczne w tekście WT 2026 mają podwojone litery z czcionki PDF (np. „𝐿𝐿 = √2𝑃𝑃 / 2”). Odczyt sprawdzony z oryginałem Dz.U. 2026 poz. 1579, s. 87: § 249 ust. 3 — odległość między dwoma wyjściami ewakuacyjnymi z pomieszczenia L = √(2P) / 2 [m], P — powierzchnia pomieszczenia [m²]. Tabele konkordancji WT 2002 → WT 2026 dla działu VI: WT_konkordancja_1.md (rozdz. 1–3), _2.md (rozdz. 4–6), _3.md (rozdz. 7–12 i przepisy przejściowe).
+Wzory matematyczne w tekście WT 2026 mają podwojone litery z czcionki PDF (np. „𝐿𝐿 = √2𝑃𝑃 / 2”). Odczyt sprawdzony z oryginałem Dz.U. 2026 poz. 1579, s. 87: § 249 ust. 3 — odległość między dwoma wyjściami ewakuacyjnymi z pomieszczenia L = √(2P) / 2 [m], P — powierzchnia pomieszczenia [m²]. Określenia palności (odpowiednik zał. 3 WT 2002) są w zał. nr 10 WT 2026, warunki NRO/SRO w zał. nr 9. Tabele konkordancji WT 2002 → WT 2026 dla działu VI: WT_konkordancja_1.md (rozdz. 1–3), _2.md (rozdz. 4–6), _3.md (rozdz. 7–12 i przepisy przejściowe).
 
 ## UWAGA: TABELA 1 ZAŁĄCZNIKA NR 3 DO WT (określenia palności a klasy PN-EN 13501-1)
 
