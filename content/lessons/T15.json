@@ -1,9 +1,9 @@
 {
- "intro": "Lekcja obejmuje urządzenia zapobiegające zadymieniu dróg ewakuacyjnych, przede wszystkim systemy różnicowania ciśnień (klasy systemów, kryteria różnicy ciśnień, przepływu i siły otwierania drzwi, dostarczanie i odprowadzanie powietrza), wymagania WT z 12.04.2002 dla klatek schodowych, przedsionków i szybów dźwigów ratowniczych (§ 243, § 245–247, § 253, § 270) oraz wentylację i oddymianie garaży (§ 108, § 277, § 278). WT utraciły moc 21.09.2026 bez następcy, więc ich ostatnie brzmienie traktujemy jako przepisy odniesienia. Wartości z normy podano według PN-EN 12101-6 w wydaniu 2005/2007 (projekt roboczy polskiego tłumaczenia), które jest wycofane; aktualne są PN-EN 12101-6:2022-09 (zestawy urządzeń) i PN-EN 12101-13:2022-09 (projektowanie SRC; oznaczenie klas cyframi 1–3 – do sprawdzenia w normie), a tekstów tych wydań oraz PN-EN 12101-7, -8 i -10 nie ma w korpusie, więc wynikające z nich zagadnienia podano tylko jako „o to pytano”, bez wartości. Uważaj na pomylenie starych klas A–F z nowymi klasami 1–3 i na to, które drzwi są otwarte w danym kryterium.",
+ "intro": "Lekcja obejmuje urządzenia zapobiegające zadymieniu dróg ewakuacyjnych, przede wszystkim systemy różnicowania ciśnień (klasy systemów, kryteria różnicy ciśnień, przepływu i siły otwierania drzwi, dostarczanie i odprowadzanie powietrza), wymagania warunków technicznych dla klatek schodowych, przedsionków i szybów dźwigów ratowniczych (§ 243 ust. 14, § 256, § 259–261, § 267, § 282 WT 2026; dawniej § 232 ust. 3, § 243, § 245–247, § 253, § 270 WT 2002) oraz wentylację i oddymianie garaży (§ 106, § 289, § 290 WT 2026; dawniej § 108, § 277, § 278 WT 2002). Od 1.12.2026 obowiązują nowe warunki techniczne (rozp. MFiG z 20.11.2026, Dz.U. 2026 poz. 1579, dalej WT 2026); do spraw wszczętych wcześniej (wniosek, decyzja, zgłoszenie, legalizacja) stosuje się WT 2002 w brzmieniu z 20.09.2026, chyba że inwestor wnioskuje o nowe (§ 394 WT 2026). Pytania egzaminacyjne układano według WT 2002, dlatego przy zmianach podajemy oba brzmienia; nowością ważną dla tej lekcji są miejsca oczekiwania na ewakuację i dźwig do ewakuacji osób niezdolnych do ewakuacji z szybem chronionym przed zadymieniem. Wartości z normy podano według PN-EN 12101-6 w wydaniu 2005/2007 (projekt roboczy polskiego tłumaczenia), które jest wycofane; aktualne są PN-EN 12101-6:2022-09 (zestawy urządzeń) i PN-EN 12101-13:2022-09 (projektowanie SRC; oznaczenie klas cyframi 1–3 – do sprawdzenia w normie), a tekstów tych wydań oraz PN-EN 12101-7, -8 i -10 nie ma w korpusie, więc wynikające z nich zagadnienia podano tylko jako „o to pytano”, bez wartości. Uważaj na pomylenie starych klas A–F z nowymi klasami 1–3 i na to, które drzwi są otwarte w danym kryterium.",
  "sections": [
   {
    "h": "Kiedy WT wymagają ochrony przed zadymieniem",
-   "text": "Rozporządzenie posługuje się trzema różnymi sformułowaniami i trzeba je rozróżniać: „urządzenia zapobiegające zadymieniu” (nadciśnienie, różnicowanie ciśnień), „urządzenia zapobiegające zadymieniu lub służące do usuwania dymu” (wybór projektanta) oraz „rozwiązania techniczno-budowlane” zabezpieczające przed zadymieniem albo zapewniające usuwanie dymu.\n- Klatki ewakuacyjne w budynku niskim (N) dla ZL II, w budynku średniowysokim (SW) dla ZL I, ZL II, ZL III i ZL V oraz w N i SW dla PM powyżej 500 MJ/m2 lub z pomieszczeniem zagrożonym wybuchem: obudowa, drzwi dymoszczelne, urządzenia zapobiegające zadymieniu lub służące do usuwania dymu, uruchamiane samoczynnie przez system wykrywania dymu (§ 245).\n- W budynku W i WW: co najmniej dwie klatki schodowe oddzielone przedsionkiem przeciwpożarowym wg § 232 (§ 246 ust. 1); klatki i przedsionki w W dla stref innych niż ZL IV i PM oraz w każdym WW muszą mieć urządzenia zapobiegające zadymieniu (§ 246 ust. 2).\n- W budynku W dla strefy PM: urządzenia zapobiegające zadymieniu albo samoczynne urządzenia oddymiające uruchamiane systemem wykrywania dymu (§ 246 ust. 3).\n- Klatki W i WW wyłącznie dla ZL IV mogą nie mieć przedsionków, jeżeli mieszkania są oddzielone drzwiami co najmniej EI 30, klatki zamykane drzwiami dymoszczelnymi i wyposażone w urządzenia zapobiegające zadymieniu albo samoczynne urządzenia oddymiające (§ 246 ust. 5).\n- Szyb dźwigu dla ekip ratowniczych wyposaża się w urządzenia zapobiegające zadymieniu, a dojście do dźwigu prowadzi przez przedsionek przeciwpożarowy (§ 253 ust. 2 i 4).",
+   "text": "Rozporządzenie posługuje się trzema różnymi sformułowaniami i trzeba je rozróżniać: „urządzenia zapobiegające zadymieniu” (nadciśnienie, różnicowanie ciśnień), „urządzenia zapobiegające zadymieniu lub urządzenia oddymiające” (wybór projektanta; w WT 2002: „lub służące do usuwania dymu”) oraz „rozwiązania techniczno-budowlane” zabezpieczające przed zadymieniem albo zapewniające usuwanie dymu.\n- Klatki ewakuacyjne: obudowa, drzwi dymoszczelne, urządzenia zapobiegające zadymieniu lub oddymiające, uruchamiane samoczynnie przez system wykrywania dymu (§ 259 WT 2026; dawniej § 245 WT 2002). Od 1.12.2026 dla stref: ZL II w budynku niskim (N), PM powyżej 2000 MJ/m2 w N, każdej ZL w budynku średniowysokim (SW), także ZL IV, PM powyżej 1000 MJ/m2 w SW, PM z pomieszczeniem zagrożonym wybuchem w N i SW oraz dla klatek obejmujących więcej niż dwie kondygnacje podziemne lub położonych poniżej drugiej kondygnacji podziemnej. W WT 2002 (pytania z lat 2015–2026): ZL II w N, ZL I, ZL II, ZL III i ZL V w SW oraz PM powyżej 500 MJ/m2 lub z pomieszczeniem zagrożonym wybuchem w N i SW.\n- W budynku W i WW: co najmniej dwie klatki schodowe oddzielone przedsionkiem przeciwpożarowym wg § 243 ust. 3 i 14 (§ 260 ust. 1 WT 2026; dawniej § 246 ust. 1 z odesłaniem do § 232); klatki i przedsionki w W dla stref innych niż ZL IV i PM oraz w każdym WW muszą mieć urządzenia zapobiegające zadymieniu, od 1.12.2026 uruchamiane samoczynnie przez system wykrywania dymu (§ 260 ust. 2 WT 2026; dawniej § 246 ust. 2 bez wymogu SWD).\n- W budynku W dla strefy PM, a od 1.12.2026 także ZL IV: urządzenia zapobiegające zadymieniu albo urządzenia oddymiające uruchamiane samoczynnie systemem wykrywania dymu (§ 260 ust. 3 WT 2026); w WT 2002 § 246 ust. 3 dotyczył tylko PM.\n- Klatki W i WW wyłącznie dla ZL IV mogą nie mieć przedsionków, jeżeli mieszkania są oddzielone drzwiami co najmniej EI 30, klatki zamykane drzwiami dymoszczelnymi i wyposażone w urządzenia zapobiegające zadymieniu albo oddymiające, samoczynne od SWD (§ 260 ust. 5 WT 2026; dawniej § 246 ust. 5); od 1.12.2026 nie przy ewakuacji tylko do jednej klatki (§ 260 ust. 6). Jedna klatka w budynku W jest od 1.12.2026 dopuszczalna przy dźwigu dla ekip ratowniczych, a w ZL IV – przy takim dźwigu albo przy klatce z urządzeniami zapobiegającymi zadymieniu od SWD (§ 260 ust. 4 WT 2026; w WT 2002 § 246 ust. 4 bez tych warunków).\n- Szyb dźwigu dla ekip ratowniczych wyposaża się w urządzenia zapobiegające zadymieniu, od 1.12.2026 uruchamiane samoczynnie przez SWD, a dojście do dźwigu prowadzi przez przedsionek przeciwpożarowy (§ 267 ust. 2 i 4 WT 2026; dawniej § 253 ust. 2 i 4). Dźwig ratowniczy jest od 1.12.2026 wymagany także w budynku o trzech lub więcej kondygnacjach podziemnych (§ 267 ust. 1).\n- Nowość WT 2026: osoby niezdolne do ewakuacji klatkami mogą czekać w miejscu oczekiwania na ewakuację na tej samej kondygnacji (§ 247 ust. 3). Takie miejsce (pomieszczenie co najmniej 1,5 m × 3 m) jest wydzielone ścianami i stropami EI/REI 30 (N), 60 (SW, W) lub 120 (WW), ma drzwi EI 30 S200 (w WW EI 60 S200) i wentylację zapewniającą w czasie pożaru co najmniej 5-krotną wymianę powietrza na godzinę przy wydajności co najmniej 150 m3/h (§ 252 ust. 1 i 3). Dźwig do ewakuacji tych osób ma szyb z urządzeniem zapobiegającym zadymieniu uruchamianym samoczynnie przez SWD, a dojście przez przedsionek przeciwpożarowy z punktem oczekiwania co najmniej 1,5 m × 0,9 m (§ 253 ust. 3 i 4).",
    "table": {
     "head": [
      "Sytuacja",
@@ -13,45 +13,60 @@
     "rows": [
      [
       "Klatki i przedsionki w W (strefy inne niż ZL IV i PM) oraz w WW",
-      "urządzenia zapobiegające zadymieniu",
-      "§ 246 ust. 2"
+      "urządzenia zapobiegające zadymieniu, samoczynne od systemu wykrywania dymu (wymóg SWD od 1.12.2026)",
+      "§ 260 ust. 2 WT 2026 (dawniej § 246 ust. 2)"
      ],
      [
-      "Klatki i przedsionki w W dla strefy PM",
-      "urządzenia zapobiegające zadymieniu lub samoczynne urządzenia oddymiające z systemem wykrywania dymu",
-      "§ 246 ust. 3"
+      "Klatki i przedsionki w W dla strefy PM oraz – od 1.12.2026 – ZL IV",
+      "urządzenia zapobiegające zadymieniu lub urządzenia oddymiające z systemem wykrywania dymu; w WT 2002 tylko PM",
+      "§ 260 ust. 3 WT 2026 (dawniej § 246 ust. 3)"
      ],
      [
-      "Poziome drogi ewakuacyjne w W i WW, strefy inne niż ZL IV",
+      "Klatka obejmująca więcej niż dwie kondygnacje podziemne lub poniżej drugiej kondygnacji podziemnej (nowe)",
+      "obudowa, drzwi dymoszczelne, urządzenia zapobiegające zadymieniu lub oddymiające samoczynne od SWD",
+      "§ 259 pkt 6 WT 2026"
+     ],
+     [
+      "Poziome drogi ewakuacyjne w W i WW, strefy inne niż ZL IV (od 1.12.2026 z wyjątkami: budynki jednokondygnacyjne, dwukondygnacyjne ze stropem nad 1. kondygnacją do 9 m, ZL w czterech najniższych kondygnacjach niepołączonych komunikacyjnie z wyższymi)",
       "rozwiązania techniczno-budowlane zabezpieczające przed zadymieniem",
-      "§ 247 ust. 1"
+      "§ 261 ust. 1–2 WT 2026 (dawniej § 247 ust. 1)"
      ],
      [
       "Pasaż z lokalami handlowo-usługowymi, przekryty dziedziniec",
-      "rozwiązania techniczno-budowlane zabezpieczające przed zadymieniem dróg ewakuacyjnych",
-      "§ 247 ust. 2"
+      "rozwiązania techniczno-budowlane zabezpieczające przed zadymieniem dróg ewakuacyjnych; dziedziniec bez drogi ewakuacyjnej – samoczynne urządzenia oddymiające (nowe)",
+      "§ 261 ust. 3 WT 2026 (dawniej § 247 ust. 2)"
      ],
      [
       "Kondygnacja podziemna z pomieszczeniem dla ponad 100 osób",
       "rozwiązania techniczno-budowlane zapewniające usuwanie dymu z pomieszczenia i dróg ewakuacyjnych",
-      "§ 247 ust. 3"
+      "§ 261 ust. 4 WT 2026 (dawniej § 247 ust. 3)"
      ],
      [
       "Korytarz ewakuacyjny w strefie ZL dłuższy niż 50 m",
       "podział na odcinki do 50 m przegrodami z drzwiami dymoszczelnymi lub innymi urządzeniami zapobiegającymi rozprzestrzenianiu się dymu, chyba że zastosowano rozwiązania zabezpieczające przed zadymieniem",
-      "§ 243 ust. 1 i 2"
+      "§ 256 ust. 1 i 2 WT 2026 (dawniej § 243 ust. 1 i 2)"
      ],
      [
       "Szyb dźwigu dla ekip ratowniczych",
-      "urządzenia zapobiegające zadymieniu",
-      "§ 253 ust. 4"
+      "urządzenia zapobiegające zadymieniu, samoczynne od SWD (wymóg SWD od 1.12.2026)",
+      "§ 267 ust. 4 WT 2026 (dawniej § 253 ust. 4)"
+     ],
+     [
+      "Szyb dźwigu do ewakuacji osób niezdolnych do ewakuacji (nowe)",
+      "urządzenie zapobiegające zadymieniu, samoczynne od SWD; dojście przez przedsionek z punktem oczekiwania co najmniej 1,5 m × 0,9 m",
+      "§ 253 ust. 3 i 4 WT 2026"
+     ],
+     [
+      "Miejsce oczekiwania na ewakuację (nowe)",
+      "wentylacja w czasie pożaru co najmniej 5 wymian/h, nie mniej niż 150 m3/h; drzwi EI 30 S200 (WW: EI 60 S200)",
+      "§ 252 ust. 3 WT 2026"
      ]
     ]
    }
   },
   {
    "h": "Przedsionek przeciwpożarowy i elementy instalacji oddymiającej (WT)",
-   "text": "Przedsionek przeciwpożarowy ma rzut co najmniej 1,4 x 1,4 m, ściany i strop co najmniej EI 60 z materiałów niepalnych, jest zamykany drzwiami i wentylowany co najmniej grawitacyjnie, z zastrzeżeniem § 246 ust. 2 i 3, czyli tam, gdzie wymagane są urządzenia zapobiegające zadymieniu (§ 232 ust. 3).\nInstalacja wentylacji oddymiającej ma usuwać dym tak, aby w czasie ewakuacji na drogach ewakuacyjnych nie wystąpiło zadymienie lub temperatura uniemożliwiające bezpieczną ewakuację, oraz mieć stały dopływ powietrza uzupełniającego (§ 270 ust. 1).",
+   "text": "Od 1.12.2026 przedsionek przeciwpożarowy ma rzut co najmniej 1,4 x 1,4 m, a gdy stanowi drogę komunikacji dla osób niepełnosprawnych – co najmniej 1,5 x 1,5 m; ściany i strop mają klasę z kolumny 5 tabeli § 243 ust. 3 (EI 120 w budynku klasy odporności pożarowej „A”, EI 60 w „B” i „C”, EI 30 w „D” i „E”) i są wykonane z wyrobów A1 lub A2,d0; drzwi mają klasę z kolumn 6–7 tej tabeli, a wentylacja co najmniej grawitacyjna w czasie pożaru jest wymagana, jeżeli drzwi z przedsionka prowadzą na drogę ewakuacyjną (§ 243 ust. 14 WT 2026). W WT 2002 (pytania z lat 2015–2026): rzut co najmniej 1,4 x 1,4 m, ściany i strop zawsze co najmniej EI 60 z materiałów niepalnych, zamykany drzwiami i wentylowany co najmniej grawitacyjnie, z zastrzeżeniem § 246 ust. 2 i 3 (§ 232 ust. 3).\nInstalacja wentylacji oddymiającej ma usuwać dym tak, aby w czasie ewakuacji na drogach ewakuacyjnych nie wystąpiło zadymienie lub temperatura uniemożliwiające bezpieczną ewakuację, oraz mieć stały dopływ powietrza uzupełniającego (§ 282 ust. 1 WT 2026; dawniej § 270 ust. 1, bez zmian). Od 1.12.2026 klasy E300 S i E300 S AA wolno tylko pozostawić w budynku istniejącym (§ 282 ust. 2 pkt 1 i ust. 3 pkt 1); nowością są klapy odcinające „MA” z klasyfikacją HOT 400/30 w systemie uruchamianym automatycznie z ręcznym przełączaniem przez ekipy ratownicze (§ 282 ust. 4).",
    "table": {
     "head": [
      "Element",
@@ -61,43 +76,48 @@
     "rows": [
      [
       "Przewody oddymiające jednej strefy",
-      "E600 S (dopuszczalnie E300 S, gdy obliczona temperatura dymu nie przekracza 300°C), czas jak dla stropu",
-      "§ 270 ust. 2 pkt 1"
+      "E600 S, czas jak dla stropu; E300 S (dym do 300°C) tylko pozostawiony w budynku istniejącym (WT 2002: E300 S dopuszczalny przy dymie do 300°C)",
+      "§ 282 ust. 2 pkt 1 WT 2026 (dawniej § 270 ust. 2 pkt 1)"
      ],
      [
       "Przewody oddymiające wielu stref",
       "E I S, czas jak dla stropu",
-      "§ 270 ust. 2 pkt 2"
+      "§ 282 ust. 2 pkt 2 WT 2026 (dawniej § 270 ust. 2 pkt 2)"
      ],
      [
       "Klapy odcinające jednej strefy",
-      "E600 S AA (dopuszczalnie E300 S AA przy dymie do 300°C), uruchamiane automatycznie",
-      "§ 270 ust. 3 pkt 1"
+      "E600 S AA, uruchamiane automatycznie; E300 S AA (dym do 300°C) tylko pozostawiona w budynku istniejącym (WT 2002: dopuszczalna przy dymie do 300°C)",
+      "§ 282 ust. 3 pkt 1 WT 2026 (dawniej § 270 ust. 3 pkt 1)"
      ],
      [
       "Klapy odcinające wielu stref",
       "E I S AA, uruchamiane automatycznie",
-      "§ 270 ust. 3 pkt 2"
+      "§ 282 ust. 3 pkt 2 WT 2026 (dawniej § 270 ust. 3 pkt 2)"
+     ],
+     [
+      "Klapy odcinające w systemie automatycznym z ręcznym przełączaniem przez ekipy (nowe)",
+      "klasa jak wyżej z oznaczeniem „MA” i klasyfikacją HOT 400/30",
+      "§ 282 ust. 4 WT 2026"
      ],
      [
       "Wentylatory oddymiające, dym powyżej 400°C",
       "F600 60",
-      "§ 270 ust. 4 pkt 1"
+      "§ 282 ust. 5 pkt 1 WT 2026 (dawniej § 270 ust. 4 pkt 1)"
      ],
      [
       "Wentylatory oddymiające w pozostałych przypadkach",
       "F400 120 lub inna klasa wynikająca z analizy",
-      "§ 270 ust. 4 pkt 2"
+      "§ 282 ust. 5 pkt 2 WT 2026 (dawniej § 270 ust. 4 pkt 2)"
      ],
      [
       "Klapy dymowe otwierane automatycznie",
       "B300 30",
-      "§ 270 ust. 5 pkt 1"
+      "§ 282 ust. 6 pkt 1 WT 2026 (dawniej § 270 ust. 5 pkt 1)"
      ],
      [
       "Klapy dymowe otwierane wyłącznie ręcznie",
       "B600 30",
-      "§ 270 ust. 5 pkt 2"
+      "§ 282 ust. 6 pkt 2 WT 2026 (dawniej § 270 ust. 5 pkt 2)"
      ]
     ]
    }
@@ -169,7 +189,7 @@
   },
   {
    "h": "Wentylacja i oddymianie garaży",
-   "text": "Garaż zamknięty wymaga wentylacji bytowej zależnej od rodzaju garażu (§ 108 ust. 1): naturalnej z otworami co najmniej 0,04 m2 na stanowisko w nieogrzewanych garażach nadziemnych, grawitacyjnej z 1,5-krotną wymianą na godzinę w ogrzewanych garażach nadziemnych lub częściowo zagłębionych do 10 stanowisk, w pozostałych mechanicznej sterowanej czujkami CO, a przy dopuszczeniu pojazdów na propan-butan w garażu poniżej terenu – mechanicznej sterowanej czujkami tego gazu. Garaż otwarty ma mieć na każdej kondygnacji niezamykane otwory co najmniej 35% powierzchni ścian, a odległość między przeciwległymi ścianami z otworami nie większą niż 100 m (§ 108 ust. 2).",
+   "text": "Garaż zamknięty wymaga wentylacji bytowej zależnej od rodzaju garażu (§ 106 ust. 2 WT 2026; dawniej § 108 ust. 1): naturalnej z otworami co najmniej 0,04 m2 na stanowisko w nieogrzewanych garażach nadziemnych, grawitacyjnej z 1,5-krotną wymianą na godzinę w ogrzewanych garażach nadziemnych lub częściowo zagłębionych do 10 stanowisk, w pozostałych mechanicznej sterowanej czujkami CO. Od 1.12.2026 wentylacja mechaniczna sterowana czujkami określonego gazu palnego jest wymagana w każdym garażu, w którym dopuszcza się parkowanie samochodów zasilanych paliwami gazowymi (LPG, CNG, LNG, wodór) (§ 106 ust. 2 pkt 4 WT 2026); w WT 2002 (pytania z lat 2015–2026) dotyczyło to tylko garaży z pojazdami na propan-butan, w których poziom podłogi jest poniżej poziomu terenu (§ 108 ust. 1 pkt 4). Garaż otwarty ma mieć na każdej kondygnacji niezamykane otwory co najmniej 35% powierzchni ścian, a odległość między przeciwległymi ścianami z otworami nie większą niż 100 m (§ 106 ust. 3 WT 2026; dawniej § 108 ust. 2, bez zmian).",
    "table": {
     "head": [
      "Zagadnienie",
@@ -180,37 +200,42 @@
      [
       "Strefa pożarowa garażu zamkniętego",
       "do 5000 m2; powiększenie o 100% przy tryskaczach albo ścianach EI 30 co najwyżej co 2 stanowiska z prześwitem 0,1–0,5 m pod stropem",
-      "§ 277 ust. 1 i 2"
+      "§ 289 ust. 1 i 2 WT 2026 (dawniej § 277 ust. 1 i 2)"
      ],
      [
       "Tryskacze w garażu",
       "gdy więcej niż dwie kondygnacje podziemne lub poziom poniżej drugiej kondygnacji podziemnej; nie dotyczy strefy z bezpośrednim wjazdem lub wyjazdem",
-      "§ 277 ust. 3"
+      "§ 289 ust. 3 WT 2026 (dawniej § 277 ust. 3)"
      ],
      [
       "Wentylacja oddymiająca z systemem wykrywania dymu",
-      "gdy strefa nie ma bezpośredniego wjazdu lub wyjazdu z budynku albo ma powyżej 1500 m2",
-      "§ 277 ust. 4"
+      "gdy strefa nie ma bezpośredniego wjazdu lub wyjazdu z budynku, który umożliwia ekipom usuwanie dymu (warunek nowy), albo ma powyżej 1500 m2",
+      "§ 289 ust. 4 WT 2026 (dawniej § 277 ust. 4)"
+     ],
+     [
+      "Strefa do 1500 m2 bez wjazdu umożliwiającego usuwanie dymu (nowe)",
+      "samoczynne urządzenia oddymiające od SWD: co najmniej 20 wymian/h, nie mniej niż 20 000 m3/h, dwa wyjścia oddalone o co najmniej 10 m; albo bez oddymiania przy tryskaczach lub przy strefie do 300 m2, gdy w budynku nie ma innych stref z garażem",
+      "§ 289 ust. 5 WT 2026"
      ],
      [
       "Przewody oddymiające przy tryskaczach",
-      "klasa wg § 270 ust. 2 tylko z uwagi na kryterium E",
-      "§ 277 ust. 5"
+      "klasa wg § 282 ust. 2 tylko z uwagi na kryterium E",
+      "§ 289 ust. 7 WT 2026 (dawniej § 277 ust. 5)"
      ],
      [
       "Dwa wyjścia ewakuacyjne",
       "strefa mająca więcej niż 25 stanowisk, która nie ma wentylacji oddymiającej lub ma powierzchnię powyżej 1500 m2; jednym z wyjść może być wjazd lub wyjazd",
-      "§ 278 ust. 1"
+      "§ 290 ust. 1 WT 2026 (dawniej § 278 ust. 1)"
      ],
      [
       "Przejście do wyjścia",
-      "40 m w garażu zamkniętym, 60 m w otwartym; przy wentylacji strumieniowej nie stosuje się wydłużenia za oddymianie (§ 237 ust. 6 pkt 2)",
-      "§ 278 ust. 2 i 3"
+      "40 m w garażu zamkniętym, 60 m w otwartym; wydłużenie o 50% za tryskacze i o 50% za samoczynne oddymianie od SWD, z wyjątkiem wentylacji strumieniowej; od 1.12.2026 powiększenia sumuje się tylko w garażach o wysokości co najmniej 3 m (w WT 2002 sumowanie wg § 237 ust. 7 bez warunku wysokości)",
+      "§ 290 ust. 3 i 6 WT 2026 (dawniej § 278 ust. 2 i 3)"
      ],
      [
-      "Oddzielenie stref garażu podziemnego powyżej 1500 m2",
-      "możliwość oddzielenia w razie pożaru od siebie i od kondygnacji nadziemnej drzwiami, bramami lub innymi zamknięciami co najmniej EI 30",
-      "§ 278 ust. 6"
+      "Część strefy garażu wielokondygnacyjnego powyżej 1500 m2 na kondygnacji podziemnej",
+      "oddziela się od innych kondygnacji tej strefy drzwiami, bramą lub innym zamknięciem co najmniej EI 30; w WT 2002: możliwość oddzielenia w razie pożaru stref garażu podziemnego powyżej 1500 m2 od siebie i od kondygnacji nadziemnej zamknięciami EI 30",
+      "§ 290 ust. 9 WT 2026 (dawniej § 278 ust. 6)"
      ]
     ]
    }
@@ -308,48 +333,63 @@
   },
   {
    "label": "Przedsionek przeciwpożarowy",
-   "value": "rzut co najmniej 1,4 x 1,4 m, ściany i strop EI 60",
-   "ref": "WT § 232 ust. 3"
+   "value": "rzut co najmniej 1,4 x 1,4 m (1,5 x 1,5 m na drodze osób niepełnosprawnych); obudowa wg kol. 5 tabeli § 243 ust. 3 (EI 120 / EI 60 / EI 30), A1 lub A2,d0; w WT 2002 zawsze EI 60",
+   "ref": "§ 243 ust. 14 WT 2026 (dawniej § 232 ust. 3 WT 2002)"
   },
   {
    "label": "Wentylator oddymiający, dym powyżej 400°C",
    "value": "F600 60",
-   "ref": "WT § 270 ust. 4 pkt 1"
+   "ref": "§ 282 ust. 5 pkt 1 WT 2026 (dawniej § 270 ust. 4 pkt 1 WT 2002)"
   },
   {
    "label": "Wentylator oddymiający, pozostałe przypadki",
    "value": "F400 120 (lub inna klasa z analizy)",
-   "ref": "WT § 270 ust. 4 pkt 2"
+   "ref": "§ 282 ust. 5 pkt 2 WT 2026 (dawniej § 270 ust. 4 pkt 2 WT 2002)"
   },
   {
    "label": "Klapa dymowa otwierana automatycznie / wyłącznie ręcznie",
    "value": "B300 30 / B600 30",
-   "ref": "WT § 270 ust. 5"
+   "ref": "§ 282 ust. 6 WT 2026 (dawniej § 270 ust. 5 WT 2002)"
   },
   {
    "label": "Korytarz ewakuacyjny w ZL",
    "value": "odcinki do 50 m przegrodami z drzwiami dymoszczelnymi lub innymi urządzeniami zapobiegającymi rozprzestrzenianiu się dymu",
-   "ref": "WT § 243 ust. 1"
+   "ref": "§ 256 ust. 1 WT 2026 (dawniej § 243 ust. 1 WT 2002)"
   },
   {
    "label": "Strefa pożarowa garażu zamkniętego",
    "value": "5000 m2, 10 000 m2 z tryskaczami",
-   "ref": "WT § 277 ust. 1 i 2"
+   "ref": "§ 289 ust. 1 i 2 WT 2026 (dawniej § 277 ust. 1 i 2 WT 2002)"
   },
   {
    "label": "Oddymianie garażu zamkniętego",
-   "value": "brak bezpośredniego wjazdu lub wyjazdu albo strefa powyżej 1500 m2",
-   "ref": "WT § 277 ust. 4"
+   "value": "brak bezpośredniego wjazdu lub wyjazdu umożliwiającego ekipom usuwanie dymu albo strefa powyżej 1500 m2",
+   "ref": "§ 289 ust. 4 WT 2026 (dawniej § 277 ust. 4 WT 2002)"
   },
   {
    "label": "Dwa wyjścia z garażu",
    "value": "strefa z ponad 25 stanowiskami, która nie ma wentylacji oddymiającej lub ma powyżej 1500 m2",
-   "ref": "WT § 278 ust. 1"
+   "ref": "§ 290 ust. 1 WT 2026 (dawniej § 278 ust. 1 WT 2002)"
   },
   {
    "label": "Garaż otwarty",
    "value": "otwory co najmniej 35% powierzchni ścian, ściany z otworami nie dalej niż 100 m",
-   "ref": "WT § 108 ust. 2"
+   "ref": "§ 106 ust. 3 WT 2026 (dawniej § 108 ust. 2 WT 2002)"
+  },
+  {
+   "label": "Przewód / klapa odcinająca jednej strefy w nowym budynku",
+   "value": "E600 S / E600 S AA; E300 tylko pozostawione w budynku istniejącym (WT 2002: E300 przy dymie do 300°C w każdym budynku)",
+   "ref": "§ 282 ust. 2 pkt 1 i ust. 3 pkt 1 WT 2026 (dawniej § 270 ust. 2 i 3 WT 2002)"
+  },
+  {
+   "label": "Miejsce oczekiwania na ewakuację – wentylacja w czasie pożaru",
+   "value": "co najmniej 5 wymian/h, nie mniej niż 150 m3/h",
+   "ref": "§ 252 ust. 3 pkt 2 lit. b WT 2026"
+  },
+  {
+   "label": "Garaż do 1500 m2 bez wjazdu umożliwiającego usuwanie dymu – samoczynne oddymianie",
+   "value": "co najmniej 20 wymian/h, nie mniej niż 20 000 m3/h, 2 wyjścia oddalone o co najmniej 10 m",
+   "ref": "§ 289 ust. 5 pkt 1 WT 2026"
   }
  ],
  "traps": [
@@ -359,23 +399,27 @@
   "Punkt nawiewu nie może być w zasięgu 3 m od końcowych drzwi wyjściowych, nie 5 m ani 11 m (PN-EN 12101-6:2007 pkt 5.2.2.4).",
   "Norma w wydaniu 2007 określa różnicę ciśnień dla schronu (tymczasowego bezpiecznego miejsca) – co najmniej 50 Pa, więc odpowiedź „norma nie określa” jest błędna (PN-EN 12101-6:2007 pkt 3.1.30 i 8.2.2).",
   "Klasy A–F pochodzą z wycofanej PN-EN 12101-6:2007; następcą w zakresie projektowania SRC jest PN-EN 12101-13:2022-09 i nie wolno przenosić na jej klasy liter A–F (NORMY_AKTUALNE.md; oznaczenie klas 1–3 – do sprawdzenia w normie).",
-  "W budynku W klatki dla strefy PM mogą mieć zamiennie samoczynne urządzenia oddymiające, ale dla stref ZL innych niż ZL IV wymagane są urządzenia zapobiegające zadymieniu (WT § 246 ust. 2 i 3).",
-  "Podział korytarza na odcinki 50 m drzwiami dymoszczelnymi dotyczy stref ZL i nie dotyczy korytarzy z rozwiązaniami techniczno-budowlanymi zabezpieczającymi przed zadymieniem (WT § 243 ust. 1 i 2).",
-  "W garażu z wentylacją strumieniową nie wydłuża się przejścia o 50% za samoczynne urządzenia oddymiające (WT § 278 ust. 3 w zw. z § 237 ust. 6 pkt 2).",
-  "Garaż do 1500 m2 z wentylacją oddymiającą nie wymaga dwóch wyjść nawet przy ponad 25 stanowiskach (WT § 278 ust. 1).",
-  "Klapa dymowa otwierana wyłącznie ręcznie ma mieć B600 30, a automatycznie B300 30 – nie odwrotnie (WT § 270 ust. 5).",
-  "W przewodach nawiewnych systemu różnicowania ciśnień nie stosuje się przeciwpożarowych klap odcinających; przewód przechodzący przez oddzielenie zabezpiecza się materiałem ogniochronnym (PN-EN 12101-6:2007 pkt 11.8.2.9)."
+  "W budynku W klatki dla strefy PM, a od 1.12.2026 także ZL IV, mogą mieć zamiennie urządzenia oddymiające, ale dla stref ZL innych niż ZL IV wymagane są urządzenia zapobiegające zadymieniu uruchamiane samoczynnie przez SWD (§ 260 ust. 2 i 3 WT 2026). W WT 2002 (pytania z lat 2015–2026) alternatywa z § 246 ust. 3 dotyczyła tylko PM.",
+  "Podział korytarza na odcinki 50 m drzwiami dymoszczelnymi dotyczy stref ZL i nie dotyczy korytarzy z rozwiązaniami techniczno-budowlanymi zabezpieczającymi przed zadymieniem (§ 256 ust. 1 i 2 WT 2026; dawniej § 243 ust. 1 i 2 WT 2002).",
+  "W garażu z wentylacją strumieniową nie wydłuża się przejścia o 50% za samoczynne urządzenia oddymiające (§ 290 ust. 6 pkt 2 WT 2026; dawniej § 278 ust. 3 w zw. z § 237 ust. 6 pkt 2 WT 2002). Od 1.12.2026 powiększenia za tryskacze i oddymianie sumuje się tylko w garażu o wysokości co najmniej 3 m; w WT 2002 sumowano je bez tego warunku (§ 237 ust. 7).",
+  "Garaż do 1500 m2 z wentylacją oddymiającą nie wymaga dwóch wyjść nawet przy ponad 25 stanowiskach (§ 290 ust. 1 WT 2026; dawniej § 278 ust. 1 WT 2002).",
+  "Klapa dymowa otwierana wyłącznie ręcznie ma mieć B600 30, a automatycznie B300 30 – nie odwrotnie (§ 282 ust. 6 WT 2026; dawniej § 270 ust. 5 WT 2002).",
+  "W przewodach nawiewnych systemu różnicowania ciśnień nie stosuje się przeciwpożarowych klap odcinających; przewód przechodzący przez oddzielenie zabezpiecza się materiałem ogniochronnym (PN-EN 12101-6:2007 pkt 11.8.2.9).",
+  "Przedsionek przeciwpożarowy: od 1.12.2026 klasa obudowy zależy od klasy odporności pożarowej budynku (EI 120 w „A”, EI 60 w „B” i „C”, EI 30 w „D” i „E”), a na drodze osób niepełnosprawnych rzut ma co najmniej 1,5 x 1,5 m (§ 243 ust. 14 WT 2026). Pytania układano według WT 2002: zawsze co najmniej EI 60 i 1,4 x 1,4 m (§ 232 ust. 3).",
+  "Od 1.12.2026 urządzenia zapobiegające zadymieniu w klatkach i przedsionkach budynków W i WW oraz w szybie dźwigu dla ekip ratowniczych mają się uruchamiać samoczynnie przez system wykrywania dymu (§ 260 ust. 2, § 267 ust. 4 WT 2026); WT 2002 (§ 246 ust. 2, § 253 ust. 4) tego wprost nie wymagały.",
+  "Wentylacja mechaniczna garażu sterowana czujkami gazu palnego: od 1.12.2026 w każdym garażu, w którym dopuszcza się samochody na paliwa gazowe (LPG, CNG, LNG, wodór) (§ 106 ust. 2 pkt 4 WT 2026); w WT 2002 tylko przy propan-butanie i podłodze poniżej poziomu terenu (§ 108 ust. 1 pkt 4)."
  ],
  "oral": [
   {
    "q": "Projekt hotelu (budynek wysoki, ZL V) przewiduje dwie klatki schodowe z przedsionkami i system różnicowania ciśnień. Jakie wymagania przepisów sprawdzisz i jak uzasadnisz wybór klasy systemu?",
    "points": [
-    "Budynek W: ewakuacja do co najmniej dwóch klatek oddzielonych przedsionkami przeciwpożarowymi wg § 232 (WT § 246 ust. 1).",
-    "Klatki i przedsionki dla strefy ZL V w budynku W wymagają urządzeń zapobiegających zadymieniu (WT § 246 ust. 2).",
-    "Poziome drogi ewakuacyjne w W wymagają rozwiązań zabezpieczających przed zadymieniem (WT § 247 ust. 1).",
-    "Przedsionek co najmniej 1,4 x 1,4 m, EI 60 (WT § 232 ust. 3).",
+    "Budynek W: ewakuacja do co najmniej dwóch klatek oddzielonych przedsionkami przeciwpożarowymi wg § 243 ust. 3 i 14 (§ 260 ust. 1 WT 2026; dawniej § 246 ust. 1 i § 232 WT 2002).",
+    "Klatki i przedsionki dla strefy ZL V w budynku W wymagają urządzeń zapobiegających zadymieniu, od 1.12.2026 uruchamianych samoczynnie przez system wykrywania dymu (§ 260 ust. 2 WT 2026; dawniej § 246 ust. 2).",
+    "Poziome drogi ewakuacyjne w W wymagają rozwiązań zabezpieczających przed zadymieniem (§ 261 ust. 1 WT 2026; dawniej § 247 ust. 1); od 1.12.2026 sprawdź wyjątki z § 261 ust. 2 (np. strefa ZL w czterech najniższych kondygnacjach niepołączonych komunikacyjnie z wyższymi).",
+    "Przedsionek co najmniej 1,4 x 1,4 m (1,5 x 1,5 m na drodze osób niepełnosprawnych), obudowa wg kol. 5 tabeli § 243 ust. 3 – w budynku W (klasa „B”) EI 60, z wyrobów A1 lub A2,d0 (§ 243 ust. 14 WT 2026; dawniej § 232 ust. 3: zawsze EI 60).",
     "W wydaniu PN-EN 12101-6:2007 budynek z ryzykiem snu to klasa D: 0,75 m/s przez otwarte drzwi, 50 Pa i 10 Pa (pkt 4.5; wyd. wycofane); według aktualnej PN-EN 12101-13:2022 klasę trzeba ustalić z jej tekstu.",
-    "Siła na klamce do 100 N, punkty nawiewu co najwyżej co trzy kondygnacje, nie bliżej niż 3 m od drzwi wyjściowych (pkt 7.4.2.3, 5.2.2.3, 5.2.2.4)."
+    "Siła na klamce do 100 N, punkty nawiewu co najwyżej co trzy kondygnacje, nie bliżej niż 3 m od drzwi wyjściowych (pkt 7.4.2.3, 5.2.2.3, 5.2.2.4).",
+    "Dla gości niezdolnych do ewakuacji można od 1.12.2026 przewidzieć miejsca oczekiwania na ewakuację (wentylacja co najmniej 5 wymian/h i 150 m3/h, drzwi EI 30 S200) albo dźwig ewakuacyjny z szybem chronionym przed zadymieniem od SWD (§ 247 ust. 3, § 252 ust. 3, § 253 ust. 3 WT 2026)."
    ]
   },
   {
@@ -399,19 +443,19 @@
   {
    "q": "Sprawdzasz projekt garażu podziemnego jednokondygnacyjnego o powierzchni 2000 m2 z wjazdem przez rampę z budynku. Jakie wymagania dotyczące wentylacji i oddymiania postawisz?",
    "points": [
-    "Strefa do 5000 m2 nie wymaga powiększenia (WT § 277 ust. 1), a garaż jednokondygnacyjny nie podlega obowiązkowi tryskaczy z § 277 ust. 3.",
-    "Powierzchnia powyżej 1500 m2, więc wymagana instalacja wentylacji oddymiającej uruchamiana systemem wykrywania dymu (WT § 277 ust. 4).",
-    "Wentylacja bytowa mechaniczna sterowana czujkami CO, a przy dopuszczeniu LPG poniżej terenu – czujkami propan-butanu (WT § 108 ust. 1 pkt 3 i 4).",
-    "Przy więcej niż 25 stanowiskach i powierzchni powyżej 1500 m2 co najmniej dwa wyjścia ewakuacyjne, jednym może być wjazd lub wyjazd (WT § 278 ust. 1); przejście do 40 m (§ 278 ust. 2 pkt 1).",
-    "Przy wentylacji strumieniowej brak wydłużenia przejścia za oddymianie (§ 278 ust. 3).",
-    "Klasy przewodów, klap i wentylatorów oddymiających wg § 270 ust. 2–4."
+    "Strefa do 5000 m2 nie wymaga powiększenia (§ 289 ust. 1 WT 2026; dawniej § 277 ust. 1), a garaż jednokondygnacyjny nie podlega obowiązkowi tryskaczy z § 289 ust. 3 (dawniej § 277 ust. 3).",
+    "Powierzchnia powyżej 1500 m2, więc wymagana instalacja wentylacji oddymiającej uruchamiana systemem wykrywania dymu, niezależnie od tego, czy rampa umożliwia usuwanie dymu (§ 289 ust. 4 WT 2026; dawniej § 277 ust. 4).",
+    "Wentylacja bytowa mechaniczna sterowana czujkami CO (§ 106 ust. 2 pkt 3 WT 2026; dawniej § 108 ust. 1 pkt 3); przy dopuszczeniu pojazdów na paliwa gazowe (LPG, CNG, LNG, wodór) – czujkami tego gazu (§ 106 ust. 2 pkt 4 WT 2026; w WT 2002 § 108 ust. 1 pkt 4 tylko propan-butan poniżej poziomu terenu).",
+    "Przy więcej niż 25 stanowiskach i powierzchni powyżej 1500 m2 co najmniej dwa wyjścia ewakuacyjne, jednym może być wjazd lub wyjazd (§ 290 ust. 1 WT 2026; dawniej § 278 ust. 1); przejście do 40 m (§ 290 ust. 3 pkt 1; dawniej § 278 ust. 2 pkt 1).",
+    "Przy wentylacji strumieniowej brak wydłużenia przejścia za oddymianie (§ 290 ust. 6 pkt 2 WT 2026; dawniej § 278 ust. 3); od 1.12.2026 powiększenia sumuje się tylko w garażu o wysokości co najmniej 3 m.",
+    "Klasy przewodów, klap i wentylatorów oddymiających wg § 282 ust. 2–5 WT 2026 (dawniej § 270 ust. 2–4); w nowym garażu przewody i klapy obsługujące jedną strefę E600 S i E600 S AA."
    ]
   },
   {
    "q": "Jakie wymagania dotyczą szybu dźwigu dla ekip ratowniczych w zakresie ochrony przed zadymieniem?",
    "points": [
-    "Dźwig ratowniczy wymagany w ZL I, II, III, V z kondygnacją, której posadzka jest na wysokości powyżej 25 m nad terenem przy najniżej położonym wejściu, oraz w WW ZL IV (WT § 253 ust. 1).",
-    "Dojście przez przedsionek przeciwpożarowy wg § 232 (WT § 253 ust. 2); szyb wyposażony w urządzenia zapobiegające zadymieniu (WT § 253 ust. 4).",
+    "Dźwig ratowniczy wymagany w ZL I, II, III, V z kondygnacją, której posadzka jest na wysokości powyżej 25 m nad terenem przy najniżej położonym wejściu, w WW ZL IV oraz – od 1.12.2026 – w budynku o trzech lub więcej kondygnacjach podziemnych (§ 267 ust. 1 WT 2026; dawniej § 253 ust. 1).",
+    "Dojście przez przedsionek przeciwpożarowy wg § 243 ust. 3 i 14 (§ 267 ust. 2 WT 2026; dawniej § 253 ust. 2 i § 232); szyb wyposażony w urządzenia zapobiegające zadymieniu, od 1.12.2026 uruchamiane samoczynnie przez system wykrywania dymu (§ 267 ust. 4 WT 2026; dawniej § 253 ust. 4).",
     "W klasie B i F szyb ma osobny system lub osobne przewody nawiewne, aby nie wtłaczać dymu między szybem a klatką; 50 Pa do powierzchni użytkowej (PN-EN 12101-6:2007 pkt 4.3.2.1, 4.7.2.1).",
     "Jeden punkt nawiewu dla szybu do 30 m (pkt 5.2.2.5)."
    ]
@@ -427,15 +471,16 @@
   }
  ],
  "selfCheck": [
-  "Które klatki schodowe w budynku średniowysokim muszą mieć urządzenia zapobiegające zadymieniu lub służące do usuwania dymu (§ 245)?",
-  "Czym różni się wymaganie § 246 ust. 2 od § 246 ust. 3?",
-  "Jakie wymagania musi spełnić klatka ZL IV w budynku W, aby mogła nie mieć przedsionków (§ 246 ust. 5)?",
+  "Które klatki schodowe w budynku średniowysokim muszą mieć urządzenia zapobiegające zadymieniu lub oddymiające (§ 259 WT 2026) i co zmieniło się względem § 245 WT 2002?",
+  "Czym różni się wymaganie § 260 ust. 2 od § 260 ust. 3 WT 2026 (dawniej § 246 ust. 2 i 3)?",
+  "Jakie wymagania musi spełnić klatka ZL IV w budynku W, aby mogła nie mieć przedsionków (§ 260 ust. 5–6 WT 2026; dawniej § 246 ust. 5)?",
   "Które drzwi są otwarte, a które zamknięte przy sprawdzaniu kryterium przepływu w klasie F?",
   "Dlaczego tolerancja ±10% nie służy do obliczeń projektowych?",
   "Jakie są trzy metody odprowadzania powietrza z kondygnacji pożaru i który bok budynku pomija się w obliczeniach?",
   "W jakim czasie system ma zostać uruchomiony od wykrycia dymu i jak szybko ma reagować wentylator o zmiennej prędkości?",
-  "Kiedy garaż zamknięty musi mieć instalację wentylacji oddymiającej, a kiedy tryskacze (§ 277)?",
-  "Jakie klasy muszą mieć przewody i klapy odcinające oddymiania obsługujące więcej niż jedną strefę (§ 270)?",
-  "Które wydanie PN-EN 12101-6 jest aktualne i jaka norma przejęła zasady projektowania SRC?"
+  "Kiedy garaż zamknięty musi mieć instalację wentylacji oddymiającej, a kiedy tryskacze (§ 289 WT 2026; dawniej § 277)?",
+  "Jakie klasy muszą mieć przewody i klapy odcinające oddymiania obsługujące więcej niż jedną strefę (§ 282 WT 2026; dawniej § 270)?",
+  "Które wydanie PN-EN 12101-6 jest aktualne i jaka norma przejęła zasady projektowania SRC?",
+  "Jaką wentylację i jakie drzwi ma mieć miejsce oczekiwania na ewakuację (§ 252 WT 2026)?"
  ]
 }

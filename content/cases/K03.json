@@ -3392,7 +3392,7 @@
      "basis": "§ 225 ust. 1 pkt 1 WT; § 226 ust. 3 WT"
     },
     {
-     "t": "Inne drogi: ograniczyć salę do 50 osób łącznie z barem albo wydzielić restaurację jako odrębną strefę (ściany R E I 120, strop R E I 60, drzwi E I 60). Klasę ustala się wtedy dla każdej strefy odrębnie, licząc kondygnacje do stropu nad daną strefą: jednokondygnacyjna strefa ZL I dostałaby z tabeli „D”, ale część niższa nie może mieć klasy niższej niż część nad nią, więc „C”; strefa ZL V – „C”.",
+     "t": "Inne drogi: ograniczyć salę do 50 osób łącznie z barem albo wydzielić restaurację jako odrębną strefę (ściany R E I 120, strop R E I 60, drzwi E I 60). Klasę ustala się wtedy dla każdej strefy odrębnie, licząc kondygnacje do stropu nad daną strefą: jednokondygnacyjna strefa ZL I dostałaby z tabeli „D”, ale część niższa nie może mieć klasy niższej niż część nad nią, więc „C”; strefa ZL V – „C”. Zastrzeżenie: ust. 7 dotyczy budynku, którego kondygnacje należą do różnych kategorii, a restauracja zajmuje część parteru; przy ścisłej wykładni strefa restauracji ZL I wymaga „B” (z ust. 2, bez obniżenia z ust. 3, bo budynek ma trzy kondygnacje).",
      "basis": "§ 223 ust. 3, 7 i 8 WT; § 243 ust. 3 WT"
     }
    ]
@@ -3628,7 +3628,7 @@
    "should": "Strefa należy także do ZL I, a niski budynek ZL I wymaga klasy „B”. Obniżenie z § 223 ust. 3 dotyczy budynków o jednej i dwóch kondygnacjach nadziemnych, a hotel ma trzy. Klasa „B”: konstrukcja nośna R 120, konstrukcja dachu R 30, stropy R E I 60, ściany zewnętrzne E I 60 (o↔i), ściany wewnętrzne E I 30, przekrycie dachu R E 30.",
    "basis": "§ 223 ust. 2 i 3 WT; § 220 ust. 5 WT; § 227 ust. 1 WT",
    "quote": "ma spełniać warunki określone dla każdej z tych kategorii.",
-   "fix": "Przyjąć klasę „B” i poprawić klasy elementów. Klasa „C” jest możliwa: przy stałych samoczynnych urządzeniach gaśniczych wodnych (§ 225 ust. 1 pkt 1 – obniżenie o jedną klasę tylko w budynku N i SW; elementy oddzielenia bez obniżenia – § 226 ust. 3), po ograniczeniu sali do 50 osób albo po wydzieleniu restauracji jako odrębnej strefy (§ 223 ust. 7 i 8: klasę ustala się dla każdej strefy, licząc kondygnacje do stropu nad nią; parter nie niżej niż część nad nim, czyli „C”)."
+   "fix": "Przyjąć klasę „B” i poprawić klasy elementów. Klasa „C” jest możliwa: przy stałych samoczynnych urządzeniach gaśniczych wodnych (§ 225 ust. 1 pkt 1 – obniżenie o jedną klasę tylko w budynku N i SW; elementy oddzielenia bez obniżenia – § 226 ust. 3), po ograniczeniu sali do 50 osób albo po wydzieleniu restauracji jako odrębnej strefy (§ 223 ust. 7 i 8: klasę ustala się dla każdej strefy, licząc kondygnacje do stropu nad nią – dla restauracji jedna kondygnacja, z § 223 ust. 3 „D”; część niższa nie niżej niż część nad nią, czyli „C”). Ust. 7 mówi o budynku, „którego kondygnacje są zaliczone do różnych kategorii ZL”, a restauracja zajmuje tylko część parteru – kto stosuje go wprost tylko do całych kondygnacji, przyjmie dla strefy restauracji ZL I klasę „B” (budynek ma trzy kondygnacje), a „C” tylko dla strefy ZL V."
   },
   {
    "id": "u3",
@@ -3698,7 +3698,7 @@
    },
    "title": "Wyjścia z restauracji za blisko siebie (wzór na odległość L)",
    "is": "Wyjścia z restauracji do holu i na zewnątrz są oddalone o około 6 m (6,1 m między osiami); projektant przyjął dawne minimum 5 m.",
-   "should": "Odległość między dwoma wyjściami ewakuacyjnymi z pomieszczenia zależy teraz od jego powierzchni: L = √(2P)/2. Dla sali 100,9 m² L = √201,8 / 2 = 7,10 m. Z rzutu wynika 6,1 m między osiami drzwi, a nawet między najdalszymi krawędziami otworów tylko 6,9 m – niezależnie od sposobu pomiaru za mało. Stałe 5 m z WT 2002 już nie obowiązuje.",
+   "should": "Odległość między dwoma wyjściami ewakuacyjnymi z pomieszczenia zależy teraz od jego powierzchni: L = √(2P)/2. Dla sali 100,9 m² L = √201,8 / 2 = 7,10 m. Z rzutu wynika 6,1 m między osiami drzwi, a nawet między najdalszymi krawędziami otworów tylko 6,9 m – niezależnie od sposobu pomiaru za mało. Stałe 5 m z WT 2002 już nie obowiązuje. Wymóg dotyczy wyjść, o których mowa w § 249 ust. 1 – dopóki sala jest przeznaczona dla więcej niż 50 osób (u1); po ograniczeniu do 50 osób przy powierzchni do 300 m² wystarczy jedno wyjście.",
    "basis": "§ 249 ust. 1 pkt 1 i ust. 3 WT",
    "quote": "Wyjścia ewakuacyjne, o których mowa w ust. 1, lokalizuje się od siebie w odległości niemniejszej niż odległość (L)",
    "fix": "Przesunąć drzwi zewnętrzne na wschód, np. do osi ok. 37 m (między osiami ok. 10,8 m, między najbliższymi krawędziami ok. 10 m), i poprawić opis."
@@ -3882,8 +3882,8 @@
    "where": "opis, pkt 5 i 6",
    "title": "Drzwi do pokoi hotelowych bez klasy odporności ogniowej",
    "is": "Drzwi do pokoi 0,90 m bez klasy odporności ogniowej; ściany pokoi od korytarza i między pokojami E I 30.",
-   "should": "Klasy E I 30 dla drzwi z pomieszczeń strefy ZL V na drogi komunikacji ogólnej wymaga się w budynkach średniowysokich i wyższych. Nowy wymóg drzwi E I 15 w budynku niskim (§ 228 ust. 2) dotyczy lokalu mieszkalnego, a pokój hotelowy jest pomieszczeniem mieszkalnym w budynku zamieszkania zbiorowego (§ 3 pkt 15) – § 228 ust. 1 wymienia oba pojęcia, ust. 2 tylko lokal. W budynku niskim wystarczy, że ściany oddzielające pokoje od korytarza i od siebie mają E I 30 – tak jest w projekcie.",
-   "basis": "§ 260 ust. 7 WT; § 228 ust. 1 pkt 1 lit. a i ust. 2 WT; § 3 pkt 15 WT",
+   "should": "Klasy E I 30 dla drzwi z pomieszczeń strefy ZL V na drogi komunikacji ogólnej wymaga się w budynkach średniowysokich i wyższych. Nowy wymóg drzwi E I 15 w budynku niskim (§ 228 ust. 2) dotyczy lokalu mieszkalnego, a pokój hotelowy jest pomieszczeniem mieszkalnym w budynku zamieszkania zbiorowego (§ 3 pkt 15), a nie lokalem mieszkalnym przeznaczonym na stały pobyt ludzi (§ 3 pkt 10) – § 228 ust. 1 wymienia oba pojęcia, ust. 2 tylko lokal. W budynku niskim wystarczy, że ściany oddzielające pokoje od korytarza i od siebie mają E I 30 – tak jest w projekcie.",
+   "basis": "§ 260 ust. 7 WT; § 228 ust. 1 pkt 1 lit. a i ust. 2 WT; § 3 pkt 10 i 15 WT",
    "fix": "",
    "quote": "W ścianach oddzielających lokal mieszkalny od drogi komunikacji ogólnej stosuje się drzwi o klasie odporności"
   },
@@ -3907,5 +3907,14 @@
    "fix": "Wartość jest tuż przy progu: przesunięcie klatki K1 albo drzwi pokoi wymaga ponownego sprawdzenia."
   }
  ],
- "summary": "Projekt wymaga uzgodnienia, ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej według WT z 2026 r. Przesądza o tym przede wszystkim kwalifikacja: sala z 48 miejscami przy stolikach i 8 przy barze jest przeznaczona dla 56 osób, więc strefa należy do ZL I i ZL V. Wynika z tego klasa „B” zamiast „C” i obowiązek drogi pożarowej wzdłuż elewacji albo dojścia nie dłuższego niż 30 m. Niezależnie od restauracji hotel na 80 miejsc noclegowych musi mieć system sygnalizacji pożarowej.\nPozostałe uwagi: wyjścia z restauracji oddalone o 6,1 m zamiast co najmniej 7,10 m (nowy wzór L = √(2P)/2), ślepy odcinek korytarza za klatką K2 (13,8 m, a nie 9,4 m), drzwi restauracji (kierunek otwierania, skrzydła 0,70 m), wyjście z K2 o szerokości 0,90 m, zasięg i jednoczesny pobór z hydrantów 25, awaryjne oświetlenie ewakuacyjne korytarzy (w budynku zamieszkania zbiorowego wymagane bez względu na wysokość), gaśnica do grupy F, niedobór wody w sieci (zbiornik 50 m³) i odległość 3,0 m od granicy działki. Wszystkie da się usunąć zmianami projektu.\nZgodne, choć wyglądają podejrzanie: brak dźwiękowego systemu ostrzegawczego, drzwi do pokoi bez klasy odporności ogniowej (E I 15 z § 228 ust. 2 dotyczy lokali mieszkalnych) i dojście 9,6 m w zachodnim ślepym odcinku korytarza."
+ "summary": "Projekt wymaga uzgodnienia, ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej według WT z 2026 r. Przesądza o tym przede wszystkim kwalifikacja: sala z 48 miejscami przy stolikach i 8 przy barze jest przeznaczona dla 56 osób, więc strefa należy do ZL I i ZL V. Wynika z tego klasa „B” zamiast „C” i obowiązek drogi pożarowej wzdłuż elewacji albo dojścia nie dłuższego niż 30 m. Niezależnie od restauracji hotel na 80 miejsc noclegowych musi mieć system sygnalizacji pożarowej.\nPozostałe uwagi: wyjścia z restauracji oddalone o 6,1 m zamiast co najmniej 7,10 m (nowy wzór L = √(2P)/2), ślepy odcinek korytarza za klatką K2 (13,8 m, a nie 9,4 m), drzwi restauracji (kierunek otwierania, skrzydła 0,70 m), wyjście z K2 o szerokości 0,90 m, zasięg i jednoczesny pobór z hydrantów 25, awaryjne oświetlenie ewakuacyjne korytarzy (w budynku zamieszkania zbiorowego wymagane bez względu na wysokość), gaśnica do grupy F, niedobór wody w sieci (zbiornik 50 m³) i odległość 3,0 m od granicy działki. Wszystkie da się usunąć zmianami projektu.\nZgodne, choć wyglądają podejrzanie: brak dźwiękowego systemu ostrzegawczego, drzwi do pokoi bez klasy odporności ogniowej (E I 15 z § 228 ust. 2 dotyczy lokali mieszkalnych) i dojście 9,6 m w zachodnim ślepym odcinku korytarza.",
+ "review": {
+  "date": "2026-12-05",
+  "solverFound": 0,
+  "solverFoundA": 0,
+  "solverFoundB": 0,
+  "issues": 15,
+  "refuted": 3,
+  "note": "Przerobiony na WT 2026 (Dz.U. 2026 poz. 1579); kontrola potwierdziła klucz i wszystkie cytaty, dopisała zastrzeżenie co do stosowania § 223 ust. 7 do strefy restauracji zajmującej część parteru (przy ścisłej wykładni klasa „B”), uzależnienie u15 od liczby osób w sali i argument z § 3 pkt 10 w p2."
+ }
 }
