@@ -1,5 +1,5 @@
 {
- "intro": "Lekcja obejmuje obowiązek stosowania systemu sygnalizacji pożarowej (SSP) i dźwiękowego systemu ostrzegawczego (DSO) z § 28–31 rozporządzenia MSWiA z 7.06.2010 (t.j. Dz. U. 2023 poz. 822, zm. 2024 poz. 1716 i 2026 poz. 1276, które SSP i DSO nie zmieniają) oraz zasady projektowania SSP z PKN-CEN/TS 54-14. W korpusie jest tylko wycofany projekt PKN-CEN/TS 54-14:2006; aktualne jest wydanie PKN-CEN/TS 54-14:2020-09, którego tekstu nie mamy, dlatego wartości z wytycznych podano według wydania 2006, a pytania cytujące wydanie 2020 (np. promienie 6,2 m, wysokości czujek ciepła A1, wielkość strefy dozorowej z adresacją) opisano tylko jako „o to pytano”. Tekstów PN-EN 54-1, PN-EN 54-16, PN-EN 54-23, PN-EN 54-24, PN-EN 60849 i PN-EN 50849 (następczyni PN-EN 60849) nie ma w korpusie, więc parametrów DSO, głośników i sygnalizatorów optycznych lekcja nie podaje jako pewnych. Uważaj na progi § 28 i § 29, które różnią się dla tych samych rodzajów obiektów, na zakaz innych akustycznych urządzeń alarmowych przy DSO (§ 29 ust. 2) oraz na zasady rozmieszczania czujek z załącznika A wytycznych.",
+ "intro": "Lekcja obejmuje obowiązek stosowania systemu sygnalizacji pożarowej (SSP) i dźwiękowego systemu ostrzegawczego (DSO) z § 28–31 rozporządzenia MSWiA z 7.06.2010 (t.j. Dz. U. 2023 poz. 822, zm. 2024 poz. 1716 i 2026 poz. 1276, które SSP i DSO nie zmieniają) oraz zasady projektowania SSP z PKN-CEN/TS 54-14. W korpusie jest tylko wycofany projekt PKN-CEN/TS 54-14:2006; aktualne jest wydanie PKN-CEN/TS 54-14:2020-09, którego tekstu nie mamy, dlatego wartości z wytycznych podano według wydania 2006, a pytania cytujące wydanie 2020 (np. promienie 6,2 m, wysokości czujek ciepła A1, wielkość strefy dozorowej z adresacją) opisano tylko jako „o to pytano”. Tekstów PN-EN 54-1, PN-EN 54-16, PN-EN 54-23, PN-EN 54-24, PN-EN 60849 i PN-EN 50849 (następczyni PN-EN 60849) nie ma w korpusie, więc parametrów DSO, głośników i sygnalizatorów optycznych lekcja nie podaje jako pewnych. Uważaj na progi § 28 i § 29, które różnią się dla tych samych rodzajów obiektów, na zakaz innych akustycznych urządzeń alarmowych przy DSO (§ 29 ust. 2) oraz na zasady rozmieszczania czujek z załącznika A wytycznych. Od 1.12.2026 obowiązują nowe warunki techniczne budynków (rozp. MFiG z 20.11.2026, Dz.U. 2026 poz. 1579, dalej „WT 2026”); do spraw wszczętych wcześniej (wniosek, decyzja, zgłoszenie) stosuje się WT 2002 w brzmieniu z 20.09.2026 (§ 394 WT 2026). Odesłania do WT podano według WT 2026, a dawny paragraf WT 2002 w nawiasie; pytania egzaminacyjne z lat 2015–2026 układano według WT 2002.",
  "sections": [
   {
    "h": "Gdzie SSP jest obowiązkowy (§ 28, § 30, § 31)",
@@ -111,7 +111,7 @@
   },
   {
    "h": "Gdzie DSO jest obowiązkowy (§ 29) i porównanie z SSP",
-   "text": "DSO rozgłasza sygnały ostrzegawcze i komunikaty głosowe nadawane automatycznie po otrzymaniu sygnału z SSP, a także przez operatora (§ 29 ust. 1). Nie ma więc DSO bez SSP. Progi DSO są dla handlu i teatrów wyższe niż progi SSP, a dla sal widowiskowych i sportowych, szpitali, metra i dworców takie same; dla handlu liczą się tylko strefy ZL I.\nW obiekcie z DSO nie stosuje się innych akustycznych pożarowych urządzeń alarmowych do alarmowania użytkowników, z wyjątkiem alarmowania służb dozoru lub ochrony (§ 29 ust. 2). Obowiązek z § 29 ust. 1 pkt 6 (zamieszkanie zbiorowe) nie dotyczy terenów zamkniętych obronności państwa i zakwaterowania osadzonych (§ 29 ust. 3).\nPrzepis przejściowy: § 29 ust. 1 pkt 1 nie stosuje się do istniejących budynków handlowych i wystawowych ze strefą ZL I ponad 8000 m² do 10 000 m² (jednokondygnacyjnych) albo ponad 5000 m² do 8000 m² (wielokondygnacyjnych) (§ 44 pkt 4). Ten sam przepis dotyczy tryskaczy z § 27 ust. 2 pkt 1, których progi handlowe są takie same jak dla DSO (§ 27 ust. 2 pkt 1).",
+   "text": "DSO rozgłasza sygnały ostrzegawcze i komunikaty głosowe nadawane automatycznie po otrzymaniu sygnału z SSP, a także przez operatora (§ 29 ust. 1). Nie ma więc DSO bez SSP. Progi DSO są dla handlu i teatrów wyższe niż progi SSP, a dla sal widowiskowych i sportowych, szpitali, metra i dworców takie same; dla handlu liczą się tylko strefy ZL I.\nW obiekcie z DSO nie stosuje się innych akustycznych pożarowych urządzeń alarmowych do alarmowania użytkowników, z wyjątkiem alarmowania służb dozoru lub ochrony (§ 29 ust. 2). Obowiązek z § 29 ust. 1 pkt 6 (zamieszkanie zbiorowe) nie dotyczy terenów zamkniętych obronności państwa i zakwaterowania osadzonych (§ 29 ust. 3).\nPrzepis przejściowy: § 29 ust. 1 pkt 1 nie stosuje się do istniejących budynków handlowych i wystawowych ze strefą ZL I ponad 8000 m² do 10 000 m² (jednokondygnacyjnych) albo ponad 5000 m² do 8000 m² (wielokondygnacyjnych) (§ 44 pkt 4). Ten sam przepis dotyczy tryskaczy z § 27 ust. 2 pkt 1, których progi handlowe są takie same jak dla DSO (§ 27 ust. 2 pkt 1).\nGrupy wysokości (wysoki W, wysokościowy WW), od których zależą m.in. progi DSO dla hoteli, szpitali i budynków biurowych, mają w WT 2026 te same progi (W: ponad 25 m do 55 m, WW: powyżej 55 m), ale od 1.12.2026 wysokość liczy się nad poziomem przylegającego terenu, wyznaczanym według załącznika nr 2 (§ 8 ust. 1–3 WT 2026; dawniej § 8 WT 2002: „nad poziomem terenu”).",
    "table": {
     "head": [
      "Obiekt",
@@ -259,7 +259,7 @@
   },
   {
    "h": "Zasilanie, konserwacja i współpraca z innymi urządzeniami",
-   "text": "Zasilanie główne pochodzi zwykle z sieci publicznej, z wydzielonym zabezpieczeniem możliwie blisko wejścia zasilania do budynku i ochroną przed nieuprawnionym odłączeniem (PKN-CEN/TS 54-14:2006, 6.8.2; aktualne wydanie 2020-09). Zasilanie rezerwowe zawsze ma wydzieloną baterię akumulatorów, także przy agregacie lub UPS (6.8.3).\n- Bateria podtrzymuje instalację przez co najmniej 72 h, a potem jeszcze co najmniej 30 min alarmowania (A.6.8.3).\n- Przy natychmiastowym wykryciu uszkodzenia i umowie z naprawą w czasie krótszym niż 24 h czas można zmniejszyć do 30 h, a do 4 h, gdy całą dobę dostępne są części, serwis i agregat (A.6.8.3).\n- Na starzenie baterii zwykle wystarcza zapas 25% pojemności (A.6.8.3, uwaga 1).\nHarmonogram konserwacji (A.11.2.1): codziennie stan dozorowania i dziennik; co miesiąc rozruch agregatu i test wskaźników; co kwartał specjalista uruchamia co najmniej jedną czujkę lub ROP w każdej strefie i sprawdza łącze do straży; co rok sprawdza każdą czujkę (dopuszczalnie po 25% przy kolejnych kontrolach kwartalnych), wolną przestrzeń 0,5 m pod czujkami i baterie. Rozporządzenie wymaga przeglądów nie rzadziej niż raz w roku (§ 3 ust. 3).\nSSP steruje innymi urządzeniami. W strefach z instalacją sygnalizacyjno-alarmową klapy odcinające uruchamia ta instalacja, niezależnie od wyzwalacza termicznego (WT § 268 ust. 6, przepisy odniesienia). System wykrywania pożaru może być środkiem przywołania dźwigu na wyznaczony przystanek (PN-EN 81-73:2020-12, 5.1.3 b); przerwa w połączeniu interfejsu inicjuje jazdę pożarową (5.2), a ręczne urządzenie przywołania umieszcza się w centrum zarządzania budynkiem lub na wyznaczonym przystanku (5.1.4 d)."
+   "text": "Zasilanie główne pochodzi zwykle z sieci publicznej, z wydzielonym zabezpieczeniem możliwie blisko wejścia zasilania do budynku i ochroną przed nieuprawnionym odłączeniem (PKN-CEN/TS 54-14:2006, 6.8.2; aktualne wydanie 2020-09). Zasilanie rezerwowe zawsze ma wydzieloną baterię akumulatorów, także przy agregacie lub UPS (6.8.3).\n- Bateria podtrzymuje instalację przez co najmniej 72 h, a potem jeszcze co najmniej 30 min alarmowania (A.6.8.3).\n- Przy natychmiastowym wykryciu uszkodzenia i umowie z naprawą w czasie krótszym niż 24 h czas można zmniejszyć do 30 h, a do 4 h, gdy całą dobę dostępne są części, serwis i agregat (A.6.8.3).\n- Na starzenie baterii zwykle wystarcza zapas 25% pojemności (A.6.8.3, uwaga 1).\nHarmonogram konserwacji (A.11.2.1): codziennie stan dozorowania i dziennik; co miesiąc rozruch agregatu i test wskaźników; co kwartał specjalista uruchamia co najmniej jedną czujkę lub ROP w każdej strefie i sprawdza łącze do straży; co rok sprawdza każdą czujkę (dopuszczalnie po 25% przy kolejnych kontrolach kwartalnych), wolną przestrzeń 0,5 m pod czujkami i baterie. Rozporządzenie wymaga przeglądów nie rzadziej niż raz w roku (§ 3 ust. 3).\nSSP steruje innymi urządzeniami. W strefie pożarowej, w której wymagany jest SSP, przeciwpożarową klapę odcinającą zamyka się po wykryciu pożaru przez ten system, niezależnie od wyzwalacza termicznego (§ 280 ust. 7 WT 2026; dawniej § 268 ust. 6 WT 2002, który mówił o „instalacji sygnalizacyjno-alarmowej”; bez zmian merytorycznych). System wykrywania pożaru może być środkiem przywołania dźwigu na wyznaczony przystanek (PN-EN 81-73:2020-12, 5.1.3 b); przerwa w połączeniu interfejsu inicjuje jazdę pożarową (5.2), a ręczne urządzenie przywołania umieszcza się w centrum zarządzania budynkiem lub na wyznaczonym przystanku (5.1.4 d).\nNowe w WT 2026 (od 1.12.2026) przepisy, w których SSP daje skutek budowlany:\n- strefę pożarową PM można powiększyć o 50 % w budynku jednokondygnacyjnym i o 25 % w innym budynku, jeżeli chroni ją SSP wraz z urządzeniami alarmowymi zapewniającymi automatyczne przekazanie informacji o pożarze osobom odpowiedzialnym za jego weryfikację oraz niezwłoczne zawiadomienie centrum powiadamiania ratunkowego lub jednostki ochrony przeciwpożarowej (§ 241 ust. 1 pkt 1 lit. d i pkt 2 lit. d WT 2026); w WT 2002 strefę PM powiększały tylko tryskacze (100 %) i urządzenia oddymiające (50 %) (§ 229 ust. 1 WT 2002);\n- kable i instalacje nad sufitem podwieszonym wykorzystywanym do wentylacji lub ogrzewania nie wymagają osłony EI 30/EI 60, jeżeli przestrzeń chroni SSP, który po wykryciu dymu automatycznie wyłącza wentylację, klimatyzację lub ogrzewanie i uruchamia klapy odcinające co najmniej w tej strefie pożarowej (§ 271 ust. 3 pkt 1 lit. c WT 2026);\n- pomieszczenie z akumulatorami magazynu energii BESS o łącznej pojemności powyżej 120 kWh wyposaża się w SSP, a powyżej 300 kWh także w stałe samoczynne urządzenie gaśnicze (§ 317 ust. 1 pkt 4 lit. a WT 2026);\n- pomieszczenie z falownikiem lub rozdzielnicą instalacji fotowoltaicznej ma co najmniej jedną autonomiczną czujkę dymu, chyba że chroni je SSP lub stałe samoczynne urządzenie gaśnicze (§ 305 ust. 4 WT 2026)."
   }
  ],
  "keyValues": [
@@ -412,6 +412,21 @@
    "label": "Kable działające po wykryciu pożaru",
    "value": "odporność co najmniej 30 min, gdy potrzebne dłużej niż 1 min",
    "ref": "PKN-CEN/TS 54-14:2006 (aktualna 2020-09), A.6.11.2 a"
+  },
+  {
+   "label": "Klapy odcinające w strefie z wymaganym SSP",
+   "value": "zamyka je SSP po wykryciu pożaru, niezależnie od wyzwalacza termicznego",
+   "ref": "§ 280 ust. 7 WT 2026 (dawniej § 268 ust. 6 WT 2002)"
+  },
+  {
+   "label": "Powiększenie strefy PM za SSP z automatycznym przekazaniem alarmu (nowe od 1.12.2026)",
+   "value": "o 50 % (budynek jednokondygnacyjny), o 25 % (inny); w WT 2002 brak",
+   "ref": "§ 241 ust. 1 pkt 1 lit. d, pkt 2 lit. d WT 2026"
+  },
+  {
+   "label": "SSP w pomieszczeniu magazynu energii BESS",
+   "value": "łączna pojemność powyżej 120 kWh (powyżej 300 kWh także SUG)",
+   "ref": "§ 317 ust. 1 pkt 4 lit. a WT 2026"
   }
  ],
  "traps": [
@@ -426,7 +441,8 @@
   "Belka o wysokości mniejszej niż 5% wysokości pomieszczenia nie dzieli stropu: w pomieszczeniu 5 m belki 24 cm są niższe od 25 cm, więc strop traktuje się jak płaski i stosuje promień 7,5 m (PKN-CEN/TS 54-14:2006, aktualna 2020-09, A.6.5.1 f).",
   "Powiększenie promienia w kalenicy wynosi 1% na każdy stopień, ale najwyżej 25%: przy 10° promień czujki dymu wynosi 8,25 m (PKN-CEN/TS 54-14:2006, aktualna 2020-09, A.6.5.1 b i tabl. A.1).",
   "Pytania powołujące wydanie PKN-CEN/TS 54-14:2020 mają w odpowiedziach wartości nieobecne w wydaniu 2006 (np. promień 6,2 m, strefa dozorowa 6000 m² przy adresacji czujek — do sprawdzenia w normie); tekstu 2020 nie mam, więc nie przenoś odpowiedzi między wydaniami bez sprawdzenia (PKN-CEN/TS 54-14:2006, aktualna 2020-09, A.6.3.2 i tabl. A.1; o to pytano).",
-  "Poziom dźwięku dla osób śpiących mierzy się na wysokości łóżka, nie przy sygnalizatorze ani przy podłodze (PKN-CEN/TS 54-14:2006, aktualna 2020-09, A.6.6.2 a)."
+  "Poziom dźwięku dla osób śpiących mierzy się na wysokości łóżka, nie przy sygnalizatorze ani przy podłodze (PKN-CEN/TS 54-14:2006, aktualna 2020-09, A.6.6.2 a).",
+  "SSP jako podstawa powiększenia strefy pożarowej PM to nowość WT 2026: od 1.12.2026 +50 % w budynku jednokondygnacyjnym i +25 % w innym (§ 241 ust. 1 pkt 1 lit. d i pkt 2 lit. d WT 2026). W WT 2002 (pytania z lat 2015–2026) strefę PM powiększały tylko tryskacze (100 %) i oddymianie (50 %), razem 150 % (§ 229 WT 2002); odpowiedź „SSP powiększa strefę” była tam błędna."
  ],
  "oral": [
   {
@@ -436,7 +452,7 @@
     "Kino na 400 miejsc nie wywołuje obowiązku SSP ani DSO, bo próg wynosi ponad 600 miejsc (§ 28 ust. 1 pkt 3, § 29 ust. 1 pkt 3).",
     "DSO nie jest wymagany, bo żadna strefa ZL I nie przekracza 8000 m² (§ 29 ust. 1 pkt 1 lit. a); gastronomia nie jest w § 29.",
     "Tryskacze nie są wymagane z tych samych progów handlowych i dlatego, że gastronomia nie przekracza 600 miejsc (§ 27 ust. 2 pkt 1–2).",
-    "Liczy się powierzchnia strefy pożarowej, nie budynku; kategorie ZL i strefy wynikają z WT 2002 (przepisy odniesienia)."
+    "Liczy się powierzchnia strefy pożarowej, nie budynku. Kategorie ZL wynikają z § 220 ust. 2 WT 2026 (dawniej § 209 ust. 2 WT 2002; dla ZL I bez zmian merytorycznych), a strefę pożarową określa § 238 WT 2026 (dawniej § 226 WT 2002)."
    ]
   },
   {
@@ -474,7 +490,7 @@
    "points": [
     "Obiekt ze stałymi urządzeniami gaśniczymi może nie mieć SSP (§ 30 ust. 1).",
     "Zwolnienie nie działa, gdy SSP jest niezbędny do uruchamiania urządzeń działających podczas pożaru (§ 30 ust. 2).",
-    "Tam, gdzie wymagana jest instalacja sygnalizacyjno-alarmowa, klapy odcinające uruchamia ta instalacja (WT § 268 ust. 6, przepisy odniesienia).",
+    "W strefie, w której wymagany jest SSP, klapę odcinającą zamyka się po wykryciu pożaru przez ten system, niezależnie od wyzwalacza termicznego (§ 280 ust. 7 WT 2026; dawniej § 268 ust. 6 WT 2002).",
     "System wykrywania pożaru może być automatycznym środkiem przywołania dźwigów na wyznaczony przystanek (PN-EN 81-73:2020-12, 5.1.3 b); przerwa w interfejsie inicjuje jazdę pożarową (5.2).",
     "Tu SSP steruje klapami odcinającymi i przywołaniem dźwigów, więc zwolnienie z § 30 ust. 1 nie działa i SSP pozostaje (§ 30 ust. 2); sposób połączenia SSP z PSP uzgadnia się z komendantem powiatowym (miejskim) PSP (§ 31)."
    ]
