@@ -15,6 +15,10 @@ Pliki tekstowe w katalogu `akty/` (konwersja PDF→tekst, układ zachowany; tabe
 8. **Ustawa o ochronie ppoż.**: tekst ujednolicony (t.j. 2025 poz. 188 + zm. 2026 poz. 815).
 9. **Normy**: aktualne wydania — patrz `NORMY_AKTUALNE.md` (stan wg wyszukiwarki PKN). Wiele wydań cytowanych w starszych pytaniach jest WYCOFANYCH (np. PN-EN 12845:2015-10 i +A1:2020-05 → PN-EN 12845+A2:2026-09; PN-EN 1838:2013-11 → :2025-05; PN-EN 15004-1:2019-06 → :2025-05; PN-EN 12101-6:2007 → :2022-09; PN-B-02877-4:2001 → :2025-07; PN-EN 60849:2001 → PN-EN 50849:2017-04; PN-EN 60079-10-1:2016-02 → PN-EN IEC 60079-10-1:2021-09; PKN-CEN/TS 54-14:2006 → :2020-09). Tekstów norm NIE MA w korpusie (prawa autorskie PKN).
 
+## UWAGA: WZORY W akty/wt_2026.txt
+
+Wzory matematyczne w tekście WT 2026 mają podwojone litery z czcionki PDF (np. „𝐿𝐿 = √2𝑃𝑃 / 2”). Odczyt sprawdzony z oryginałem Dz.U. 2026 poz. 1579, s. 87: § 249 ust. 3 — odległość między dwoma wyjściami ewakuacyjnymi z pomieszczenia L = √(2P) / 2 [m], P — powierzchnia pomieszczenia [m²]. Tabele konkordancji WT 2002 → WT 2026 dla działu VI: WT_konkordancja_1.md (rozdz. 1–3), _2.md (rozdz. 4–6), _3.md (rozdz. 7–12 i przepisy przejściowe).
+
 ## UWAGA: TABELA 1 ZAŁĄCZNIKA NR 3 DO WT (określenia palności a klasy PN-EN 13501-1)
 
 W pliku akty/wt_2002.txt tabela straciła granice komórek i czyta się ją niejednoznacznie. Odczyt z oficjalnego PDF
