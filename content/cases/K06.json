@@ -3325,28 +3325,28 @@
       "q": "Do jakiej grupy wysokości i kategorii zagrożenia ludzi należy budynek? Jaka klasa odporności pożarowej jest wymagana dla części mieszkalnej z piwnicą i dla garażu?",
       "points": [
         {
-          "t": "Budynek mieszkalny o 6 kondygnacjach nadziemnych i wysokości 18,55 m jest średniowysoki (mieszkalny ponad 4 do 9 kondygnacji, ponad 12 m do 25 m).",
-          "basis": "§ 8 pkt 2 WT"
+          "t": "Budynek mieszkalny o 6 kondygnacjach nadziemnych i wysokości 18,55 m jest średniowysoki (mieszkalny ponad 4 do 9 kondygnacji nadziemnych, ponad 12 m do 25 m nad poziomem przylegającego terenu).",
+          "basis": "§ 8 ust. 1 pkt 2 WT"
         },
         {
-          "t": "Część mieszkalna z piwnicą: ZL IV. Do garażu stosuje się wymagania jak dla PM.",
-          "basis": "§ 209 ust. 2 pkt 4 WT; § 209 ust. 3 WT"
+          "t": "Część mieszkalna z piwnicą: ZL IV. Garaż w budynku o innym przeznaczeniu jest odrębną strefą pożarową, do której stosuje się wymagania jak dla PM.",
+          "basis": "§ 220 ust. 2 pkt 4 i ust. 3 WT; § 287 ust. 1 WT"
         },
         {
           "t": "ZL IV w budynku średniowysokim: klasa „C”. Piwnica jest w strefie ZL IV i nie jest oddzielona elementami R E I 120 z bezpośrednim wyjściem na zewnątrz, więc liczy się 7 kondygnacji i 21,85 m – budynek nadal mieści się w grupie SW, klasa „C”.",
-          "basis": "§ 212 ust. 2 i 5 WT; § 8 pkt 2 WT"
+          "basis": "§ 223 ust. 2 i 5 WT; § 8 ust. 1 pkt 2 WT"
         },
         {
-          "t": "Garaż: klasa jak dla budynku PM do 500 MJ/m², a budynek jest średniowysoki – klasa „C”; klasa części podziemnej nie może być niższa niż „C” ani niż klasa części nad nią. Klasa „D” jest błędna; obniżenie o jedną klasę wymagałoby stałych samoczynnych urządzeń gaśniczych wodnych.",
-          "basis": "§ 275 ust. 1 WT; § 212 ust. 4, 6 i 7 WT; § 214 WT"
+          "t": "Garaż: klasa jak dla budynku PM do 500 MJ/m², w budynku SW – „C”; klasa części podziemnej (do dwóch kondygnacji podziemnych) nie może być niższa niż „C” ani niż klasa części nad nią, także przy odrębnym ustalaniu grupy wysokości strefy. Klasa „D” jest błędna; obniżenie o jedną klasę wymagałoby stałych samoczynnych urządzeń gaśniczych wodnych.",
+          "basis": "§ 287 ust. 2 WT; § 223 ust. 4, 7 i 8 WT; § 225 ust. 1 pkt 1 WT"
         },
         {
-          "t": "Klasa „C”: konstrukcja nośna R 60, konstrukcja dachu R 15, stropy R E I 60, ściany zewnętrzne E I 30 (o↔i), ściany wewnętrzne E I 15, przekrycie dachu R E 15; obudowa klatek jak stropy (R E I 60), biegi i spoczniki R 60.",
-          "basis": "§ 216 ust. 1 WT; § 249 ust. 1 i ust. 3 pkt 1 WT"
+          "t": "Klasa „C”: konstrukcja nośna R 60, konstrukcja dachu R 15, stropy R E I 60, ściany zewnętrzne E I 30 (o↔i), ściany wewnętrzne E I 15, przekrycie dachu R E 15; obudowa klatki z § 259 jak strop (R E I 60), biegi i spoczniki R 60 z materiałów A1 lub A2,d0.",
+          "basis": "§ 227 ust. 1 WT; § 263 ust. 1 i ust. 2 pkt 1 WT"
         },
         {
-          "t": "Ściany oddzielające mieszkania od korytarzy i od innych mieszkań w budynku średniowysokim: E I 30, a nie E I 15.",
-          "basis": "§ 217 ust. 1 pkt 1 lit. a WT"
+          "t": "Ściany oddzielające mieszkania od korytarzy i od innych mieszkań w budynku średniowysokim: E I 30, a nie E I 15; drzwi z mieszkań na korytarz – co najmniej E I 15 (nowy wymóg, w projekcie spełniony).",
+          "basis": "§ 228 ust. 1 pkt 1 lit. a i ust. 2 pkt 1 WT"
         }
       ]
     },
@@ -3356,28 +3356,32 @@
       "q": "Czy podział na strefy pożarowe jest prawidłowy? Proszę ocenić strefę obejmującą piwnicę, strefę garażu i połączenie garażu z częścią mieszkalną.",
       "points": [
         {
-          "t": "Strefa ZL obejmująca część podziemną: najwyżej 50% powierzchni dopuszczalnej dla pierwszej kondygnacji nadziemnej, w budynku SW 2 500 m². Projekt: 2 322,9 m² – zgodne. Wyjątek z § 227 ust. 3 nie zachodzi, bo z piwnicy nie ma wyjść bezpośrednio na zewnątrz.",
-          "basis": "§ 227 ust. 1, 2 i 3 WT"
+          "t": "Strefa ZL obejmująca część podziemną: najwyżej 50% powierzchni dopuszczalnej dla pierwszej kondygnacji nadziemnej, w budynku SW 2 500 m². Projekt: 2 322,9 m² – zgodne. Wyjątki z § 239 ust. 3 nie zachodzą: z piwnicy nie ma wyjść bezpośrednio na zewnątrz, a jej powierzchnia przekracza 200 m².",
+          "basis": "§ 239 ust. 1, 2 i 3 WT"
         },
         {
-          "t": "Piwnic w budynku ZL IV niskim i średniowysokim nie trzeba oddzielać stropami i ścianami R E I 60 ani zamykać drzwiami E I 30; przedsionek przed piwnicą jest wymagany tylko w budynku wysokim i wysokościowym. Dźwig zjeżdżający do piwnicy jest więc dopuszczalny.",
-          "basis": "§ 250 ust. 1 i 2 WT"
+          "t": "Piwnicę oddziela się od pozostałej części budynku stropami i ścianami R E I 60 i zamyka drzwiami E I 30 – WT 2026 nie przewidują już zwolnienia dla budynków ZL IV niskich i średniowysokich. Strop i drzwi klatki K1 wymóg spełniają, ale dźwig zjeżdża do piwnicy przez drzwi przystankowe bez klasy – niezgodne. Przedsionek przed piwnicą tylko w budynkach W i WW.",
+          "basis": "§ 264 ust. 1 i 2 WT"
+        },
+        {
+          "t": "Drzwi z korytarza piwnicy do pomieszczeń komórek lokatorskich i rowerowni w budynku SW: co najmniej E I 30 – w projekcie E I 30, zgodne.",
+          "basis": "§ 265 pkt 2 WT"
         },
         {
           "t": "Garaż zamknięty: strefa do 5 000 m²; 1 485,1 m² – zgodne.",
-          "basis": "§ 277 ust. 1 WT"
+          "basis": "§ 289 ust. 1 WT"
         },
         {
-          "t": "Oddzielenie garażu w budynku klasy „C”: ściana R E I 120 z materiałów niepalnych, przepusty o klasie ściany.",
-          "basis": "§ 232 ust. 1 i 4 WT; § 234 ust. 1 WT"
+          "t": "Oddzielenie garażu w budynku klasy „C”: ściana R E I 120 z materiałów A1 lub A2,d0, na własnym fundamencie, przepusty o klasie ściany.",
+          "basis": "§ 243 ust. 3 i 5 WT; § 246 ust. 1 WT; § 245 ust. 1 pkt 1 WT"
         },
         {
-          "t": "Połączenie garażu z budynkiem tylko przez przedsionek przeciwpożarowy zamykany drzwiami E I 30, o rzucie co najmniej 1,4 × 1,4 m, z obudową E I 60 i wentylacją co najmniej grawitacyjną. Na rys. 2 są tylko drzwi D2 E I 60 – niezgodne, mimo że ogólna tabela § 232 ust. 4 dopuszcza takie drzwi w ścianie oddzielenia.",
-          "basis": "§ 280 ust. 1 WT; § 232 ust. 3 WT"
+          "t": "Połączenie garażu z budynkiem tylko przez przedsionek przeciwpożarowy zamykany drzwiami E I 30 o klasie samoczynnego zamykania C5, o rzucie co najmniej 1,4 × 1,4 m (1,5 × 1,5 m na drodze osób niepełnosprawnych), z obudową E I 60 z materiałów A1 lub A2,d0 i wentylacją co najmniej grawitacyjną. Na rys. 2 są tylko drzwi D2 E I 60 – niezgodne, mimo że tabela § 243 ust. 3 dopuszcza takie drzwi w ścianie oddzielenia.",
+          "basis": "§ 292 ust. 1 WT; § 243 ust. 3 i 14 WT"
         },
         {
-          "t": "Bez przedsionka wolno połączyć z garażem tylko dźwig oddzielony od garażu drzwiami E I 60.",
-          "basis": "§ 280 ust. 2 WT"
+          "t": "Zwolnienia z przedsionka dla dźwigu oddzielonego od garażu drzwiami E I 60 WT 2026 już nie przewidują; wyjątek dotyczy tylko budynku mieszkalnego jednorodzinnego i rekreacji indywidualnej.",
+          "basis": "§ 292 ust. 2 WT"
         }
       ]
     },
@@ -3387,28 +3391,32 @@
       "q": "Jakie wymagania dotyczą garażu w zakresie oddymiania, wykrywania pożaru i ewakuacji? Czy projekt je spełnia?",
       "points": [
         {
-          "t": "Wentylacja oddymiająca uruchamiana systemem wykrywania dymu jest wymagana, gdy strefa garażu zamkniętego nie ma bezpośredniego wjazdu lub wyjazdu z budynku albo ma ponad 1 500 m². Garaż ma 1 485,1 m² i bezpośredni wyjazd rampą – oddymianie nie jest wymagane.",
-          "basis": "§ 277 ust. 4 WT"
+          "t": "Wentylacja oddymiająca uruchamiana systemem wykrywania dymu jest wymagana, gdy strefa garażu zamkniętego nie ma bezpośredniego wjazdu lub wyjazdu umożliwiającego ekipom ratowniczym usuwanie dymu na zewnątrz albo ma ponad 1 500 m². Garaż ma 1 485,1 m² i wyjazd rampą odkrytą przez bramę 5,50 m – oddymianie nie jest wymagane.",
+          "basis": "§ 289 ust. 4 WT"
         },
         {
           "t": "System sygnalizacji pożarowej w garażu podziemnym: strefa ponad 1 500 m² albo więcej niż jedna kondygnacja podziemna – nie zachodzi. Stałe samoczynne urządzenia gaśnicze wodne: garaż na więcej niż dwóch kondygnacjach podziemnych albo poniżej drugiej – nie zachodzi.",
-          "basis": "§ 28 ust. 1 pkt 17 rozp. MSWiA z 7.06.2010; § 277 ust. 3 WT"
+          "basis": "§ 28 ust. 1 pkt 17 rozp. MSWiA z 7.06.2010; § 289 ust. 3 WT"
         },
         {
-          "t": "Ponad 25 stanowisk i brak oddymiania: co najmniej dwa wyjścia ewakuacyjne; jednym może być wjazd lub wyjazd, ale wyjście musi być dostępne także przy zamkniętej bramie. Projekt ma dwa wyjścia (D2 i D3); brama B1 bez drzwi nie jest wyjściem.",
-          "basis": "§ 278 ust. 1 i 4 WT; § 240 ust. 5 WT"
+          "t": "Ponad 25 stanowisk i brak oddymiania: co najmniej dwa wyjścia ewakuacyjne; jednym może być wjazd lub wyjazd, ale wyjście musi być dostępne także przy zamkniętej bramie. Projekt ma dwa wyjścia (D2 i D3); brama B1 bez drzwi nie jest wyjściem – bramę dopuszcza się do ewakuacji tylko w garażu na najwyżej 2 stanowiska.",
+          "basis": "§ 290 ust. 1 i 7 WT; § 251 ust. 3 i 6 WT"
         },
         {
-          "t": "Przejście od stanowiska do najbliższego wyjścia w garażu zamkniętym: do 40 m, z możliwością powiększenia na zasadach § 237 ust. 6 i 7. Środkowy rząd sięga ściany wschodniej, a brama B1 nie jest wyjściem, więc z rzędu przy ścianie południowej do wyjść prowadzi tylko przejazd przy ścianie zachodniej: z ostatniego stanowiska przy bramie przejście ma ok. 56 m najkrótszą drogą od najdalszego miejsca stanowiska (ok. 63 m osiami dróg manewrowych). Projektant sprawdził tylko narożnik północno-wschodni.",
-          "basis": "§ 278 ust. 2 pkt 1 i ust. 3 WT; § 237 ust. 6 i 7 WT; § 240 ust. 3 WT"
+          "t": "Wyjścia z pomieszczenia PM do 500 MJ/m² o powierzchni ponad 1 000 m² muszą być od siebie oddalone co najmniej o L = √(2P)/2 = √2 970,2 / 2 = 27,25 m. D2 i D3: 27,40 m i 9,40 m, czyli ok. 29,0 m – zgodne (WT 2002 wymagały tylko 5 m).",
+          "basis": "§ 249 ust. 1 pkt 4 i ust. 3 WT"
         },
         {
-          "t": "Klatka K2 służy tylko garażowi: biegi i spoczniki co najmniej 0,9 m (garaże wbudowane), w projekcie 1,00 m – zgodne; w klasie „C” obudowa jak stropy (R E I 60), biegi i spoczniki R 60.",
-          "basis": "§ 105 ust. 1 WT; § 68 ust. 1 WT; § 249 ust. 1 i ust. 3 pkt 1 WT"
+          "t": "Przejście od stanowiska do najbliższego wyjścia w garażu zamkniętym: do 40 m, z powiększeniem o 50% przy tryskaczach i o 50% przy oddymianiu z SWD (nie strumieniowym), sumowanym tylko w garażu o wysokości co najmniej 3 m – tu 2,80 m. Środkowy rząd sięga ściany wschodniej, a brama B1 nie jest wyjściem, więc z rzędu przy ścianie południowej do wyjść prowadzi tylko przejazd przy ścianie zachodniej: z ostatniego stanowiska przy bramie ok. 56 m najkrótszą drogą (ok. 63 m osiami dróg manewrowych). Projektant sprawdził tylko narożnik północno-wschodni (36,6 m).",
+          "basis": "§ 290 ust. 3 pkt 1 i ust. 6 WT; § 251 ust. 3 WT"
         },
         {
-          "t": "Awaryjne oświetlenie ewakuacyjne w garażu o powierzchni netto ponad 1 000 m² oświetlonym wyłącznie światłem sztucznym i na drogach ewakuacyjnych z niego, czas działania co najmniej 1 h – przewidziane.",
-          "basis": "§ 181 ust. 3 pkt 1 lit. d i pkt 2 lit. a WT; § 181 ust. 5 WT"
+          "t": "Klatka K2 służy tylko garażowi: biegi i spoczniki co najmniej 0,9 m (wielostanowiskowy garaż wbudowany), w projekcie 1,00 m – zgodne; w klasie „C” biegi i spoczniki R 60 z materiałów A1 lub A2,d0. K2 nie jest klatką z § 259 (strefa PM do 500 MJ/m²), więc dymoszczelność i samoczynne oddymianie jej nie dotyczą; obudowa R E I 60 spełnia wymaganie dla obudowy drogi ewakuacyjnej.",
+          "basis": "§ 103 ust. 1 WT; § 63 ust. 1 WT; § 263 ust. 2 pkt 1 WT; § 259 WT; § 254 ust. 1 WT"
+        },
+        {
+          "t": "Awaryjne oświetlenie ewakuacyjne w garażu wielostanowiskowym o powierzchni netto ponad 1 000 m² oświetlonym wyłącznie światłem sztucznym i na drogach ewakuacyjnych z niego, czas działania co najmniej 1 h – przewidziane.",
+          "basis": "§ 185 ust. 3 pkt 1 lit. d i pkt 2 lit. a WT; § 185 ust. 5 WT"
         }
       ]
     },
@@ -3430,16 +3438,16 @@
           "basis": "§ 20 ust. 3 rozp. MSWiA z 7.06.2010; PN-EN 671-1:2012 p. 4.4.3"
         },
         {
-          "t": "Wentylacja mechaniczna sterowana czujkami tlenku węgla jest wymagana; skoro dopuszcza się samochody zasilane gazem propan-butan, a podłoga jest poniżej terenu, wentylacją muszą sterować także czujki tego gazu. Przy wjeździe właściciel umieszcza informację o dopuszczeniu albo niedopuszczeniu takich samochodów.",
-          "basis": "§ 108 ust. 1 pkt 3 i 4 WT; § 4 ust. 2 pkt 5 rozp. MSWiA z 7.06.2010"
+          "t": "Wentylacja mechaniczna sterowana czujkami tlenku węgla jest wymagana; skoro dopuszcza się samochody zasilane gazem propan-butan (LPG), wentylacją muszą sterować także czujki tego gazu – według WT 2026 niezależnie od położenia podłogi. Przy wjeździe właściciel umieszcza informację o dopuszczeniu albo niedopuszczeniu takich samochodów.",
+          "basis": "§ 106 ust. 2 pkt 3 i 4 WT; § 4 ust. 2 pkt 5 rozp. MSWiA z 7.06.2010"
         },
         {
           "t": "Gaśnice: jedna jednostka 2 kg na każde 300 m² strefy niewymienionej w § 32 ust. 3 pkt 1 – co najmniej 5 jednostek, 10 kg; projekt 30 kg. Dojście do gaśnicy do 30 m, dostęp 1 m – spełnione.",
           "basis": "§ 32 ust. 3 pkt 2 rozp. MSWiA z 7.06.2010; § 33 ust. 2 rozp. MSWiA z 7.06.2010"
         },
         {
-          "t": "Przeciwpożarowy wyłącznik prądu wymagany (strefy ponad 1 000 m³), w pobliżu głównego wejścia lub złącza, oznakowany – zgodne.",
-          "basis": "§ 183 ust. 2 i 3 WT"
+          "t": "Przeciwpożarowy wyłącznik prądu wymagany (strefy o kubaturze ponad 1 000 m³); urządzenie uruchamiające w miejscu dostępu dla ekip ratowniczych przy wejściu do budynku, oznakowane – zgodne.",
+          "basis": "§ 187 ust. 1 pkt 6, ust. 3 i 5 WT"
         }
       ]
     },
@@ -3449,24 +3457,24 @@
       "q": "Proszę ocenić klatkę schodową K1, warunki ewakuacji w części mieszkalnej i wyposażenie mieszkań.",
       "points": [
         {
-          "t": "Klatki w strefie ZL IV budynku SW nie dotyczy § 245. Obudowa R E I 60, biegi i spoczniki R 60. Wyjście do klatki kończy dojście, bo klatka jest obudowana, zamykana drzwiami E I 30 i ma urządzenie do usuwania dymu.",
-          "basis": "§ 245 WT; § 249 ust. 1 i ust. 3 pkt 1 WT; § 256 ust. 2 WT"
+          "t": "Klatka dla strefy ZL w budynku SW – w WT 2026 także ZL IV: obudowana, zamykana drzwiami dymoszczelnymi, z urządzeniami oddymiającymi uruchamianymi samoczynnie systemem wykrywania dymu. Klapa B300 30 z czujkami dymu spełnia ten warunek, drzwi E I 30 bez dymoszczelności – nie. Obudowa R E I 60 jak strop, biegi i spoczniki R 60. Wyjście do klatki kończy dojście (klatka obudowana, drzwi E I 30, oddymianie z SWD).",
+          "basis": "§ 259 pkt 3 WT; § 263 ust. 1 i ust. 2 pkt 1 WT; § 268 ust. 2 WT"
         },
         {
-          "t": "ZL IV przy jednym dojściu: 60 m, w tym nie więcej niż 20 m na poziomej drodze ewakuacyjnej; dojście 15,3 m – zgodne. Korytarz 1,50 m – nie mniej niż 1,4 m.",
-          "basis": "§ 256 ust. 3 WT; § 242 ust. 1 WT"
+          "t": "ZL IV przy jednym dojściu: 60 m, w tym nie więcej niż 20 m na poziomej drodze ewakuacyjnej na jednej kondygnacji; dojście 15,3 m – zgodne. Korytarz 1,50 m – nie mniej niż 1,4 m.",
+          "basis": "§ 268 ust. 4 WT; § 255 ust. 1 WT"
         },
         {
-          "t": "Biegi w budynku wielorodzinnym co najmniej 1,2 m, spoczniki 1,5 m; na rys. 3 biegi mają 1,10 m – niezgodne.",
-          "basis": "§ 68 ust. 1 WT"
+          "t": "Biegi w budynku wielorodzinnym co najmniej 1,2 m, spoczniki 1,5 m, stopnie do 0,175 m – także na biegach do piwnicy, bo piwnica nie ma wyłącznie pomieszczeń technicznych. Na rys. 3 biegi mają 1,10 m – niezgodne; stopnie 0,170 i 0,165 m – zgodne.",
+          "basis": "§ 63 ust. 1 WT"
         },
         {
           "t": "Budynek dla 78 osób: drzwi wyjściowe z budynku otwierane na zewnątrz – drzwi D1 otwierają się do wewnątrz. Szerokość 1,20 m nie jest mniejsza od wymaganej szerokości biegu.",
-          "basis": "§ 236 ust. 4 WT; § 239 ust. 4 WT"
+          "basis": "§ 247 ust. 6 WT; § 250 ust. 4 WT"
         },
         {
-          "t": "Ściany oddzielające mieszkania od korytarza i od siebie: E I 30; obudowa korytarza ma klasę ścian wewnętrznych z uwzględnieniem § 217.",
-          "basis": "§ 217 ust. 1 pkt 1 lit. a WT; § 241 ust. 1 WT"
+          "t": "Ściany oddzielające mieszkania od korytarza i od siebie: E I 30; obudowa korytarza ma klasę ściany wewnętrznej z uwzględnieniem § 228; drzwi do mieszkań E I 15 – zgodne.",
+          "basis": "§ 228 ust. 1 pkt 1 lit. a i ust. 2 pkt 1 WT; § 254 ust. 1 WT"
         },
         {
           "t": "Lokal mieszkalny wyposaża się w co najmniej jedną autonomiczną czujkę dymu, chyba że chroni go system sygnalizacji pożarowej albo stałe samoczynne urządzenie gaśnicze; czujkę tlenku węgla – tylko w pomieszczeniu ze spalaniem paliwa, którego tu nie ma.",
@@ -3474,7 +3482,7 @@
         },
         {
           "t": "Hydrantów 25, systemu sygnalizacji pożarowej i DSO w strefie ZL IV budynku SW nie wymaga się; awaryjne oświetlenie ewakuacyjne na korytarzach bez okien – przewidziane.",
-          "basis": "§ 19 ust. 1 rozp. MSWiA z 7.06.2010; § 28 ust. 1 rozp. MSWiA z 7.06.2010; § 29 ust. 1 rozp. MSWiA z 7.06.2010; § 181 ust. 3 pkt 2 lit. b WT"
+          "basis": "§ 19 ust. 1 rozp. MSWiA z 7.06.2010; § 28 ust. 1 rozp. MSWiA z 7.06.2010; § 29 ust. 1 rozp. MSWiA z 7.06.2010; § 185 ust. 3 pkt 2 lit. b WT"
         }
       ]
     },
@@ -3523,8 +3531,8 @@
           "basis": "§ 3 ust. 1 pkt 6 i 7 rozp. MSWiA z 5.08.2023; art. 6b ustawy o ochronie ppoż."
         },
         {
-          "t": "Scenariusz pożarowy opracowuje się w toku uzgadniania dla obiektu lub strefy, w których przewidziano SSP, stałe urządzenia gaśnicze, urządzenia oddymiające lub zapobiegające zadymieniu. Klapa oddymiająca w klatce K1 jest urządzeniem oddymiającym, więc scenariusz dla strefy ZL IV jest potrzebny.",
-          "basis": "§ 5 pkt 3 rozp. MSWiA z 5.08.2023; § 2 pkt 2 rozp. MSWiA z 5.08.2023"
+          "t": "Scenariusz pożarowy opracowuje się w toku uzgadniania dla obiektu lub strefy, w których przewidziano SSP, stałe urządzenia gaśnicze, urządzenia oddymiające lub zapobiegające zadymieniu. Klapa oddymiająca w klatce K1 – według WT 2026 obowiązkowa dla klatki strefy ZL w budynku SW – jest urządzeniem oddymiającym, więc scenariusz dla strefy ZL IV jest potrzebny.",
+          "basis": "§ 5 pkt 3 rozp. MSWiA z 5.08.2023; § 2 pkt 2 rozp. MSWiA z 5.08.2023; § 259 pkt 3 WT"
         },
         {
           "t": "Uzgadnia się w trakcie sporządzania projektu, we współpracy projektanta z rzeczoznawcą; rozwiązania inne niż wynikające z przepisów rzeczoznawca może uzgodnić tylko wtedy, gdy dołączono zgodę na odstępstwo albo na rozwiązania zamienne. W tej postaci projektu uzgodnić nie można.",
@@ -3546,8 +3554,8 @@
       "q": "Inwestor nie chce budować przedsionka między garażem a piwnicą (brak miejsca) i proponuje pozostawić drzwi E I 60 zamykane samoczynnie po wykryciu dymu. Jaką drogą może to próbować zalegalizować i co musi wykazać ekspertyza?",
       "points": [
         {
-          "t": "Przedsionek wynika z przepisów techniczno-budowlanych; § 280 ust. 2 zwalnia z niego tylko dźwig. W budynku projektowanym potrzebna jest zgoda na odstępstwo: udziela jej organ administracji architektoniczno-budowlanej po uzyskaniu upoważnienia ministra, przed wydaniem decyzji o pozwoleniu na budowę.",
-          "basis": "art. 9 ust. 1 i 2 Prawa budowlanego; § 280 ust. 1 i 2 WT"
+          "t": "Przedsionek wynika z przepisów techniczno-budowlanych, a WT 2026 nie zwalniają z niego nawet dźwigu. W budynku projektowanym potrzebna jest zgoda na odstępstwo: udziela jej organ administracji architektoniczno-budowlanej po uzyskaniu upoważnienia ministra, przed wydaniem decyzji o pozwoleniu na budowę. WT 2026 wprost uznają wymagania za spełnione przy rozwiązaniach zamiennych z art. 6a ustawy o ochronie przeciwpożarowej i art. 9 Prawa budowlanego.",
+          "basis": "art. 9 ust. 1 i 2 Prawa budowlanego; § 292 ust. 1 WT; § 218 ust. 2 WT"
         },
         {
           "t": "Do wniosku o upoważnienie przy odstępstwie od przepisów o bezpieczeństwie pożarowym dołącza się ekspertyzę rzeczoznawcy do spraw zabezpieczeń przeciwpożarowych oraz postanowienie komendanta wojewódzkiego PSP o zgodzie na rozwiązania zamienne (budynek podlega uzgodnieniu).",
@@ -3900,5 +3908,5 @@
       "fix": ""
     }
   ],
-  "summary": "Projekt wymaga uzgodnienia (budynek średniowysoki ze strefą ZL IV oraz wewnętrzna droga pożarowa), ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej. Przesądzają o tym zaniżona klasa odporności pożarowej garażu („D” zamiast „C”) i połączenie garażu z piwnicą i klatką K1 bez przedsionka przeciwpożarowego; istotne są też za długie przejścia z południowo-wschodniej części garażu.\nPozostałe usterki – wydajność hydrantów 33, brak detekcji gazu propan-butan, klasa ścian oddzielających mieszkania, brak czujek dymu w mieszkaniach, drzwi D1 otwierane do wewnątrz, za wąskie biegi K1, za wąska droga pożarowa wzdłuż budynku, za daleki hydrant zewnętrzny i brak scenariusza pożarowego – usuwa się zmianą projektu, bez odstępstwa.\nRozwiązania, które wyglądają podejrzanie, są zgodne: garaż poniżej 1 500 m² z bezpośrednim wyjazdem nie wymaga oddymiania ani SSP, piwnicy w budynku ZL IV średniowysokim nie trzeba wydzielać, a 10 dm³/s z jednego hydrantu wystarcza dla budynku mieszkalnego z takim garażem."
+  "summary": "Projekt wymaga uzgodnienia (budynek średniowysoki ze strefą ZL IV oraz wewnętrzna droga pożarowa) i podlega ocenie według WT 2026, ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej. Przesądzają o tym zaniżona klasa odporności pożarowej garażu („D” zamiast „C”) i połączenie garażu z piwnicą i klatką K1 bez przedsionka przeciwpożarowego, z którego WT 2026 nie zwalniają nawet dźwigu; istotne są też za długie przejścia z południowo-wschodniej części garażu.\nPozostałe usterki – wydajność hydrantów 33, brak detekcji gazu w garażu, klasa ścian oddzielających mieszkania, brak czujek dymu w mieszkaniach, drzwi D1 otwierane do wewnątrz, za wąskie biegi K1, za wąska droga pożarowa wzdłuż budynku, za daleki hydrant zewnętrzny, brak scenariusza pożarowego oraz dwie wynikające z nowych WT: piwnica nieoddzielona od reszty budynku (dźwig bez drzwi E I 30) i drzwi klatki K1 bez dymoszczelności – usuwa się zmianą projektu, bez odstępstwa.\nRozwiązania, które wyglądają podejrzanie, są zgodne: garaż poniżej 1 500 m² z bezpośrednim wyjazdem umożliwiającym usuwanie dymu nie wymaga oddymiania ani SSP, wyjścia D2 i D3 są od siebie dalej niż L = √(2P)/2 = 27,25 m, a 10 dm³/s z jednego hydrantu wystarcza dla budynku mieszkalnego z takim garażem."
 }
