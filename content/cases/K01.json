@@ -48,7 +48,7 @@
    {
     "no": "1",
     "h": "Powierzchnia, wysokość i liczba kondygnacji",
-    "text": "- Powierzchnia zabudowy: 600,0 m² (40,0 × 15,0 m).\n- Powierzchnia wewnętrzna: 2 226,6 m² (4 kondygnacje po 556,6 m²).\n- Kubatura brutto: 8 760 m³.\n- Wysokość budynku (§ 7 WT): 14,60 m. Teren wokół budynku jest płaski, poziom przylegającego terenu (§ 8 ust. 2 WT) jest taki sam jak przy wejściach. Liczba kondygnacji nadziemnych: 4. Budynek niepodpiwniczony.\n- Grupa wysokości: budynek średniowysoki (SW)."
+    "text": "- Powierzchnia zabudowy: 600,0 m² (40,0 × 15,0 m).\n- Powierzchnia wewnętrzna: 2 226,6 m² (4 kondygnacje po 556,64 m²).\n- Kubatura brutto: 8 760 m³.\n- Wysokość budynku (§ 7 WT): 14,60 m. Teren wokół budynku jest płaski, poziom przylegającego terenu (§ 8 ust. 2 WT) jest taki sam jak przy wejściach. Liczba kondygnacji nadziemnych: 4. Budynek niepodpiwniczony.\n- Grupa wysokości: budynek średniowysoki (SW)."
    },
    {
     "no": "2",
@@ -128,7 +128,7 @@
    {
     "no": "9",
     "h": "Usytuowanie z uwagi na bezpieczeństwo pożarowe",
-    "text": "Odległość od budynku mieszkalnego wielorodzinnego niskiego (4 kondygnacje nadziemne, wysokość 11,80 m, stropodach żelbetowy REI 60, przekrycie NRO) na działce nr 112/5 wynosi 6,5 m. Ściany zewnętrzne obu budynków od strony sąsiada mają otwory okienne i są NRO przy działaniu ognia od zewnątrz; przekrycia dachów obu budynków są NRO. Okna zajmują 16% powierzchni ściany wschodniej budynku biurowego (na każdej kondygnacji 3 okna 2,0 × 1,5 m) i 20% powierzchni ściany zachodniej budynku mieszkalnego, której pozostała część ma klasę odporności ogniowej E I 30. Odległość od wschodniej granicy działki wynosi 4,0 m, od północnej 6,0 m."
+    "text": "Odległość od budynku mieszkalnego wielorodzinnego niskiego (4 kondygnacje nadziemne, wysokość 11,80 m, stropodach żelbetowy REI 60, przekrycie NRO) na działce nr 112/5 wynosi 6,5 m. Ściany zewnętrzne obu budynków od strony sąsiada mają otwory okienne i są NRO przy działaniu ognia od zewnątrz; przekrycia dachów obu budynków są NRO. Okna zajmują 16% powierzchni ściany wschodniej budynku biurowego (na każdej kondygnacji 3 okna 2,0 × 1,5 m) i 20% powierzchni ściany zachodniej budynku mieszkalnego, której pozostała część ma klasę odporności ogniowej E I 30. Odległość od wschodniej granicy działki wynosi 4,0 m, od północnej 6,0 m; działka sąsiadująca od północy jest niezabudowana i przeznaczona w planie miejscowym pod zabudowę usługową."
    }
   ]
  },
@@ -1590,6 +1590,10 @@
      "basis": "§ 229 ust. 1 WT 2026"
     },
     {
+     "t": "Odległość od niezabudowanej działki północnej: połowa odległości z § 283, przy ścianach w klasie „B” 4 m, więc 6,0 m wystarcza (przy obecnych ścianach EI 30 byłoby to 8 m). Od wschodu sąsiad jest zabudowany, więc rozstrzyga odległość między budynkami.",
+     "basis": "§ 284 ust. 1 WT 2026"
+    },
+    {
      "t": "Najprostsze rozwiązanie na etapie projektu: odsunięcie budynku o 1,5 m na zachód, do 8 m od budynku mieszkalnego, przy ścianach spełniających wymagania klasy „B”.",
      "basis": "§ 283 ust. 1 WT 2026"
     }
@@ -1864,8 +1868,8 @@
    },
    "title": "Za mała odległość od budynku sąsiedniego",
    "is": "Odległość 6,5 m między ścianami z oknami budynku biurowego (ZL III) i mieszkalnego (ZL IV).",
-   "should": "Odległość między ścianami zewnętrznymi budynków ZL, które nie są ścianami oddzielenia przeciwpożarowego, wynosi co najmniej 8 m, jeżeli ściany mają na ponad 65% powierzchni klasę E z kolumny 6 tabeli w § 227 ust. 1. Tak będzie po przyjęciu klasy „B”: ściana wschodnia EI 60 poza oknami (okna 16%), ściana budynku mieszkalnego EI 30 poza oknami (okna 20%); obie ściany i oba przekrycia dachów są NRO, więc § 283 ust. 2 nie zwiększa odległości. Ściana zaprojektowana jako EI 30 nie ma klasy E 60 wymaganej dla klasy „B”, więc w obecnym stanie ma klasę E z kolumny 6 na mniej niż 30% powierzchni i wymagana odległość rośnie o 100%, do 16 m. W pasie tej szerokości ściana budynku biurowego musiałaby spełniać wymagania dla ściany oddzielenia przeciwpożarowego obu budynków.",
-   "basis": "§ 283 ust. 1 WT 2026; § 283 ust. 4 WT 2026; § 283 ust. 11 WT 2026; § 243 ust. 3 WT 2026",
+   "should": "Odległość między ścianami zewnętrznymi budynków ZL, które nie są ścianami oddzielenia przeciwpożarowego, wynosi co najmniej 8 m, jeżeli ściany mają na ponad 65% powierzchni klasę E z kolumny 6 tabeli w § 227 ust. 1. Tak będzie po przyjęciu klasy „B”: ściana wschodnia EI 60 poza oknami (okna 16%), ściana budynku mieszkalnego EI 30 poza oknami (okna 20%); obie ściany i oba przekrycia dachów są NRO, więc § 283 ust. 2 nie zwiększa odległości. Ściana zaprojektowana jako EI 30 nie ma klasy E 60 wymaganej dla klasy „B”, więc w obecnym stanie ma klasę E z kolumny 6 na mniej niż 30% powierzchni i wymagana odległość rośnie o 100%, do 16 m. W pasie tej szerokości ściana budynku biurowego musiałaby spełniać wymagania dla ściany oddzielenia przeciwpożarowego obu budynków. Z tej samej przyczyny przy obecnych ścianach nie wystarcza też 6,0 m od niezabudowanej działki północnej (połowa z 16 m = 8 m); po przyjęciu klasy „B” wymagane są 4 m (połowa z 8 m), więc 6,0 m wystarcza. Od wschodu działka jest zabudowana, więc o odległości decyduje § 283, a nie odległość 4,0 m od granicy.",
+   "basis": "§ 283 ust. 1 WT 2026; § 283 ust. 4 WT 2026; § 283 ust. 11 WT 2026; § 243 ust. 3 WT 2026; § 284 ust. 1 WT 2026",
    "quote": "nie może być mniejsza niż odległość w metrach określona w poniższej tabeli:",
    "fix": "Odsunąć budynek na co najmniej 8 m albo wykonać ścianę wschodnią jako ścianę oddzielenia przeciwpożarowego (dla klasy „B”: REI 120, otwory najwyżej 15% powierzchni ściany, zamknięte EI 60 – § 243 ust. 3 i 9; obecne okna zajmują 16%), albo zastosować stałe samoczynne urządzenia gaśnicze wodne we wszystkich strefach przylegających do tej ściany: zmniejszenie o 25% daje 6,0 m (§ 283 ust. 6)."
   },
@@ -1939,5 +1943,14 @@
    "fix": "Po odsunięciu biurowca na 8 m warunek przestaje mieć zastosowanie."
   }
  ],
- "summary": "Projekt wymaga uzgodnienia i podlega warunkom technicznym z 2026 r., ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej. Przesądzają o tym cztery sprawy: zaniżona klasa odporności pożarowej (§ 223 ust. 2 WT 2026), klatka schodowa bez drzwi dymoszczelnych i ochrony przed zadymieniem uruchamianej przez system wykrywania dymu (§ 259 pkt 3), za długie dojście przy jednej klatce (§ 268 ust. 4) i za mała odległość od budynku sąsiedniego (§ 283 ust. 1 i 4).\nPozostałe uwagi dotyczą korytarza, zasięgu hydrantów, gaśnic, oświetlenia awaryjnego, wyłącznika prądu, drogi pożarowej i ilości wody. Wszystkie da się usunąć zmianami projektu, bez odstępstwa. Brak miejsca oczekiwania na ewakuację, systemu sygnalizacji pożarowej i dźwigu dla ekip ratowniczych oraz dach sąsiedniego budynku w pasie 8 m nie są niezgodnościami.\nOdstępstwo albo zgoda na rozwiązania zamienne byłyby potrzebne tylko wtedy, gdyby inwestor nie chciał spełnić wymagań wprost, na przykład zrezygnował z drugiej klatki schodowej."
+ "summary": "Projekt wymaga uzgodnienia i podlega warunkom technicznym z 2026 r., ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej. Przesądzają o tym cztery sprawy: zaniżona klasa odporności pożarowej (§ 223 ust. 2 WT 2026), klatka schodowa bez drzwi dymoszczelnych i ochrony przed zadymieniem uruchamianej przez system wykrywania dymu (§ 259 pkt 3), za długie dojście przy jednej klatce (§ 268 ust. 4) i za mała odległość od budynku sąsiedniego (§ 283 ust. 1 i 4).\nPozostałe uwagi dotyczą korytarza, zasięgu hydrantów, gaśnic, oświetlenia awaryjnego, wyłącznika prądu, drogi pożarowej i ilości wody. Wszystkie da się usunąć zmianami projektu, bez odstępstwa. Brak miejsca oczekiwania na ewakuację, systemu sygnalizacji pożarowej i dźwigu dla ekip ratowniczych oraz dach sąsiedniego budynku w pasie 8 m nie są niezgodnościami.\nOdstępstwo albo zgoda na rozwiązania zamienne byłyby potrzebne tylko wtedy, gdyby inwestor nie chciał spełnić wymagań wprost, na przykład zrezygnował z drugiej klatki schodowej.",
+ "review": {
+  "date": "2026-12-05",
+  "solverFound": 0,
+  "solverFoundA": 0,
+  "solverFoundB": 0,
+  "issues": 12,
+  "refuted": 1,
+  "note": "Przerobiony na WT 2026 (Dz.U. 2026 poz. 1579); kontrola potwierdziła klucz i uzupełniła usytuowanie o odległość od niezabudowanej działki północnej (§ 284 ust. 1) oraz poprawiła rachunek powierzchni kondygnacji."
+ }
 }
