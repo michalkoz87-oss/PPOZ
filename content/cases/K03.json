@@ -21,7 +21,7 @@
   "H2",
   "P2"
  ],
- "legal": "Wymagania budowlane podano według warunków technicznych z 2002 r. Rozporządzenie utraciło moc 21.09.2026, ale art. 102a–102c Prawa budowlanego pozwalają w okresie przejściowym sporządzać projekty według dotychczasowych przepisów. Nowe warunki techniczne nie zostały jeszcze ogłoszone; po ogłoszeniu klucz zostanie sprawdzony ponownie. Pozostałe podstawy (rozporządzenia MSWiA z 2009, 2010 i 2023 r., w tym zmiana z 21.11.2024 o autonomicznych czujkach dymu, ustawa o ochronie przeciwpożarowej, Prawo budowlane) obowiązują.",
+ "legal": "Kazus oceniamy według warunków technicznych z 20.11.2026 (rozporządzenie Ministra Finansów i Gospodarki, Dz.U. 2026 poz. 1579; dalej „WT”), obowiązujących od 1.12.2026: projekt jest składany dziś, przed złożeniem wniosku o pozwolenie na budowę. WT z 2002 r. w brzmieniu z 20.09.2026 stosuje się tylko do zamierzeń, dla których przed 1.12.2026 złożono wniosek o pozwolenie na budowę, dokonano zgłoszenia, wydano decyzję albo wszczęto legalizację (§ 394 ust. 1 WT; inwestor może wnioskować o nowe – ust. 2). Pozostałe podstawy obowiązują bez zmian: rozporządzenia MSWiA z 24.07.2009 (woda i drogi pożarowe), z 7.06.2010 (ochrona przeciwpożarowa budynków, w tym § 28a o autonomicznych czujkach dymu) i z 5.08.2023 (uzgadnianie projektu), ustawa o ochronie przeciwpożarowej i Prawo budowlane.",
  "problem": "Projektant przekazał do uzgodnienia projekt zagospodarowania działki i projekt architektoniczno-budowlany hotelu z restauracją. Na podstawie wyciągu z opisu i trzech rysunków proszę ocenić zgodność rozwiązań z wymaganiami ochrony przeciwpożarowej.\nProszę rozstrzygnąć kwalifikację restauracji, wskazać niezgodności i braki wraz z podstawą prawną i wartością wymaganą, powiedzieć, czy projekt można uzgodnić, oraz zaproponować sposób doprowadzenia go do zgodności.",
  "doc": {
   "title": "Hotel z restauracją przy ul. Projektowanej – warunki ochrony przeciwpożarowej",
@@ -57,17 +57,17 @@
    {
     "no": "3",
     "h": "Kategoria zagrożenia ludzi i przewidywana liczba osób",
-    "text": "Budynek zamieszkania zbiorowego zakwalifikowano do kategorii zagrożenia ludzi ZL V.\nRestauracja (pom. 0.15, 100,9 m²) ma 48 miejsc konsumpcyjnych przy stolikach oraz bar z 8 miejscami przy ladzie. Do liczby osób przyjęto 48 miejsc przy stolikach: miejsca przy barze służą gościom oczekującym na wolny stolik, więc nie zwiększają liczby osób przebywających w sali. Restauracja nie jest pomieszczeniem przeznaczonym dla ponad 50 osób i nie powoduje zaliczenia budynku do ZL I.\nPrzewidywana liczba osób: parter – 70 (restauracja 48, hol z recepcją 10 – strefa wejściowa z ladą recepcji, bez miejsc do siedzenia, personel 12), kondygnacje +1 i +2 – po 42 (40 gości i 2 osoby personelu). W budynku nie ma pomieszczeń, z których drzwi ewakuacyjne muszą otwierać się na zewnątrz."
+    "text": "Budynek zamieszkania zbiorowego zakwalifikowano do kategorii zagrożenia ludzi ZL V (§ 220 ust. 2 pkt 5 WT).\nRestauracja (pom. 0.15, 100,9 m²) ma 48 miejsc konsumpcyjnych przy stolikach oraz bar z 8 miejscami przy ladzie. Do liczby osób przyjęto 48 miejsc przy stolikach: miejsca przy barze służą gościom oczekującym na wolny stolik, więc nie zwiększają liczby osób przebywających w sali. Restauracja nie jest pomieszczeniem przeznaczonym dla ponad 50 osób i nie powoduje zaliczenia budynku do ZL I.\nPrzewidywana liczba osób: parter – 70 (restauracja 48, hol z recepcją 10 – strefa wejściowa z ladą recepcji, bez miejsc do siedzenia, personel 12), kondygnacje +1 i +2 – po 42 (40 gości i 2 osoby personelu). W budynku nie ma pomieszczeń, z których drzwi ewakuacyjne muszą otwierać się na zewnątrz."
    },
    {
     "no": "4",
     "h": "Podział na strefy pożarowe",
-    "text": "Budynek stanowi jedną strefę pożarową ZL V o powierzchni 2 095,9 m² (dopuszczalna 8 000 m²)."
+    "text": "Budynek stanowi jedną strefę pożarową ZL V o powierzchni 2 095,9 m² (dopuszczalna 8 000 m² – § 239 ust. 1 WT)."
    },
    {
     "no": "5",
     "h": "Klasa odporności pożarowej i odporność ogniowa elementów",
-    "text": "Dla budynku niskiego ZL V przyjęto klasę „C” odporności pożarowej. Wszystkie elementy budynku nierozprzestrzeniające ognia. Ściany zewnętrzne ocieplone wełną mineralną, nierozprzestrzeniające ognia przy działaniu ognia od wewnątrz i od zewnątrz, z pasami międzykondygnacyjnymi o wysokości 1,0 m; otwory okienne zajmują około 25% powierzchni ścian. Przekrycie dachu nierozprzestrzeniające ognia.",
+    "text": "Dla budynku niskiego ZL V przyjęto klasę „C” odporności pożarowej (§ 223 ust. 2 WT). Wszystkie elementy budynku NRO. Ściany zewnętrzne NRO przy działaniu ognia od wewnątrz i od zewnątrz, ocieplone wełną mineralną klasy A1 (także ściana fundamentowa), z pasami międzykondygnacyjnymi o wysokości 1,0 m; otwory okienne zajmują około 25% powierzchni ścian. Na styku elewacji z dachem attyka z wełną mineralną klasy A1 i obróbką stalową, ograniczająca przenoszenie ognia z elewacji na dach (§ 227 ust. 11 WT). Przekrycie dachu NRO.",
     "table": {
      "head": [
       "Element budynku",
@@ -107,12 +107,12 @@
        "R E I 60"
       ],
       [
-       "Biegi i spoczniki schodów (materiały niepalne)",
+       "Biegi i spoczniki schodów (klasa reakcji na ogień A1)",
        "R 60"
       ],
       [
        "Drzwi do klatek schodowych",
-       "E I 30, z samozamykaczem"
+       "E I 30, z samozamykaczem (klasa samoczynnego zamykania C5)"
       ]
      ]
     }
@@ -120,12 +120,12 @@
    {
     "no": "6",
     "h": "Warunki ewakuacji",
-    "text": "- Kondygnacje +1 i +2: korytarz o szerokości 1,50 m i długości 49,2 m, bez okien, prowadzi do dwóch klatek schodowych K1 i K2. Klatki są obudowane ścianami R E I 60, zamykane drzwiami E I 30 i wyposażone w klapy dymowe klasy B300 30 w stropodachu, otwierane samoczynnie przez czujki dymu w klatce i ręcznie przyciskami przy wejściach, z dopływem powietrza kompensacyjnego w dolnej części klatki. Wyjście do klatki kończy dojście ewakuacyjne.\n- Szerokość użytkowa biegów schodów 1,20 m (między poręczami), spoczników 1,50 m, wysokość stopni do 0,175 m. Z obu klatek wyjścia bezpośrednio na zewnątrz drzwiami o szerokości 1,20 m, otwieranymi na zewnątrz.\n- Najdłuższe dojście przy dwóch kierunkach ewakuacji: 11,8 m (pokój 1.17 – klatka K1), dopuszczalne 40 m.\n- Ślepe odcinki korytarza (jeden kierunek ewakuacji): część zachodnia – 9,6 m (pokój 1.12 – K1), część wschodnia – 9,4 m (pokój 1.23 – K2); dopuszczalne 10 m.\n- Korytarz nie przekracza 50 m długości, więc nie wymaga podziału drzwiami dymoszczelnymi.\n- Drzwi do pokoi 0,90 m, otwierane do wnętrza pokoi, bez klasy odporności ogniowej: wymaganie E I 30 z § 246 ust. 6 WT dotyczy budynków średniowysokich i wyższych.\n- Parter: wejście główne – drzwi dwuskrzydłowe 1,80 m otwierane na zewnątrz. Z restauracji dwa wyjścia: do holu (drzwi 0,90 m) i bezpośrednio na zewnątrz (drzwi dwuskrzydłowe 1,40 m). Z kuchni wyjście na zewnątrz drzwiami 1,20 m.\n- Przejścia ewakuacyjne w pomieszczeniach nie przekraczają 20 m (dopuszczalne 40 m).\n- Wykończenie dróg ewakuacyjnych i restauracji z materiałów niepalnych i niezapalnych; sufity podwieszone niepalne."
+    "text": "- Kondygnacje +1 i +2: korytarz o szerokości 1,50 m i długości 49,2 m, bez okien, prowadzi do dwóch klatek schodowych K1 i K2. Klatki są obudowane ścianami R E I 60, zamykane drzwiami E I 30 i wyposażone w klapy dymowe klasy B300 30 w stropodachu, otwierane samoczynnie przez system wykrywania dymu (czujki dymu w klatce i centrala sterująca klapami) oraz ręcznie przyciskami przy wejściach, z dopływem powietrza kompensacyjnego w dolnej części klatki. Klatki spełniają § 268 ust. 2 WT; wyjście do klatki kończy dojście ewakuacyjne.\n- Szerokość użytkowa biegów schodów 1,20 m (między poręczami), spoczników 1,50 m, wysokość stopni do 0,175 m. Z obu klatek wyjścia bezpośrednio na zewnątrz drzwiami o szerokości 1,20 m, otwieranymi na zewnątrz.\n- Najdłuższe dojście przy dwóch kierunkach ewakuacji: 11,8 m (pokój 1.17 – klatka K1), dopuszczalne 40 m.\n- Ślepe odcinki korytarza (jeden kierunek ewakuacji): część zachodnia – 9,6 m (pokój 1.12 – K1), część wschodnia – 9,4 m (pokój 1.23 – K2); dopuszczalne 10 m.\n- Korytarz nie przekracza 50 m długości, więc nie wymaga podziału drzwiami dymoszczelnymi (§ 256 ust. 1 WT).\n- Drzwi do pokoi 0,90 m, otwierane do wnętrza pokoi, bez klasy odporności ogniowej: wymaganie E I 30 z § 260 ust. 7 WT dotyczy budynków średniowysokich i wyższych.\n- Dźwig osobowy przy klatce K1 (§ 49 ust. 1 pkt 2 WT), nieprzeznaczony do ewakuacji. Miejsc oczekiwania na ewakuację nie wyznacza się; ewakuację osób niepełnosprawnych z kondygnacji +1 i +2 z pomocą personelu określi instrukcja bezpieczeństwa pożarowego.\n- Parter: wejście główne – drzwi dwuskrzydłowe 1,80 m otwierane na zewnątrz. Z restauracji dwa wyjścia: do holu (drzwi 0,90 m) i bezpośrednio na zewnątrz (drzwi dwuskrzydłowe 1,40 m), oddalone od siebie o około 6 m (wymagane co najmniej 5 m). Z kuchni wyjście na zewnątrz drzwiami 1,20 m.\n- Przejścia ewakuacyjne w pomieszczeniach nie przekraczają 20 m (dopuszczalne 40 m).\n- Wykończenie dróg ewakuacyjnych i restauracji z materiałów i wyrobów klasy A1 lub B-s1,d0, posadzki klasy A1fl lub Bfl-s1; sufity podwieszone klasy A1."
    },
    {
     "no": "7",
     "h": "Urządzenia przeciwpożarowe i instalacje",
-    "text": "- System sygnalizacji pożarowej nie jest wymagany: w budynkach zamieszkania zbiorowego obowiązek dotyczy budynków o liczbie miejsc noclegowych powyżej 200 (§ 28 ust. 1 pkt 11 rozporządzenia MSWiA z 7.06.2010). W każdym pokoju hotelowym przewidziano autonomiczną czujkę dymu (§ 28a).\n- Dźwiękowy system ostrzegawczy nie jest wymagany (budynek niski, 80 miejsc noclegowych).\n- Hydranty wewnętrzne 25 z wężem półsztywnym o długości 20 m, wydajność 1,0 dm³/s, ciśnienie na zaworze nie mniejsze niż 0,2 MPa, zawory na wysokości 1,35 m: na kondygnacjach +1 i +2 przy klatkach K1 i K2, na parterze przy klatce K1 i w holu przy wejściu głównym (rys. 2 i 3). Zasilanie z sieci wodociągowej przez dwa piony DN 32 przy klatkach, czas zasilania co najmniej 1 h. Instalację wymiarowano na jednoczesny pobór wody z jednego hydrantu 25, ponieważ budynek jest niski.\n- Awaryjne oświetlenie ewakuacyjne (czas działania 1 h) w klatkach schodowych K1 i K2 oraz w holu. Na korytarzach hotelowych go nie przewiduje się: wymaganie § 181 ust. 3 pkt 2 lit. d WT dotyczy wyłącznie wysokich i wysokościowych budynków zamieszkania zbiorowego. W restauracji nie jest wymagane (sala dla mniej niż 200 osób).\n- Przeciwpożarowy wyłącznik prądu przy wejściu głównym, oznakowany; nie odcina zasilania centrali sterującej klapami dymowymi.\n- Przewody wentylacyjne z materiałów niepalnych, centrale wentylacyjne na dachu. Instalacja odgromowa zgodna z Polską Normą."
+    "text": "- System sygnalizacji pożarowej nie jest wymagany: w budynkach zamieszkania zbiorowego obowiązek dotyczy budynków o liczbie miejsc noclegowych powyżej 200 (§ 28 ust. 1 pkt 11 rozporządzenia MSWiA z 7.06.2010). W każdym pokoju hotelowym przewidziano autonomiczną czujkę dymu (§ 28a).\n- Dźwiękowy system ostrzegawczy nie jest wymagany (budynek niski, 80 miejsc noclegowych).\n- Hydranty wewnętrzne 25 z wężem półsztywnym o długości 20 m, wydajność 1,0 dm³/s, ciśnienie na zaworze nie mniejsze niż 0,2 MPa, zawory na wysokości 1,35 m: na kondygnacjach +1 i +2 przy klatkach K1 i K2, na parterze przy klatce K1 i w holu przy wejściu głównym (rys. 2 i 3). Zasilanie z sieci wodociągowej przez dwa piony DN 32 przy klatkach, czas zasilania co najmniej 1 h. Instalację wymiarowano na jednoczesny pobór wody z jednego hydrantu 25, ponieważ budynek jest niski.\n- Awaryjne oświetlenie ewakuacyjne (czas działania 1 h) w klatkach schodowych K1 i K2 oraz w holu. Na korytarzach hotelowych go nie przewiduje się: wymaganie § 185 ust. 3 pkt 2 lit. d WT dotyczy wyłącznie budynków wysokich i wysokościowych. W restauracji nie jest wymagane (sala dla mniej niż 200 osób).\n- Przeciwpożarowy wyłącznik prądu: urządzenie wykonawcze w złączu kablowym, urządzenie uruchamiające przy wejściu głównym (miejsce dostępu ekip ratowniczych), oznakowane; nie odcina zasilania centrali sterującej klapami dymowymi.\n- Przewody wentylacyjne z materiałów klasy A1, centrale wentylacyjne na dachu w obudowach E I 60, na przejściach przewodów przez obudowy central i ściany klatek schodowych klapy odcinające E I S 60. Instalacja odgromowa zgodna z Polską Normą."
    },
    {
     "no": "8",
@@ -140,7 +140,7 @@
    {
     "no": "10",
     "h": "Usytuowanie z uwagi na bezpieczeństwo pożarowe",
-    "text": "Od wschodu budynek usługowy na działce nr 45/7 w odległości 13,0 m; ściany zewnętrzne i przekrycia dachów obu budynków nierozprzestrzeniające ognia; w ścianie zachodniej budynku usługowego okna zajmują około 20% jej powierzchni, a w ścianie wschodniej hotelu – okna kuchni i drzwi, poniżej 10%. Od zachodu działka nr 45/3, niezabudowana, w planie miejscowym przeznaczona pod zabudowę usługową; zachodnia ściana szczytowa hotelu nie ma otworów. Od północy teren zieleni urządzonej (dz. nr 45/9). Usytuowanie budynku na działce według rysunku 1."
+    "text": "Od wschodu budynek usługowy na działce nr 45/7 w odległości 13,0 m; ściany zewnętrzne i przekrycia dachów obu budynków nierozprzestrzeniające ognia; w ścianie zachodniej budynku usługowego okna zajmują około 20% jej powierzchni, a w ścianie wschodniej hotelu – okna kuchni i drzwi, poniżej 10%. Od zachodu działka nr 45/3, niezabudowana, w planie miejscowym przeznaczona pod zabudowę usługową; zachodnia ściana szczytowa hotelu nie ma otworów i jest 3,0 m od granicy, co odpowiada § 11 ust. 1 WT. Od północy teren zieleni urządzonej (dz. nr 45/9). Usytuowanie budynku na działce według rysunku 1."
    },
    {
     "no": "11",
@@ -390,11 +390,11 @@
     {
      "t": "leader",
      "a": [
-      58.0,
+      52.0,
       33.5
      ],
      "b": [
-      54.75,
+      47.0,
       27.4
      ],
      "text": "wyjście z restauracji",
@@ -845,6 +845,19 @@
      ]
     },
     {
+     "t": "wall",
+     "pts": [
+      [
+       12.2,
+       3.9
+      ],
+      [
+       14.6,
+       3.9
+      ]
+     ]
+    },
+    {
      "t": "window",
      "at": [
       2.5,
@@ -859,14 +872,6 @@
       0.2
      ],
      "w": 1.5
-    },
-    {
-     "t": "window",
-     "at": [
-      13.4,
-      0.2
-     ],
-     "w": 1.2
     },
     {
      "t": "window",
@@ -997,6 +1002,14 @@
      ],
      "w": 2.0,
      "dir": "v"
+    },
+    {
+     "t": "window",
+     "at": [
+      39.6,
+      14.8
+     ],
+     "w": 2.4
     },
     {
      "t": "door",
@@ -1197,7 +1210,7 @@
     {
      "t": "door",
      "at": [
-      39.75,
+      32.0,
       14.8
      ],
      "w": 1.4,
@@ -1311,6 +1324,19 @@
      "fill": "evac"
     },
     {
+     "t": "room",
+     "rect": [
+      12.3,
+      0.4,
+      2.2,
+      3.4
+     ],
+     "no": "0.03a",
+     "name": "Szacht",
+     "area": 7.5,
+     "size": 0.75
+    },
+    {
      "t": "stair",
      "rect": [
       9.1,
@@ -1325,14 +1351,14 @@
      "t": "room",
      "rect": [
       12.3,
-      0.4,
+      4.0,
       2.2,
-      6.15
+      2.55
      ],
      "no": "0.03",
-     "name": "Pom. porządkowe",
-     "area": 13.5,
-     "size": 0.9
+     "name": "Dźwig",
+     "area": 5.6,
+     "size": 0.75
     },
     {
      "t": "room",
@@ -1804,7 +1830,7 @@
      "text": "6,30"
     }
    ],
-   "note": "Wymiary w metrach. Drzwi wewnętrzne 0,90 m, jeżeli nie opisano inaczej. Hydranty 25 z wężem 20 m. PWP – przeciwpożarowy wyłącznik prądu przy wejściu głównym."
+   "note": "Wymiary w metrach. Drzwi wewnętrzne 0,90 m, jeżeli nie opisano inaczej. Szyb dźwigu osobowego przy klatce K1. Hydranty 25 z wężem 20 m. PWP – przeciwpożarowy wyłącznik prądu przy wejściu głównym."
   },
   {
    "id": "R3",
@@ -2173,6 +2199,19 @@
      ]
     },
     {
+     "t": "wall",
+     "pts": [
+      [
+       12.2,
+       3.9
+      ],
+      [
+       14.6,
+       3.9
+      ]
+     ]
+    },
+    {
      "t": "window",
      "at": [
       2.5,
@@ -2192,14 +2231,6 @@
      "t": "window",
      "at": [
       10.5,
-      0.2
-     ],
-     "w": 1.2
-    },
-    {
-     "t": "window",
-     "at": [
-      13.4,
       0.2
      ],
      "w": 1.2
@@ -2676,6 +2707,19 @@
      "fill": "evac"
     },
     {
+     "t": "room",
+     "rect": [
+      12.3,
+      0.4,
+      2.2,
+      3.4
+     ],
+     "no": "1.03a",
+     "name": "Szacht",
+     "area": 7.5,
+     "size": 0.75
+    },
+    {
      "t": "stair",
      "rect": [
       9.1,
@@ -2701,14 +2745,14 @@
      "t": "room",
      "rect": [
       12.3,
-      0.4,
+      4.0,
       2.2,
-      6.15
+      2.55
      ],
      "no": "1.03",
-     "name": "Pom. porządkowe",
-     "area": 13.5,
-     "size": 0.9
+     "name": "Dźwig",
+     "area": 5.6,
+     "size": 0.75
     },
     {
      "t": "room",
@@ -3287,7 +3331,7 @@
      "text": "4,10"
     }
    ],
-   "note": "Wymiary w metrach. Drzwi do pokoi 0,90 m, otwierane do pokoi; przy klatkach hydranty 25 z wężem 20 m. Klatki K1 i K2: obudowa R E I 60, biegi 1,20 m, spoczniki 1,50 m, klapa dymowa w stropodachu. Na kondygnacji 40 gości i 2 osoby personelu."
+   "note": "Wymiary w metrach. Drzwi do pokoi 0,90 m, otwierane do pokoi; przy klatkach hydranty 25 z wężem 20 m. Klatki K1 i K2: obudowa R E I 60, biegi 1,20 m, spoczniki 1,50 m, klapa dymowa w stropodachu. Dźwig osobowy przy klatce K1. Na kondygnacji 40 gości i 2 osoby personelu."
   }
  ],
  "questions": [
@@ -3297,28 +3341,28 @@
    "q": "Do jakiej grupy wysokości i kategorii zagrożenia ludzi należy budynek? Czy restauracja zmienia kwalifikację i co z tego wynika dla strefy pożarowej?",
    "points": [
     {
-     "t": "Wysokość 10,60 m: budynek niski (do 12 m włącznie).",
-     "basis": "§ 8 pkt 1 WT"
+     "t": "Wysokość 10,60 m nad poziomem przylegającego terenu: budynek niski (do 12 m włącznie).",
+     "basis": "§ 8 ust. 1 pkt 1 WT"
     },
     {
-     "t": "Hotel to budynek zamieszkania zbiorowego, czyli ZL V.",
-     "basis": "§ 3 pkt 5 WT; § 209 ust. 2 pkt 5 WT"
+     "t": "Hotel to budynek zamieszkania zbiorowego, czyli ZL V. Przy ZL V nie ma już zastrzeżenia „niezakwalifikowane do ZL I i ZL II”, więc strefa może jednocześnie należeć do ZL I.",
+     "basis": "§ 220 ust. 2 pkt 5 WT; § 220 ust. 5 WT"
     },
     {
-     "t": "W sali restauracyjnej jednocześnie może przebywać 48 gości przy stolikach i 8 przy barze, razem 56 osób niebędących stałymi użytkownikami (personelu się nie wlicza). To ponad 50, więc strefa należy także do ZL I. Argument, że goście przy barze czekają na stolik, nie zmniejsza liczby osób w sali.",
-     "basis": "§ 209 ust. 2 pkt 1 WT"
+     "t": "W sali restauracyjnej jednocześnie może przebywać 48 gości przy stolikach i 8 przy barze, razem 56 osób niebędących stałymi użytkownikami (personelu się nie wlicza). To więcej niż 50, więc strefa należy także do ZL I. Argument, że goście przy barze czekają na stolik, nie zmniejsza liczby osób w sali.",
+     "basis": "§ 220 ust. 2 pkt 1 WT"
     },
     {
      "t": "Wskaźnik 1 m² na osobę (sale konferencyjne, lokale gastronomiczno-rozrywkowe, hole) służy do ustalania szerokości i liczby wyjść, gdy maksymalna liczba użytkowników nie wynika jednoznacznie z przeznaczenia i zagospodarowania pomieszczeń; tu wynika z liczby miejsc (56).",
-     "basis": "§ 236 ust. 6 pkt 1 WT"
+     "basis": "§ 247 ust. 8 pkt 1 WT"
     },
     {
      "t": "Strefa zaliczona do ZL I i ZL V musi spełniać wymagania obu kategorii: klasa odporności jak dla ZL I, droga pożarowa jak dla budynku ze strefą ZL I.",
-     "basis": "§ 209 ust. 5 WT"
+     "basis": "§ 220 ust. 5 WT"
     },
     {
      "t": "Jedna strefa 2 095,9 m² mieści się w limicie 8 000 m² dla ZL I i ZL V w budynku niskim.",
-     "basis": "§ 227 ust. 1 WT"
+     "basis": "§ 239 ust. 1 WT"
     }
    ]
   },
@@ -3329,27 +3373,27 @@
    "points": [
     {
      "t": "Budynek niski: ZL V – klasa „C”, ZL I – klasa „B”. Przy strefie w obu kategoriach wymagana jest klasa „B”.",
-     "basis": "§ 212 ust. 2 WT; § 209 ust. 5 WT"
+     "basis": "§ 223 ust. 2 WT; § 220 ust. 5 WT"
     },
     {
      "t": "Obniżenie dla ZL I do „C” dotyczy budynków o dwóch kondygnacjach nadziemnych (do „D” – o jednej); hotel ma trzy.",
-     "basis": "§ 212 ust. 3 WT"
+     "basis": "§ 223 ust. 3 WT"
     },
     {
      "t": "Klasa „B”: konstrukcja nośna R 120, konstrukcja dachu R 30, stropy R E I 60, ściany zewnętrzne E I 60 (o↔i), ściany wewnętrzne E I 30, przekrycie dachu R E 30.",
-     "basis": "§ 216 ust. 1 WT"
+     "basis": "§ 227 ust. 1 WT"
     },
     {
-     "t": "Poprawne w opisie: ściany pokoi od korytarzy i od siebie E I 30, obudowa klatek R E I 60, biegi i spoczniki R 60 z materiałów niepalnych.",
-     "basis": "§ 217 ust. 1 pkt 1 lit. a WT; § 249 ust. 1 i 3 WT"
+     "t": "Poprawne w opisie: ściany pokoi od korytarzy i od siebie E I 30, obudowa klatek R E I 60 (jak strop), biegi i spoczniki R 60 z wyrobów klasy A1.",
+     "basis": "§ 228 ust. 1 pkt 1 lit. a WT; § 263 ust. 1 i ust. 2 pkt 1 WT"
     },
     {
-     "t": "Obniżenie o jedną klasę (do „C”) dopuszczają stałe samoczynne urządzenia gaśnicze wodne; elementy oddzielenia przeciwpożarowego zachowują klasę pierwotną.",
-     "basis": "§ 214 pkt 1 WT; § 215 ust. 2 WT"
+     "t": "Obniżenie o jedną klasę (do „C”) dopuszczają stałe samoczynne urządzenia gaśnicze wodne – w WT 2026 już tylko w budynkach niskich i średniowysokich, co tu jest spełnione; elementy oddzielenia przeciwpożarowego zachowują klasę pierwotną.",
+     "basis": "§ 225 ust. 1 pkt 1 WT; § 226 ust. 3 WT"
     },
     {
-     "t": "Inne drogi: ograniczyć salę do 50 osób łącznie z barem albo wydzielić restaurację jako odrębną strefę pożarową; wtedy kondygnacje należą do różnych kategorii i klasę ustala się dla nich odrębnie (parter „B”, kondygnacje +1 i +2 „C”), przy czym część niższa nie może mieć klasy niższej niż część nad nią.",
-     "basis": "§ 212 ust. 6 i 7 WT"
+     "t": "Inne drogi: ograniczyć salę do 50 osób łącznie z barem albo wydzielić restaurację jako odrębną strefę (ściany R E I 120, strop R E I 60, drzwi E I 60). Klasę ustala się wtedy dla każdej strefy odrębnie, licząc kondygnacje do stropu nad daną strefą: jednokondygnacyjna strefa ZL I dostałaby z tabeli „D”, ale część niższa nie może mieć klasy niższej niż część nad nią, więc „C”; strefa ZL V – „C”.",
+     "basis": "§ 223 ust. 3, 7 i 8 WT; § 243 ust. 3 WT"
     }
    ]
   },
@@ -3359,28 +3403,32 @@
    "q": "Proszę ocenić warunki ewakuacji z kondygnacji +1: klatki schodowe, dojścia przy jednym i dwóch kierunkach ewakuacji, korytarz i drzwi do pokoi.",
    "points": [
     {
-     "t": "Klatki obudowane, zamykane drzwiami E I 30, z urządzeniami do usuwania dymu: wyjście do klatki kończy dojście. Wymagania § 245 (drzwi dymoszczelne, uruchamianie przez system wykrywania dymu) dla ZL I i ZL V dotyczą budynków średniowysokich.",
-     "basis": "§ 256 ust. 2 WT; § 245 pkt 2 WT"
+     "t": "Klatki obudowane, zamykane drzwiami E I 30, z klapami dymowymi uruchamianymi samoczynnie przez system wykrywania dymu: wyjście do klatki jest równorzędne wyjściu do innej strefy i kończy dojście. Drzwi dymoszczelne i ochrona klatki z § 259 dla stref ZL dotyczą budynków średniowysokich (w budynku niskim tylko ZL II).",
+     "basis": "§ 268 ust. 2 WT; § 259 pkt 1 i 3 WT"
     },
     {
      "t": "ZL I, ZL II i ZL V: przy jednym dojściu 10 m, przy dwóch 40 m (dla krótszego). Najdłuższe dojście między klatkami 11,8 m – zgodne.",
-     "basis": "§ 256 ust. 3 WT"
+     "basis": "§ 268 ust. 4 WT"
     },
     {
-     "t": "Pokoje za klatką mają jedno dojście, bo wspólny przebieg dojść może mieć najwyżej 2 m. Zachód: 9,6 m – zgodne. Wschód: z pokoi 1.11 i 1.23 13,8 m, z pokoju 1.22 12,3 m – niezgodne i sprzeczne z 9,4 m podanymi w opisie.",
-     "basis": "§ 256 ust. 3 WT"
+     "t": "Pokoje za klatką mają jedno dojście, bo wspólny przebieg dojść może mieć w ZL V najwyżej 2 m (5 m tylko w PM i ZL IV). Zachód: 9,6 m – zgodne. Wschód: z pokoi 1.11 i 1.23 13,8 m, z pokoju 1.22 12,3 m – niezgodne i sprzeczne z 9,4 m podanymi w opisie.",
+     "basis": "§ 268 ust. 1 i 4 WT"
     },
     {
-     "t": "Możliwe powiększenie dojścia o 50% przy stałych urządzeniach gaśniczych wodnych w strefie albo samoczynnym oddymianiu drogi ewakuacyjnej (15 m przy jednym dojściu).",
-     "basis": "§ 256 ust. 4 WT"
+     "t": "Możliwe powiększenie dojścia o 50% przy stałych samoczynnych urządzeniach gaśniczych wodnych w strefie albo samoczynnym oddymianiu drogi ewakuacyjnej uruchamianym przez system wykrywania dymu (15 m przy jednym dojściu).",
+     "basis": "§ 268 ust. 5 WT"
     },
     {
-     "t": "Korytarz 1,50 m dla 42 osób – zgodny (co najmniej 1,4 m); długość 49,2 m nie wymaga podziału na odcinki.",
-     "basis": "§ 242 ust. 1 WT; § 243 ust. 1 WT"
+     "t": "Korytarz 1,50 m dla 42 osób – zgodny (co najmniej 1,4 m, także przy założeniu niedostępności jednego dojścia); długość 49,2 m nie wymaga podziału na odcinki.",
+     "basis": "§ 255 ust. 1 WT; § 256 ust. 1 WT"
     },
     {
-     "t": "Drzwi do pokoi bez klasy odporności ogniowej – dopuszczalne w budynku niskim; E I 30 wymaga się od budynku średniowysokiego. Biegi 1,20 m i spoczniki 1,50 m – zgodne.",
-     "basis": "§ 246 ust. 6 WT; § 68 ust. 1 WT"
+     "t": "Drzwi do pokoi bez klasy odporności ogniowej – dopuszczalne w budynku niskim: E I 30 wymaga się od budynku średniowysokiego, a drzwi E I 15 z § 228 ust. 2 dotyczą lokalu mieszkalnego, nie pokoju hotelowego (pomieszczenie mieszkalne). Biegi 1,20 m i spoczniki 1,50 m – zgodne.",
+     "basis": "§ 260 ust. 7 WT; § 228 ust. 2 WT; § 3 pkt 15 WT; § 63 ust. 1 WT"
+    },
+    {
+     "t": "Miejsce oczekiwania na ewakuację dla osób niezdolnych do ewakuacji schodami i dźwig ewakuacyjny WT 2026 dopuszczają, ale nie nakazują; wymagany jest dźwig osobowy (budynek zamieszkania zbiorowego o dwóch lub więcej kondygnacjach). Jeżeli projektant przewidzi miejsce oczekiwania: w budynku niskim wydzielenie E I 30 / R E I 30, drzwi E I 30 S200, dojście w ZL V nie dłuższe niż dopuszczalne przy jednym dojściu (10 m).",
+     "basis": "§ 247 ust. 3 WT; § 252 ust. 3 pkt 1 lit. a WT; § 258 ust. 1 WT; § 253 ust. 1 WT; § 49 ust. 1 pkt 2 WT"
     }
    ]
   },
@@ -3390,28 +3438,28 @@
    "q": "Jakie wymagania dotyczą restauracji i wyjść z parteru? Co na rzucie parteru jest niezgodne?",
    "points": [
     {
-     "t": "Pomieszczenie dla ponad 50 osób: co najmniej dwa wyjścia oddalone o co najmniej 5 m – spełnione (ok. 13 m).",
-     "basis": "§ 238 pkt 1 WT"
+     "t": "Pomieszczenie dla więcej niż 50 osób: co najmniej dwa wyjścia oddalone co najmniej o L = √(2P)/2. Dla 100,9 m² L = 7,10 m; na rzucie 6,1 m między osiami drzwi (6,9 m między najdalszymi krawędziami) – niezgodne. Stałe 5 m z WT 2002 nie obowiązuje.",
+     "basis": "§ 249 ust. 1 pkt 1 i ust. 3 WT"
     },
     {
      "t": "Drzwi ewakuacyjne z takiego pomieszczenia otwierają się na zewnątrz pomieszczenia; drzwi do holu otwierają się do sali.",
-     "basis": "§ 239 ust. 2 pkt 3 WT"
+     "basis": "§ 250 ust. 2 pkt 3 WT"
     },
     {
      "t": "Drzwi dwuskrzydłowe 1,40 m ze skrzydłami 2 × 0,70 m: wymagane nieblokowane skrzydło o szerokości co najmniej 0,9 m.",
-     "basis": "§ 240 ust. 1 WT; § 62 ust. 1 WT"
+     "basis": "§ 251 ust. 1 WT; § 58 ust. 1 WT"
     },
     {
      "t": "Szerokość drzwi z sali: 0,6 m na 100 osób, nie mniej niż 0,9 m – spełnione.",
-     "basis": "§ 239 ust. 1 WT"
+     "basis": "§ 250 ust. 1 WT"
     },
     {
-     "t": "Budynek dla ponad 50 osób: drzwi wyjściowe otwierane na zewnątrz – spełnione. Drzwi wyjściowe z budynku i z klatek na zewnątrz nie węższe niż bieg (1,20 m): wyjście z K2 ma 0,90 m.",
-     "basis": "§ 236 ust. 4 WT; § 239 ust. 4 WT"
+     "t": "Budynek dla więcej niż 50 osób: drzwi wyjściowe otwierane na zewnątrz – spełnione. Drzwi wyjściowe z budynku i z klatek na zewnątrz nie węższe niż bieg (1,20 m): wyjście z K2 ma 0,90 m, a dopuszczenie 0,9 m dotyczy tylko poziomej drogi dla do 20 osób, nieobsługującej klatki.",
+     "basis": "§ 247 ust. 6 WT; § 250 ust. 4 WT"
     },
     {
-     "t": "W sali dla ponad 50 osób zabronione są łatwo zapalne przegrody, wystrój i wykładziny. Awaryjne oświetlenie ewakuacyjne samej sali nie jest wymagane: restauracja na 56 osób i 101 m² nie należy do pomieszczeń wymienionych w § 181 ust. 3 pkt 1.",
-     "basis": "§ 260 ust. 1 WT; § 181 ust. 3 pkt 1 WT"
+     "t": "W sali dla więcej niż 50 osób nie stosuje się przegród i wystroju klas E, F, A2-s3, B-s3, C-s3, D-s2, D-s3 (posadzki m.in. Dfl). Awaryjne oświetlenie ewakuacyjne samej sali nie jest wymagane (restauracja nie należy do pomieszczeń z § 185 ust. 3 pkt 1), ale drogi ewakuacyjne z niej – tak, choćby jako drogi w budynku zamieszkania zbiorowego i z lokalu czynnego wieczorem.",
+     "basis": "§ 272 ust. 1 WT; § 185 ust. 3 pkt 1 i pkt 2 lit. e i f WT"
     }
    ]
   },
@@ -3437,12 +3485,12 @@
      "basis": "§ 19 ust. 1 pkt 2 lit. a rozp. MSWiA z 7.06.2010; § 20 ust. 3 rozp. MSWiA z 7.06.2010; § 23 pkt 2 rozp. MSWiA z 7.06.2010"
     },
     {
-     "t": "Awaryjne oświetlenie ewakuacyjne na drogach oświetlonych wyłącznie światłem sztucznym – niezależnie od wysokości budynku; lit. d to odrębny przypadek.",
-     "basis": "§ 181 ust. 3 pkt 2 lit. b i d WT"
+     "t": "Awaryjne oświetlenie ewakuacyjne: na drogach oświetlonych wyłącznie światłem sztucznym oraz – nowość WT 2026 – na wszystkich drogach ewakuacyjnych w budynku zamieszkania zbiorowego, bez względu na wysokość; lit. d dotyczy budynków użyteczności publicznej W i WW.",
+     "basis": "§ 185 ust. 3 pkt 2 lit. b, d i e WT; § 185 ust. 5 WT"
     },
     {
-     "t": "Przeciwpożarowy wyłącznik prądu: strefa ponad 1000 m³, przy głównym wejściu – zgodnie.",
-     "basis": "§ 183 ust. 2 i 3 WT"
+     "t": "Przeciwpożarowy wyłącznik prądu: strefa ponad 1000 m³; urządzenie wykonawcze w złączu kablowym, uruchamiające przy wejściu w miejscu dostępu ekip ratowniczych, oznakowane – zgodnie.",
+     "basis": "§ 187 ust. 1 pkt 6 i ust. 3–5 WT"
     },
     {
      "t": "Gaśnice: 2 kg na 100 m², czyli 42 kg – 48 kg wystarcza; w kuchni z frytownicami gaśnica do grupy F.",
@@ -3522,12 +3570,12 @@
    "q": "Inwestor nie chce przesuwać budynku ani budować drogi pożarowej przy elewacji. Jak można rozwiązać odległość 3,0 m od granicy działki i dojście 38 m, kto o tym rozstrzyga i co musi wykazać ekspertyza?",
    "points": [
     {
-     "t": "Najpierw rozwiązania z samych przepisów: ściana zachodnia jako ściana oddzielenia przeciwpożarowego (dla klasy „B” R E I 120) albo stałe urządzenia gaśnicze wodne (8 m × 0,75 = 6 m, od granicy 3 m); dla drogi – dojście skrócone do 30 m.",
-     "basis": "§ 272 ust. 1 WT; § 271 ust. 7 WT; § 232 ust. 4 WT; § 12 ust. 7 rozp. MSWiA z 24.07.2009"
+     "t": "Najpierw rozwiązania z samych przepisów: ściana zachodnia jako ściana oddzielenia przeciwpożarowego (dla klasy „B” R E I 120) albo stałe samoczynne urządzenia gaśnicze wodne (8 m × 0,75 = 6 m, od granicy 3 m); dla drogi – dojście skrócone do 30 m.",
+     "basis": "§ 284 ust. 1 i 3 WT; § 283 ust. 6 WT; § 243 ust. 3 WT; § 12 ust. 7 rozp. MSWiA z 24.07.2009"
     },
     {
-     "t": "Odległość od granicy wynika z warunków technicznych: potrzebna zgoda na odstępstwo organu administracji architektoniczno-budowlanej po upoważnieniu ministra, przed pozwoleniem na budowę. Wniosek organu do ministra o upoważnienie zawiera przy odstępstwie od przepisów o bezpieczeństwie pożarowym ekspertyzę rzeczoznawcy i postanowienie komendanta wojewódzkiego PSP o zgodzie na rozwiązania zamienne.",
-     "basis": "art. 9 ust. 1–3 Prawa budowlanego (ust. 3 pkt 5); art. 6a ust. 3 ustawy o ochronie ppoż."
+     "t": "Odległość od granicy wynika z warunków technicznych (§ 284 ust. 1 WT): potrzebna zgoda na odstępstwo organu administracji architektoniczno-budowlanej po upoważnieniu ministra, przed pozwoleniem na budowę. Wniosek organu do ministra o upoważnienie zawiera przy odstępstwie od przepisów o bezpieczeństwie pożarowym ekspertyzę rzeczoznawcy i postanowienie komendanta wojewódzkiego PSP o zgodzie na rozwiązania zamienne.",
+     "basis": "art. 9 ust. 1–3 Prawa budowlanego (ust. 3 pkt 5); art. 6a ust. 3 ustawy o ochronie ppoż.; § 218 ust. 2 WT"
     },
     {
      "t": "Droga pożarowa wynika z rozporządzenia MSWiA: rozwiązania zamienne zapewniające niepogorszenie warunków ochrony, uzgodnione z komendantem wojewódzkim PSP.",
@@ -3553,7 +3601,7 @@
    "id": "u1",
    "kind": "błąd",
    "weight": 3,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 3; rys. 2 – restauracja 0.15",
    "marker": {
     "d": "R2",
@@ -3564,23 +3612,23 @@
    },
    "title": "Pominięta kategoria ZL I – restauracja dla 56 osób",
    "is": "Restauracja ma 48 miejsc przy stolikach i 8 przy barze. Projektant liczy tylko miejsca przy stolikach i kwalifikuje budynek wyłącznie do ZL V.",
-   "should": "O zaliczeniu do ZL I decyduje pomieszczenie przeznaczone do jednoczesnego przebywania ponad 50 osób niebędących stałymi użytkownikami. Goście przy barze przebywają w sali jednocześnie z gośćmi przy stolikach, więc sala jest przeznaczona dla 56 osób (personelu się nie wlicza). Strefa należy do ZL I i ZL V i musi spełniać wymagania obu kategorii.",
-   "basis": "§ 209 ust. 2 pkt 1 WT; § 209 ust. 5 WT",
-   "quote": "zawierające pomieszczenia przeznaczone do jednoczesnego przebywania ponad 50 osób",
+   "should": "O zaliczeniu do ZL I decyduje pomieszczenie przeznaczone do jednoczesnego przebywania więcej niż 50 osób niebędących stałymi użytkownikami. Goście przy barze przebywają w sali jednocześnie z gośćmi przy stolikach, więc sala jest przeznaczona dla 56 osób (personelu się nie wlicza). Strefa należy do ZL I i ZL V (WT 2026 nie mają już przy ZL V zastrzeżenia „niezakwalifikowane do ZL I i ZL II”) i musi spełniać wymagania obu kategorii.",
+   "basis": "§ 220 ust. 2 pkt 1 WT; § 220 ust. 5 WT",
+   "quote": "ZL I – zawierające pomieszczenie przeznaczone do jednoczesnego przebywania więcej niż 50 osób",
    "fix": "Przyjąć ZL I i ZL V i poprawić rozwiązania zależne od kwalifikacji (klasa odporności, droga pożarowa, drzwi restauracji). Alternatywnie ograniczyć salę do 50 miejsc łącznie z barem i zapisać tę liczbę w projekcie."
   },
   {
    "id": "u2",
    "kind": "błąd",
    "weight": 3,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 5",
    "title": "Zaniżona klasa odporności pożarowej",
    "is": "Klasa „C” jak dla niskiego budynku ZL V: konstrukcja nośna R 60, konstrukcja dachu R 15, ściany zewnętrzne E I 30, ściany wewnętrzne E I 15, przekrycie dachu R E 15.",
-   "should": "Strefa należy także do ZL I, a niski budynek ZL I wymaga klasy „B”. Obniżenie z § 212 ust. 3 dotyczy budynków o jednej i dwóch kondygnacjach nadziemnych, a hotel ma trzy. Klasa „B”: konstrukcja nośna R 120, konstrukcja dachu R 30, stropy R E I 60, ściany zewnętrzne E I 60 (o↔i), ściany wewnętrzne E I 30, przekrycie dachu R E 30.",
-   "basis": "§ 212 ust. 2 i 3 WT; § 209 ust. 5 WT; § 216 ust. 1 WT",
-   "quote": "powinny spełniać wymagania określone dla każdej z tych kategorii",
-   "fix": "Przyjąć klasę „B” i poprawić klasy elementów. Klasa „C” jest możliwa przy stałych samoczynnych urządzeniach gaśniczych wodnych (§ 214 pkt 1; elementy oddzielenia bez obniżenia – § 215 ust. 2), po ograniczeniu sali do 50 osób albo, przy wydzieleniu restauracji jako odrębnej strefy, dla kondygnacji +1 i +2 (§ 212 ust. 6 i 7: parter „B”)."
+   "should": "Strefa należy także do ZL I, a niski budynek ZL I wymaga klasy „B”. Obniżenie z § 223 ust. 3 dotyczy budynków o jednej i dwóch kondygnacjach nadziemnych, a hotel ma trzy. Klasa „B”: konstrukcja nośna R 120, konstrukcja dachu R 30, stropy R E I 60, ściany zewnętrzne E I 60 (o↔i), ściany wewnętrzne E I 30, przekrycie dachu R E 30.",
+   "basis": "§ 223 ust. 2 i 3 WT; § 220 ust. 5 WT; § 227 ust. 1 WT",
+   "quote": "ma spełniać warunki określone dla każdej z tych kategorii.",
+   "fix": "Przyjąć klasę „B” i poprawić klasy elementów. Klasa „C” jest możliwa: przy stałych samoczynnych urządzeniach gaśniczych wodnych (§ 225 ust. 1 pkt 1 – obniżenie o jedną klasę tylko w budynku N i SW; elementy oddzielenia bez obniżenia – § 226 ust. 3), po ograniczeniu sali do 50 osób albo po wydzieleniu restauracji jako odrębnej strefy (§ 223 ust. 7 i 8: klasę ustala się dla każdej strefy, licząc kondygnacje do stropu nad nią; parter nie niżej niż część nad nim, czyli „C”)."
   },
   {
    "id": "u3",
@@ -3599,7 +3647,7 @@
    "id": "u4",
    "kind": "błąd",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "rys. 2 – drzwi z restauracji do holu",
    "marker": {
     "d": "R2",
@@ -3610,36 +3658,56 @@
    },
    "title": "Drzwi z restauracji do holu otwierane do sali",
    "is": "Drzwi 0,90 m z restauracji (56 osób) do holu otwierają się do wnętrza sali.",
-   "should": "Drzwi stanowiące wyjście ewakuacyjne z pomieszczenia przeznaczonego dla ponad 50 osób otwierają się na zewnątrz pomieszczenia, czyli do holu. Szerokość 0,90 m jest wystarczająca (0,6 m na 100 osób, nie mniej niż 0,9 m).",
-   "basis": "§ 239 ust. 2 pkt 3 WT; § 239 ust. 1 WT",
-   "quote": "Drzwi stanowiące wyjście ewakuacyjne powinny otwierać się na zewnątrz pomieszczeń",
+   "should": "Drzwi stanowiące wyjście ewakuacyjne z pomieszczenia przeznaczonego dla ponad 50 osób otwierają się na zewnątrz pomieszczenia, czyli do holu. Szerokość 0,90 m jest wystarczająca (0,6 m na 100 osób, nie mniej niż 0,9 m w świetle ościeżnicy).",
+   "basis": "§ 250 ust. 2 pkt 3 WT; § 250 ust. 1 WT",
+   "quote": "Drzwi stanowiące wyjście ewakuacyjne mają otwierać się na zewnątrz pomieszczenia:",
    "fix": "Zmienić kierunek otwierania drzwi na stronę holu."
   },
   {
    "id": "u5",
    "kind": "błąd",
    "weight": 1,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "rys. 2 – wyjście z restauracji na zewnątrz",
    "marker": {
     "d": "R2",
     "at": [
-     41.4,
-     13.4
+     34.4,
+     14.0
     ]
    },
    "title": "Drzwi zewnętrzne restauracji bez skrzydła 0,9 m",
    "is": "Wyjście z restauracji na zewnątrz: drzwi dwuskrzydłowe 1,40 m ze skrzydłami 2 × 0,70 m.",
-   "should": "Drzwi wieloskrzydłowe w wyjściu ewakuacyjnym powinny mieć co najmniej jedno nieblokowane skrzydło o szerokości co najmniej 0,9 m; w zewnętrznych drzwiach dwuskrzydłowych skrzydło główne nie może być węższe niż 0,9 m. Łączna szerokość 1,40 m i otwieranie na zewnątrz są poprawne.",
-   "basis": "§ 240 ust. 1 WT; § 62 ust. 1 WT",
-   "quote": "powinny mieć co najmniej jedno, nieblokowane skrzydło drzwiowe o szerokości nie mniejszej niż 0,9 m",
+   "should": "Drzwi wieloskrzydłowe w wyjściu ewakuacyjnym powinny mieć co najmniej jedno nieblokowane skrzydło o szerokości co najmniej 0,9 m; w zewnętrznych drzwiach dwuskrzydłowych skrzydło główne nie może być węższe niż 0,9 m. Łączna szerokość 1,40 m i otwieranie na zewnątrz są poprawne; położenie drzwi – zob. u15.",
+   "basis": "§ 251 ust. 1 WT; § 58 ust. 1 WT",
+   "quote": "mieć co najmniej jedno, nieblokowane skrzydło drzwiowe o szerokości niemniejszej niż 0,9 m.",
    "fix": "Skrzydła 0,90 + 0,50 m albo 2 × 0,90 m."
+  },
+  {
+   "id": "u15",
+   "kind": "błąd",
+   "weight": 2,
+   "act": "wt_2026",
+   "where": "opis, pkt 6; rys. 2 – wyjścia z restauracji",
+   "marker": {
+    "d": "R2",
+    "at": [
+     28.6,
+     13.0
+    ]
+   },
+   "title": "Wyjścia z restauracji za blisko siebie (wzór na odległość L)",
+   "is": "Wyjścia z restauracji do holu i na zewnątrz są oddalone o około 6 m (6,1 m między osiami); projektant przyjął dawne minimum 5 m.",
+   "should": "Odległość między dwoma wyjściami ewakuacyjnymi z pomieszczenia zależy teraz od jego powierzchni: L = √(2P)/2. Dla sali 100,9 m² L = √201,8 / 2 = 7,10 m. Z rzutu wynika 6,1 m między osiami drzwi, a nawet między najdalszymi krawędziami otworów tylko 6,9 m – niezależnie od sposobu pomiaru za mało. Stałe 5 m z WT 2002 już nie obowiązuje.",
+   "basis": "§ 249 ust. 1 pkt 1 i ust. 3 WT",
+   "quote": "Wyjścia ewakuacyjne, o których mowa w ust. 1, lokalizuje się od siebie w odległości niemniejszej niż odległość (L)",
+   "fix": "Przesunąć drzwi zewnętrzne na wschód, np. do osi ok. 37 m (między osiami ok. 10,8 m, między najbliższymi krawędziami ok. 10 m), i poprawić opis."
   },
   {
    "id": "u6",
    "kind": "niespójność",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 6; rys. 2 – wyjście z klatki K2",
    "marker": {
     "d": "R2",
@@ -3650,16 +3718,16 @@
    },
    "title": "Za wąskie wyjście z klatki K2 na zewnątrz",
    "is": "Opis podaje drzwi 1,20 m z obu klatek; na rzucie parteru wyjście z klatki K2 na zewnątrz ma 0,90 m.",
-   "should": "Drzwi na drodze ewakuacyjnej z klatki schodowej prowadzące na zewnątrz budynku, tak jak drzwi wyjściowe z budynku, nie mogą być węższe niż bieg klatki schodowej – tu 1,20 m.",
-   "basis": "§ 239 ust. 4 WT; § 68 ust. 1 WT",
-   "quote": "nie mniejsza niż szerokość biegu klatki schodowej, określona zgodnie z § 68 ust. 1 i 2",
+   "should": "Drzwi na drodze ewakuacyjnej z klatki schodowej prowadzące na zewnątrz budynku, tak jak drzwi wyjściowe z budynku, nie mogą być węższe niż bieg klatki schodowej – tu 1,20 m. Nowe dopuszczenie drzwi 0,9 m (§ 250 ust. 4 zd. 2) dotyczy poziomej drogi dla nie więcej niż 20 osób, która nie służy do ewakuacji z klatki schodowej, więc tu nie ma zastosowania.",
+   "basis": "§ 250 ust. 4 WT; § 63 ust. 1 WT",
+   "quote": "z klatki schodowej, która prowadzi do wyjścia na zewnątrz budynku lub do innej strefy pożarowej, ma wynosić niemniej niż",
    "fix": "Drzwi 1,20 m w świetle ościeżnicy i zgodność rysunku z opisem."
   },
   {
    "id": "u7",
    "kind": "niespójność",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 6; rys. 3 – korytarz za klatką K2",
    "marker": {
     "d": "R3",
@@ -3670,10 +3738,10 @@
    },
    "title": "Za długie dojście w ślepym odcinku korytarza za klatką K2",
    "is": "Opis i linia na rzucie podają 9,4 m z pokoju 1.23 do klatki K2. Z wymiarów rzutu wynika 13,8 m (0,85 + 12,10 + 0,85); z pokoju 1.11 również 13,8 m, z pokoju 1.22 – 12,3 m.",
-   "should": "W strefie ZL I i ZL V dojście przy jednym kierunku ewakuacji nie może przekraczać 10 m. Pokoje za klatką K2 mają jedno dojście: droga w stronę K1 pokrywałaby się z nim na odcinku dłuższym niż 2 m.",
-   "basis": "§ 256 ust. 1 i 3 WT",
-   "quote": "dopuszcza się ich wspólny początkowy przebieg na długości nie większej niż 2 m",
-   "fix": "Przesunąć klatkę K2 na wschód albo dodać wyjście ewakuacyjne we wschodniej części korytarza. Powiększenie o 50% (do 15 m) dopuszczają stałe urządzenia gaśnicze wodne w strefie albo samoczynne oddymianie korytarza uruchamiane przez system wykrywania dymu (§ 256 ust. 4)."
+   "should": "W strefie ZL I i ZL V dojście przy jednym kierunku ewakuacji nie może przekraczać 10 m. Pokoje za klatką K2 mają jedno dojście: droga w stronę K1 pokrywałaby się z nim na odcinku dłuższym niż 2 m (WT 2026 dopuszczają 5 m wspólnego przebiegu tylko w strefach PM i ZL IV).",
+   "basis": "§ 268 ust. 1 i 4 WT",
+   "quote": "długości niewiększej niż: 5 m – w przypadku stref pożarowych PM i ZL IV, oraz 2 m – w przypadku pozostałych stref pożarowych.",
+   "fix": "Przesunąć klatkę K2 na wschód albo dodać wyjście ewakuacyjne we wschodniej części korytarza. Powiększenie o 50% (do 15 m) dopuszczają stałe samoczynne urządzenia gaśnicze wodne w strefie albo samoczynne oddymianie korytarza uruchamiane przez system wykrywania dymu (§ 268 ust. 5)."
   },
   {
    "id": "u8",
@@ -3712,7 +3780,7 @@
    "id": "u10",
    "kind": "błąd",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 6 i 7; rys. 3 – korytarz 1.24",
    "marker": {
     "d": "R3",
@@ -3722,10 +3790,10 @@
     ]
    },
    "title": "Brak awaryjnego oświetlenia ewakuacyjnego korytarzy",
-   "is": "Korytarze bez okien, oświetlone wyłącznie światłem sztucznym, nie mają oświetlenia ewakuacyjnego; projektant powołuje się na § 181 ust. 3 pkt 2 lit. d WT (budynki wysokie i wysokościowe).",
-   "should": "Litery a–d to odrębne przypadki. Awaryjne oświetlenie ewakuacyjne stosuje się na drogach ewakuacyjnych oświetlonych wyłącznie światłem sztucznym, niezależnie od wysokości budynku; ma działać co najmniej 1 h.",
-   "basis": "§ 181 ust. 3 pkt 2 lit. b WT; § 181 ust. 5 WT",
-   "quote": "oświetlonych wyłącznie światłem sztucznym",
+   "is": "Korytarze bez okien, oświetlone wyłącznie światłem sztucznym, nie mają oświetlenia ewakuacyjnego; projektant powołuje się na § 185 ust. 3 pkt 2 lit. d WT (budynki wysokie i wysokościowe).",
+   "should": "Litery a–f to odrębne przypadki. Lit. d dotyczy budynków użyteczności publicznej (i biurowych na terenach zamkniętych) wysokich i wysokościowych. Hotel podlega lit. e: awaryjne oświetlenie ewakuacyjne stosuje się na drogach ewakuacyjnych w każdym budynku zamieszkania zbiorowego, bez względu na wysokość (nowość WT 2026), a niezależnie od tego lit. b – na drogach oświetlonych wyłącznie światłem sztucznym. Oświetlenie ma działać co najmniej 1 h.",
+   "basis": "§ 185 ust. 3 pkt 2 lit. b i e WT; § 185 ust. 5 WT",
+   "quote": "e)   w budynku zamieszkania zbiorowego,",
    "fix": "Zaprojektować awaryjne oświetlenie ewakuacyjne korytarzy na wszystkich kondygnacjach, także korytarza zaplecza."
   },
   {
@@ -3778,7 +3846,7 @@
    "id": "u14",
    "kind": "błąd",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "rys. 1 – wymiar 3,00",
    "marker": {
     "d": "R1",
@@ -3789,10 +3857,10 @@
    },
    "title": "Za mała odległość od granicy z niezabudowaną działką",
    "is": "Zachodnia ściana hotelu jest 3,0 m od granicy niezabudowanej działki nr 45/3, przeznaczonej w planie miejscowym pod zabudowę usługową.",
-   "should": "Odległość od granicy niezabudowanej działki budowlanej wynosi co najmniej połowę odległości z § 271 ust. 1–7, przyjmując na niej budynek o przeznaczeniu z planu (usługowy, czyli ZL). Między budynkami ZL wymagane jest 8 m, więc od granicy co najmniej 4,0 m. Brak otworów w ścianie tego nie zmienia, bo nie jest to ściana oddzielenia przeciwpożarowego.",
-   "basis": "§ 272 ust. 1 WT; § 271 ust. 1 WT",
-   "quote": "powinna wynosić co najmniej połowę odległości określonej w § 271 ust. 1–7",
-   "fix": "Przesunąć budynek o 1,0 m na wschód (zostanie 8,0 m do granicy wschodniej i 12,0 m do budynku sąsiedniego) albo wykonać ścianę zachodnią jako ścianę oddzielenia przeciwpożarowego (dla klasy „B” R E I 120 – § 232 ust. 4), albo zastosować stałe urządzenia gaśnicze wodne w strefie przy tej ścianie (§ 271 ust. 7: 6 m, od granicy 3 m)."
+   "should": "Odległość od granicy niezabudowanej działki budowlanej wynosi co najmniej połowę odległości z § 283 ust. 1–7, przyjmując na niej budynek o przeznaczeniu z planu (usługowy, czyli ZL). Między budynkami ZL wymagane jest 8 m, więc od granicy co najmniej 4,0 m. Ogólne 3 m z § 11 ust. 1 obowiązuje tylko wtedy, gdy z § 283–285 nie wynika większa odległość. Brak otworów w ścianie tego nie zmienia, bo nie jest to ściana oddzielenia przeciwpożarowego.",
+   "basis": "§ 284 ust. 1 WT; § 283 ust. 1 WT",
+   "quote": "co najmniej połowę odległości określonej w § 283 ust. 1–7, przyjmując, że na sąsiedniej działce będzie usytuowany budynek",
+   "fix": "Przesunąć budynek o 1,0 m na wschód (zostanie 8,0 m do granicy wschodniej i 12,0 m do budynku sąsiedniego) albo wykonać ścianę zachodnią jako ścianę oddzielenia przeciwpożarowego (dla klasy „B” R E I 120 – § 243 ust. 3), albo zastosować stałe samoczynne urządzenia gaśnicze wodne w strefie przy tej ścianie (§ 283 ust. 6: 6 m, od granicy 3 m)."
   },
   {
    "id": "p1",
@@ -3810,19 +3878,20 @@
    "id": "p2",
    "kind": "poprawne",
    "weight": 1,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 5 i 6",
    "title": "Drzwi do pokoi hotelowych bez klasy odporności ogniowej",
    "is": "Drzwi do pokoi 0,90 m bez klasy odporności ogniowej; ściany pokoi od korytarza i między pokojami E I 30.",
-   "should": "Klasy E I 30 dla drzwi z pomieszczeń strefy ZL V na drogi komunikacji ogólnej wymaga się w budynkach średniowysokich i wyższych. W budynku niskim wystarczy, że ściany oddzielające pokoje od korytarza i od siebie mają E I 30 – tak jest w projekcie.",
-   "basis": "§ 246 ust. 6 WT; § 217 ust. 1 pkt 1 lit. a WT",
-   "fix": ""
+   "should": "Klasy E I 30 dla drzwi z pomieszczeń strefy ZL V na drogi komunikacji ogólnej wymaga się w budynkach średniowysokich i wyższych. Nowy wymóg drzwi E I 15 w budynku niskim (§ 228 ust. 2) dotyczy lokalu mieszkalnego, a pokój hotelowy jest pomieszczeniem mieszkalnym w budynku zamieszkania zbiorowego (§ 3 pkt 15) – § 228 ust. 1 wymienia oba pojęcia, ust. 2 tylko lokal. W budynku niskim wystarczy, że ściany oddzielające pokoje od korytarza i od siebie mają E I 30 – tak jest w projekcie.",
+   "basis": "§ 260 ust. 7 WT; § 228 ust. 1 pkt 1 lit. a i ust. 2 WT; § 3 pkt 15 WT",
+   "fix": "",
+   "quote": "W ścianach oddzielających lokal mieszkalny od drogi komunikacji ogólnej stosuje się drzwi o klasie odporności"
   },
   {
    "id": "p3",
    "kind": "poprawne",
    "weight": 1,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 6; rys. 3 – korytarz za klatką K1",
    "marker": {
     "d": "R3",
@@ -3833,16 +3902,10 @@
    },
    "title": "Ślepy odcinek korytarza za klatką K1",
    "is": "Dojście z pokoju 1.12 do klatki K1: 9,6 m (0,85 + 7,90 + 0,85); z pokoju 1.01: 9,5 m.",
-   "should": "Przy jednym kierunku ewakuacji w strefie ZL I i ZL V dopuszcza się 10 m. Dojście kończy się na drzwiach klatki, bo klatka jest obudowana, zamykana drzwiami E I 30 i ma urządzenia do usuwania dymu.",
-   "basis": "§ 256 ust. 2 i 3 WT",
+   "should": "Przy jednym kierunku ewakuacji w strefie ZL I i ZL V dopuszcza się 10 m. Dojście kończy się na drzwiach klatki, bo klatka jest obudowana, zamykana drzwiami E I 30 i ma klapy dymowe uruchamiane samoczynnie przez system wykrywania dymu – ten warunek WT 2026 zapisują wprost.",
+   "basis": "§ 268 ust. 2 i 4 WT",
    "fix": "Wartość jest tuż przy progu: przesunięcie klatki K1 albo drzwi pokoi wymaga ponownego sprawdzenia."
   }
  ],
- "summary": "Projekt wymaga uzgodnienia, ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej. Przesądza o tym przede wszystkim kwalifikacja: sala z 48 miejscami przy stolikach i 8 przy barze jest przeznaczona dla 56 osób, więc strefa należy do ZL I i ZL V. Wynika z tego klasa „B” zamiast „C” i obowiązek drogi pożarowej wzdłuż elewacji albo dojścia nie dłuższego niż 30 m. Niezależnie od restauracji hotel na 80 miejsc noclegowych musi mieć system sygnalizacji pożarowej.\nPozostałe uwagi: ślepy odcinek korytarza za klatką K2 (13,8 m, a nie 9,4 m), drzwi restauracji (kierunek otwierania, skrzydła 0,70 m), wyjście z K2 o szerokości 0,90 m, zasięg i jednoczesny pobór z hydrantów 25, oświetlenie ewakuacyjne korytarzy, gaśnica do grupy F, niedobór wody w sieci (zbiornik 50 m³) i odległość 3,0 m od granicy działki. Wszystkie da się usunąć zmianami projektu.\nZgodne, choć wyglądają podejrzanie: brak dźwiękowego systemu ostrzegawczego, drzwi do pokoi bez klasy odporności ogniowej i dojście 9,6 m w zachodnim ślepym odcinku korytarza.",
- "review": {
-  "date": "2026-11-25",
-  "solverFound": 14,
-  "issues": 14,
-  "note": "Klucz potwierdzony w przepisach; doprecyzowano opis (kubatura, hol, biegi i klapy, sieć obwodowa i ciśnienie, otwory ścian od strony budynku sąsiedniego), przeniesiono gaśnicę w kuchni spod frytownic do wyjścia, poprawiono podstawę u8, sformułowanie u12 i odpowiedzi do q1 i q8."
- }
+ "summary": "Projekt wymaga uzgodnienia, ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej według WT z 2026 r. Przesądza o tym przede wszystkim kwalifikacja: sala z 48 miejscami przy stolikach i 8 przy barze jest przeznaczona dla 56 osób, więc strefa należy do ZL I i ZL V. Wynika z tego klasa „B” zamiast „C” i obowiązek drogi pożarowej wzdłuż elewacji albo dojścia nie dłuższego niż 30 m. Niezależnie od restauracji hotel na 80 miejsc noclegowych musi mieć system sygnalizacji pożarowej.\nPozostałe uwagi: wyjścia z restauracji oddalone o 6,1 m zamiast co najmniej 7,10 m (nowy wzór L = √(2P)/2), ślepy odcinek korytarza za klatką K2 (13,8 m, a nie 9,4 m), drzwi restauracji (kierunek otwierania, skrzydła 0,70 m), wyjście z K2 o szerokości 0,90 m, zasięg i jednoczesny pobór z hydrantów 25, awaryjne oświetlenie ewakuacyjne korytarzy (w budynku zamieszkania zbiorowego wymagane bez względu na wysokość), gaśnica do grupy F, niedobór wody w sieci (zbiornik 50 m³) i odległość 3,0 m od granicy działki. Wszystkie da się usunąć zmianami projektu.\nZgodne, choć wyglądają podejrzanie: brak dźwiękowego systemu ostrzegawczego, drzwi do pokoi bez klasy odporności ogniowej (E I 15 z § 228 ust. 2 dotyczy lokali mieszkalnych) i dojście 9,6 m w zachodnim ślepym odcinku korytarza."
 }
