@@ -16,7 +16,7 @@ import json, os, re, glob, datetime, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = lambda *p: os.path.join(ROOT, 'content', *p)
 OUT = os.path.join(ROOT, 'app', 'data')
-LEGAL_DATE = '2026-11-24'
+LEGAL_DATE = '2026-12-05'
 
 
 def load(path, default=None):

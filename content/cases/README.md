@@ -16,8 +16,9 @@ długości dróg ewakuacyjnych z geometrii i wymiary niezgodne z geometrią). Ry
   które nie jest wymagane).
 - Część usterek ma wynikać tylko z rysunku (odległość, szerokość, kierunek otwierania drzwi, brak urządzenia), część tylko z opisu,
   część z rozbieżności między nimi.
-- Wymagania z warunków technicznych z 2002 r. oznacz `"act": "wt_2002"` (rozporządzenie wygasło 21.09.2026 i jest stosowane
-  przejściowo; po ogłoszeniu nowych przepisów te pozycje będą sprawdzane ponownie).
+- Wymagania z warunków technicznych opieraj na nowych WT (rozp. MFiG z 20.11.2026, Dz.U. 2026 poz. 1579, plik akty/wt_2026.txt,
+  obowiązują od 1.12.2026) i oznacz `"act": "wt_2026"`. Odpowiedniki paragrafów WT 2002: content/reference/WT_konkordancja_*.md.
+  WT 2002 (`"act": "wt_2002"`) tylko w kazusie, który wprost dotyczy sprawy wszczętej przed 1.12.2026 (§ 394 WT 2026).
 - Dane inwestora i adres są fikcyjne i ogólne. Bez nazwisk.
 - Z tekstów norm najwyżej jedno zdanie cytatu; wartości własnymi słowami z numerem punktu normy.
 
