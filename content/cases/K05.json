@@ -22,7 +22,7 @@
   "S6",
   "P2"
  ],
- "legal": "Wymagania budowlane podano według warunków technicznych z 2002 r. (tekst jednolity z 2022 r. ze zmianami z 2023 i 2024 r.; zmiany te nie wpływają na ocenę rozwiązań w tym kazusie). Rozporządzenie utraciło moc 21.09.2026, ale art. 102a Prawa budowlanego pozwala przez 18 miesięcy od 20.09.2026 sporządzić projekt według przepisów obowiązujących do 19.09.2026 po złożeniu oświadczenia inwestora. Do dnia sporządzenia kazusu nowych warunków technicznych nie ogłoszono; po ich ogłoszeniu klucz zostanie sprawdzony ponownie. Pozostałe podstawy (rozporządzenia MSWiA z 2009, 2010 i 2023 r., ustawa o ochronie przeciwpożarowej, Prawo budowlane) obowiązują. Klucz nie opiera się na wartościach z Polskich Norm; długość węża hydrantu (20 m) przyjęto z opisu projektanta.",
+ "legal": "Kazus oceniamy według warunków technicznych z 20.11.2026 r. (rozp. MFiG, Dz.U. 2026 poz. 1579, obowiązują od 1.12.2026 r.) – jak projekt składany dziś. Wniosek o pozwolenie na budowę nie został złożony przed 1.12.2026 r., więc § 394 ust. 1 (WT z 2002 r. w brzmieniu z 20.09.2026 r. dla spraw wszczętych wcześniej) nie zachodzi; inwestor nie złożył też oświadczenia z art. 102a Prawa budowlanego. Numeracja paragrafów działu VI jest inna niż w WT z 2002 r. Pozostałe podstawy (rozporządzenia MSWiA z 2009, 2010 i 2023 r., ustawa o ochronie przeciwpożarowej, Prawo budowlane) obowiązują; odesłania rozporządzenia z 2009 r. do paragrafów WT z 2002 r. (kategorie ZL, strefy pożarowe, grupy wysokości) odczytano według odpowiedników w WT z 2026 r. (§ 220, § 238, § 8), których treść w tym zakresie się nie zmieniła. Klucz nie opiera się na wartościach z Polskich Norm; długość węża hydrantu (20 m) przyjęto z opisu projektanta.",
  "problem": "Projektant przekazał do uzgodnienia projekt zagospodarowania działki i projekt architektoniczno-budowlany parterowego przedszkola na 100 dzieci. Na podstawie wyciągu z opisu i dwóch rysunków proszę ocenić zgodność rozwiązań z wymaganiami ochrony przeciwpożarowej.\nProszę wskazać niezgodności i braki wraz z podstawą prawną i wartością wymaganą, powiedzieć, czy projekt można uzgodnić, oraz zaproponować sposób doprowadzenia go do zgodności.",
  "doc": {
   "title": "Przedszkole przy ul. Leśnej – warunki ochrony przeciwpożarowej",
@@ -45,7 +45,7 @@
    ],
    [
     "Przepisy techniczno-budowlane",
-    "Warunki techniczne z 12.04.2002 r.; inwestor złoży oświadczenie, o którym mowa w art. 102a ust. 1 Prawa budowlanego"
+    "Warunki techniczne z 20.11.2026 r. (Dz.U. 2026 poz. 1579); wniosek o pozwolenie na budowę zostanie złożony po 1.12.2026 r., inwestor nie składa oświadczenia z art. 102a Prawa budowlanego"
    ],
    [
     "Zakres wyciągu",
@@ -56,7 +56,7 @@
    {
     "no": "1",
     "h": "Powierzchnia, wysokość i liczba kondygnacji",
-    "text": "- Powierzchnia zabudowy: 1 088,6 m² (48,60 × 22,40 m). Ściany zewnętrzne grubości 0,40 m.\n- Powierzchnia wewnętrzna (suma powierzchni pomieszczeń według zestawienia na rzucie): 981,9 m².\n- Kubatura brutto: 4 790 m³ (1 088,6 m² × 4,40 m – od wierzchu warstwy wyrównawczej na gruncie, położonego na poziomie terenu przy wejściach, do wierzchu warstwy osłaniającej izolację cieplną dachu).\n- Wysokość budynku: 4,40 m. Jedna kondygnacja nadziemna, budynek niepodpiwniczony, dach płaski.\n- Grupa wysokości: budynek niski (N)."
+    "text": "- Powierzchnia zabudowy: 1 088,6 m² (48,60 × 22,40 m). Ściany zewnętrzne grubości 0,40 m.\n- Powierzchnia wewnętrzna (suma powierzchni pomieszczeń według zestawienia na rzucie): 981,9 m².\n- Kubatura brutto: 4 790 m³ (1 088,6 m² × 4,40 m – od wierzchu warstwy wyrównawczej na gruncie, położonego na poziomie terenu przy wejściach, do wierzchu warstwy osłaniającej izolację cieplną dachu).\n- Wysokość budynku: 4,40 m nad poziomem przylegającego terenu. Jedna kondygnacja nadziemna, budynek niepodpiwniczony, dach płaski.\n- Grupa wysokości: budynek niski (N) – § 8 ust. 1 pkt 1 WT."
    },
    {
     "no": "2",
@@ -100,12 +100,12 @@
    {
     "no": "4",
     "h": "Podział na strefy pożarowe",
-    "text": "Budynek stanowi jedną strefę pożarową ZL II o powierzchni 981,9 m² (dopuszczalna dla budynku o jednej kondygnacji nadziemnej: 8000 m²). Podziału na mniejsze strefy nie przewiduje się."
+    "text": "Budynek stanowi jedną strefę pożarową ZL II o powierzchni 981,9 m² (dopuszczalna dla budynku o jednej kondygnacji nadziemnej: 8000 m², § 239 ust. 1 WT). Podziału na mniejsze strefy nie przewiduje się."
    },
    {
     "no": "5",
     "h": "Klasa odporności pożarowej, odporność ogniowa i rozprzestrzenianie ognia",
-    "text": "Budynek jednokondygnacyjny – przyjęto klasę „E” odporności pożarowej (§ 214 pkt 2 WT). Dla klasy „E” nie stawia się wymagań klasy odporności ogniowej elementów, dlatego także ściany wewnętrzne, w tym ściany korytarzy i holu, wykonuje się bez klasyfikacji ogniowej. Wszystkie elementy budynku nierozprzestrzeniające ognia. Powierzchnia dachu: 1 089 m².",
+    "text": "Budynek jednokondygnacyjny – przyjęto klasę „E” odporności pożarowej (§ 225 ust. 1 pkt 3 WT). Dla klasy „E” nie stawia się wymagań klasy odporności ogniowej elementów, dlatego także ściany wewnętrzne, w tym ściany korytarzy i holu, wykonuje się bez klasyfikacji ogniowej. Wszystkie elementy budynku NRO, ściany zewnętrzne NRO przy działaniu ognia od zewnątrz. Na styku elewacji z dachem attyka z bloczków silikatowych obłożona wełną mineralną, a na obrzeżu dachu pas płyt z wełny mineralnej (A1) szerokości 1,0 m zamiast EPS – ograniczenie przeniesienia ognia z elewacji na dach. Powierzchnia dachu: 1 089 m².",
     "table": {
      "head": [
       "Element",
@@ -149,7 +149,7 @@
    {
     "no": "6",
     "h": "Wykończenie wnętrz",
-    "text": "- Posadzki: wykładzina PCV Bfl-s1, w kuchni i zapleczu płytki ceramiczne, w sali wielofunkcyjnej wykładzina sportowa Cfl-s1.\n- Ściany: tynk i farby, w salach zajęć panele ścienne B-s1,d0. Stałe wyposażenie sali wielofunkcyjnej z materiałów co najmniej trudno zapalnych.\n- Ściany korytarza 0.12 doprowadzone do przekrycia dachu dzielą przestrzeń nad sufitami podwieszonymi na części o powierzchni poniżej 600 m²."
+    "text": "- Posadzki: wykładzina PCV Bfl-s1, w kuchni i zapleczu płytki ceramiczne, w sali wielofunkcyjnej wykładzina sportowa Cfl-s1.\n- Ściany: tynk i farby, w salach zajęć panele ścienne B-s1,d0. Stałe wyposażenie i wystrój sali wielofunkcyjnej w klasie reakcji na ogień co najmniej B-s1,d0, zasłony z tkanin spełniających kryteria zapalności z § 270 ust. 1 pkt 3 WT.\n- Ściany korytarza 0.12 doprowadzone do przekrycia dachu dzielą przestrzeń nad sufitami podwieszonymi na części o powierzchni poniżej 600 m²."
    },
    {
     "no": "7",
@@ -174,7 +174,7 @@
    {
     "no": "11",
     "h": "Usytuowanie z uwagi na bezpieczeństwo pożarowe",
-    "text": "- Od północy działka graniczy z lasem (grunt leśny Ls, dz. nr 216). Odległość ściany północnej od granicy lasu: 10,50 m; wymagane 8 m jak dla ścian budynków ZL (§ 271 ust. 1 WT). Okna (wysokość 1,65 m) zajmują 16% powierzchni ściany północnej.\n- Od zachodu dz. nr 214, niezabudowana, w miejscowym planie przeznaczona pod zabudowę usługową; odległość ściany zachodniej od granicy 10,00 m.\n- Od wschodu dz. nr 217 z budynkiem mieszkalnym jednorodzinnym (ściany i dach nierozprzestrzeniające ognia) w odległości 22,00 m od ściany wschodniej; odległość od granicy działki 10,00 m.\n- Okna i drzwi zajmują 15% powierzchni ściany zachodniej i 9% ściany wschodniej. Od południa ul. Leśna (działka drogowa); zabudowa po drugiej stronie ulicy w odległości ponad 30 m."
+    "text": "- Od północy działka graniczy z lasem (grunt leśny Ls, dz. nr 216, część kompleksu leśnego o powierzchni około 40 ha). Odległość ściany północnej od granicy lasu: 10,50 m; wymagane 8 m jak dla ścian budynków ZL (§ 283 ust. 1 WT). Okna (wysokość 1,65 m) zajmują 16% powierzchni ściany północnej.\n- Od zachodu dz. nr 214, niezabudowana, w miejscowym planie przeznaczona pod zabudowę usługową; odległość ściany zachodniej od granicy 10,00 m.\n- Od wschodu dz. nr 217 z budynkiem mieszkalnym jednorodzinnym (ściany i dach nierozprzestrzeniające ognia) w odległości 22,00 m od ściany wschodniej; odległość od granicy działki 10,00 m.\n- Okna i drzwi zajmują 15% powierzchni ściany zachodniej i 9% ściany wschodniej. Od południa ul. Leśna (działka drogowa); zabudowa po drugiej stronie ulicy w odległości ponad 30 m."
    },
    {
     "no": "12",
@@ -2158,24 +2158,28 @@
    "q": "Jak należy zakwalifikować budynek (grupa wysokości, kategoria zagrożenia ludzi) i jaka jest powierzchnia strefy pożarowej? Czy sala wielofunkcyjna dla 56 osób zmienia kwalifikację?",
    "points": [
     {
-     "t": "Wysokość 4,40 m: budynek niski (N).",
-     "basis": "§ 8 pkt 1 WT"
+     "t": "Wysokość 4,40 m nad poziomem przylegającego terenu: budynek niski (N).",
+     "basis": "§ 8 ust. 1 pkt 1 WT"
     },
     {
      "t": "Przedszkole to budynek przeznaczony przede wszystkim do użytku osób o ograniczonej zdolności poruszania się: kategoria ZL II.",
-     "basis": "§ 209 ust. 2 pkt 2 WT"
+     "basis": "§ 220 ust. 2 pkt 2 WT"
     },
     {
-     "t": "Sala dla 56 osób nie tworzy strefy ZL I: ZL I obejmuje pomieszczenia dla ponad 50 osób niebędących ich stałymi użytkownikami i nieprzeznaczone przede wszystkim dla osób o ograniczonej zdolności poruszania się. Gdyby salę udostępniano na uroczystości z rodzicami, trzeba by ocenić zaliczenie także do ZL I i spełnić wymagania obu kategorii.",
-     "basis": "§ 209 ust. 2 pkt 1 WT; § 209 ust. 5 WT"
+     "t": "Sala dla 56 osób nie tworzy strefy ZL I: ZL I obejmuje pomieszczenia dla więcej niż 50 osób niebędących ich stałymi użytkownikami i nieprzeznaczone przede wszystkim dla osób o ograniczonej zdolności poruszania się. Gdyby salę udostępniano na uroczystości z rodzicami, trzeba by ocenić zaliczenie także do ZL I i spełnić wymagania obu kategorii.",
+     "basis": "§ 220 ust. 2 pkt 1 WT; § 220 ust. 5 WT"
     },
     {
-     "t": "Powierzchnię strefy liczy się jako powierzchnię wewnętrzną, po wewnętrznym obrysie ścian zewnętrznych bez odliczania ścian wewnętrznych: 47,80 × 21,60 = 1 032,5 m², a nie 981,9 m² (suma pomieszczeń). Limit dla ZL II w budynku o jednej kondygnacji nadziemnej: 8000 m².",
-     "basis": "§ 226 ust. 3 WT; § 3 pkt 23 WT; § 227 ust. 1 WT"
+     "t": "Powierzchnię strefy liczy się jako powierzchnię wewnętrzną, po wewnętrznym obrysie przegród zewnętrznych bez odliczania przegród wewnętrznych: 47,80 × 21,60 = 1 032,5 m², a nie 981,9 m² (suma pomieszczeń).",
+     "basis": "§ 238 ust. 4 WT; § 3 pkt 18 lit. a WT"
     },
     {
-     "t": "Obowiązek zapewnienia ewakuacji do innej strefy na tej samej kondygnacji (ZL II ponad 750 m²) dotyczy tylko budynków wielokondygnacyjnych, więc jedna strefa jest tu dopuszczalna.",
-     "basis": "§ 227 ust. 5 WT"
+     "t": "Limit strefy ZL II w budynku niskim: 5000 m². WT z 2026 r. nie mają osobnej kolumny dla budynku o jednej kondygnacji nadziemnej, więc podane w opisie 8000 m² jest błędne (u13); strefa i tak mieści się w limicie.",
+     "basis": "§ 239 ust. 1 WT"
+    },
+    {
+     "t": "Obowiązek zapewnienia ewakuacji do innej strefy na tej samej kondygnacji (ZL II ponad 750 m², więcej niż 10 osób o ograniczonej zdolności poruszania się) dotyczy tylko budynków wielokondygnacyjnych i nie dotyczy pierwszej kondygnacji nadziemnej, więc jedna strefa jest tu dopuszczalna.",
+     "basis": "§ 239 ust. 6 WT"
     }
    ]
   },
@@ -2186,27 +2190,27 @@
    "points": [
     {
      "t": "Niski budynek ZL II: klasa „B”.",
-     "basis": "§ 212 ust. 2 WT"
+     "basis": "§ 223 ust. 2 WT"
     },
     {
      "t": "W budynku ZL II o jednej kondygnacji nadziemnej dopuszcza się obniżenie do klasy „D” (przy dwóch kondygnacjach – do „C”, gdy strop nad pierwszą kondygnacją jest nie wyżej niż 9 m).",
-     "basis": "§ 212 ust. 3 WT"
+     "basis": "§ 223 ust. 3 WT"
     },
     {
-     "t": "Klasy „E” nie można przyjąć: § 214 dotyczy budynków ze stałymi samoczynnymi urządzeniami gaśniczymi wodnymi i wprost wyłącza budynki ZL II.",
-     "basis": "§ 214 WT"
+     "t": "Klasy „E” nie można przyjąć: § 225 ust. 1 dotyczy budynków ze stałymi samoczynnymi urządzeniami gaśniczymi wodnymi, klasę „E” dopuszcza tylko dla jednokondygnacyjnego budynku PM, a ust. 2 wyłącza strefy ZL II. Nawet w klasie „E” główna konstrukcja nośna musi mieć według WT z 2026 r. R 15.",
+     "basis": "§ 225 ust. 1 pkt 3 i ust. 2 WT; § 227 ust. 1 (odnośnik 7) WT"
     },
     {
-     "t": "Klasa „D”: główna konstrukcja nośna R 30 – ściany silikatowe (R E I 60) spełniają, słupom stalowym HEB 160 trzeba zapewnić R 30 (zabezpieczenie albo wykazanie nośności ogniowej). Dla ściany zewnętrznej tabela podaje E I 30 (o↔i), odnoszone przez odnośnik 2 do pasa międzykondygnacyjnego; klasa E ściany decyduje też o odległościach z § 271. Dla konstrukcji dachu, ścian wewnętrznych i przekrycia dachu tabela nie stawia wymagań. Wszystkie elementy nierozprzestrzeniające ognia: dopuszczenia z § 216 ust. 2 pkt 1–3 nie obejmują ZL II, a pkt 4 i 5 dotyczą elementów z drewna klejonego, których tu nie ma.",
-     "basis": "§ 216 ust. 1 WT (tabela i odnośniki 1 i 2); § 216 ust. 2 WT"
+     "t": "Klasa „D”: główna konstrukcja nośna R 30 – ściany silikatowe (R E I 60) spełniają, słupom stalowym HEB 160 trzeba zapewnić R 30 (zabezpieczenie albo wykazanie nośności ogniowej). Dla ściany zewnętrznej tabela podaje E I 30 (o↔i), odnoszone przez odnośnik 5 do pasa międzykondygnacyjnego; klasa E ściany decyduje też o odległościach z § 283. Dla konstrukcji dachu, ścian wewnętrznych i przekrycia dachu tabela nie stawia wymagań. Wszystkie elementy NRO: dopuszczenia SRO z § 227 ust. 2 pkt 1 nie obejmują ZL II, a pkt 2 dotyczy elementów liniowych z drewna, których tu nie ma.",
+     "basis": "§ 227 ust. 1 (tabela i odnośniki 2 i 5) WT; § 227 ust. 2 WT"
     },
     {
-     "t": "Niezależnie od klasy: obudowa korytarzy i holu co najmniej E I 15, a palna izolacja cieplna przekrycia dachu o powierzchni ponad 1000 m² oddzielona od wnętrza przegrodą co najmniej R E 15.",
-     "basis": "§ 241 ust. 1 WT; § 219 ust. 1 WT"
+     "t": "Niezależnie od klasy: obudowa korytarzy i holu co najmniej EI 15, a przekrycie dachu o powierzchni ponad 1000 m² z izolacją inną niż A1 lub A2,d0 (tu EPS) – NRO i samo w klasie co najmniej RE 15; sufit podwieszony tego nie zastępuje.",
+     "basis": "§ 254 ust. 1 WT; § 230 ust. 1 WT"
     },
     {
-     "t": "Ocieplenie ścian wełną mineralną (niepalne) jest bez zastrzeżeń; gdyby w ZL II zastosowano izolację palną, okładzina wewnętrzna musiałaby być niepalna i mieć w klasie „D” co najmniej E I 30.",
-     "basis": "§ 216 ust. 5 WT"
+     "t": "Ocieplenie ścian wełną mineralną jest bez zastrzeżeń (ściana NRO przy działaniu ognia od zewnątrz, izolacja w klasie innej niż F, w budynku niskim bez podwójnej warstwy zbrojonej). Gdyby w ZL II zastosowano izolację w klasie innej niż A1 lub A2,d0, okładzina wewnętrzna musiałaby mieć klasę A1 lub A2,d0 i w klasie „D” co najmniej EI 30.",
+     "basis": "§ 227 ust. 11 WT; § 227 ust. 6 WT"
     }
    ]
   },
@@ -2216,28 +2220,32 @@
    "q": "Proszę ocenić warunki ewakuacji: liczbę wyjść z sal, kierunki otwierania drzwi, długości dojść i szerokość korytarza.",
    "points": [
     {
-     "t": "Pomieszczenie w strefie ZL II dla ponad 30 osób musi mieć dwa wyjścia oddalone o co najmniej 5 m. Sala 0.01 (56 osób) ma wyjścia 3,20 m od siebie – niezgodne. Sala 0.21 dla 30 osób i pozostałe sale mogą mieć jedno wyjście.",
-     "basis": "§ 238 pkt 1 WT"
+     "t": "Pomieszczenie w strefie ZL II dla więcej niż 30 osób musi mieć dwa wyjścia, oddalone co najmniej o L = √(2P) / 2. Sala 0.01 (56 osób, 106,8 m²): L = 7,31 m, a wyjścia są 3,20 m od siebie – niezgodne. Sala 0.21 dla 30 osób i pozostałe sale mogą mieć jedno wyjście.",
+     "basis": "§ 249 ust. 1 pkt 1 i ust. 3 WT"
     },
     {
-     "t": "Drzwi otwierane na zewnątrz pomieszczeń dla ponad 50 osób i dla ponad 6 osób o ograniczonej zdolności poruszania się: z sali 0.01, ze wszystkich sal zajęć i z łazienek dziecięcych. Na rzucie drzwi sali 0.15 otwierają się do sali.",
-     "basis": "§ 239 ust. 2 pkt 3 i 4 WT"
+     "t": "Drzwi otwierane na zewnątrz pomieszczeń dla więcej niż 50 osób i dla więcej niż 6 osób o ograniczonej zdolności poruszania się: z sali 0.01, ze wszystkich sal zajęć i z łazienek dziecięcych. Na rzucie drzwi sali 0.15 otwierają się do sali.",
+     "basis": "§ 250 ust. 2 pkt 3 i 4 WT"
     },
     {
-     "t": "Budynek dla ponad 50 osób: wyjścia z budynku otwierane na zewnątrz – drzwi W2 otwierają się do wewnątrz. Szerokość wyjść z budynku nie mniejsza niż szerokość biegu z § 68 ust. 1 dla przedszkoli (1,2 m): W1 1,80 m, W2 i W3 1,20 m – zgodne.",
-     "basis": "§ 236 ust. 4 WT; § 239 ust. 4 WT; § 68 ust. 1 WT"
+     "t": "Budynek dla więcej niż 50 osób: wyjścia z budynku otwierane na zewnątrz – drzwi W2 otwierają się do wewnątrz. Szerokość wyjść z budynku nie mniejsza niż szerokość biegu schodów dla przedszkola (1,2 m): W1 1,80 m, W2 i W3 1,20 m – zgodne.",
+     "basis": "§ 247 ust. 6 WT; § 250 ust. 4 WT; § 63 ust. 1 WT"
     },
     {
-     "t": "Dojście mierzy się od wyjścia z pomieszczenia do wyjścia na zewnątrz. W ZL II: 10 m przy jednym dojściu, 40 m przy co najmniej dwóch; dwa dojścia mogą mieć wspólny początkowy odcinek najwyżej 2 m. Z pomieszczeń przy korytarzu głównym najkrótsze dojścia mają do 18,3 m – zgodne. Z pomieszczeń przy ślepym korytarzu 0.05 jest tylko jedno dojście (wspólny odcinek do 9,3 m), dochodzące do 23,2 m – niezgodne. Nie wystarczy, że sam ślepy odcinek ma mniej niż 10 m: długość dojścia liczy się aż do wyjścia.",
-     "basis": "§ 256 ust. 1 i 3 WT"
+     "t": "Dojście mierzy się od wyjścia z pomieszczenia do wyjścia na zewnątrz, w osi pasa drogi o wymaganej szerokości. W ZL II: 10 m przy jednym dojściu, 40 m przy co najmniej dwóch; dwa dojścia mogą mieć wspólny początkowy odcinek najwyżej 2 m (5 m tylko w PM i ZL IV). Z pomieszczeń przy korytarzu głównym najkrótsze dojścia mają do 18,3 m – zgodne. Z pomieszczeń przy ślepym korytarzu 0.05 jest tylko jedno dojście (wspólny odcinek do 9,3 m), dochodzące do 23,2 m – niezgodne. Nie wystarczy, że sam ślepy odcinek ma mniej niż 10 m: długość dojścia liczy się aż do wyjścia.",
+     "basis": "§ 268 ust. 1 i 4 WT"
     },
     {
-     "t": "Korytarz dla 116 osób: 0,6 m na 100 osób, nie mniej niż 1,4 m. 2,50 m jest zgodne także przy otwartych skrzydłach (zostaje 1,50–1,60 m). Długość 47,80 m nie wymaga podziału drzwiami dymoszczelnymi (odcinki do 50 m).",
-     "basis": "§ 242 ust. 1 i 4 WT; § 243 ust. 1 WT"
+     "t": "Korytarz dla 116 osób: 0,6 m na 100 osób, nie mniej niż 1,4 m; przy dwóch dojściach szerokość liczy się przy założeniu niedostępności jednego (0,70 m). 2,50 m jest zgodne także przy otwartych skrzydłach (zostaje 1,50–1,60 m). Długość 47,80 m nie wymaga podziału drzwiami dymoszczelnymi (odcinki do 50 m).",
+     "basis": "§ 255 ust. 1 i 4 WT; § 256 ust. 1 WT"
     },
     {
-     "t": "Przejścia w pomieszczeniach do około 14 m (dopuszczalne 40 m, przez nie więcej niż trzy pomieszczenia), drzwi z sal 0,90 m i z sali 0.01 po 1,00 m – zgodne.",
-     "basis": "§ 237 ust. 1 pkt 1 i ust. 8 WT; § 239 ust. 1 WT"
+     "t": "Przejścia w pomieszczeniach do około 14 m (dopuszczalne 40 m, przez nie więcej niż trzy pomieszczenia; żadne nie prowadzi przez korytarz, więc limit 10 m z § 248 ust. 8 pkt 2 nie ma zastosowania), drzwi z sal 0,90 m i z sali 0.01 po 1,00 m – zgodne.",
+     "basis": "§ 248 ust. 1 pkt 1 i ust. 8 WT; § 250 ust. 1 WT"
+    },
+    {
+     "t": "Miejsca oczekiwania na ewakuację nie trzeba wyznaczać: to rozwiązanie dopuszczalne dla osób, których stan uniemożliwia ewakuację klatkami schodowymi, a tu wszystkie pomieszczenia są na parterze i z korytarza prowadzą wyjścia bezpośrednio na zewnątrz.",
+     "basis": "§ 247 ust. 3 WT; § 252 ust. 1 WT"
     }
    ]
   },
@@ -2260,11 +2268,11 @@
     },
     {
      "t": "Awaryjne oświetlenie ewakuacyjne: wymagane na drogach ewakuacyjnych w budynku przeznaczonym przede wszystkim dla osób o ograniczonej zdolności poruszania się, niezależnie od wysokości i od światła dziennego; czas działania co najmniej 1 godzina.",
-     "basis": "§ 181 ust. 3 pkt 2 lit. c WT; § 181 ust. 5 WT"
+     "basis": "§ 185 ust. 3 pkt 2 lit. c WT; § 185 ust. 5 WT"
     },
     {
-     "t": "Przeciwpożarowy wyłącznik prądu: wymagany (strefa ponad 1000 m³), przy głównym wejściu, oznakowany – zgodne.",
-     "basis": "§ 183 ust. 2 i 3 WT"
+     "t": "Przeciwpożarowy wyłącznik prądu: wymagany (strefa ponad 1000 m³), urządzenie uruchamiające przy wejściu do budynku, w miejscu dostępu dla ekip ratowniczych, oznakowane – zgodne.",
+     "basis": "§ 187 ust. 1 pkt 6, ust. 3 i 5 WT"
     },
     {
      "t": "System sygnalizacji pożarowej, dźwiękowy system ostrzegawczy i stałe urządzenia gaśnicze: przedszkole nie jest wymienione w przepisach nakazujących ich stosowanie – niewymagane.",
@@ -2313,12 +2321,16 @@
    "q": "Inwestor nie chce przesuwać budynku i pyta, czy odległość 10,5 m od lasu można przyjąć w drodze rozwiązań zamiennych. Jaki jest tryb i co musi wykazać ekspertyza?",
    "points": [
     {
-     "t": "Wymagane jest 12 m: odległość od granicy lasu przyjmuje się jak od ściany budynku ZL z przekryciem dachu rozprzestrzeniającym ogień (8 m z tabeli zwiększone o 50%).",
-     "basis": "§ 271 ust. 8 WT; § 271 ust. 1 i 2 WT"
+     "t": "Wymagane jest 12 m: odległość od granicy lasu przyjmuje się jak od ściany budynku ZL z przekryciem dachu niebędącym NRO (8 m z tabeli zwiększone o 50%).",
+     "basis": "§ 283 ust. 8 WT; § 283 ust. 1 i 2 WT"
     },
     {
-     "t": "To wymaganie warunków technicznych dla budynku projektowanego, więc potrzebne jest odstępstwo: dopuszczalne w przypadkach szczególnie uzasadnionych, nie może powodować zagrożenia życia ludzi ani bezpieczeństwa mienia. Zgody udziela albo odmawia organ administracji architektoniczno-budowlanej, w drodze postanowienia, po uzyskaniu upoważnienia ministra, przed wydaniem decyzji o pozwoleniu na budowę.",
-     "basis": "art. 9 ust. 1 i 2 Prawa budowlanego"
+     "t": "Bez odstępstwa możliwe są: przesunięcie budynku o 1,5 m albo stałe samoczynne urządzenia gaśnicze wodne w strefie przy ścianie północnej – § 283 ust. 8 odsyła do ust. 1–6, więc odległość można zmniejszyć o 25%, do 9,0 m.",
+     "basis": "§ 283 ust. 6 i 8 WT"
+    },
+    {
+     "t": "Pozostawienie 10,5 m bez tych zmian wymaga odstępstwa od warunków technicznych: dopuszczalne w przypadkach szczególnie uzasadnionych, nie może powodować zagrożenia życia ludzi ani bezpieczeństwa mienia. Zgody udziela albo odmawia organ administracji architektoniczno-budowlanej, w drodze postanowienia, po uzyskaniu upoważnienia ministra, przed wydaniem decyzji o pozwoleniu na budowę. WT z 2026 r. wprost uznają warunki bezpieczeństwa pożarowego za spełnione także przy rozwiązaniach zamiennych w tych trybach.",
+     "basis": "art. 9 ust. 1 i 2 Prawa budowlanego; § 218 ust. 2 WT"
     },
     {
      "t": "Do wniosku o upoważnienie przy odstępstwie od przepisów o bezpieczeństwie pożarowym dołącza się ekspertyzę rzeczoznawcy do spraw zabezpieczeń przeciwpożarowych oraz – dla obiektu, którego projekt wymaga uzgodnienia, a więc także tego przedszkola – postanowienie komendanta wojewódzkiego PSP o zgodzie na rozwiązania zamienne.",
@@ -2333,7 +2345,7 @@
      "basis": "art. 6a ust. 1 ustawy o ochronie ppoż."
     },
     {
-     "t": "Stosowanie rozwiązań zamiennych na podstawie samego postanowienia komendanta, bez zgody na odstępstwo, dotyczy obiektów istniejących (nadbudowa, rozbudowa, przebudowa, zmiana sposobu użytkowania), a nie budowy nowego przedszkola. Najprostsze jest przesunięcie budynku o 1,5 m na południe.",
+     "t": "Stosowanie rozwiązań zamiennych na podstawie samego postanowienia komendanta, bez zgody na odstępstwo, dotyczy obiektów istniejących (nadbudowa, rozbudowa, przebudowa, zmiana sposobu użytkowania), a nie budowy nowego przedszkola.",
      "basis": "art. 9 ust. 6 Prawa budowlanego"
     }
    ]
@@ -2410,20 +2422,20 @@
    "id": "u1",
    "kind": "błąd",
    "weight": 3,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 5",
    "title": "Klasa „E” bez podstawy – wymagana klasa „B”, po obniżeniu „D”",
-   "is": "Dla jednokondygnacyjnego budynku ZL II przyjęto klasę „E” na podstawie § 214 pkt 2 WT i nie postawiono wymagań odporności ogniowej elementom. Słupy stalowe HEB 160 w osiach ścian korytarza są bez zabezpieczenia ogniochronnego i bez klasy odporności ogniowej; nośne ściany silikatowe mają według opisu R E I 60.",
-   "should": "§ 214 pozwala obniżyć klasę o jedną albo przyjąć klasę „E” dla budynku jednokondygnacyjnego tylko w budynku ze stałymi samoczynnymi urządzeniami gaśniczymi wodnymi i nie dotyczy budynków ZL II; urządzeń tych w projekcie nie ma. Niski budynek ZL II wymaga klasy „B”, którą w budynku o jednej kondygnacji nadziemnej można obniżyć do „D”. Dla „D” główna konstrukcja nośna musi mieć R 30: nośne ściany silikatowe (R E I 60) to spełniają, słupy stalowe HEB 160 bez zabezpieczenia nie mają wykazanej klasy R 30. Dla ściany zewnętrznej tabela podaje E I 30 (o↔i), przy czym odnośnik 2 odnosi tę klasę do pasa międzykondygnacyjnego; ściany silikatowe i tak ją przekraczają. Konstrukcja dachu, ściany wewnętrzne i przekrycie dachu – bez wymagań z tabeli (z zastrzeżeniem § 219 ust. 1 i § 241 ust. 1). Wszystkie elementy nierozprzestrzeniające ognia.",
-   "basis": "§ 212 ust. 2 i 3 WT; § 214 WT; § 216 ust. 1 (tabela i odnośniki 1 i 2) WT; § 216 ust. 2 WT",
-   "quote": "W budynkach wyposażonych w stałe samoczynne urządzenia gaśnicze wodne, z wyjątkiem budynków ZL II",
-   "fix": "Przyjąć klasę „D” i zapewnić słupom stalowym klasę R 30 (zabezpieczenie ogniochronne albo wykazanie nośności ogniowej). Pozostałe elementy według opisu spełniają wymagania tabeli dla klasy „D”; osobno trzeba poprawić obudowę dróg ewakuacyjnych (u4) i oddzielenie izolacji dachu (u3)."
+   "is": "Dla jednokondygnacyjnego budynku ZL II przyjęto klasę „E” na podstawie § 225 ust. 1 pkt 3 WT i uznano, że klasa „E” nie stawia wymagań elementom. Słupy stalowe HEB 160 w osiach ścian korytarza są bez zabezpieczenia ogniochronnego i bez klasy odporności ogniowej; nośne ściany silikatowe mają według opisu R E I 60.",
+   "should": "§ 225 ust. 1 dotyczy budynków ze stałymi samoczynnymi urządzeniami gaśniczymi wodnymi (w projekcie ich nie ma), a klasę „E” w pkt 3 dopuszcza tylko dla jednokondygnacyjnego budynku PM; ust. 2 wyłącza strefę ZL II ze wszystkich tych dopuszczeń. Niski budynek ZL II wymaga klasy „B”, którą w budynku o jednej kondygnacji nadziemnej można obniżyć do „D”. Dla „D” główna konstrukcja nośna musi mieć R 30: nośne ściany silikatowe (R E I 60) to spełniają, słupy HEB 160 bez zabezpieczenia nie mają wykazanej klasy R 30. Błędne jest też założenie projektanta, że klasa „E” nie stawia wymagań: według WT z 2026 r. główna konstrukcja nośna w klasie „E” ma R 15 (zwolnienie z odnośnika 7 – budynek z tryskaczami albo strefa PM do 500 MJ/m² – tu nie zachodzi). Dla ściany zewnętrznej tabela podaje E I 30 (o↔i), odnoszone przez odnośnik 5 do pasa międzykondygnacyjnego; ściany silikatowe i tak ją przekraczają. Konstrukcja dachu, ściany wewnętrzne i przekrycie dachu – bez wymagań z tabeli (z zastrzeżeniem § 230 ust. 1 i § 254 ust. 1). Wszystkie elementy NRO – dopuszczenia SRO z § 227 ust. 2 pkt 1 nie obejmują ZL II.",
+   "basis": "§ 223 ust. 2 i 3 WT; § 225 ust. 1 i 2 WT; § 227 ust. 1 (tabela i odnośniki 2, 5 i 7) WT; § 227 ust. 2 WT",
+   "quote": "Dopuszczenia, o którym mowa w ust. 1, nie stosuje się do strefy pożarowej ZL II.",
+   "fix": "Przyjąć klasę „D” i zapewnić słupom stalowym klasę R 30 (zabezpieczenie ogniochronne albo wykazanie nośności ogniowej). Pozostałe elementy według opisu spełniają wymagania tabeli dla klasy „D”; osobno trzeba poprawić obudowę dróg ewakuacyjnych (u4) i przekrycie dachu (u3)."
   },
   {
    "id": "u2",
    "kind": "błąd",
    "weight": 3,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 11; rys. 2 – wymiar 10,50",
    "marker": {
     "d": "R2",
@@ -2433,50 +2445,50 @@
     ]
    },
    "title": "Za mała odległość budynku od granicy lasu",
-   "is": "Ściana północna jest 10,50 m od granicy gruntu leśnego (Ls); projektant przyjął 8 m jak między ścianami budynków ZL.",
-   "should": "Najmniejszą odległość budynku ZL od granicy lasu przyjmuje się jak odległość od ściany budynku ZL z przekryciem dachu rozprzestrzeniającym ogień: 8 m z tabeli zwiększone o 50%, czyli 12 m. Wartość z tabeli dotyczy ściany, która na ponad 65% powierzchni ma klasę E z kol. 5 tabeli w § 216 ust. 1 (dla „D” – E 30): ściana północna ma według opisu R E I 60, a okna zajmują 16% jej powierzchni, więc dalszego zwiększenia z § 271 ust. 4 i 5 nie ma. Ściany i przekrycie dachu przedszkola są nierozprzestrzeniające ognia. Zmniejszenie z § 271 ust. 8a dotyczy tylko budynków wymienionych w § 213.",
-   "basis": "§ 271 ust. 8 WT; § 271 ust. 1 i 2 WT",
-   "quote": "przyjmuje się jako odległość ścian tych budynków od ściany budynku ZL z przekryciem dachu rozprzestrzeniającym ogień",
-   "fix": "Przesunąć budynek o 1,5 m na południe: do granicy lasu będzie 12,0 m, do jezdni 10,5 m, dojścia W2 i W3 skrócą się do 24,9 m. Pozostawienie 10,5 m wymagałoby zgody na odstępstwo (art. 9 Prawa budowlanego, q6)."
+   "is": "Ściana północna jest 10,50 m od granicy gruntu leśnego (Ls, kompleks około 40 ha); projektant przyjął 8 m jak między ścianami budynków ZL (§ 283 ust. 1 WT).",
+   "should": "Odległość budynku ZL od granicy lasu (grunt leśny tworzący kompleks ponad 0,5 ha) przyjmuje się według § 283 ust. 1–6 jak od ściany budynku ZL, która na ponad 65% powierzchni ma klasę E z kol. 6 tabeli w § 227 ust. 1, z przekryciem dachu niebędącym NRO: 8 m z tabeli zwiększone o 50% (ust. 2 pkt 2), czyli 12 m. Ściana północna przedszkola ma według opisu R E I 60 (dla „D” wymagane E I 30), a okna zajmują 16% jej powierzchni, więc klasę E ma na ponad 65% – zwiększenia z § 283 ust. 3 i 4 nie ma. Ściany przedszkola są NRO, a przekrycie BROOF(t1) jest NRO (zał. nr 9 pkt 4.1), więc nie dochodzi zwiększenie ze strony samego przedszkola. Odległość 4 m z § 283 ust. 9 dotyczy tylko budynków z § 224, a zmniejszenie o 25% z ust. 6 wymaga stałych samoczynnych urządzeń gaśniczych wodnych, których projekt nie przewiduje.",
+   "basis": "§ 283 ust. 8 WT; § 283 ust. 1–4 WT",
+   "quote": "z przekryciem dachu niebędącym NRO, niezależnie od tego czy ściana",
+   "fix": "Przesunąć budynek o 1,5 m na południe: do granicy lasu będzie 12,0 m, do jezdni 10,5 m, dojścia W2 i W3 skrócą się do 24,9 m. Bez przesuwania – stałe samoczynne urządzenia gaśnicze wodne w strefie przy ścianie północnej (zmniejszenie o 25% do 9,0 m, § 283 ust. 6 i 8) albo zgoda na odstępstwo (art. 9 Prawa budowlanego, q6)."
   },
   {
    "id": "u3",
    "kind": "błąd",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 5 – przekrycie dachu",
-   "title": "Palna izolacja przekrycia dachu ponad 1000 m² bez oddzielenia od wnętrza",
-   "is": "Dach o powierzchni 1 089 m²: płyty EPS klasy E ułożone na blasze trapezowej, od wnętrza tylko sufit podwieszony bez klasyfikacji odporności ogniowej.",
-   "should": "Przekrycie dachu o powierzchni większej niż 1000 m² ma być nierozprzestrzeniające ognia, a palna izolacja cieplna przekrycia oddzielona od wnętrza budynku przegrodą o klasie co najmniej R E 15. Pierwszy warunek jest spełniony (przekrycie BROOF(t1) – załącznik nr 3 do WT, pkt 4.1), drugi nie: wyrób klasy E jest palny (załącznik nr 3, tabela 1), a sufit podwieszony bez klasyfikacji odporności ogniowej nie jest taką przegrodą. Wymaganie obowiązuje niezależnie od klasy odporności pożarowej (tabela w § 216 ust. 1 odsyła do § 219 ust. 1), więc klasa „D” bez wymagań dla przekrycia dachu nie zwalnia z niego.",
-   "basis": "§ 219 ust. 1 WT; § 216 ust. 1 WT",
-   "quote": "Przekrycie dachu o powierzchni większej niż 1000 m2 powinno być nierozprzestrzeniające ognia",
-   "fix": "Zastosować niepalną izolację dachu (np. wełnę mineralną) albo przegrodę o klasie co najmniej R E 15 między izolacją a wnętrzem."
+   "title": "Przekrycie dachu ponad 1000 m² z EPS bez klasy RE 15",
+   "is": "Dach o powierzchni 1 089 m²: płyty EPS klasy E ułożone na blasze trapezowej, membrana PVC; przekrycie BROOF(t1), bez klasy odporności ogniowej. Od wnętrza tylko sufit podwieszony bez klasyfikacji odporności ogniowej.",
+   "should": "Przekrycie dachu o powierzchni większej niż 1000 m² wykonuje się jako NRO, a gdy zawiera izolację cieplną w klasie innej niż A1 lub A2,d0 – w klasie odporności ogniowej co najmniej RE 15, w sposób ograniczający rozprzestrzenianie się pożaru wewnątrz warstw i kapanie płonących kropli stopionej izolacji. Warunek NRO jest spełniony (BROOF(t1) – zał. nr 9 pkt 4.1), RE 15 nie: EPS ma klasę E, a przekrycie nie ma klasy odporności ogniowej. Wymaganie RE 15 odnosi się wyłącznie do samego przekrycia, więc nie zastąpi go sufit podwieszony ani inna przegroda pod dachem – inaczej niż w WT z 2002 r., gdzie wystarczało oddzielenie palnej izolacji od wnętrza przegrodą R E 15. Wymaganie obowiązuje, choć dla klasy „D” tabela w § 227 ust. 1 nie stawia wymagań przekryciu dachu.",
+   "basis": "§ 230 ust. 1 WT; § 227 ust. 1 WT; zał. nr 9 pkt 4.1 WT",
+   "quote": "Wymaganie RE 15 odnosi się wyłącznie do przekrycia dachu, z uwzględnieniem § 227 ust. 1.",
+   "fix": "Zastosować izolację dachu z wełny mineralnej (A1 lub A2,d0) – wtedy wystarczy przekrycie NRO – albo przekrycie z EPS w układzie sklasyfikowanym co najmniej RE 15, ograniczającym rozprzestrzenianie ognia w warstwach i kapanie stopionej izolacji."
   },
   {
    "id": "u4",
    "kind": "błąd",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 5 – ściany wewnętrzne",
    "title": "Obudowa korytarzy i holu bez klasy odporności ogniowej",
    "is": "Ściany korytarzy 0.05 i 0.12 oraz holu 0.17 z płyt gipsowo-kartonowych bez klasyfikacji ogniowej, z uzasadnieniem, że klasa „E” nie stawia wymagań ścianom wewnętrznym.",
-   "should": "Obudowa poziomych dróg ewakuacyjnych ma mieć klasę wymaganą dla ścian wewnętrznych, nie mniejszą jednak niż E I 15. Dla klasy „D” (tak jak dla „E”) tabela nie stawia wymagań ścianom wewnętrznym, więc rozstrzyga minimum E I 15.",
-   "basis": "§ 241 ust. 1 WT",
-   "quote": "nie mniejszą jednak niż E I 15",
+   "should": "Obudowa dróg ewakuacyjnych ma mieć klasę odporności ogniowej wymaganą w § 227 ust. 1 dla ściany wewnętrznej, nie niższą jednak niż EI 15. Dla klasy „D” (tak jak dla „E”) tabela nie stawia wymagań ścianom wewnętrznym, więc rozstrzyga minimum EI 15.",
+   "basis": "§ 254 ust. 1 WT; § 227 ust. 1 WT",
+   "quote": "jednak nieniższą niż EI 15",
    "fix": "Ściany korytarzy i holu w systemie o klasie co najmniej E I 15."
   },
   {
    "id": "u5",
    "kind": "brak",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 8",
    "title": "Brak awaryjnego oświetlenia ewakuacyjnego w przedszkolu",
    "is": "Awaryjnego oświetlenia ewakuacyjnego nie przewidziano, bo budynek jest niski i jednokondygnacyjny, a korytarz ma światło dzienne.",
-   "should": "Awaryjne oświetlenie ewakuacyjne stosuje się na drogach ewakuacyjnych w budynkach przeznaczonych przede wszystkim do użytku osób o ograniczonej zdolności poruszania się, a do takich należą przedszkola (§ 209 ust. 2 pkt 2). Wymaganie nie zależy od wysokości budynku ani od doświetlenia dziennego. Oświetlenie ma działać co najmniej 1 godzinę.",
-   "basis": "§ 181 ust. 3 pkt 2 lit. c WT; § 181 ust. 5 WT",
-   "quote": "w szpitalach i innych budynkach przeznaczonych przede wszystkim do użytku osób",
-   "fix": "Zaprojektować awaryjne oświetlenie ewakuacyjne korytarzy, holu i wiatrołapu działające co najmniej 1 godzinę, np. oprawy z własnymi akumulatorami. Przeciwpożarowy wyłącznik prądu może wtedy pozostać bez zmian: odcięcie prądu nie może samoczynnie załączać drugiego źródła zasilania, z wyjątkiem źródła zasilającego oświetlenie awaryjne (§ 183 ust. 4 WT)."
+   "should": "Awaryjne oświetlenie ewakuacyjne stosuje się na drodze ewakuacyjnej w szpitalu i innym budynku przeznaczonym przede wszystkim do użytku osób o ograniczonej zdolności poruszania się, a do takich należą przedszkola (§ 220 ust. 2 pkt 2). Wymaganie nie zależy od wysokości budynku ani od doświetlenia dziennego. Oświetlenie ma działać co najmniej 1 godzinę od zaniku oświetlenia podstawowego.",
+   "basis": "§ 185 ust. 3 pkt 2 lit. c WT; § 185 ust. 5 WT",
+   "quote": "w szpitalu i innym budynku przeznaczonym przede wszystkim do użytku osób o ograniczonej zdolności",
+   "fix": "Zaprojektować awaryjne oświetlenie ewakuacyjne korytarzy, holu i wiatrołapu działające co najmniej 1 godzinę, np. oprawy z własnymi akumulatorami. Przeciwpożarowy wyłącznik prądu może pozostać bez zmian: odcięcie prądu nie może samoczynnie załączać drugiego źródła energii, z wyjątkiem źródła zasilającego oświetlenie awaryjne (§ 187 ust. 6 WT)."
   },
   {
    "id": "u6",
@@ -2493,8 +2505,8 @@
    },
    "title": "Za mało wody do zewnętrznego gaszenia – błędnie policzona powierzchnia wewnętrzna",
    "is": "10 dm³/s z jednego hydrantu HZ1; jako „powierzchnię wewnętrzną” projektant przyjął sumę powierzchni pomieszczeń – 981,9 m².",
-   "should": "Powierzchnię wewnętrzną mierzy się po wewnętrznym obrysie ścian zewnętrznych, bez odliczania ścian wewnętrznych: 47,80 × 21,60 = 1 032,5 m². Wartość 10 dm³/s z jednego hydrantu dotyczy budynku o kubaturze do 5000 m³ i jednocześnie powierzchni wewnętrznej do 1000 m². Tu wymagane jest 20 dm³/s łącznie z co najmniej dwóch hydrantów DN 80 albo 200 m³ zapasu wody w zbiorniku. Hydranty wymagane do ochrony obiektu, inne niż najbliższy, mogą być oddalone od budynku najwyżej o 150 m; poprzedni hydrant na odgałęzieniu stoi około 160 m od budynku, więc liczy się tylko HZ1 (10 dm³/s).",
-   "basis": "§ 5 ust. 1 pkt 1 i 2 rozp. MSWiA z 24.07.2009; § 10 ust. 6 pkt 3 i 4 rozp. MSWiA z 24.07.2009; § 3 pkt 23 WT; § 226 ust. 3 WT",
+   "should": "Powierzchnię wewnętrzną budynku mierzy się po wewnętrznym obrysie przegród zewnętrznych w poziomie podłogi, bez pomniejszenia o przekrój konstrukcji i przegród wewnętrznych (§ 3 pkt 18 lit. a WT): 47,80 × 21,60 = 1 032,5 m². Wartość 10 dm³/s z jednego hydrantu dotyczy budynku o kubaturze do 5000 m³ i jednocześnie powierzchni wewnętrznej do 1000 m². Tu wymagane jest 20 dm³/s łącznie z co najmniej dwóch hydrantów DN 80 albo 200 m³ zapasu wody w zbiorniku. Hydranty wymagane do ochrony obiektu, inne niż najbliższy, mogą być oddalone od budynku najwyżej o 150 m; poprzedni hydrant na odgałęzieniu stoi około 160 m od budynku, więc liczy się tylko HZ1 (10 dm³/s).",
+   "basis": "§ 5 ust. 1 pkt 1 i 2 rozp. MSWiA z 24.07.2009; § 10 ust. 6 pkt 3 i 4 rozp. MSWiA z 24.07.2009; § 3 pkt 18 lit. a WT; § 238 ust. 4 WT",
    "quote": "20 dm3/s łącznie z co najmniej dwóch hydrantów",
    "fix": "Przedłużyć odgałęzienie sieci w ul. Leśnej i ustawić drugi hydrant nadziemny DN 80 w odległości do 150 m od budynku i od HZ1, z wykazaniem jednoczesnego poboru 20 dm³/s z dwóch hydrantów, albo uzupełnić brakujące 10 dm³/s zbiornikiem przeciwpożarowym 100 m³ (§ 5 ust. 2). Poprawić powierzchnię wewnętrzną i powierzchnię strefy w opisie (1 032,5 m²)."
   },
@@ -2535,7 +2547,7 @@
    "id": "u9",
    "kind": "błąd",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "rys. 1 – sala 0.01, wymiar 3,20",
    "marker": {
     "d": "R1",
@@ -2544,18 +2556,18 @@
      7.4
     ]
    },
-   "title": "Wyjścia z sali wielofunkcyjnej za blisko siebie",
+   "title": "Wyjścia z sali wielofunkcyjnej za blisko siebie – wymagane 7,31 m",
    "is": "Sala 0.01 dla 56 osób ma dwa wyjścia na korytarz, ich osie są 3,20 m od siebie (krawędzie otworów 2,20 m).",
-   "should": "Pomieszczenie w strefie ZL II przeznaczone dla ponad 30 osób powinno mieć co najmniej dwa wyjścia ewakuacyjne oddalone od siebie o co najmniej 5 m. Pozostałe parametry są poprawne: drzwi po 1,00 m otwierane na zewnątrz sali (ponad 50 osób i ponad 6 osób o ograniczonej zdolności poruszania się).",
-   "basis": "§ 238 pkt 1 WT; § 239 ust. 1 i ust. 2 pkt 3 i 4 WT",
-   "quote": "Pomieszczenie powinno mieć co najmniej dwa wyjścia ewakuacyjne oddalone od siebie o co najmniej 5 m",
-   "fix": "Rozsunąć drzwi tak, aby odległość między wyjściami wynosiła co najmniej 5 m (np. drzwi przy x ≈ 3,0 m i x ≈ 11,2 m; skrzydło drzwi przy x ≈ 3,0 m nie mija się wtedy ze skrzydłem drzwi sali 0.13 w osi x = 6,5 m)."
+   "should": "Pomieszczenie w strefie ZL II przeznaczone dla więcej niż 30 osób ma mieć co najmniej dwa wyjścia ewakuacyjne. Według WT z 2026 r. odległość między nimi nie jest stała (dawniej 5 m), lecz wynosi co najmniej L = √(2P) / 2, gdzie P to powierzchnia pomieszczenia po wewnętrznym obrysie przegród: P = 12,00 × 8,90 = 106,8 m², L = √213,6 / 2 = 7,31 m. Wyjścia są 3,20 m od siebie w osiach (2,20 m między krawędziami otworów) – niezgodne przy każdym sposobie pomiaru. Pozostałe parametry są poprawne: drzwi po 1,00 m otwierane na zewnątrz sali (ponad 50 osób i ponad 6 osób o ograniczonej zdolności poruszania się).",
+   "basis": "§ 249 ust. 1 pkt 1 i ust. 3 WT; § 250 ust. 1 i ust. 2 pkt 3 i 4 WT",
+   "quote": "Wyjścia ewakuacyjne, o których mowa w ust. 1, lokalizuje się od siebie w odległości niemniejszej niż odległość (L)",
+   "fix": "Rozsunąć drzwi na co najmniej 7,31 m, np. drzwi przy x ≈ 2,4 m i x ≈ 11,2 m: osie 8,8 m, krawędzie otworów 7,8 m. Skrzydło drzwi przy x ≈ 2,4 m nie mija się wtedy ze skrzydłem drzwi sali 0.13 w osi x = 6,5 m."
   },
   {
    "id": "u10",
    "kind": "błąd",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "rys. 1 – korytarz boczny 0.05",
    "marker": {
     "d": "R1",
@@ -2566,16 +2578,16 @@
    },
    "title": "Ślepy korytarz personelu – jedno dojście dłuższe niż 10 m",
    "is": "Pomieszczenia 0.03, 0.04, 0.06 i 0.07 wychodzą na ślepy korytarz 0.05 o długości 9,1 m. Od najdalszych drzwi (0.03 i 0.06) do osi korytarza głównego jest około 9,3 m, a do wyjścia W1 około 23,2 m (do W2 około 30,7 m); z drzwi 0.04 i 0.07 – około 18,6 m. Projektant podał jako najdłuższe dojście 18,3 m (z sali 0.19 do W3) i pominął korytarz boczny.",
-   "should": "Dojście ewakuacyjne to droga od wyjścia z pomieszczenia do wyjścia na zewnątrz budynku albo do innej strefy pożarowej, mierzona wzdłuż osi drogi (§ 256 ust. 1). 40 m w strefie ZL II dopuszcza się przy co najmniej dwóch dojściach, które nie mogą się pokrywać ani krzyżować; wolno im mieć wspólny początkowy przebieg najwyżej 2 m (odnośnik 1 do tabeli). Z pomieszczeń przy korytarzu 0.05 obie drogi biegną razem przez cały ślepy korytarz (wspólny odcinek 4,7–9,3 m), więc jest to jedno dojście, a jedno dojście w strefie ZL II może mieć najwyżej 10 m. Limit dotyczy całego dojścia do wyjścia W1, nie tylko ślepego odcinka: odcinek z jednym kierunkiem ewakuacji ma z pomieszczeń 0.03 i 0.06 tylko 8,0–9,3 m, więc odniesienie limitu 10 m tylko do niego dawałoby wynik „zgodne”, ale § 256 ust. 1 mierzy dojście aż do wyjścia na zewnątrz. Powiększenie z § 256 ust. 4 (stałe urządzenia gaśnicze wodne i oddymianie, łącznie o 100%) dałoby 20 m – nadal za mało dla pomieszczeń 0.03 i 0.06.",
-   "basis": "§ 256 ust. 1 WT; § 256 ust. 3 WT (tabela i odnośnik 1)",
-   "quote": "przy czym dopuszcza się ich wspólny początkowy przebieg na długości nie większej niż 2 m",
+   "should": "Dojście ewakuacyjne to droga od wyjścia z pomieszczenia do wyjścia na zewnątrz budynku albo do innej strefy pożarowej, mierzona wzdłuż osi pasa drogi ewakuacyjnej o wymaganej szerokości (§ 268 ust. 1); pomiar w osi pasa zamiast osi korytarza zmienia podane długości najwyżej o kilkadziesiąt centymetrów. 40 m w strefie ZL II dopuszcza się przy co najmniej dwóch dojściach, które nie mogą się pokrywać ani krzyżować; wolno im mieć wspólny początkowy przebieg najwyżej 2 m (odnośnik 1 do tabeli – 5 m WT z 2026 r. dopuszczają tylko w strefach PM i ZL IV). Z pomieszczeń przy korytarzu 0.05 obie drogi biegną razem przez cały ślepy korytarz (wspólny odcinek 4,7–9,3 m), więc jest to jedno dojście, a jedno dojście w strefie ZL II może mieć najwyżej 10 m. Limit dotyczy całego dojścia do wyjścia W1, nie tylko ślepego odcinka: odcinek z jednym kierunkiem ewakuacji ma z pomieszczeń 0.03 i 0.06 tylko 8,0–9,3 m, więc odniesienie limitu 10 m tylko do niego dawałoby wynik „zgodne”, ale § 268 ust. 1 mierzy dojście aż do wyjścia na zewnątrz. Powiększenie z § 268 ust. 5 i 6 (stałe samoczynne urządzenia gaśnicze wodne i oddymianie, łącznie o 100%) dałoby 20 m – nadal za mało dla pomieszczeń 0.03 i 0.06.",
+   "basis": "§ 268 ust. 1 WT; § 268 ust. 4 WT (tabela i odnośnik 1)",
+   "quote": "długości niewiększej niż: 5 m – w przypadku stref pożarowych PM i ZL IV, oraz 2 m – w przypadku pozostałych stref pożarowych.",
    "fix": "Zmienić układ skrzydła personelu tak, aby z każdego pomieszczenia były dwa dojścia rozchodzące się nie dalej niż 2 m od drzwi albo jedno dojście do 10 m – np. drzwi pomieszczeń bezpośrednio na korytarz główny. Drugie wyjście z korytarza 0.05 na zewnątrz od strony lasu wymagałoby osobnej oceny połączenia z drogą pożarową: dojście dookoła budynku miałoby ponad 50 m (§ 12 ust. 4 i 7 rozporządzenia z 2009 r.)."
   },
   {
    "id": "u11",
    "kind": "błąd",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "rys. 1 – wyjście W2",
    "marker": {
     "d": "R1",
@@ -2586,16 +2598,16 @@
    },
    "title": "Drzwi wyjścia W2 otwierane do wewnątrz",
    "is": "Drzwi wyjścia ewakuacyjnego W2 (1,20 m) na zachodnim końcu korytarza otwierają się do budynku.",
-   "should": "Drzwi stanowiące wyjście ewakuacyjne z budynku przeznaczonego dla więcej niż 50 osób (tu 116) powinny otwierać się na zewnątrz. Wyjątek dla budynków wpisanych do rejestru zabytków tu nie zachodzi.",
-   "basis": "§ 236 ust. 4 WT",
-   "quote": "Drzwi stanowiące wyjście ewakuacyjne z budynku przeznaczonego dla więcej niż 50 osób powinny otwierać się na",
+   "should": "Drzwi stanowiące wyjście ewakuacyjne z budynku przeznaczonego dla więcej niż 50 osób (tu 116) mają otwierać się na zewnątrz. Wyjątek dla budynków wpisanych do rejestru zabytków tu nie zachodzi.",
+   "basis": "§ 247 ust. 6 WT",
+   "quote": "Drzwi stanowiące wyjście ewakuacyjne z budynku przeznaczonego dla więcej niż 50 osób mają otwierać się",
    "fix": "Zmienić kierunek otwierania drzwi W2 na zewnątrz, jak w W1 i W3."
   },
   {
    "id": "u12",
    "kind": "niespójność",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 3 i 7; rys. 1 – sala 0.15",
    "marker": {
     "d": "R1",
@@ -2606,10 +2618,23 @@
    },
    "title": "Drzwi sali 0.15 otwierane do sali, wbrew opisowi",
    "is": "Opis i tabela: drzwi z sal zajęć otwierają się na korytarz. Rzut: drzwi sali 0.15 (26 osób, w tym 24 dzieci) otwierają się do wnętrza sali.",
-   "should": "Drzwi z pomieszczenia przeznaczonego dla ponad 6 osób o ograniczonej zdolności poruszania się – w przedszkolu z każdej sali zajęć – otwierają się na zewnątrz pomieszczenia. Dokumentacja musi być jednoznaczna; rzut przedstawia rozwiązanie niezgodne z przepisem.",
-   "basis": "§ 239 ust. 2 pkt 4 WT",
-   "quote": "przeznaczonych dla ponad 6 osób o ograniczonej zdolności poruszania się",
-   "fix": "Poprawić rzut: drzwi sali 0.15 otwierane na korytarz; skrzydło 0,90 m zostawia 1,60 m wolnej szerokości korytarza (§ 242 ust. 4). Po drugiej stronie korytarza, 1,3 m dalej na zachód (oś x = 11,2 m), na korytarz otwierają się drzwi sali 0.01, więc drzwi sali 0.15 trzeba odsunąć (np. do osi x ≈ 14,0 m), aby otwarte skrzydła z obu stron nie zwężały przejścia poniżej wymaganej szerokości."
+   "should": "Drzwi stanowiące wyjście ewakuacyjne z pomieszczenia przeznaczonego dla więcej niż 6 osób o ograniczonej zdolności poruszania się – w przedszkolu z każdej sali zajęć – otwierają się na zewnątrz pomieszczenia. Dokumentacja musi być jednoznaczna; rzut przedstawia rozwiązanie niezgodne z przepisem.",
+   "basis": "§ 250 ust. 2 pkt 4 WT",
+   "quote": "przeznaczonego dla więcej niż 6 osób o ograniczonej zdolności poruszania się",
+   "fix": "Poprawić rzut: drzwi sali 0.15 otwierane na korytarz; skrzydło 0,90 m zostawia 1,60 m wolnej szerokości korytarza (§ 255 ust. 4 WT). Po drugiej stronie korytarza, 1,3 m dalej na zachód (oś x = 11,2 m), na korytarz otwierają się drzwi sali 0.01, więc drzwi sali 0.15 trzeba odsunąć (np. do osi x ≈ 14,0 m), aby otwarte skrzydła z obu stron nie zwężały przejścia poniżej wymaganej szerokości."
+  },
+  {
+   "id": "u13",
+   "kind": "błąd",
+   "weight": 1,
+   "act": "wt_2026",
+   "where": "opis, pkt 4",
+   "title": "Dopuszczalna powierzchnia strefy ZL II z nieistniejącej kolumny tabeli",
+   "is": "Projektant podał, że dopuszczalna powierzchnia strefy ZL II w budynku o jednej kondygnacji nadziemnej wynosi 8000 m² (§ 239 ust. 1 WT).",
+   "should": "Tabela w § 239 ust. 1 WT z 2026 r. nie ma kolumny dla budynku o jednej kondygnacji nadziemnej (8000 m² dla ZL II dawała tabela w WT z 2002 r.). Budynek jednokondygnacyjny o wysokości 4,40 m jest niski (N), więc dopuszczalna powierzchnia strefy ZL II wynosi 5000 m². Strefa ma 1 032,5 m² (u6), więc podziału nie potrzeba, ale opis powołuje wartość, której przepis nie zawiera.",
+   "basis": "§ 239 ust. 1 WT; § 8 ust. 1 pkt 1 WT",
+   "quote": "Dopuszczalną powierzchnię strefy pożarowej ZL określa poniższa tabela:",
+   "fix": "W pkt 4 opisu wpisać: strefa ZL II o powierzchni 1 032,5 m², dopuszczalna w budynku niskim 5000 m² (§ 239 ust. 1 WT)."
   },
   {
    "id": "p1",
@@ -2635,20 +2660,20 @@
    "id": "p2",
    "kind": "poprawne",
    "weight": 1,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 4",
    "title": "Jedna strefa ZL II ponad 750 m² bez ewakuacji do innej strefy",
    "is": "Cały budynek stanowi jedną strefę ZL II (po poprawnym policzeniu 1 032,5 m²); nie przewidziano drugiej strefy ani ewakuacji do niej.",
-   "should": "Zapewnienie ewakuacji do innej strefy pożarowej na tej samej kondygnacji jest wymagane dla strefy ZL II o powierzchni ponad 750 m² w budynku wielokondygnacyjnym. Ten budynek ma jedną kondygnację; dopuszczalna powierzchnia strefy ZL II w budynku o jednej kondygnacji nadziemnej wynosi 8000 m².",
-   "basis": "§ 227 ust. 5 WT; § 227 ust. 1 WT",
-   "quote": "Ze strefy pożarowej ZL II o powierzchni przekraczającej 750 m2 w budynku wielokondygnacyjnym",
+   "should": "Ewakuację do innej strefy pożarowej na tej samej kondygnacji zapewnia się ze strefy ZL II o powierzchni ponad 750 m² w budynku wielokondygnacyjnym, i to tylko wtedy, gdy na kondygnacji może przebywać więcej niż 10 osób o ograniczonej zdolności poruszania się; w obrębie pierwszej kondygnacji nadziemnej warunku nie stosuje się. Przedszkole ma jedną kondygnację, a z korytarza prowadzą wyjścia bezpośrednio na zewnątrz. Powierzchnia strefy (1 032,5 m²) mieści się w limicie 5000 m² dla ZL II w budynku niskim.",
+   "basis": "§ 239 ust. 6 WT; § 239 ust. 1 WT; § 247 ust. 2 WT",
+   "quote": "więcej niż 10 osób o ograniczonej zdolności poruszania się. Warunku nie stosuje się",
    "fix": ""
   },
   {
    "id": "p3",
    "kind": "poprawne",
    "weight": 1,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 3; rys. 1 – sala 0.21",
    "marker": {
     "d": "R1",
@@ -2659,20 +2684,11 @@
    },
    "title": "Sala 0.21 dla 30 osób z jednym wyjściem",
    "is": "Sala oddziału IV: 28 dzieci, nauczyciel i pomoc – 30 osób; jedno wyjście 0,90 m otwierane na korytarz.",
-   "should": "Dwa wyjścia są wymagane w strefie ZL II dla pomieszczenia przeznaczonego dla ponad 30 osób, a 30 osób to jeszcze nie „ponad 30”. Sala ma 80,6 m², mniej niż 300 m². Drzwi otwierają się na zewnątrz sali, bo przebywa w niej ponad 6 osób o ograniczonej zdolności poruszania się; szerokość 0,90 m wystarcza (0,6 m na 100 osób, nie mniej niż 0,9 m). Przejście ewakuacyjne w sali ma do około 11,7 m.",
-   "basis": "§ 238 pkt 1 i 2 WT; § 239 ust. 1 i ust. 2 pkt 4 WT; § 237 ust. 1 pkt 1 WT",
-   "quote": "a w strefie pożarowej ZL II – ponad 30 osób",
-   "fix": "Warto zastrzec w uzgodnieniu, że zwiększenie liczby osób w sali ponad 30 wymaga drugiego wyjścia oddalonego o co najmniej 5 m."
+   "should": "Dwa wyjścia są wymagane w strefie ZL II dla pomieszczenia przeznaczonego dla więcej niż 30 osób, a 30 osób to jeszcze nie „więcej niż 30”. Sala ma 80,6 m², mniej niż 300 m². Drzwi otwierają się na zewnątrz sali, bo przebywa w niej więcej niż 6 osób o ograniczonej zdolności poruszania się; szerokość 0,90 m wystarcza (0,6 m na 100 osób, nie mniej niż 0,9 m). Przejście ewakuacyjne w sali ma do około 11,7 m.",
+   "basis": "§ 249 ust. 1 pkt 1 i 2 WT; § 250 ust. 1 i ust. 2 pkt 4 WT; § 248 ust. 1 pkt 1 WT",
+   "quote": "a w strefie pożarowej ZL II – więcej niż",
+   "fix": "Warto zastrzec w uzgodnieniu, że zwiększenie liczby osób w sali ponad 30 wymaga drugiego wyjścia oddalonego co najmniej o L = √(2 × 80,6) / 2 = 6,35 m (§ 249 ust. 3 WT)."
   }
  ],
- "summary": "Projekt wymaga uzgodnienia (budynek ze strefą ZL II), ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej. Przesądzają o tym dwie sprawy: klasa „E” przyjęta bez podstawy (wymagana „B”, w budynku jednokondygnacyjnym co najwyżej obniżona do „D”, a w niej słupy stalowe muszą mieć R 30) oraz odległość 10,5 m od lasu zamiast 12 m.\nIstotne są też: ślepy korytarz personelu z jednym dojściem około 23 m zamiast 10 m, brak awaryjnego oświetlenia ewakuacyjnego, obudowa dróg ewakuacyjnych bez E I 15, palna izolacja dachu ponad 1000 m² bez oddzielenia R E 15, 10 zamiast 20 dm³/s wody zewnętrznej, luka w zasięgu hydrantów we wschodnim skrzydle, wyjścia sali wielofunkcyjnej 3,2 m od siebie, kierunek otwierania drzwi W2 i sali 0.15 oraz pobór wody z jednego hydrantu.\nWszystko da się usunąć zmianami projektu, bez odstępstwa – budynek można przesunąć o 1,5 m. Zgodne są natomiast: droga pożarowa po ulicy z drzewami przed budynkiem (§ 12 ust. 7), jedna strefa ZL II w budynku jednokondygnacyjnym i sala dla 30 osób z jednym wyjściem.",
- "review": {
-  "date": "2026-11-25",
-  "solverFound": 11,
-  "solverFoundA": 11,
-  "solverFoundB": 11,
-  "issues": 12,
-  "refuted": 4,
-  "note": "Pierwsza kontrola poprawiła podstawy i rozwiązania w u1–u3, u5, u6 i u10 oraz uzupełniła opis (klasa ścian, rozstaw hydrantów, powierzchnia, kubatura, pomieszczenie 0.08, drzwi w świetle ościeżnicy, sufity i ściany g-k), a druga uzgodniła z geometrią zasięgi hydrantów w u8 (do 35,0 m), przesunęła ścianę łazienki 0.20 (powierzchnie 76,7 i 10,2 m²), dopisała w u10 dojście do W2 i wyjaśnienie limitu 10 m, usunęła z u9 wyjście w ścianie zachodniej, dodała w u12 odsunięcie drzwi od skrzydła drzwi sali 0.01, wyrównała kubaturę z § 3 pkt 24, podała wysokość okien (ściana zachodnia 15%) i ujednoliciła opis sieci i położenia H2."
- }
+ "summary": "Projekt wymaga uzgodnienia (budynek ze strefą ZL II), ale według WT z 2026 r. w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej. Przesądzają o tym dwie sprawy: klasa „E” przyjęta bez podstawy (§ 225 dopuszcza ją tylko dla PM i wyłącza ZL II; wymagana „B”, w budynku jednokondygnacyjnym co najwyżej obniżona do „D”, a w niej słupy stalowe muszą mieć R 30) oraz odległość 10,5 m od lasu zamiast 12 m (§ 283 ust. 8).\nIstotne są też: ślepy korytarz personelu z jednym dojściem około 23 m zamiast 10 m, brak awaryjnego oświetlenia ewakuacyjnego, obudowa dróg ewakuacyjnych bez EI 15, przekrycie dachu ponad 1000 m² z EPS bez klasy RE 15 (sufit podwieszony jej nie zastępuje), 10 zamiast 20 dm³/s wody zewnętrznej, luka w zasięgu hydrantów we wschodnim skrzydle, wyjścia sali wielofunkcyjnej 3,2 m od siebie przy wymaganych 7,31 m (wzór z § 249 ust. 3), kierunek otwierania drzwi W2 i sali 0.15 oraz pobór wody z jednego hydrantu; drobny błąd opisu to limit strefy 8000 m² zamiast 5000 m².\nWszystko da się usunąć zmianami projektu, bez odstępstwa – budynek można przesunąć o 1,5 m (albo zastosować tryskacze i zmniejszyć odległość od lasu o 25%). Zgodne są natomiast: droga pożarowa po ulicy z drzewami przed budynkiem (§ 12 ust. 7 rozporządzenia z 2009 r.), jedna strefa ZL II bez ewakuacji do innej strefy (§ 239 ust. 6 nie dotyczy parteru) i sala dla 30 osób z jednym wyjściem."
 }
