@@ -18,7 +18,7 @@
   "H2",
   "P2"
  ],
- "legal": "Wymagania budowlane podano według warunków technicznych z 2002 r. (tekst jednolity z 2022 r. ze zmianami z 2023 i 2024 r.). Rozporządzenie utraciło moc 21.09.2026, ale art. 102a Prawa budowlanego pozwala przez 18 miesięcy od 20.09.2026 sporządzić projekt według przepisów obowiązujących do 19.09.2026 po złożeniu oświadczenia inwestora. Do dnia sporządzenia kazusu nowych warunków technicznych nie ogłoszono; po ich ogłoszeniu klucz zostanie sprawdzony ponownie. Pozostałe podstawy (rozporządzenia MSWiA z 2009, 2010 i 2023 r., ustawa o ochronie przeciwpożarowej, Prawo budowlane) obowiązują. Największą długość węża hydrantu 25 przyjęto według PN-EN 671-1:2012, p. 4.4.3.",
+ "legal": "Kazus oceniamy według warunków technicznych z 2026 r.: rozporządzenia Ministra Finansów i Gospodarki z 20.11.2026 r. w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie (Dz.U. 2026 poz. 1579), obowiązującego od 1.12.2026 r. („WT 2026”; numeracja działu VI jest inna niż w WT z 2002 r.). Projekt składany dziś musi im odpowiadać. Warunki techniczne z 2002 r. w brzmieniu z 20.09.2026 r. stosuje się tylko do zamierzeń, dla których przed 1.12.2026 r. złożono wniosek o pozwolenie na budowę, dokonano zgłoszenia albo wydano decyzję (§ 394 ust. 1 WT 2026); inwestor może wtedy wnioskować o stosowanie nowych przepisów (§ 394 ust. 2). Pozostałe podstawy (rozporządzenia MSWiA z 2009, 2010 i 2023 r., ustawa o ochronie przeciwpożarowej, Prawo budowlane) nie zmieniły się. Największą długość węża hydrantu 25 przyjęto według PN-EN 671-1:2012, p. 4.4.3.",
  "problem": "Projektant przekazał do uzgodnienia projekt zagospodarowania terenu i projekt architektoniczno-budowlany budynku biurowego. Na podstawie wyciągu z opisu i dwóch rysunków proszę ocenić zgodność rozwiązań z wymaganiami ochrony przeciwpożarowej.\nProszę wskazać niezgodności i braki wraz z podstawą prawną i wartością wymaganą, powiedzieć, czy projekt można uzgodnić, oraz zaproponować sposób doprowadzenia go do zgodności.",
  "doc": {
   "title": "Budynek biurowy przy ul. Projektowanej – warunki ochrony przeciwpożarowej",
@@ -37,7 +37,7 @@
    ],
    [
     "Przepisy techniczno-budowlane",
-    "Warunki techniczne z 12.04.2002 r.; inwestor złoży oświadczenie, o którym mowa w art. 102a ust. 1 Prawa budowlanego"
+    "Rozporządzenie Ministra Finansów i Gospodarki z 20.11.2026 r. w sprawie warunków technicznych, jakim powinny odpowiadać budynki i ich usytuowanie (Dz.U. 2026 poz. 1579), dalej „WT”"
    ],
    [
     "Zakres wyciągu",
@@ -48,7 +48,7 @@
    {
     "no": "1",
     "h": "Powierzchnia, wysokość i liczba kondygnacji",
-    "text": "- Powierzchnia zabudowy: 600,0 m² (40,0 × 15,0 m).\n- Powierzchnia wewnętrzna: 2 226,6 m² (4 kondygnacje po 556,6 m²).\n- Kubatura brutto: 8 760 m³.\n- Wysokość budynku: 14,60 m. Liczba kondygnacji nadziemnych: 4. Budynek niepodpiwniczony.\n- Grupa wysokości: budynek średniowysoki (SW)."
+    "text": "- Powierzchnia zabudowy: 600,0 m² (40,0 × 15,0 m).\n- Powierzchnia wewnętrzna: 2 226,6 m² (4 kondygnacje po 556,6 m²).\n- Kubatura brutto: 8 760 m³.\n- Wysokość budynku (§ 7 WT): 14,60 m. Teren wokół budynku jest płaski, poziom przylegającego terenu (§ 8 ust. 2 WT) jest taki sam jak przy wejściach. Liczba kondygnacji nadziemnych: 4. Budynek niepodpiwniczony.\n- Grupa wysokości: budynek średniowysoki (SW)."
    },
    {
     "no": "2",
@@ -63,7 +63,7 @@
    {
     "no": "4",
     "h": "Klasa odporności pożarowej i odporność ogniowa elementów",
-    "text": "Dla budynku ZL III przyjęto klasę „C” odporności pożarowej. Wszystkie elementy budynku nierozprzestrzeniające ognia. Dach płaski o stalowej konstrukcji z przekryciem z blachy fałdowej i wełny mineralnej; nad najwyższą kondygnacją nie ma odrębnego stropu.",
+    "text": "Dla budynku ZL III przyjęto klasę „C” odporności pożarowej. Wszystkie elementy budynku NRO. Dach płaski o stalowej konstrukcji z przekryciem z blachy fałdowej i wełny mineralnej; nad najwyższą kondygnacją nie ma odrębnego stropu. Stałych samoczynnych urządzeń gaśniczych wodnych nie przewiduje się.",
     "table": {
      "head": [
       "Element budynku",
@@ -108,7 +108,7 @@
    {
     "no": "5",
     "h": "Warunki ewakuacji",
-    "text": "- Ewakuacja z kondygnacji +1, +2 i +3 odbywa się korytarzem o szerokości 1,20 m do jednej klatki schodowej K1.\n- Klatka schodowa K1 jest obudowana ścianami o klasie R E I 60 i zamykana drzwiami o klasie E I 30. Urządzeń zapobiegających zadymieniu ani służących do usuwania dymu nie przewiduje się, ponieważ budynek nie jest wysoki.\n- Szerokość biegów wynosi 1,20 m, spoczników 1,50 m. Na parterze klatka K1 ma wyjście bezpośrednio na zewnątrz w ścianie zachodniej; drzwi mają szerokość 1,20 m i otwierają się na zewnątrz.\n- Długość przejść ewakuacyjnych w pomieszczeniach nie przekracza 10 m (dopuszczalna: 40 m).\n- Długość dojścia ewakuacyjnego z najdalszego pomieszczenia (1.14) do drzwi klatki schodowej wynosi 29,5 m i nie przekracza 30 m dopuszczalnych w strefie ZL III przy jednym dojściu.\n- Drzwi z pomieszczeń mają szerokość 0,90 m w świetle ościeżnicy. Sala szkoleniowa na parterze ma jedne drzwi o szerokości 0,90 m, otwierane do wewnątrz.\n- Korytarze nie mają okien i są oświetlone wyłącznie światłem sztucznym."
+    "text": "- Ewakuacja z kondygnacji +1, +2 i +3 odbywa się korytarzem o szerokości 1,20 m do jednej klatki schodowej K1.\n- Klatka schodowa K1 jest obudowana ścianami o klasie R E I 60 i zamykana drzwiami o klasie E I 30. Urządzeń zapobiegających zadymieniu ani służących do usuwania dymu nie przewiduje się, ponieważ budynek nie jest wysoki.\n- Szerokość biegów wynosi 1,20 m, spoczników 1,50 m. Na parterze klatka K1 ma wyjście bezpośrednio na zewnątrz w ścianie zachodniej; drzwi mają szerokość 1,20 m i otwierają się na zewnątrz. Drzwi wejścia głównego na parterze mają szerokość 1,20 m i również otwierają się na zewnątrz.\n- Długość przejść ewakuacyjnych w pomieszczeniach nie przekracza 10 m (dopuszczalna: 40 m).\n- Długość dojścia ewakuacyjnego z najdalszego pomieszczenia (1.14) do drzwi klatki schodowej wynosi 29,5 m i nie przekracza 30 m dopuszczalnych w strefie ZL III przy jednym dojściu.\n- Drzwi z pomieszczeń mają szerokość 0,90 m w świetle ościeżnicy. Sala szkoleniowa na parterze ma jedne drzwi o szerokości 0,90 m, otwierane do wewnątrz.\n- Korytarze nie mają okien i są oświetlone wyłącznie światłem sztucznym.\n- W budynku nie przewiduje się pomieszczeń przeznaczonych do przebywania osób niezdolnych do ewakuacji klatkami schodowymi; miejsca oczekiwania na ewakuację (§ 247 ust. 3 WT) nie wyznacza się."
    },
    {
     "no": "6",
@@ -128,7 +128,7 @@
    {
     "no": "9",
     "h": "Usytuowanie z uwagi na bezpieczeństwo pożarowe",
-    "text": "Odległość od budynku mieszkalnego wielorodzinnego niskiego (4 kondygnacje nadziemne) na działce nr 112/5 wynosi 6,5 m. Ściany zewnętrzne obu budynków mają otwory okienne i są nierozprzestrzeniające ognia; przekrycia dachów są nierozprzestrzeniające ognia. Okna zajmują 16% powierzchni ściany wschodniej budynku biurowego (na każdej kondygnacji 3 okna 2,0 × 1,5 m) i 20% powierzchni ściany zachodniej budynku mieszkalnego, której pozostała część ma klasę odporności ogniowej E I 30. Odległość od wschodniej granicy działki wynosi 4,0 m, od północnej 6,0 m."
+    "text": "Odległość od budynku mieszkalnego wielorodzinnego niskiego (4 kondygnacje nadziemne, wysokość 11,80 m, stropodach żelbetowy REI 60, przekrycie NRO) na działce nr 112/5 wynosi 6,5 m. Ściany zewnętrzne obu budynków od strony sąsiada mają otwory okienne i są NRO przy działaniu ognia od zewnątrz; przekrycia dachów obu budynków są NRO. Okna zajmują 16% powierzchni ściany wschodniej budynku biurowego (na każdej kondygnacji 3 okna 2,0 × 1,5 m) i 20% powierzchni ściany zachodniej budynku mieszkalnego, której pozostała część ma klasę odporności ogniowej E I 30. Odległość od wschodniej granicy działki wynosi 4,0 m, od północnej 6,0 m."
    }
   ]
  },
@@ -1236,7 +1236,7 @@
       13,
       18
      ],
-     "label": "budynek\nmieszkalny\nwielorodzinny\n(istniejący)\n4 kond.,\nściana z oknami",
+     "label": "budynek\nmieszkalny\nwielorodzinny\n(istniejący)\n4 kond., 11,80 m,\nściana z oknami",
      "size": 0.8
     },
     {
@@ -1435,20 +1435,20 @@
    "q": "Do jakiej grupy wysokości i kategorii zagrożenia ludzi należy budynek? Czy sala szkoleniowa zmienia tę kwalifikację?",
    "points": [
     {
-     "t": "Wysokość 14,60 m: ponad 12 m do 25 m włącznie, czyli budynek średniowysoki (SW).",
-     "basis": "§ 8 pkt 2 WT"
+     "t": "Wysokość 14,60 m nad poziomem przylegającego terenu (teren płaski): ponad 12 m do 25 m włącznie, czyli budynek średniowysoki (SW).",
+     "basis": "§ 7 WT 2026; § 8 ust. 1 pkt 2 i ust. 2 WT 2026"
     },
     {
      "t": "Budynek użyteczności publicznej niezaliczony do ZL I ani ZL II: kategoria ZL III.",
-     "basis": "§ 209 ust. 2 pkt 3 WT"
+     "basis": "§ 220 ust. 2 pkt 3 WT 2026"
     },
     {
-     "t": "Sala na 40 osób nie przekracza progu „ponad 50 osób”, więc nie powoduje zaliczenia strefy do ZL I. Gdyby liczbę osób liczyć wskaźnikiem 1 m² na osobę, byłoby ich 48.",
-     "basis": "§ 209 ust. 2 pkt 1 WT; § 236 ust. 6 pkt 1 WT"
+     "t": "Sala na 40 osób nie przekracza progu „więcej niż 50 osób”, więc nie powoduje zaliczenia strefy do ZL I. Gdyby liczbę osób liczyć wskaźnikiem 1 m² na osobę, byłoby ich 48.",
+     "basis": "§ 220 ust. 2 pkt 1 WT 2026; § 247 ust. 8 pkt 1 WT 2026"
     },
     {
-     "t": "Jedna strefa pożarowa 2 226,6 m² mieści się w limicie 5 000 m² dla ZL III w budynku średniowysokim.",
-     "basis": "§ 227 ust. 1 WT"
+     "t": "Jedna strefa pożarowa 2 226,6 m² mieści się w limicie 5 000 m² dla ZL III w budynku średniowysokim.",
+     "basis": "§ 239 ust. 1 WT 2026"
     }
    ]
   },
@@ -1459,19 +1459,19 @@
    "points": [
     {
      "t": "Budynek średniowysoki ZL III: klasa „B”, a nie „C”.",
-     "basis": "§ 212 ust. 2 WT"
+     "basis": "§ 223 ust. 2 WT 2026"
     },
     {
-     "t": "Obniżenie klasy z § 212 ust. 3 dotyczy budynków o jednej i dwóch kondygnacjach nadziemnych, a obniżenie o jedną klasę z § 214 – budynków ze stałymi samoczynnymi urządzeniami gaśniczymi wodnymi; żadne z nich nie ma tu zastosowania.",
-     "basis": "§ 212 ust. 3 WT; § 214 WT"
+     "t": "Obniżenie klasy z § 223 ust. 3 dotyczy budynków o jednej i dwóch kondygnacjach nadziemnych. Obniżenie o jedną klasę z § 225 ust. 1 pkt 1 jest w WT 2026 dostępne tylko w budynkach N i SW, a więc i tu, ale wymaga stałych samoczynnych urządzeń gaśniczych wodnych, których nie zaprojektowano.",
+     "basis": "§ 223 ust. 3 WT 2026; § 225 ust. 1 pkt 1 WT 2026"
     },
     {
-     "t": "Klasa „B”: konstrukcja nośna R 120, konstrukcja dachu R 30, stropy R E I 60, ściany zewnętrzne E I 60 (o↔i), ściany wewnętrzne E I 30, przekrycie dachu R E 30 (nad najwyższą kondygnacją nie ma stropu, więc przypis 3 do tabeli nie zwalnia z tego wymagania).",
-     "basis": "§ 216 ust. 1 WT"
+     "t": "Klasa „B”: konstrukcja nośna R 120, konstrukcja dachu R 30, stropy REI 60, ściany zewnętrzne EI 60 (o↔i), ściany wewnętrzne EI 30, przekrycie dachu RE 30. Nad najwyższą kondygnacją nie ma stropu, więc przypis 4 do tabeli nie zwalnia z wymagań dla konstrukcji i przekrycia dachu.",
+     "basis": "§ 227 ust. 1 WT 2026"
     },
     {
-     "t": "Obudowa klatki schodowej jak stropy (R E I 60), biegi i spoczniki R 60: te wartości w opisie są poprawne.",
-     "basis": "§ 249 ust. 1 i 3 WT"
+     "t": "Obudowa klatki schodowej jak strop (REI 60, nie mniej niż REI 15), biegi i spoczniki R 60 z wyrobów A1 lub A2,d0: wartości odporności ogniowej w opisie są poprawne.",
+     "basis": "§ 263 ust. 1 i 2 WT 2026"
     }
    ]
   },
@@ -1481,24 +1481,28 @@
    "q": "Proszę ocenić warunki ewakuacji z kondygnacji powtarzalnej: klatkę schodową, długość dojścia i szerokość korytarza.",
    "points": [
     {
-     "t": "Klatka w budynku średniowysokim ZL III musi być obudowana, zamykana drzwiami dymoszczelnymi i chroniona przed zadymieniem lub oddymiana, z uruchamianiem przez system wykrywania dymu.",
-     "basis": "§ 245 pkt 2 WT"
+     "t": "Klatka w budynku średniowysokim dla strefy ZL musi być obudowana, zamykana drzwiami dymoszczelnymi i wyposażona w urządzenia zapobiegające zadymieniu lub oddymiające, uruchamiane samoczynnie przez system wykrywania dymu.",
+     "basis": "§ 259 pkt 3 WT 2026"
     },
     {
-     "t": "Wyjście do klatki kończy dojście tylko wtedy, gdy klatka jest obudowana, zamykana drzwiami E I 30 i ma urządzenia zapobiegające zadymieniu lub oddymiające.",
-     "basis": "§ 256 ust. 2 WT"
+     "t": "Wyjście do klatki kończy dojście tylko wtedy, gdy klatka jest obudowana, zamykana drzwiami EI 30 i ma urządzenia zapobiegające zadymieniu lub oddymiające uruchamiane samoczynnie przez system wykrywania dymu.",
+     "basis": "§ 268 ust. 2 WT 2026"
     },
     {
-     "t": "ZL III, jedno dojście: 30 m, w tym nie więcej niż 20 m na poziomej drodze ewakuacyjnej. Dojście 29,5 m po korytarzu jest niezgodne.",
-     "basis": "§ 256 ust. 3 WT"
+     "t": "ZL III, jedno dojście: 30 m, w tym nie więcej niż 20 m na poziomej drodze ewakuacyjnej na jednej kondygnacji. Dojście 29,5 m po korytarzu kondygnacji jest niezgodne.",
+     "basis": "§ 268 ust. 4 WT 2026"
     },
     {
-     "t": "Korytarz dla 45 osób: co najmniej 1,4 m; 1,2 m tylko do 20 osób.",
-     "basis": "§ 242 ust. 1 i 2 WT"
+     "t": "Korytarz dla 45 osób z kondygnacji: co najmniej 1,4 m; 1,2 m tylko do 20 osób.",
+     "basis": "§ 255 ust. 1 i 2 WT 2026"
     },
     {
-     "t": "Poprawne: przejścia do 40 m, drzwi 0,9 m, biegi 1,20 m i spoczniki 1,50 m, drzwi z klatki na zewnątrz 1,20 m otwierane na zewnątrz.",
-     "basis": "§ 237 ust. 1 pkt 1 WT; § 239 ust. 1 i 4 WT; § 68 ust. 1 WT; § 236 ust. 4 WT"
+     "t": "Poprawne: przejścia do 40 m, drzwi 0,9 m, biegi 1,20 m i spoczniki 1,50 m, drzwi z klatki na zewnątrz 1,20 m (nie węższe niż bieg) otwierane na zewnątrz.",
+     "basis": "§ 248 ust. 1 pkt 1 WT 2026; § 250 ust. 1 i 4 WT 2026; § 63 ust. 1 WT 2026; § 247 ust. 6 WT 2026"
+    },
+    {
+     "t": "Miejsce oczekiwania na ewakuację nie jest obowiązkowe: WT 2026 dopuszczają je dla osób niezdolnych do ewakuacji klatkami schodowymi, a takich pomieszczeń nie przewidziano. Gdyby je wyznaczono, w budynku SW wydziela się je ścianami i stropami EI 60/REI 60 z drzwiami EI 30 S200, a dojście do niego ma najwyżej 20 m.",
+     "basis": "§ 247 ust. 3 WT 2026; § 252 ust. 1 i 3 WT 2026; § 258 ust. 1 WT 2026"
     }
    ]
   },
@@ -1516,20 +1520,20 @@
      "basis": "§ 28 ust. 1 pkt 10 rozp. MSWiA z 7.06.2010; § 29 ust. 1 pkt 5 rozp. MSWiA z 7.06.2010"
     },
     {
-     "t": "Awaryjne oświetlenie ewakuacyjne: wymagane na korytarzach oświetlonych wyłącznie światłem sztucznym, z czasem działania co najmniej 1 godziny.",
-     "basis": "§ 181 ust. 3 pkt 2 lit. b WT; § 181 ust. 5 WT"
+     "t": "Awaryjne oświetlenie ewakuacyjne: wymagane na drodze ewakuacyjnej oświetlonej wyłącznie światłem sztucznym, z czasem działania co najmniej 1 godziny.",
+     "basis": "§ 185 ust. 3 pkt 2 lit. b WT 2026; § 185 ust. 5 WT 2026"
     },
     {
-     "t": "Przeciwpożarowy wyłącznik prądu: wymagany, strefa ma ponad 1000 m³.",
-     "basis": "§ 183 ust. 2 WT"
+     "t": "Przeciwpożarowy wyłącznik prądu: wymagany, strefa ma kubaturę brutto ponad 1000 m³. Urządzenie uruchamiające przy wejściu, w miejscu projektowanego dostępu ekip ratowniczych.",
+     "basis": "§ 187 ust. 1 pkt 6 WT 2026; § 187 ust. 3 i 5 WT 2026"
     },
     {
      "t": "Gaśnice: 2 kg środka na każde 100 m² strefy ZL III, czyli co najmniej 46 kg; dojście do gaśnicy do 30 m, dostęp o szerokości 1 m.",
      "basis": "§ 32 ust. 3 pkt 1 lit. a rozp. MSWiA z 7.06.2010; § 33 ust. 2 rozp. MSWiA z 7.06.2010"
     },
     {
-     "t": "Dźwig dla ekip ratowniczych: niewymagany, bo żadna kondygnacja nie ma posadzki wyżej niż 25 m nad terenem.",
-     "basis": "§ 253 ust. 1 WT"
+     "t": "Dźwig dla ekip ratowniczych: niewymagany, bo żadna kondygnacja nie ma posadzki wyżej niż 25 m nad terenem, a budynek nie ma trzech kondygnacji podziemnych.",
+     "basis": "§ 267 ust. 1 WT 2026"
     }
    ]
   },
@@ -1570,20 +1574,24 @@
    "q": "Czy usytuowanie budynku względem zabudowy sąsiedniej jest prawidłowe? Jak można doprowadzić je do zgodności bez odstępstwa?",
    "points": [
     {
-     "t": "Między ścianami zewnętrznymi budynków ZL wymagane jest co najmniej 8 m, gdy ściany mają na ponad 65% powierzchni klasę E z kolumny 5 tabeli w § 216 ust. 1; 6,5 m to za mało. Ściana biurowca zaprojektowana jako E I 30 nie ma klasy E 60 wymaganej dla klasy „B”, więc w obecnym stanie odległość rośnie do 16 m.",
-     "basis": "§ 271 ust. 1 WT; § 271 ust. 5 WT"
+     "t": "Między ścianami zewnętrznymi budynków ZL wymagane jest co najmniej 8 m, gdy ściany mają na ponad 65% powierzchni klasę E z kolumny 6 tabeli w § 227 ust. 1; 6,5 m to za mało. Ściana biurowca zaprojektowana jako EI 30 nie ma klasy E 60 wymaganej dla klasy „B”, więc w obecnym stanie odległość rośnie o 100%, do 16 m.",
+     "basis": "§ 283 ust. 1 WT 2026; § 283 ust. 4 WT 2026"
     },
     {
-     "t": "Ściana wschodnia jako ściana oddzielenia przeciwpożarowego spełniająca wymagania dla obu budynków: dla klasy „B” R E I 120, otwory najwyżej 15% powierzchni ściany, zamknięte E I 60 (obecne okna zajmują 16%).",
-     "basis": "§ 271 ust. 10 WT; § 232 ust. 2 i 4 WT"
+     "t": "Ściana wschodnia jako ściana oddzielenia przeciwpożarowego spełniająca wymagania dla obu budynków: dla klasy „B” REI 120, otwory najwyżej 15% powierzchni ściany, zamknięte EI 60 (obecne okna zajmują 16%).",
+     "basis": "§ 283 ust. 11 WT 2026; § 243 ust. 3 i 9 WT 2026"
     },
     {
-     "t": "Stałe urządzenia gaśnicze wodne w strefach przylegających do ściany: zmniejszenie odległości o 25% (do 6,0 m), a przy zastosowaniu ich w obu budynkach o 50%.",
-     "basis": "§ 271 ust. 6 i 7 WT"
+     "t": "Stałe samoczynne urządzenia gaśnicze wodne we wszystkich strefach przylegających do ściany: zmniejszenie odległości o 25% (do 6,0 m), a przy zastosowaniu ich w obu budynkach o 50%. WT 2026 wymagają urządzeń samoczynnych.",
+     "basis": "§ 283 ust. 6 i 7 WT 2026"
+    },
+    {
+     "t": "Budynek mieszkalny (11,80 m) jest niższy i stoi bliżej niż 8 m od ściany biurowca, więc jego przekrycie dachu w pasie 8 m ma być NRO, z konstrukcją R 30 i przekryciem RE 30, bez względu na otwory w ścianie wyższej. Stropodach żelbetowy REI 60 z przekryciem NRO to spełnia.",
+     "basis": "§ 229 ust. 1 WT 2026"
     },
     {
      "t": "Najprostsze rozwiązanie na etapie projektu: odsunięcie budynku o 1,5 m na zachód, do 8 m od budynku mieszkalnego, przy ścianach spełniających wymagania klasy „B”.",
-     "basis": "§ 271 ust. 1 WT"
+     "basis": "§ 283 ust. 1 WT 2026"
     }
    ]
   },
@@ -1620,16 +1628,16 @@
    "q": "Inwestor oświadcza, że nie wykona drugiej klatki schodowej. Jaką drogą można próbować zalegalizować dłuższe dojście i co musi wykazać ekspertyza?",
    "points": [
     {
-     "t": "Najpierw możliwości z samych przepisów: powiększenie długości dojścia przy samoczynnym oddymianiu drogi ewakuacyjnej lub stałych urządzeniach gaśniczych wodnych.",
-     "basis": "§ 256 ust. 4 WT"
+     "t": "Najpierw możliwości z samych przepisów: powiększenie długości dojścia o 50% przy stałych samoczynnych urządzeniach gaśniczych wodnych w strefie lub przy samoczynnym oddymianiu drogi ewakuacyjnej uruchamianym przez system wykrywania dymu, o 100% przy obu.",
+     "basis": "§ 268 ust. 5 i 6 WT 2026"
     },
     {
      "t": "Budynek projektowany: odstępstwo od przepisów techniczno-budowlanych. Zgody udziela organ administracji architektoniczno-budowlanej po uzyskaniu upoważnienia ministra, przed wydaniem pozwolenia na budowę. Przy odstępstwie od przepisów o bezpieczeństwie pożarowym do wniosku o upoważnienie dołącza się ekspertyzę rzeczoznawcy i postanowienie komendanta wojewódzkiego PSP o zgodzie na rozwiązania zamienne.",
      "basis": "art. 9 ust. 1 i 2 Prawa budowlanego; art. 9 ust. 3 pkt 5 Prawa budowlanego"
     },
     {
-     "t": "Rozwiązania zamienne w stosunku do wymagań ochrony przeciwpożarowej: wniosek inwestora uzasadniony ekspertyzą techniczną, zgoda komendanta wojewódzkiego PSP w drodze postanowienia (zgoda, zgoda pod warunkami albo odmowa). Tryb ten stosuje się także w przypadkach z art. 9 Prawa budowlanego.",
-     "basis": "art. 6a ust. 2 i 3 ustawy o ochronie ppoż."
+     "t": "Rozwiązania zamienne w stosunku do wymagań ochrony przeciwpożarowej: wniosek inwestora uzasadniony ekspertyzą techniczną, zgoda komendanta wojewódzkiego PSP w drodze postanowienia (zgoda, zgoda pod warunkami albo odmowa). Tryb ten stosuje się także w przypadkach z art. 9 Prawa budowlanego. WT 2026 wprost uznają warunki bezpieczeństwa pożarowego za spełnione także przy rozwiązaniach zamiennych uzgodnionych w tym trybie.",
+     "basis": "art. 6a ust. 2 i 3 ustawy o ochronie ppoż.; § 218 ust. 2 WT 2026"
     },
     {
      "t": "Ekspertyza musi wykazać, że rozwiązania zamienne ograniczają możliwość powstania pożaru, a w razie pożaru zapewniają: nośność konstrukcji przez określony czas, ograniczenie rozprzestrzeniania ognia i dymu w obiekcie oraz na obiekty sąsiednie, możliwość ewakuacji ludzi i bezpieczeństwo ekip ratowniczych.",
@@ -1647,19 +1655,19 @@
    "id": "u1",
    "kind": "błąd",
    "weight": 3,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 4",
    "title": "Zaniżona klasa odporności pożarowej budynku",
    "is": "Klasa „C” i odpowiadające jej klasy elementów: konstrukcja nośna R 60, konstrukcja dachu R 15, ściany zewnętrzne E I 30, ściany wewnętrzne E I 15, przekrycie dachu R E 15.",
-   "should": "Budynek średniowysoki ZL III wymaga klasy „B”: główna konstrukcja nośna R 120, konstrukcja dachu R 30, stropy R E I 60, ściany zewnętrzne E I 60 (o↔i), ściany wewnętrzne E I 30 (także obudowa poziomych dróg ewakuacyjnych – § 241 ust. 1), przekrycie dachu R E 30 (nad najwyższą kondygnacją nie ma stropu, więc przypis 3 do tabeli nie zwalnia z tego wymagania). Obniżenie z § 212 ust. 3 dotyczy tylko budynków o jednej i dwóch kondygnacjach, a obniżenie o jedną klasę z § 214 wymaga stałych samoczynnych urządzeń gaśniczych wodnych, których nie przewidziano.",
-   "basis": "§ 212 ust. 2 WT; § 216 ust. 1 WT",
+   "should": "Budynek średniowysoki ZL III wymaga klasy „B”: główna konstrukcja nośna R 120, konstrukcja dachu R 30, stropy REI 60, ściany zewnętrzne EI 60 (o↔i), ściany wewnętrzne EI 30 (także obudowa dróg ewakuacyjnych – § 254 ust. 1), przekrycie dachu RE 30. Nad najwyższą kondygnacją nie ma stropu, więc przypis 4 do tabeli nie zwalnia z wymagań dla konstrukcji i przekrycia dachu. Obniżenie z § 223 ust. 3 dotyczy tylko budynków o jednej i dwóch kondygnacjach, a obniżenie o jedną klasę z § 225 ust. 1 pkt 1 (budynki N i SW) wymaga stałych samoczynnych urządzeń gaśniczych wodnych, których nie przewidziano.",
+   "basis": "§ 223 ust. 2 WT 2026; § 227 ust. 1 WT 2026",
    "fix": "Przyjąć klasę „B” i poprawić klasy odporności ogniowej wszystkich elementów w opisie oraz w projekcie konstrukcji."
   },
   {
    "id": "u2",
    "kind": "błąd",
    "weight": 3,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 5; rys. 1 – klatka K1",
    "marker": {
     "d": "R1",
@@ -1670,16 +1678,16 @@
    },
    "title": "Klatka schodowa bez drzwi dymoszczelnych i bez ochrony przed zadymieniem",
    "is": "Klatka obudowana, zamykana drzwiami E I 30; brak urządzeń zapobiegających zadymieniu i oddymiających, z uzasadnieniem, że budynek nie jest wysoki.",
-   "should": "W budynku średniowysokim klatka schodowa służąca ewakuacji ze strefy ZL III musi być obudowana, zamykana drzwiami dymoszczelnymi i wyposażona w urządzenia zapobiegające zadymieniu lub służące do usuwania dymu, uruchamiane samoczynnie przez system wykrywania dymu.",
-   "basis": "§ 245 pkt 2 WT",
-   "quote": "powinny być obudowane i zamykane drzwiami dymoszczelnymi oraz wyposażone w urządzenia zapobiegające zadymieniu lub służące do usuwania dymu",
-   "fix": "Zaprojektować drzwi dymoszczelne o klasie E I 30 (klasa E I 30 jest potrzebna, żeby dojście kończyło się na drzwiach klatki – § 256 ust. 2) oraz oddymianie albo nadciśnienie w klatce uruchamiane czujkami dymu."
+   "should": "W budynku średniowysokim klatka schodowa służąca ewakuacji ze strefy ZL musi być obudowana, zamykana drzwiami dymoszczelnymi i wyposażona w urządzenia zapobiegające zadymieniu lub urządzenia oddymiające, uruchamiane samoczynnie za pomocą systemu wykrywania dymu.",
+   "basis": "§ 259 pkt 3 WT 2026",
+   "quote": "wykonuje się jako obudowaną i zamykaną drzwiami dymoszczelnymi oraz wyposaża się w urządzenia zapobiegające",
+   "fix": "Zaprojektować drzwi dymoszczelne o klasie EI 30 z samozamykaczem (klasa samoczynnego zamykania C – § 251 ust. 7; klasa EI 30 jest potrzebna, żeby dojście kończyło się na drzwiach klatki – § 268 ust. 2) oraz oddymianie albo nadciśnienie w klatce uruchamiane samoczynnie przez system wykrywania dymu."
   },
   {
    "id": "u3",
    "kind": "błąd",
    "weight": 3,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 5; rys. 1 – korytarz",
    "marker": {
     "d": "R1",
@@ -1690,16 +1698,16 @@
    },
    "title": "Za długie dojście ewakuacyjne przy jednej klatce schodowej",
    "is": "Dojście 29,5 m w całości po poziomej drodze ewakuacyjnej, uznane za zgodne z limitem 30 m.",
-   "should": "W strefie ZL III przy jednym dojściu dopuszcza się 30 m, w tym nie więcej niż 20 m na poziomej drodze ewakuacyjnej. Odcinek korytarza ma 29,5 m, czyli o 9,5 m za dużo. Dodatkowo bez urządzeń z § 256 ust. 2 wyjście do klatki nie kończy dojścia i należałoby je mierzyć aż do wyjścia z budynku.",
-   "basis": "§ 256 ust. 3 WT; § 256 ust. 2 WT",
-   "quote": "W tym nie więcej niż 20 m na poziomej drodze ewakuacyjnej.",
-   "fix": "Druga klatka schodowa we wschodniej części budynku (dwa dojścia: do 60 m dla krótszego) albo skrócenie dojścia; powiększenie długości jest możliwe tylko na zasadach § 256 ust. 4 (samoczynne oddymianie drogi ewakuacyjnej, stałe urządzenia gaśnicze wodne)."
+   "should": "W strefie ZL III przy jednym dojściu dopuszcza się 30 m, w tym nie więcej niż 20 m na poziomej drodze ewakuacyjnej na jednej kondygnacji. Odcinek korytarza kondygnacji ma 29,5 m, czyli o 9,5 m za dużo. Dodatkowo bez urządzeń z § 268 ust. 2 (uruchamianych samoczynnie przez system wykrywania dymu) wyjście do klatki nie kończy dojścia i należałoby je mierzyć aż do wyjścia z budynku.",
+   "basis": "§ 268 ust. 4 WT 2026; § 268 ust. 2 WT 2026",
+   "quote": "W tym niewięcej niż 20 m na poziomej drodze ewakuacyjnej na jednej kondygnacji",
+   "fix": "Druga klatka schodowa we wschodniej części budynku (dwa dojścia: do 60 m dla krótszego) albo skrócenie dojścia; powiększenie długości jest możliwe tylko na zasadach § 268 ust. 5 i 6 (stałe samoczynne urządzenia gaśnicze wodne, samoczynne oddymianie drogi ewakuacyjnej uruchamiane przez system wykrywania dymu)."
   },
   {
    "id": "u4",
    "kind": "błąd",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 5; rys. 1 – wymiar 1,20",
    "marker": {
     "d": "R1",
@@ -1710,10 +1718,10 @@
    },
    "title": "Za wąski korytarz ewakuacyjny",
    "is": "Korytarz o szerokości 1,20 m służy do ewakuacji 45 osób.",
-   "should": "Szerokość poziomej drogi ewakuacyjnej: co najmniej 0,6 m na 100 osób, lecz nie mniej niż 1,4 m. Szerokość 1,2 m dopuszcza się tylko wtedy, gdy droga służy ewakuacji nie więcej niż 20 osób.",
-   "basis": "§ 242 ust. 1 i 2 WT",
-   "quote": "przyjmując co najmniej 0,6 m na 100 osób, lecz nie mniej niż 1,4 m",
-   "fix": "Poszerzyć korytarz do 1,40 m; drzwi otwierane do pomieszczeń, żeby skrzydła nie zawężały korytarza (§ 242 ust. 4)."
+   "should": "Szerokość poziomej drogi ewakuacyjnej liczy się według liczby osób na danej kondygnacji: co najmniej 0,6 m na 100 osób, lecz nie mniej niż 1,4 m. Szerokość 1,2 m dopuszcza się tylko wtedy, gdy droga służy ewakuacji nie więcej niż 20 osób.",
+   "basis": "§ 255 ust. 1 i 2 WT 2026",
+   "quote": "przyjmując co najmniej 0,6 m na 100 osób, lecz niemniej niż 1,4 m",
+   "fix": "Poszerzyć korytarz do 1,40 m; drzwi otwierane do pomieszczeń, żeby skrzydła nie zawężały korytarza (§ 255 ust. 4). Po dodaniu drugiej klatki szerokość liczy się przy założeniu niedostępności jednego dojścia (§ 255 ust. 1), co przy 45 osobach nadal daje 1,40 m."
   },
   {
    "id": "u5",
@@ -1752,7 +1760,7 @@
    "id": "u7",
    "kind": "błąd",
    "weight": 2,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 5 i 6; rys. 1 – korytarz",
    "marker": {
     "d": "R1",
@@ -1763,22 +1771,22 @@
    },
    "title": "Brak awaryjnego oświetlenia ewakuacyjnego na korytarzach bez okien",
    "is": "Awaryjnego oświetlenia ewakuacyjnego nie przewiduje się, bo budynek nie jest wysoki; jednocześnie korytarze są oświetlone wyłącznie światłem sztucznym.",
-   "should": "Awaryjne oświetlenie ewakuacyjne stosuje się na drogach ewakuacyjnych oświetlonych wyłącznie światłem sztucznym, niezależnie od wysokości budynku. Powinno działać co najmniej 1 godzinę.",
-   "basis": "§ 181 ust. 3 pkt 2 lit. b WT; § 181 ust. 5 WT",
-   "quote": "na drogach ewakuacyjnych: […] oświetlonych wyłącznie światłem sztucznym",
+   "should": "Awaryjne oświetlenie ewakuacyjne stosuje się na drodze ewakuacyjnej oświetlonej wyłącznie światłem sztucznym, niezależnie od wysokości budynku. Powinno działać co najmniej 1 godzinę od zaniku oświetlenia podstawowego.",
+   "basis": "§ 185 ust. 3 pkt 2 lit. b WT 2026; § 185 ust. 5 WT 2026",
+   "quote": "na drodze ewakuacyjnej: […] oświetlonej wyłącznie światłem sztucznym",
    "fix": "Zaprojektować awaryjne oświetlenie ewakuacyjne korytarzy."
   },
   {
    "id": "u8",
    "kind": "brak",
    "weight": 1,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 6",
    "title": "Brak przeciwpożarowego wyłącznika prądu",
    "is": "Opis nie wspomina o przeciwpożarowym wyłączniku prądu; kubatura strefy pożarowej wynosi 8 760 m³.",
-   "should": "Przeciwpożarowy wyłącznik prądu stosuje się w strefach pożarowych o kubaturze przekraczającej 1000 m³. Powinien znajdować się w pobliżu głównego wejścia lub złącza i być oznakowany.",
-   "basis": "§ 183 ust. 2 i 3 WT",
-   "quote": "należy stosować w strefach pożarowych o kubaturze przekraczającej 1000 m3",
+   "should": "Przeciwpożarowy wyłącznik prądu stosuje się w strefie pożarowej o kubaturze brutto przekraczającej 1000 m³. Urządzenie wykonawcze umieszcza się w złączu kablowym lub przy wejściu kabli zasilających, a urządzenie uruchamiające – w miejscu projektowanego dostępu dla ekip ratowniczych, przy wejściu do budynku, z oznakowaniem.",
+   "basis": "§ 187 ust. 1 pkt 6 WT 2026; § 187 ust. 3–5 WT 2026",
+   "quote": "o kubaturze brutto przekraczającej 1000 m3 lub zawierającej strefę zagrożenia wybuchem",
    "fix": "Uzupełnić opis i projekt instalacji elektrycznej o przeciwpożarowy wyłącznik prądu."
   },
   {
@@ -1845,7 +1853,7 @@
    "id": "u12",
    "kind": "błąd",
    "weight": 3,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 9; rys. 2 – wymiar 6,50",
    "marker": {
     "d": "R2",
@@ -1855,23 +1863,23 @@
     ]
    },
    "title": "Za mała odległość od budynku sąsiedniego",
-   "is": "Odległość 6,5 m między ścianami z oknami budynku biurowego (ZL) i mieszkalnego (ZL).",
-   "should": "Odległość między ścianami zewnętrznymi budynków ZL, które nie są ścianami oddzielenia przeciwpożarowego, wynosi co najmniej 8 m, jeżeli ściany mają na ponad 65% powierzchni klasę E z kolumny 5 tabeli w § 216 ust. 1. Tak będzie po przyjęciu klasy „B”: ściana wschodnia E I 60 poza oknami (okna 16%), ściana budynku mieszkalnego E I 30 poza oknami (okna 20%). Ściana zaprojektowana jako E I 30 nie ma klasy E 60 wymaganej dla klasy „B”, więc w obecnym stanie wymagana odległość rośnie o 100%, do 16 m. W pasie tej szerokości ściana budynku biurowego musiałaby spełniać wymagania dla ściany oddzielenia przeciwpożarowego obu budynków.",
-   "basis": "§ 271 ust. 1 WT; § 271 ust. 5 WT; § 271 ust. 10 WT; § 232 ust. 4 WT",
-   "quote": "nie powinna, z zastrzeżeniem ust. 2 i 3, być mniejsza niż odległość w metrach określona w poniższej tabeli",
-   "fix": "Odsunąć budynek na co najmniej 8 m albo wykonać ścianę wschodnią jako ścianę oddzielenia przeciwpożarowego (dla klasy „B”: R E I 120, otwory najwyżej 15% powierzchni ściany, zamknięte E I 60 – § 232 ust. 2 i 4; obecne okna zajmują 16%), albo zastosować stałe urządzenia gaśnicze wodne we wszystkich strefach przylegających do tej ściany: zmniejszenie o 25% daje 6,0 m (§ 271 ust. 7)."
+   "is": "Odległość 6,5 m między ścianami z oknami budynku biurowego (ZL III) i mieszkalnego (ZL IV).",
+   "should": "Odległość między ścianami zewnętrznymi budynków ZL, które nie są ścianami oddzielenia przeciwpożarowego, wynosi co najmniej 8 m, jeżeli ściany mają na ponad 65% powierzchni klasę E z kolumny 6 tabeli w § 227 ust. 1. Tak będzie po przyjęciu klasy „B”: ściana wschodnia EI 60 poza oknami (okna 16%), ściana budynku mieszkalnego EI 30 poza oknami (okna 20%); obie ściany i oba przekrycia dachów są NRO, więc § 283 ust. 2 nie zwiększa odległości. Ściana zaprojektowana jako EI 30 nie ma klasy E 60 wymaganej dla klasy „B”, więc w obecnym stanie ma klasę E z kolumny 6 na mniej niż 30% powierzchni i wymagana odległość rośnie o 100%, do 16 m. W pasie tej szerokości ściana budynku biurowego musiałaby spełniać wymagania dla ściany oddzielenia przeciwpożarowego obu budynków.",
+   "basis": "§ 283 ust. 1 WT 2026; § 283 ust. 4 WT 2026; § 283 ust. 11 WT 2026; § 243 ust. 3 WT 2026",
+   "quote": "nie może być mniejsza niż odległość w metrach określona w poniższej tabeli:",
+   "fix": "Odsunąć budynek na co najmniej 8 m albo wykonać ścianę wschodnią jako ścianę oddzielenia przeciwpożarowego (dla klasy „B”: REI 120, otwory najwyżej 15% powierzchni ściany, zamknięte EI 60 – § 243 ust. 3 i 9; obecne okna zajmują 16%), albo zastosować stałe samoczynne urządzenia gaśnicze wodne we wszystkich strefach przylegających do tej ściany: zmniejszenie o 25% daje 6,0 m (§ 283 ust. 6)."
   },
   {
    "id": "p1",
    "kind": "poprawne",
    "weight": 1,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 2 i 5",
    "title": "Sala szkoleniowa na 40 osób nie zmienia kwalifikacji",
    "is": "Sala szkoleniowa 48,0 m² z 40 miejscami, jedne drzwi 0,90 m otwierane do wewnątrz, budynek w ZL III.",
-   "should": "ZL I, dwa wyjścia i drzwi otwierane na zewnątrz dotyczą pomieszczeń przeznaczonych dla ponad 50 osób. Nawet przy wskaźniku 1 m² na osobę z § 236 ust. 6 pkt 1 sala mieści 48 osób. Szerokość drzwi: 0,6 m na 100 osób, nie mniej niż 0,9 m.",
-   "basis": "§ 209 ust. 2 pkt 1 WT; § 238 pkt 1 WT; § 239 ust. 1 i ust. 2 pkt 3 WT",
-   "fix": "Warto zastrzec w uzgodnieniu, że zwiększenie liczby miejsc ponad 50 zmieni kwalifikację na ZL I ze wszystkimi skutkami."
+   "should": "ZL I, dwa wyjścia i drzwi otwierane na zewnątrz dotyczą pomieszczeń przeznaczonych dla więcej niż 50 osób. Nawet przy wskaźniku 1 m² na osobę z § 247 ust. 8 pkt 1 sala mieści 48 osób. Szerokość drzwi: 0,6 m na 100 osób, nie mniej niż 0,9 m.",
+   "basis": "§ 220 ust. 2 pkt 1 WT 2026; § 249 ust. 1 pkt 1 WT 2026; § 250 ust. 1 i ust. 2 pkt 3 WT 2026",
+   "fix": "Warto zastrzec w uzgodnieniu, że zwiększenie liczby miejsc ponad 50 zmieni kwalifikację na ZL I ze wszystkimi skutkami, w tym dwa wyjścia otwierane na zewnątrz, oddalone od siebie o co najmniej L = √(2P)/2 = √(2 · 48,0)/2 ≈ 4,90 m (§ 249 ust. 3)."
   },
   {
    "id": "p2",
@@ -1883,26 +1891,53 @@
    "is": "Nie przewiduje się systemu sygnalizacji pożarowej ani dźwiękowego systemu ostrzegawczego.",
    "should": "W budynkach użyteczności publicznej oba systemy są wymagane dopiero w budynkach wysokich i wysokościowych. Budynek ma 14,60 m, więc obowiązku nie ma.",
    "basis": "§ 28 ust. 1 pkt 10 rozp. MSWiA z 7.06.2010; § 29 ust. 1 pkt 5 rozp. MSWiA z 7.06.2010",
-   "fix": "Do uruchamiania urządzeń chroniących klatkę schodową przed dymem potrzebny jest jednak system wykrywania dymu (§ 245 WT)."
+   "fix": "Do uruchamiania urządzeń chroniących klatkę schodową przed dymem potrzebny jest jednak system wykrywania dymu (§ 259 pkt 3 WT 2026)."
   },
   {
    "id": "p3",
    "kind": "poprawne",
    "weight": 1,
-   "act": "wt_2002",
+   "act": "wt_2026",
    "where": "opis, pkt 8",
    "title": "Brak dźwigu dla ekip ratowniczych",
    "is": "Dźwig dla ekip ratowniczych nie jest wymagany.",
-   "should": "Dźwig dla ekip ratowniczych jest wymagany w budynku ZL I, II, III lub V z kondygnacją o posadzce powyżej 25 m nad poziomem terenu oraz w wysokościowym ZL IV.",
-   "basis": "§ 253 ust. 1 WT",
+   "should": "Dźwig dla ekip ratowniczych jest wymagany w budynku ZL I, II, III lub V z kondygnacją o posadzce powyżej 25 m nad poziomem terenu przy najniżej położonym wejściu, w wysokościowym ZL IV oraz w budynku o trzech lub więcej kondygnacjach podziemnych. Najwyższa posadzka jest tu znacznie poniżej 25 m, a budynek jest niepodpiwniczony.",
+   "basis": "§ 267 ust. 1 WT 2026",
    "fix": ""
+  },
+  {
+   "id": "p4",
+   "kind": "poprawne",
+   "weight": 1,
+   "act": "wt_2026",
+   "where": "opis, pkt 2 i 5",
+   "title": "Brak miejsca oczekiwania na ewakuację",
+   "is": "Miejsca oczekiwania na ewakuację nie wyznacza się; w budynku nie przewiduje się pomieszczeń dla osób niezdolnych do ewakuacji klatkami schodowymi.",
+   "should": "WT 2026 wprowadziły miejsce oczekiwania na ewakuację, ale jako rozwiązanie dopuszczalne, a nie obowiązkowe: służy ewakuacji osób niezdolnych do ewakuacji klatkami schodowymi na tej samej kondygnacji. Gdy takich pomieszczeń nie przewidziano, obowiązku nie ma. Jeżeli projektant je wyznaczy, w budynku SW wydziela się je ścianami i stropami EI 60 lub REI 60 z drzwiami EI 30 S200 i wyposaża m.in. w oświetlenie awaryjne 5 lx, wentylację i EVCS, a dojście do niego ma najwyżej 20 m.",
+   "basis": "§ 247 ust. 3 WT 2026; § 252 ust. 1 i 3 WT 2026; § 258 ust. 1 WT 2026",
+   "quote": "dopuszcza się zapewnienie warunków umożliwiających ich ewakuację na tej samej kondygnacji",
+   "fix": "Jeżeli w toku projektu przewidziane zostaną stanowiska pracy dla osób na wózkach na kondygnacjach +1 do +3, trzeba będzie rozważyć miejsce oczekiwania na ewakuację lub dźwig ewakuacyjny (§ 253)."
+  },
+  {
+   "id": "p5",
+   "kind": "poprawne",
+   "weight": 1,
+   "act": "wt_2026",
+   "where": "opis, pkt 9; rys. 2 – budynek mieszkalny",
+   "marker": {
+    "d": "R2",
+    "at": [
+     73.0,
+     27.6
+    ]
+   },
+   "title": "Dach niższego budynku mieszkalnego bliżej niż 8 m od ściany biurowca",
+   "is": "Budynek mieszkalny o wysokości 11,80 m stoi 6,5 m od wyższej ściany biurowca (14,60 m); ma stropodach żelbetowy REI 60 z przekryciem NRO.",
+   "should": "Przekrycie dachu budynku niższego usytuowanego bliżej niż 8 m od ściany budynku wyższego ma w pasie 8 m być NRO, z konstrukcją dachu R 30 i przekryciem RE 30. WT 2026 stosują ten warunek bez względu na to, czy ściana budynku wyższego ma otwory. Stropodach REI 60 z przekryciem NRO spełnia go, więc z tego powodu odsunięcie ani zmiana ściany biurowca nie są potrzebne (o odległości przesądza § 283 – pozycja u12).",
+   "basis": "§ 229 ust. 1 WT 2026",
+   "quote": "Przekrycie dachu budynku niższego, usytuowanego w odległości mniejszej niż 8 m lub przyległego do ściany",
+   "fix": "Po odsunięciu biurowca na 8 m warunek przestaje mieć zastosowanie."
   }
  ],
- "summary": "Projekt wymaga uzgodnienia, ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej. Przesądzają o tym cztery sprawy: zaniżona klasa odporności pożarowej, klatka schodowa bez ochrony przed zadymieniem, za długie dojście przy jednej klatce i za mała odległość od budynku sąsiedniego.\nPozostałe uwagi dotyczą korytarza, zasięgu hydrantów, gaśnic, oświetlenia awaryjnego, wyłącznika prądu, drogi pożarowej i ilości wody. Wszystkie da się usunąć zmianami projektu, bez odstępstwa.\nOdstępstwo albo zgoda na rozwiązania zamienne byłyby potrzebne tylko wtedy, gdyby inwestor nie chciał spełnić wymagań wprost, na przykład zrezygnował z drugiej klatki schodowej.",
- "review": {
-  "date": "2026-11-25",
-  "solverFound": 12,
-  "issues": 12,
-  "note": "Poprawiono rysunek klatki K1 (spoczniki 1,50 m), dorysowano łuk drogi pożarowej R 11 m i dojście od wyjścia z K1, uzupełniono opis o dane potrzebne do rozstrzygnięć (pobór z dwóch hydrantów, udział okien, dach, sieć wodociągowa, oświadczenie inwestora) i doprecyzowano pozycje 5, 10, 11 i 12 klucza."
- }
+ "summary": "Projekt wymaga uzgodnienia i podlega warunkom technicznym z 2026 r., ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej. Przesądzają o tym cztery sprawy: zaniżona klasa odporności pożarowej (§ 223 ust. 2 WT 2026), klatka schodowa bez drzwi dymoszczelnych i ochrony przed zadymieniem uruchamianej przez system wykrywania dymu (§ 259 pkt 3), za długie dojście przy jednej klatce (§ 268 ust. 4) i za mała odległość od budynku sąsiedniego (§ 283 ust. 1 i 4).\nPozostałe uwagi dotyczą korytarza, zasięgu hydrantów, gaśnic, oświetlenia awaryjnego, wyłącznika prądu, drogi pożarowej i ilości wody. Wszystkie da się usunąć zmianami projektu, bez odstępstwa. Brak miejsca oczekiwania na ewakuację, systemu sygnalizacji pożarowej i dźwigu dla ekip ratowniczych oraz dach sąsiedniego budynku w pasie 8 m nie są niezgodnościami.\nOdstępstwo albo zgoda na rozwiązania zamienne byłyby potrzebne tylko wtedy, gdyby inwestor nie chciał spełnić wymagań wprost, na przykład zrezygnował z drugiej klatki schodowej."
 }
