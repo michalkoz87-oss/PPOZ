@@ -358,5 +358,32 @@
   "ref": "PN-EN 671-1:2012 pkt 4.2.3",
   "conf": "wysoka",
   "week": 8
+ },
+ {
+  "id": "T08-41",
+  "topic": "R1",
+  "front": "Do jakiej grupy wysokości należy budynek mieszkalny o 11 kondygnacjach nadziemnych i od jakiego poziomu liczy się wysokość według WT 2026?",
+  "back": "Wysoki (W): ponad 9 do 18 kondygnacji nadziemnych (próg jak w WT 2002). Od 1.12.2026 wysokość i kondygnacje nadziemne liczy się względem poziomu przylegającego terenu (w WT 2002: nad poziomem terenu).",
+  "ref": "§ 8 ust. 1 pkt 3 i ust. 2 WT 2026",
+  "conf": "wysoka",
+  "week": 8
+ },
+ {
+  "id": "T08-42",
+  "topic": "R1",
+  "front": "Co ma nastąpić po uruchomieniu przeciwpożarowego wyłącznika prądu w budynku z instalacją fotowoltaiczną?",
+  "back": "Zadziałanie wyłącznika awaryjnego PV: napięcie DC poza strefą modułów spada poniżej 30 V w czasie do 30 s albo przewody DC wewnątrz budynku zostają odłączone. W WT 2002 takiego przepisu nie było.",
+  "ref": "§ 304 ust. 1 i 3 WT 2026",
+  "conf": "wysoka",
+  "week": 8
+ },
+ {
+  "id": "T08-43",
+  "topic": "R1",
+  "front": "Jakie wydzielenie ma mieć miejsce oczekiwania na ewakuację w budynku średniowysokim według WT 2026?",
+  "back": "Ściany i stropy co najmniej EI 60 / REI 60, drzwi EI 30 S200 (N: EI/REI 30; WW: EI/REI 120 i drzwi EI 60 S200); pomieszczenie co najmniej 1,5 m × 3 m. Instytucja nowa, WT 2002 jej nie znały.",
+  "ref": "§ 252 ust. 1 pkt 1 i ust. 3 pkt 1 WT 2026",
+  "conf": "wysoka",
+  "week": 8
  }
 ]
