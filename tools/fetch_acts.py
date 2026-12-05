@@ -46,7 +46,7 @@ COLS = {'woda_drogi_2009'}
 ACTS=[
  ('ustawa_ppoz','DU/1991/351'),('ustawa_psp','DU/1991/400'),('prawo_budowlane','DU/1994/414'),('pos','DU/2001/627'),
  ('ustawa_odpady','DU/2013/21'),('ustawa_imprezy_masowe','DU/2009/504'),('ustawa_wyroby_budowlane','DU/2004/881'),
- ('rozp_ppoz_2010','DU/2010/719'),('wt_2002','DU/2002/690'),('woda_drogi_2009','DU/2009/1030'),
+ ('rozp_ppoz_2010','DU/2010/719'),('wt_2002','DU/2002/690'),('wt_2026','DU/2026/1579'),('woda_drogi_2009','DU/2009/1030'),
  ('uzgadnianie_2023','DU/2023/1563'),('uzgadnianie_2021_uchylone','DU/2021/1722'),('uzgadnianie_2015_uchylone','DU/2015/2117'),
  ('projekt_bud_2020','DU/2020/1609'),('bazy_paliw_2023','DU/2023/1707'),('bazy_paliw_2005_uchylone','DU/2005/2063'),
  ('wyroby_2007','DU/2007/1002'),('seveso_2016','DU/2016/138'),('metro_2023','DU/2023/1210'),('metro_2011_uchylone','DU/2011/859'),

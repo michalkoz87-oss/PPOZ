@@ -1,10 +1,10 @@
-# INDEKS KORPUSU PRZEPISÓW (stan prawny wg API Sejmu ELI na 2026-11-24)
+# INDEKS KORPUSU PRZEPISÓW (stan prawny wg API Sejmu ELI na 2026-12-05)
 
 Pliki tekstowe w katalogu `akty/` (konwersja PDF→tekst, układ zachowany; tabele mogą być rozsunięte). Szukaj: `grep -n -i 'fraza' plik`, czytaj kontekst: `sed -n 'OD,DOp' plik`.
 
 ## NAJWAŻNIEJSZE ZMIANY STANU PRAWNEGO
 
-1. **WT budynków (rozp. MI z 12.04.2002) UTRACIŁY MOC z dniem 21.09.2026** (art. 66 ustawy o zapewnianiu dostępności; upływ 84 miesięcy). Nowego rozporządzenia do 24.11.2026 NIE ogłoszono (projekt w notyfikacji UE). Prawo budowlane art. 102a–102c: przez 18 miesięcy od 20.09.2026 (do 20.03.2028) można projektować wg przepisów obowiązujących do 19.09.2026 po złożeniu oświadczenia inwestora. NA POTRZEBY KLUCZA: ostatnie brzmienie WT 2002 (t.j. 2022 + zmiany 2023/2024, plik wt_2002.txt) traktuj jako przepisy odniesienia — NIE oznaczaj z tego powodu pytań jako 'uchylone'. Oznacz 'zmienione' tylko wtedy, gdy nowelizacja WT zmieniła odpowiedź względem daty egzaminu.
+1. **NOWE WT: rozp. Ministra Finansów i Gospodarki z 20.11.2026 (Dz.U. 2026 poz. 1579), plik akty/wt_2026.txt — OBOWIĄZUJE od 1.12.2026** (§ 395; wyjątki: § 358 ust. 2 i 4 od 31.12.2026, § 358 ust. 3 od 31.12.2029). Bezpieczeństwo pożarowe to DZIAŁ VI (numeracja paragrafów INNA niż w WT 2002 — zawsze szukaj po treści, nie po numerze). Przepisy przejściowe: § 393 (rozdz. 8 działu III) i § 394 — dla zamierzeń z wnioskiem/pozwoleniem/zgłoszeniem/legalizacją sprzed 1.12.2026 stosuje się WT 2002 w brzmieniu z 20.09.2026 (inwestor może wnioskować o nowe). WT 2002 (rozp. MI z 12.04.2002, plik wt_2002.txt) utraciły moc 21.09.2026 (art. 66 ustawy o zapewnianiu dostępności); między 21.09 a 30.11.2026 nie było WT. NA POTRZEBY KLUCZA: "ans" ustalaj wg WT 2002 (tak pytała komisja), a "stan"/"ansNow" wg WT 2026: "aktualne" gdy nowe WT dają tę samą odpowiedź, "zmienione" + nowa odpowiedź, gdy wartość lub zasada się zmieniła (w stanNote podaj § WT 2026), "uchylone" gdy nowe WT nie mają odpowiednika.
    To samo dotyczy: sieci gazowych (rozp. MG 26.04.2013) i WT użytkowania budynków mieszkalnych (1999) — utraciły moc 21.09.2026 bez następcy; traktuj ostatnie brzmienie jako odniesienie.
 2. **Uzgadnianie projektów**: rozp. 2015 → 2021 → OBOWIĄZUJE rozp. MSWiA z 5.08.2023 (uzgadnianie_2023.txt).
 3. **Bazy i stacje paliw**: rozp. MG 21.11.2005 uchylone → OBOWIĄZUJE rozp. MKiŚ z 24.07.2023 (bazy_paliw_2023.txt).

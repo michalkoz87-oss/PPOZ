@@ -2690,8 +2690,10 @@ svg.dw { display: block; width: 100%; height: auto; font-family: var(--f-body); 
 
     /* ---------- stan prawny (informacja jednorazowa) ---------- */
     function legalNote() {
-      var m = P.data.meta, wt = P.data.actById.wt_2002, text;
-      if (wt && !wt.inForce) {
+      var m = P.data.meta, wt = P.data.actById.wt_2002, wtNew = P.data.actById.wt_2026, text;
+      if (wtNew && wtNew.inForce) {
+        text = 'Od 1.12.2026 obowiązują nowe warunki techniczne (Dz.U. 2026 poz. 1579). Pytania egzaminacyjne odwołują się do WT z 2002 r.; przy pytaniu widać, czy nowe WT zmieniły odpowiedź. WT z 2002 r. stosuje się nadal do spraw wszczętych przed 1.12.2026 (§ 394).';
+      } else if (wt && !wt.inForce) {
         var d = wt.repealDate ? F.dm(wt.repealDate) + '.' + U.parse(wt.repealDate).getFullYear() : '21.09.2026';
         text = 'Warunki techniczne budynków z 2002 r. utraciły moc ' + d + '; nowych jeszcze nie ogłoszono. Aplikacja uczy ostatniego brzmienia i aktualnych wydań norm.';
       } else text = 'Pytania i lekcje opisują przepisy oraz wydania norm według tego stanu. Zmiany sprawdzaj w źródłach.';

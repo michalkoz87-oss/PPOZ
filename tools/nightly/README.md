@@ -6,7 +6,7 @@ uruchamiać tylko w nocy (zadanie cykliczne startuje o 23:30 czasu polskiego). J
 
 Kolejność bloków: R → K → K2 → H → P → D1 → D2 → D3 → E1 → E2 → W1 → W2 → Z (`content/key/progress.json`, pole `order`).
 Bloki R–Z z `blocks.json` to weryfikacja klucza pytań testowych; K i K2 to kazusy części ustnej (opis niżej).
-Warunki techniczne (W1, W2) są na końcu, bo nowe rozporządzenie jest podpisane, ale nieogłoszone.
+Warunki techniczne (W1, W2): od 1.12.2026 obowiązują nowe WT (Dz.U. 2026 poz. 1579, akty/wt_2026.txt); „ans” według WT 2002, „stan” według WT 2026.
 Stan postępu: `content/key/progress.json` (`done`: bloki ukończone).
 
 ## Kroki
