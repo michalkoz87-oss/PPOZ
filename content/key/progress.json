@@ -192,5 +192,39 @@
       "note": "Bez narzędzia Workflow (osobni agenci). Arbiter: 454 (B, +50% do 20 m = 30 m), 26 (b, pewność średnia). Sceptyk niczego nie obalił, poprawił cytat w 503. Normy: PN-B-02877-4:2001 z Az1:2006 i PN-EN 12101-6:2007 (wycofane); brak PN-B-02877-4:2025, PN-EN 12101-1/-2/-8/-13, PN-EN 13501-2/-4. Bez klucza: 130, 138, 142, 172, 386, 396, 404, 427, 438, 447, 459, 472, 482, 494, 511, 522, 530, 545.",
       "tokens": 2700000
     }
+  },
+  "wt2026": {
+    "date": "2026-12-05",
+    "act": "Dz.U. 2026 poz. 1579 (w mocy od 1.12.2026)",
+    "konkordancja": [
+      "content/reference/WT_konkordancja_1.md",
+      "_2.md",
+      "_3.md"
+    ],
+    "keyChecked": 120,
+    "keyChanged": [
+      193,
+      236,
+      285,
+      294,
+      326,
+      377,
+      384,
+      423,
+      532
+    ],
+    "cases": "K01–K06 przerobione na WT 2026 i sprawdzone przez sceptyka",
+    "lessons": [
+      "T01",
+      "T02",
+      "T08",
+      "T09",
+      "T11",
+      "T13",
+      "T14",
+      "T15",
+      "T16"
+    ],
+    "note": "Klucz: 'ans' według WT 2002 (data egzaminu), 'stan'/'ansNow' według WT 2026. Bloki W1, W2 i pozostałe stosują tę zasadę."
   }
 }

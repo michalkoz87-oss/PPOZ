@@ -5207,7 +5207,7 @@ svg.dw { display: block; width: 100%; height: auto; font-family: var(--f-body); 
         row('Cytat', f.quote ? h('span.quote', '„' + f.quote + '”') : null);
         row(issue ? 'Jak poprawić' : 'Uwaga', f.fix);
         list.appendChild(h('div.case-find', h('div.case-q', h('span.n.' + (issue ? 'bad' : 'ok'), String(i + 1)),
-          h('div', h('div.row.between', h('h4', f.title), h('span.row', ui.chip(k[0], k[1]), issue && (f.weight || 1) >= 3 ? ui.chip('waga 3') : null, f.act === 'wt_2002' ? ui.chip('wg WT z 2002 r.') : null)), dl,
+          h('div', h('div.row.between', h('h4', f.title), h('span.row', ui.chip(k[0], k[1]), issue && (f.weight || 1) >= 3 ? ui.chip('waga 3') : null, f.act === 'wt_2002' ? ui.chip('wg WT z 2002 r.') : f.act === 'wt_2026' ? ui.chip('wg WT z 2026 r.') : null)), dl,
             h('div.row', ui.seg(opts, s.found[f.id] || 0, function (v) { s.found[f.id] = v; save(c.id); paintSum(); }),
               f.marker ? h('span.small.muted', 'na rysunku: nr ' + (i + 1)) : null)))));
       });

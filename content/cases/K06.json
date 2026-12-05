@@ -68,12 +68,12 @@
       {
         "no": "4",
         "h": "Podział na strefy pożarowe",
-        "text": "- Strefa ZL IV: kondygnacje nadziemne i piwnica, 2 322,9 m². Strefa obejmuje część podziemną, więc jej dopuszczalna powierzchnia wynosi 50% z 5 000 m², czyli 2 500 m².\n- Piwnica nie jest oddzielona od części nadziemnej, ponieważ budynek jest średniowysokim budynkiem ZL IV. Dźwig osobowy zjeżdża do piwnicy; drzwi przystankowe w piwnicy nie mają klasy odporności ogniowej.\n- Strefa garażu: 1 485,1 m² (dopuszczalna 5 000 m²).\n- Ściana między piwnicą a garażem jest ścianą oddzielenia przeciwpożarowego R E I 120 z żelbetu, posadowioną na własnym fundamencie; przepusty instalacyjne E I 120. Strop nad garażem jest stropodachem z warstwą gruntu i nawierzchnią dziedzińca."
+        "text": "- Strefa ZL IV: kondygnacje nadziemne i piwnica, 2 322,9 m². Strefa obejmuje część podziemną, więc jej dopuszczalna powierzchnia wynosi 50% z 5 000 m², czyli 2 500 m².\n- Piwnica nie jest oddzielona od części nadziemnej, ponieważ budynek jest średniowysokim budynkiem ZL IV. Dźwig osobowy zjeżdża do piwnicy; drzwi przystankowe w piwnicy nie mają klasy odporności ogniowej. Szacht instalacyjny obok szybu dźwigu jest w piwnicy zamknięty ścianami R E I 60 bez otworów.\n- Strefa garażu: 1 485,1 m² (dopuszczalna 5 000 m²).\n- Ściana między piwnicą a garażem jest ścianą oddzielenia przeciwpożarowego R E I 120 z żelbetu, posadowioną na własnym fundamencie; przepusty instalacyjne E I 120. Strop nad garażem jest stropodachem z warstwą gruntu i nawierzchnią dziedzińca."
       },
       {
         "no": "5",
         "h": "Klasa odporności pożarowej i odporność ogniowa elementów",
-        "text": "Część mieszkalna: klasa „C”. Piwnica należy do strefy ZL IV, dlatego zgodnie z § 223 ust. 5 WT do ustalenia klasy przyjęto 7 kondygnacji i 21,85 m (18,55 m + 3,30 m); budynek pozostaje średniowysoki, klasa „C”.\nGaraż: klasa „D”, przyjęta według § 287 ust. 2 i § 223 ust. 4 WT jak dla budynku niskiego PM o gęstości obciążenia ogniowego do 500 MJ/m², ponieważ garaż ma jedną kondygnację, leży poza obrysem części mieszkalnej i nie ma nad nim innych kondygnacji.\nWszystkie elementy budynku są NRO. Ściany zewnętrzne ocieplone wełną mineralną, przekrycie stropodachu NRO, pasy międzykondygnacyjne 0,90 m. Nad ostatnią kondygnacją jest strop żelbetowy (stropodach). Drzwi wejściowe do mieszkań E I 15.",
+        "text": "Część mieszkalna: klasa „C”. Piwnica należy do strefy ZL IV, dlatego zgodnie z § 223 ust. 5 WT do ustalenia klasy przyjęto 7 kondygnacji i 21,85 m (18,55 m + 3,30 m); budynek pozostaje średniowysoki, klasa „C”.\nGaraż: klasa „D”, przyjęta według § 287 ust. 2 i § 223 ust. 4 WT jak dla budynku niskiego PM o gęstości obciążenia ogniowego do 500 MJ/m², ponieważ garaż ma jedną kondygnację, leży poza obrysem części mieszkalnej i nie ma nad nim innych kondygnacji.\nWszystkie elementy budynku są NRO. Ściany zewnętrzne NRO, ocieplone w systemie ETICS z wełną mineralną (A1) i wyprawą tynkarską, z podwójną warstwą zbrojoną nad otworami i do wysokości 2 m nad terenem; styk elewacji ze stropodachem z materiałów A1; przekrycie stropodachu NRO, pasy międzykondygnacyjne 0,90 m. Nad ostatnią kondygnacją jest strop żelbetowy (stropodach). Drzwi wejściowe do mieszkań E I 15.",
         "table": {
           "head": [
             "Element budynku",
@@ -1342,6 +1342,18 @@
             2.2
           ],
           "name": "dźwig",
+          "size": 0.6,
+          "flat": true
+        },
+        {
+          "t": "room",
+          "rect": [
+            9.9,
+            8.2,
+            2.7,
+            2.2
+          ],
+          "name": "szacht",
           "size": 0.6,
           "flat": true
         },
@@ -3612,7 +3624,7 @@
       "should": "Połączenie garażu z budynkiem wymaga przedsionka przeciwpożarowego spełniającego § 243 ust. 3, 4 i 14, zamykanego drzwiami E I 30 o klasie samoczynnego zamykania C5 (§ 292 ust. 1). Przedsionek ma rzut co najmniej 1,4 × 1,4 m, a jeżeli jest drogą komunikacji dla osób niepełnosprawnych – 1,5 × 1,5 m; obudowę w klasie z kolumny 5 tabeli § 243 ust. 3 (w budynku klasy „C” – E I 60) z materiałów A1 lub A2,d0; drzwi według kolumn 6 i 7 tej tabeli; wentylację co najmniej grawitacyjną w czasie pożaru, bo drzwi prowadzą na drogę ewakuacyjną (§ 243 ust. 14). Tu przedsionek leży na drodze osób niepełnosprawnych z garażu do dźwigu, który garaż stanowiący kondygnację budynku musi mieć (§ 103 ust. 4), więc obowiązuje 1,5 × 1,5 m – opisane 1,60 × 1,80 m wystarcza. Drzwi E I 60 spełniałyby tabelę § 243 ust. 3 dla otworu w ścianie oddzielenia budynku klasy „C”, ale dla garażu obowiązuje przepis szczególny. Zwolnienia dla dźwigu oddzielonego od garażu drzwiami E I 60 (§ 280 ust. 2 WT 2002) WT 2026 nie powtórzyły; wyjątek dotyczy już tylko budynku jednorodzinnego i rekreacji indywidualnej (§ 292 ust. 2). Opis i rysunek są sprzeczne, a według rysunku dym z garażu może przedostać się do piwnicy i do klatki K1 – jedynej drogi ewakuacji z mieszkań. Opis przedsionka nie podaje też klasy jego obudowy ani klasy samoczynnego zamykania drzwi.",
       "basis": "§ 292 ust. 1 i 2 WT; § 243 ust. 3 i 14 WT; § 103 ust. 4 WT",
       "quote": "Połączenie garażu z budynkiem wymaga zastosowania przedsionka przeciwpożarowego spełniającego warunki,",
-      "fix": "Wykonać w miejscu drzwi D2 przedsionek zgodny z opisem (1,60 × 1,80 m), z obudową E I 60 z materiałów A1 lub A2,d0, drzwiami E I 30 o klasie samoczynnego zamykania C5 i wentylacją grawitacyjną, i ujednolicić opis z rysunkiem. Drzwi przedsionka od strony garażu zostawić w miejscu D2 – inaczej trzeba ponownie sprawdzić odległość między wyjściami (p2).",
+      "fix": "Wykonać w miejscu drzwi D2 przedsionek zgodny z opisem (1,60 × 1,80 m), z obudową E I 60 z materiałów A1 lub A2,d0, drzwiami E I 30 o klasie samoczynnego zamykania C5 i wentylacją grawitacyjną, i ujednolicić opis z rysunkiem. Przejście z garażu do korytarza piwnicy ma w świetle tylko 1,40 m, więc przedsionek 1,60 × 1,80 m wymaga jego poszerzenia kosztem węzła cieplnego lub rowerowni. Drzwi przedsionka od strony garażu zostawić w miejscu D2 – inaczej trzeba ponownie sprawdzić odległość między wyjściami (p2).",
       "marker": {
         "d": "R2",
         "at": [
@@ -3629,7 +3641,7 @@
       "where": "opis, pkt 6; rys. 2 – rząd stanowisk przy ścianie południowej",
       "title": "Za długie przejścia z południowo-wschodniej części garażu",
       "is": "Projektant sprawdził tylko stanowisko w narożniku północno-wschodnim (36,6 m do drzwi D3). Środkowy rząd stanowisk sięga ściany wschodniej (pas 0,5 m przy ścianie nie jest przejściem – przejście ma co najmniej 0,9 m, § 248 ust. 12), a brama segmentowa B1 nie ma drzwi i nie może być wyjściem ewakuacyjnym (§ 251 ust. 3 – bramę garażową dopuszcza się do ewakuacji tylko w garażu na najwyżej 2 stanowiska; wyjście musi być dostępne także przy zamkniętym wyjeździe – § 290 ust. 7). Z drogi manewrowej południowej do drzwi D2 i D3 prowadzi więc tylko przejazd przy ścianie zachodniej. Z ostatniego stanowiska przy ścianie południowej, obok bramy, do drzwi D2 jest ok. 56 m najkrótszą drogą od najdalszego miejsca stanowiska, a ok. 63 m osiami dróg manewrowych, tak jak liczył projektant. Ponad 40 m ma najkrótszą drogą 7 stanowisk tego rzędu, a licząc osiami – wszystkie 9 stanowisk na wschód od hydrantu H33 przy ścianie południowej. Przejścia nie wyznacza się między samochodami zaparkowanymi w środkowym rzędzie: stanowisko postojowe nie jest drogą komunikacyjną, a odstęp między samochodami na stanowiskach szerokości 2,50 m jest zwykle węższy niż 0,9 m.",
-      "should": "Długość przejścia od stanowiska postojowego do najbliższego wyjścia ewakuacyjnego w garażu zamkniętym nie może przekraczać 40 m (§ 290 ust. 3 pkt 1). Można ją powiększyć o 50% przy stałych samoczynnych urządzeniach gaśniczych wodnych i o 50% przy samoczynnych urządzeniach oddymiających uruchamianych systemem wykrywania dymu, z wyjątkiem wentylacji strumieniowej (§ 290 ust. 6). Powiększenia sumuje się tylko w garażach o wysokości co najmniej 3 m (§ 290 ust. 6 zd. 2) – ten garaż ma 2,80 m w świetle, więc nawet przy obu urządzeniach dopuszczalne byłoby 60 m, mniej niż ok. 63 m osiami. W projekcie nie ma żadnego z tych urządzeń.",
+      "should": "Długość przejścia od stanowiska postojowego do najbliższego wyjścia ewakuacyjnego w garażu zamkniętym nie może przekraczać 40 m (§ 290 ust. 3 pkt 1). Można ją powiększyć o 50% przy stałych samoczynnych urządzeniach gaśniczych wodnych i o 50% przy samoczynnych urządzeniach oddymiających uruchamianych systemem wykrywania dymu, z wyjątkiem wentylacji strumieniowej (§ 290 ust. 6). Powiększenia sumuje się tylko w garażach o wysokości co najmniej 3 m (§ 290 ust. 6 zd. 2) – ten garaż ma 2,80 m w świetle konstrukcji (tak określa się wysokość garażu w § 100 pkt 1), więc nawet przy obu urządzeniach dopuszczalne byłoby 60 m, mniej niż ok. 63 m osiami. W projekcie nie ma żadnego z tych urządzeń.",
       "basis": "§ 290 ust. 3 pkt 1, ust. 6 i 7 WT; § 248 ust. 12 WT; § 251 ust. 3 WT",
       "quote": "w garażu zamkniętym – 40 m;",
       "fix": "Drzwi ewakuacyjne w bramie B1 albo tuż obok niej, otwierane ręcznie i dostępne przy zamkniętej bramie: wyjazd może być wtedy jednym z wyjść (§ 290 ust. 1 i 7, § 251 ust. 6). Z rzędu przy ścianie południowej do najbliższego wyjścia będzie wtedy najwyżej ok. 31 m najkrótszą drogą (ok. 37 m osiami dróg manewrowych), a z rzędu przy ścianie północnej – jak dotąd najwyżej 36,6 m do drzwi D3 według projektanta. Inna możliwość: dodatkowe wyjście w części wschodniej garażu albo wydzielone przejście przez środkowy rząd.",
@@ -3829,8 +3841,8 @@
       "marker": {
         "d": "R2",
         "at": [
-          11.2,
-          9.3
+          6.55,
+          8.4
         ]
       }
     },
@@ -3908,5 +3920,14 @@
       "fix": ""
     }
   ],
-  "summary": "Projekt wymaga uzgodnienia (budynek średniowysoki ze strefą ZL IV oraz wewnętrzna droga pożarowa) i podlega ocenie według WT 2026, ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej. Przesądzają o tym zaniżona klasa odporności pożarowej garażu („D” zamiast „C”) i połączenie garażu z piwnicą i klatką K1 bez przedsionka przeciwpożarowego, z którego WT 2026 nie zwalniają nawet dźwigu; istotne są też za długie przejścia z południowo-wschodniej części garażu.\nPozostałe usterki – wydajność hydrantów 33, brak detekcji gazu w garażu, klasa ścian oddzielających mieszkania, brak czujek dymu w mieszkaniach, drzwi D1 otwierane do wewnątrz, za wąskie biegi K1, za wąska droga pożarowa wzdłuż budynku, za daleki hydrant zewnętrzny, brak scenariusza pożarowego oraz dwie wynikające z nowych WT: piwnica nieoddzielona od reszty budynku (dźwig bez drzwi E I 30) i drzwi klatki K1 bez dymoszczelności – usuwa się zmianą projektu, bez odstępstwa.\nRozwiązania, które wyglądają podejrzanie, są zgodne: garaż poniżej 1 500 m² z bezpośrednim wyjazdem umożliwiającym usuwanie dymu nie wymaga oddymiania ani SSP, wyjścia D2 i D3 są od siebie dalej niż L = √(2P)/2 = 27,25 m, a 10 dm³/s z jednego hydrantu wystarcza dla budynku mieszkalnego z takim garażem."
+  "summary": "Projekt wymaga uzgodnienia (budynek średniowysoki ze strefą ZL IV oraz wewnętrzna droga pożarowa) i podlega ocenie według WT 2026, ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej. Przesądzają o tym zaniżona klasa odporności pożarowej garażu („D” zamiast „C”) i połączenie garażu z piwnicą i klatką K1 bez przedsionka przeciwpożarowego, z którego WT 2026 nie zwalniają nawet dźwigu; istotne są też za długie przejścia z południowo-wschodniej części garażu.\nPozostałe usterki – wydajność hydrantów 33, brak detekcji gazu w garażu, klasa ścian oddzielających mieszkania, brak czujek dymu w mieszkaniach, drzwi D1 otwierane do wewnątrz, za wąskie biegi K1, za wąska droga pożarowa wzdłuż budynku, za daleki hydrant zewnętrzny, brak scenariusza pożarowego oraz dwie wynikające z nowych WT: piwnica nieoddzielona od reszty budynku (dźwig bez drzwi E I 30) i drzwi klatki K1 bez dymoszczelności – usuwa się zmianą projektu, bez odstępstwa.\nRozwiązania, które wyglądają podejrzanie, są zgodne: garaż poniżej 1 500 m² z bezpośrednim wyjazdem umożliwiającym usuwanie dymu nie wymaga oddymiania ani SSP, wyjścia D2 i D3 są od siebie dalej niż L = √(2P)/2 = 27,25 m, a 10 dm³/s z jednego hydrantu wystarcza dla budynku mieszkalnego z takim garażem.",
+  "review": {
+    "date": "2026-12-05",
+    "solverFound": 0,
+    "solverFoundA": 0,
+    "solverFoundB": 0,
+    "issues": 14,
+    "refuted": 2,
+    "note": "Przerobiony na WT 2026 (Dz.U. 2026 poz. 1579); kontrola potwierdziła nowe pozycje (§ 264, § 259 pkt 3, § 249 ust. 3, § 290 ust. 6) przeliczeniem geometrii, doprecyzowała wysokość garażu i poszerzenie przejścia pod przedsionek oraz usunęła z opisu niezamierzone wątpliwości (elewacja wg § 227 ust. 11, szacht w piwnicy)."
+  }
 }
