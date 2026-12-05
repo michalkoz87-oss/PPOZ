@@ -2,13 +2,13 @@
   "id": "K06",
   "title": "Budynek mieszkalny wielorodzinny z garażem podziemnym",
   "level": 3,
-  "lead": "Projekt przed uzgodnieniem: sześciokondygnacyjny budynek mieszkalny z piwnicą i garażem podziemnym na 57 stanowisk. Czy garaż o powierzchni tuż poniżej 1 500 m² obejdzie się bez oddymiania?",
+  "lead": "Projekt przed uzgodnieniem, oceniany według nowych warunków technicznych: sześciokondygnacyjny budynek mieszkalny z piwnicą i garażem podziemnym na 57 stanowisk. Czy garaż o powierzchni tuż poniżej 1 500 m² obejdzie się bez oddymiania i co zmieniło się dla piwnicy i klatki schodowej?",
   "tags": [
     "ZL IV",
     "garaż podziemny",
     "budynek średniowysoki",
     "ocena projektu",
-    "uzgodnienie"
+    "WT 2026"
   ],
   "topics": [
     "W1",
@@ -23,8 +23,8 @@
     "P2",
     "U6"
   ],
-  "legal": "Wymagania budowlane podano według warunków technicznych z 2002 r. (tekst jednolity z 2022 r. ze zmianami z 2023 i 2024 r.). Rozporządzenie utraciło moc 21.09.2026, ale art. 102a Prawa budowlanego pozwala przez 18 miesięcy od 20.09.2026 sporządzić projekt według przepisów obowiązujących do 19.09.2026 po złożeniu oświadczenia inwestora. Do dnia sporządzenia kazusu nowych warunków technicznych nie ogłoszono; po ich ogłoszeniu klucz zostanie sprawdzony ponownie. Rozporządzenie MSWiA z 7.06.2010 stosowano w brzmieniu tekstu jednolitego z 2023 r. ze zmianą z 21.11.2024 r. (§ 28a – autonomiczne czujki dymu i tlenku węgla, w mocy od 23.12.2024 r.), której nie ma w tekście jednolitym. Pozostałe podstawy (rozporządzenia MSWiA z 2009 i 2023 r., ustawa o ochronie przeciwpożarowej, Prawo budowlane) obowiązują. Największą długość węża hydrantu 33 (30 m) przyjęto według PN-EN 671-1:2012, p. 4.4.3.",
-  "problem": "Projektant przekazał do uzgodnienia projekt zagospodarowania terenu i projekt architektoniczno-budowlany budynku mieszkalnego wielorodzinnego z garażem podziemnym. Na podstawie wyciągu z opisu i trzech rysunków proszę ocenić zgodność rozwiązań z wymaganiami ochrony przeciwpożarowej.\nProszę wskazać niezgodności i braki wraz z podstawą prawną i wartością wymaganą, odróżnić je od rozwiązań, które tylko wyglądają na niezgodne, powiedzieć, czy projekt można uzgodnić, oraz zaproponować sposób doprowadzenia go do zgodności.",
+  "legal": "Kazus oceniamy według warunków technicznych z 20.11.2026 r. (rozp. MFiG, Dz.U. 2026 poz. 1579), obowiązujących od 1.12.2026 r.: projekt jest składany dziś, wniosku o pozwolenie na budowę jeszcze nie złożono, a inwestor nie złożył oświadczenia z art. 102a ust. 1 Prawa budowlanego. Warunki techniczne z 2002 r. w brzmieniu z 20.09.2026 r. stosuje się tylko do zamierzeń, dla których przed 1.12.2026 r. złożono wniosek o pozwolenie na budowę lub zatwierdzenie projektu, wydano taką decyzję, dokonano zgłoszenia albo wszczęto legalizację (§ 394 ust. 1 WT 2026); ta sytuacja tu nie zachodzi. Paragrafy oznaczone „WT” to paragrafy WT 2026; odpowiedniki z WT 2002 podano tylko tam, gdzie zmiana przepisów ma znaczenie dla oceny. Rozporządzenie MSWiA z 7.06.2010 stosowano w brzmieniu tekstu jednolitego z 2023 r. ze zmianami z 21.11.2024 r. (m.in. § 28a – autonomiczne czujki dymu i tlenku węgla) i z 28.09.2026 r. (oznakowanie punktów schronienia, bez znaczenia dla kazusu). Pozostałe podstawy (rozporządzenia MSWiA z 24.07.2009 i 5.08.2023 r., ustawa o ochronie przeciwpożarowej, Prawo budowlane) obowiązują. Największą długość węża hydrantu 33 (30 m) przyjęto według PN-EN 671-1:2012, p. 4.4.3.",
+  "problem": "Projektant przekazał do uzgodnienia projekt zagospodarowania terenu i projekt architektoniczno-budowlany budynku mieszkalnego wielorodzinnego z garażem podziemnym, sporządzone według warunków technicznych obowiązujących od 1.12.2026 r. Na podstawie wyciągu z opisu i trzech rysunków proszę ocenić zgodność rozwiązań z wymaganiami ochrony przeciwpożarowej.\nProszę wskazać niezgodności i braki wraz z podstawą prawną i wartością wymaganą, odróżnić je od rozwiązań, które tylko wyglądają na niezgodne, powiedzieć, czy projekt można uzgodnić, oraz zaproponować sposób doprowadzenia go do zgodności.",
   "doc": {
     "title": "Budynek mieszkalny wielorodzinny z garażem podziemnym przy ul. Projektowanej – warunki ochrony przeciwpożarowej",
     "meta": [
@@ -42,7 +42,7 @@
       ],
       [
         "Przepisy techniczno-budowlane",
-        "Warunki techniczne z 12.04.2002 r.; inwestor złożył oświadczenie, o którym mowa w art. 102a ust. 1 Prawa budowlanego"
+        "Warunki techniczne z 20.11.2026 r. (Dz.U. 2026 poz. 1579); inwestor nie składał oświadczenia, o którym mowa w art. 102a ust. 1 Prawa budowlanego"
       ],
       [
         "Zakres wyciągu",
@@ -58,7 +58,7 @@
       {
         "no": "2",
         "h": "Charakterystyka zagrożenia pożarowego",
-        "text": "Część mieszkalna obejmuje 30 mieszkań, po 5 na kondygnacji. Ogrzewanie z miejskiej sieci ciepłowniczej przez węzeł cieplny w piwnicy, płyty kuchenne elektryczne; instalacji gazowej w budynku nie ma.\nW piwnicy są komórki lokatorskie wydzielone siatką stalową, rowerownia z wózkownią i węzeł cieplny z przyłączem wody.\nGaraż zamknięty na 57 stanowisk dla samochodów osobowych. Dopuszcza się w nim parkowanie samochodów zasilanych gazem propan-butan. Gęstość obciążenia ogniowego strefy garażu wynosi 380 MJ/m²; obliczono ją dla całej strefy (1 485,1 m²) przy 57 samochodach osobowych.\nMateriały niebezpieczne pożarowo nie występują. Pomieszczeń zagrożonych wybuchem nie ma."
+        "text": "Część mieszkalna obejmuje 30 mieszkań, po 5 na kondygnacji. Ogrzewanie z miejskiej sieci ciepłowniczej przez węzeł cieplny w piwnicy, płyty kuchenne elektryczne; instalacji gazowej w budynku nie ma.\nW piwnicy są komórki lokatorskie wydzielone siatką stalową w czterech pomieszczeniach, rowerownia z wózkownią i węzeł cieplny z przyłączem wody; pomieszczenia komórek i rowerownia są zamykane od korytarza piwnicy drzwiami E I 30 z samozamykaczami.\nGaraż zamknięty na 57 stanowisk dla samochodów osobowych. Dopuszcza się w nim parkowanie samochodów zasilanych gazem propan-butan. Gęstość obciążenia ogniowego strefy garażu wynosi 380 MJ/m²; obliczono ją dla całej strefy (1 485,1 m²) przy 57 samochodach osobowych.\nMateriały niebezpieczne pożarowo nie występują. Pomieszczeń zagrożonych wybuchem nie ma."
       },
       {
         "no": "3",
@@ -73,7 +73,7 @@
       {
         "no": "5",
         "h": "Klasa odporności pożarowej i odporność ogniowa elementów",
-        "text": "Część mieszkalna: klasa „C”. Piwnica należy do strefy ZL IV, dlatego zgodnie z § 212 ust. 5 do ustalenia klasy przyjęto 7 kondygnacji i 21,85 m (18,55 m + 3,30 m); budynek pozostaje średniowysoki, klasa „C”.\nGaraż: klasa „D”, przyjęta według § 275 ust. 1 i § 212 ust. 4 jak dla budynku niskiego PM o gęstości obciążenia ogniowego do 500 MJ/m², ponieważ garaż ma jedną kondygnację, leży poza obrysem części mieszkalnej i nie ma nad nim innych kondygnacji.\nWszystkie elementy budynku są nierozprzestrzeniające ognia. Ściany zewnętrzne ocieplone wełną mineralną, przekrycie stropodachu nierozprzestrzeniające ognia, pasy międzykondygnacyjne 0,90 m. Nad ostatnią kondygnacją jest strop żelbetowy (stropodach).",
+        "text": "Część mieszkalna: klasa „C”. Piwnica należy do strefy ZL IV, dlatego zgodnie z § 223 ust. 5 WT do ustalenia klasy przyjęto 7 kondygnacji i 21,85 m (18,55 m + 3,30 m); budynek pozostaje średniowysoki, klasa „C”.\nGaraż: klasa „D”, przyjęta według § 287 ust. 2 i § 223 ust. 4 WT jak dla budynku niskiego PM o gęstości obciążenia ogniowego do 500 MJ/m², ponieważ garaż ma jedną kondygnację, leży poza obrysem części mieszkalnej i nie ma nad nim innych kondygnacji.\nWszystkie elementy budynku są NRO. Ściany zewnętrzne ocieplone wełną mineralną, przekrycie stropodachu NRO, pasy międzykondygnacyjne 0,90 m. Nad ostatnią kondygnacją jest strop żelbetowy (stropodach). Drzwi wejściowe do mieszkań E I 15.",
         "table": {
           "head": [
             "Element budynku",
@@ -114,7 +114,7 @@
             [
               "Obudowa klatki schodowej",
               "K1: R E I 60",
-              "K2: R E I 30"
+              "K2: R E I 60"
             ],
             [
               "Biegi i spoczniki schodów",
@@ -132,12 +132,12 @@
       {
         "no": "6",
         "h": "Warunki ewakuacji",
-        "text": "Część mieszkalna:\n- Jedna klatka schodowa K1 przy ścianie zachodniej, obudowana ścianami R E I 60, zamykana na każdej kondygnacji (także w piwnicy) drzwiami E I 30 z samozamykaczami. W stropodachu nad klatką klapa oddymiająca klasy B300 30 otwierana samoczynnie przez czujki dymu w klatce i ręcznie przyciskami przy wejściu i na ostatniej kondygnacji; dopływ powietrza przez drzwi wejściowe D1 otwierane siłownikiem.\n- Wymiary biegów i spoczników klatki K1 – według rys. 3. Bieg do piwnicy oddzielony od biegu prowadzącego do wyjścia ruchomą barierą.\n- Korytarze o szerokości 1,50 m, bez okien. Najdłuższe dojście, od drzwi mieszkań M x.2 i M x.5 do drzwi klatki K1, wynosi 15,3 m (dopuszczalne 60 m, w tym 20 m na poziomej drodze ewakuacyjnej).\n- Na parterze klatka K1 ma wyjście D1 bezpośrednio na zewnątrz; drzwi o szerokości 1,20 m.\nGaraż:\n- Z garażu (57 stanowisk, bez wentylacji oddymiającej) zapewniono dwa wyjścia ewakuacyjne: drzwiami D2 przez przedsionek przeciwpożarowy o wymiarach 1,60 × 1,80 m, zamykany drzwiami E I 30 i wentylowany grawitacyjnie, do korytarza piwnicy i dalej do klatki K1 oraz drzwiami D3 (E I 30) do klatki schodowej K2, która służy tylko garażowi i prowadzi bezpośrednio na zewnątrz (biegi i spoczniki 1,00 m – dla garażu wbudowanego wymagane 0,90 m; drzwi wyjściowe na zewnątrz o szerokości 1,00 m, otwierane na zewnątrz).\n- Wjazd i wyjazd rampą odkrytą przez bramę segmentową B1 w ścianie wschodniej; bramy nie przyjęto jako wyjścia ewakuacyjnego.\n- Najdłuższe przejście, mierzone osiami dróg manewrowych od stanowiska w narożniku północno-wschodnim do drzwi D3 klatki K2, wynosi 37,3 m (dopuszczalne 40 m)."
+        "text": "Część mieszkalna:\n- Jedna klatka schodowa K1 przy ścianie zachodniej, obudowana ścianami R E I 60, zamykana na każdej kondygnacji (także w piwnicy) drzwiami E I 30 z samozamykaczami. W stropodachu nad klatką klapa oddymiająca klasy B300 30 otwierana samoczynnie przez czujki dymu w klatce (system wykrywania dymu z centralą klapy) i ręcznie przyciskami przy wejściu i na ostatniej kondygnacji; dopływ powietrza przez drzwi wejściowe D1 otwierane siłownikiem.\n- Wymiary biegów i spoczników klatki K1 – według rys. 3. Biegi między kondygnacjami nadziemnymi po 9 stopni (0,170 m), biegi do piwnicy po 10 stopni (0,165 m). Bieg do piwnicy oddzielony od biegu prowadzącego do wyjścia ruchomą barierą.\n- Korytarze o szerokości 1,50 m, bez okien. Najdłuższe dojście, od drzwi mieszkań M x.2 i M x.5 do drzwi klatki K1, wynosi 15,3 m (dopuszczalne 60 m, w tym 20 m na poziomej drodze ewakuacyjnej).\n- Na parterze klatka K1 ma wyjście D1 bezpośrednio na zewnątrz; drzwi o szerokości 1,20 m.\nGaraż:\n- Z garażu (57 stanowisk, bez wentylacji oddymiającej) zapewniono dwa wyjścia ewakuacyjne: drzwiami D2 przez przedsionek przeciwpożarowy o wymiarach 1,60 × 1,80 m, zamykany drzwiami E I 30 i wentylowany grawitacyjnie, do korytarza piwnicy i dalej do klatki K1 oraz drzwiami D3 (E I 30) w ścianie wschodniej obudowy klatki schodowej K2 do tej klatki, która służy tylko garażowi i prowadzi bezpośrednio na zewnątrz (biegi i spoczniki 1,00 m – dla garażu wbudowanego wymagane 0,90 m; drzwi wyjściowe na zewnątrz o szerokości 1,00 m, otwierane na zewnątrz).\n- Wjazd i wyjazd rampą odkrytą o szerokości 6,0 m przez bramę segmentową B1 o szerokości 5,50 m w ścianie wschodniej, otwieraną także ręcznie; wyjazd umożliwia ekipom ratowniczym usuwanie dymu z garażu na zewnątrz. Bramy nie przyjęto jako wyjścia ewakuacyjnego.\n- Odległość między wyjściami D2 i D3 według rys. 2. Stanowisk postojowych dla osób niepełnosprawnych w garażu nie wyznacza się.\n- Najdłuższe przejście, mierzone osiami dróg manewrowych od stanowiska w narożniku północno-wschodnim do drzwi D3 klatki K2, wynosi 36,6 m (dopuszczalne 40 m)."
       },
       {
         "no": "7",
         "h": "Urządzenia przeciwpożarowe i instalacje",
-        "text": "- Garaż: 5 hydrantów 33 z wężem półsztywnym o długości 30 m (rys. 2). Zawory odcinające na wysokości 1,35 m. Wydajność hydrantu 1,0 dm³/s, ciśnienie na zaworze odcinającym od 0,2 do 0,7 MPa; instalacja zapewnia jednoczesny pobór wody z dwóch sąsiednich hydrantów przez 1 godzinę. Przewód rozprowadzający ze stali ocynkowanej DN 50, zasilany bezpośrednio z miejskiej sieci wodociągowej przez przyłącze w piwnicy, w garażu zabezpieczony przed zamarzaniem.\n- Część mieszkalna: hydrantów wewnętrznych nie przewiduje się (strefa ZL IV w budynku średniowysokim).\n- Garaż: wentylacja mechaniczna wyciągowa sterowana czujkami tlenku węgla; wentylatory w obudowie na dziedzińcu, ponad stropem garażu. Kanały wentylacyjne nie przechodzą przez inne strefy pożarowe.\n- Garaż: instalacji wentylacji oddymiającej i systemu sygnalizacji pożarowej nie projektuje się, ponieważ strefa ma powierzchnię mniejszą niż 1 500 m² i bezpośredni wyjazd z budynku. Stałe urządzenia gaśnicze nie są wymagane.\n- Część mieszkalna: system sygnalizacji pożarowej i dźwiękowy system ostrzegawczy nie są wymagane.\n- Awaryjne oświetlenie ewakuacyjne w garażu, na korytarzach piwnicy i kondygnacji nadziemnych oraz w klatkach K1 i K2; czas działania 1 h, oprawy z własnymi akumulatorami. Centrala klapy oddymiającej ma zasilanie rezerwowe z akumulatorów; w budynku nie ma rozdzielni zasilającej urządzenia przeciwpożarowe.\n- Przeciwpożarowy wyłącznik prądu przy wejściu D1, oznakowany; odcina dopływ prądu do budynku i garażu z wyjątkiem obwodów urządzeń, które muszą działać podczas pożaru.\n- Mieszkania: autonomicznych czujek dymu nie przewiduje się, ponieważ budynek nie wymaga systemu sygnalizacji pożarowej. Czujek tlenku węgla nie przewiduje się, ponieważ w mieszkaniach nie ma urządzeń spalających paliwo.\n- Scenariusza pożarowego nie opracowano, ponieważ w budynku nie przewiduje się systemu sygnalizacji pożarowej, stałych urządzeń gaśniczych ani wentylacji oddymiającej garażu.\n- Instalacja odgromowa zgodna z Polską Normą."
+        "text": "- Garaż: 5 hydrantów 33 z wężem półsztywnym o długości 30 m (rys. 2). Zawory odcinające na wysokości 1,35 m. Wydajność hydrantu 1,0 dm³/s, ciśnienie na zaworze odcinającym od 0,2 do 0,7 MPa; instalacja zapewnia jednoczesny pobór wody z dwóch sąsiednich hydrantów przez 1 godzinę. Przewód rozprowadzający ze stali ocynkowanej DN 50, zasilany bezpośrednio z miejskiej sieci wodociągowej przez przyłącze w piwnicy, w garażu zabezpieczony przed zamarzaniem.\n- Część mieszkalna: hydrantów wewnętrznych nie przewiduje się (strefa ZL IV w budynku średniowysokim).\n- Garaż: wentylacja mechaniczna wyciągowa sterowana czujkami tlenku węgla; wentylatory w obudowie na dziedzińcu, ponad stropem garażu. Kanały wentylacyjne nie przechodzą przez inne strefy pożarowe.\n- Garaż: instalacji wentylacji oddymiającej i systemu sygnalizacji pożarowej nie projektuje się, ponieważ strefa ma powierzchnię mniejszą niż 1 500 m² i bezpośredni wyjazd z budynku, który umożliwia ekipom ratowniczym usuwanie dymu. Stałe urządzenia gaśnicze nie są wymagane.\n- Część mieszkalna: system sygnalizacji pożarowej i dźwiękowy system ostrzegawczy nie są wymagane; czujki dymu w klatce K1 służą wyłącznie do otwierania klapy oddymiającej.\n- Awaryjne oświetlenie ewakuacyjne w garażu, na korytarzach piwnicy i kondygnacji nadziemnych oraz w klatkach K1 i K2; czas działania 1 h, oprawy z własnymi akumulatorami. Centrala klapy oddymiającej ma zasilanie rezerwowe z akumulatorów; w budynku nie ma rozdzielni zasilającej urządzenia przeciwpożarowe.\n- Przeciwpożarowy wyłącznik prądu przy wejściu D1, oznakowany; odcina dopływ prądu do budynku i garażu z wyjątkiem obwodów urządzeń, które muszą działać podczas pożaru.\n- Mieszkania: autonomicznych czujek dymu nie przewiduje się, ponieważ budynek nie wymaga systemu sygnalizacji pożarowej. Czujek tlenku węgla nie przewiduje się, ponieważ w mieszkaniach nie ma urządzeń spalających paliwo.\n- Scenariusza pożarowego nie opracowano, ponieważ w budynku nie przewiduje się systemu sygnalizacji pożarowej, stałych urządzeń gaśniczych ani wentylacji oddymiającej garażu.\n- Instalacja odgromowa zgodna z Polską Normą."
       },
       {
         "no": "8",
@@ -2670,7 +2670,7 @@
         2.8
       ],
       "font": 0.42,
-      "note": "Wymiary w metrach. Kondygnacje +1 do +5: układ korytarza, klatki K1 i mieszkań jak na parterze, bez wyjścia D1. Drzwi do mieszkań 0,90 m. Klatka K1: obudowa R E I 60, drzwi E I 30, klapa oddymiająca w stropodachu (KD). PWP – przeciwpożarowy wyłącznik prądu.",
+      "note": "Wymiary w metrach. Kondygnacje +1 do +5: układ korytarza, klatki K1 i mieszkań jak na parterze, bez wyjścia D1. Drzwi do mieszkań 0,90 m, E I 15. Klatka K1: obudowa R E I 60, drzwi E I 30, klapa oddymiająca w stropodachu (KD). PWP – przeciwpożarowy wyłącznik prądu.",
       "items": [
         {
           "t": "wall",
@@ -3860,14 +3860,5 @@
       "fix": ""
     }
   ],
-  "summary": "Projekt wymaga uzgodnienia (budynek średniowysoki ze strefą ZL IV oraz wewnętrzna droga pożarowa), ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej. Przesądzają o tym zaniżona klasa odporności pożarowej garażu („D” zamiast „C”) i połączenie garażu z piwnicą i klatką K1 bez przedsionka przeciwpożarowego; istotne są też za długie przejścia z południowo-wschodniej części garażu.\nPozostałe usterki – wydajność hydrantów 33, brak detekcji gazu propan-butan, klasa ścian oddzielających mieszkania, brak czujek dymu w mieszkaniach, drzwi D1 otwierane do wewnątrz, za wąskie biegi K1, za wąska droga pożarowa wzdłuż budynku, za daleki hydrant zewnętrzny i brak scenariusza pożarowego – usuwa się zmianą projektu, bez odstępstwa.\nRozwiązania, które wyglądają podejrzanie, są zgodne: garaż poniżej 1 500 m² z bezpośrednim wyjazdem nie wymaga oddymiania ani SSP, piwnicy w budynku ZL IV średniowysokim nie trzeba wydzielać, a 10 dm³/s z jednego hydrantu wystarcza dla budynku mieszkalnego z takim garażem.",
-  "review": {
-    "date": "2026-11-25",
-    "solverFound": 12,
-    "solverFoundA": 12,
-    "solverFoundB": 12,
-    "issues": 12,
-    "refuted": 7,
-    "note": "Pierwsza kontrola przeliczyła przejścia w garażu (u3), poprawiła sieć wodociągową w p3, odpowiedź do q6, rysunek klatki K2 i opis garażu oraz dopisała dane brakujące zdającym (drzwi K2, liczba osób, wysokość w świetle, fundament ściany oddzielenia), a druga uzgodniła liczby z geometrią (najdalsze stanowisko ok. 56 m, po naprawie ok. 31 m, zasięg H33 ok. 22 m, dojście z K2 ok. 47 m), doprowadziła pas dojścia od K2 do krawędzi placu manewrowego, rozsunęła hydranty i gaśnice przy ścianie południowej, uodporniła u1 na argument odrębnego budynku (§ 210), poprawiła wyjątki w u8 (§ 211 ust. 2), cytat w p3 (pominięte „nie”), dopisała § 3 ust. 3a w u7 oraz wyjaśniła w opisie i w q6, że drogę pożarową odnosi się do części nadziemnej, bo garaż leży w całości pod dziedzińcem."
-  }
+  "summary": "Projekt wymaga uzgodnienia (budynek średniowysoki ze strefą ZL IV oraz wewnętrzna droga pożarowa), ale w przedstawionej postaci nie spełnia wymagań ochrony przeciwpożarowej. Przesądzają o tym zaniżona klasa odporności pożarowej garażu („D” zamiast „C”) i połączenie garażu z piwnicą i klatką K1 bez przedsionka przeciwpożarowego; istotne są też za długie przejścia z południowo-wschodniej części garażu.\nPozostałe usterki – wydajność hydrantów 33, brak detekcji gazu propan-butan, klasa ścian oddzielających mieszkania, brak czujek dymu w mieszkaniach, drzwi D1 otwierane do wewnątrz, za wąskie biegi K1, za wąska droga pożarowa wzdłuż budynku, za daleki hydrant zewnętrzny i brak scenariusza pożarowego – usuwa się zmianą projektu, bez odstępstwa.\nRozwiązania, które wyglądają podejrzanie, są zgodne: garaż poniżej 1 500 m² z bezpośrednim wyjazdem nie wymaga oddymiania ani SSP, piwnicy w budynku ZL IV średniowysokim nie trzeba wydzielać, a 10 dm³/s z jednego hydrantu wystarcza dla budynku mieszkalnego z takim garażem."
 }

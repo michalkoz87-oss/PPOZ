@@ -4,7 +4,7 @@
   "topic": "U6",
   "front": "Jaką klasę powinna mieć klapa dymowa grawitacyjna otwierana automatycznie?",
   "back": "B300 30.",
-  "ref": "§ 270 ust. 5 pkt 1 WT",
+  "ref": "§ 282 ust. 6 pkt 1 WT 2026 (dawniej § 270 ust. 5 pkt 1 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
@@ -13,7 +13,7 @@
   "topic": "U6",
   "front": "Jaką klasę powinna mieć klapa dymowa otwierana wyłącznie ręcznie?",
   "back": "B600 30.",
-  "ref": "§ 270 ust. 5 pkt 2 WT",
+  "ref": "§ 282 ust. 6 pkt 2 WT 2026 (dawniej § 270 ust. 5 pkt 2 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
@@ -21,8 +21,8 @@
   "id": "T14-03",
   "topic": "U6",
   "front": "Jaką klasę ma mieć przewód oddymiający obsługujący jedną strefę pożarową?",
-  "back": "E600 S jak strop wg § 216; E300 S, gdy obliczona temperatura dymu nie przekracza 300°C.",
-  "ref": "§ 270 ust. 2 pkt 1 WT",
+  "back": "E600 S, co najmniej jak strop wg § 227 ust. 1. Od 1.12.2026 E300 S (dym do 300°C) tylko pozostawiony w budynku istniejącym; w WT 2002 E300 S dopuszczalny przy dymie do 300°C.",
+  "ref": "§ 282 ust. 2 pkt 1 WT 2026 (dawniej § 270 ust. 2 pkt 1 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
@@ -30,8 +30,8 @@
   "id": "T14-04",
   "topic": "U6",
   "front": "Jaką klasę ma mieć przewód oddymiający obsługujący więcej niż jedną strefę?",
-  "back": "E I S jak strop wg § 216.",
-  "ref": "§ 270 ust. 2 pkt 2 WT",
+  "back": "E I S jak strop wg § 227 ust. 1 (dawniej § 216).",
+  "ref": "§ 282 ust. 2 pkt 2 WT 2026 (dawniej § 270 ust. 2 pkt 2 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
@@ -40,7 +40,7 @@
   "topic": "U6",
   "front": "Jaką klasę ma klapa odcinająca w przewodzie oddymiającym kilku stref?",
   "back": "E I S AA, uruchamiana automatycznie.",
-  "ref": "§ 270 ust. 3 pkt 2 WT",
+  "ref": "§ 282 ust. 3 pkt 2 WT 2026 (dawniej § 270 ust. 3 pkt 2 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
@@ -49,7 +49,7 @@
   "topic": "U6",
   "front": "Jaką klasę ma wentylator oddymiający przy temperaturze dymu powyżej 400°C?",
   "back": "F600 60.",
-  "ref": "§ 270 ust. 4 pkt 1 WT",
+  "ref": "§ 282 ust. 5 pkt 1 WT 2026 (dawniej § 270 ust. 4 pkt 1 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
@@ -58,7 +58,7 @@
   "topic": "U6",
   "front": "Jaką klasę ma wentylator oddymiający w pozostałych przypadkach?",
   "back": "F400 120, a inne klasy po analizie temperatury dymu i bezpieczeństwa ekip.",
-  "ref": "§ 270 ust. 4 pkt 2 WT",
+  "ref": "§ 282 ust. 5 pkt 2 WT 2026 (dawniej § 270 ust. 4 pkt 2 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
@@ -67,7 +67,7 @@
   "topic": "U6",
   "front": "Od ilu osób w pomieszczeniu na kondygnacji podziemnej trzeba zapewnić usuwanie dymu z pomieszczenia i dróg ewakuacyjnych?",
   "back": "Ponad 100 osób.",
-  "ref": "§ 247 ust. 3 WT",
+  "ref": "§ 261 ust. 4 WT 2026 (dawniej § 247 ust. 3 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
@@ -75,26 +75,26 @@
   "id": "T14-09",
   "topic": "U6",
   "front": "Jakie urządzenia muszą mieć klatki i przedsionki w budynku W dla stref ZL innych niż ZL IV?",
-  "back": "Urządzenia zapobiegające zadymieniu.",
-  "ref": "§ 246 ust. 2 WT",
+  "back": "Urządzenia zapobiegające zadymieniu, uruchamiane samoczynnie przez system wykrywania dymu (wymóg SWD od 1.12.2026).",
+  "ref": "§ 260 ust. 2 WT 2026 (dawniej § 246 ust. 2 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
  {
   "id": "T14-10",
   "topic": "U6",
-  "front": "Jakie urządzenia dopuszcza się dla klatek w budynku W obsługujących strefę PM?",
-  "back": "Zapobiegające zadymieniu lub samoczynne urządzenia oddymiające uruchamiane systemem wykrywania dymu.",
-  "ref": "§ 246 ust. 3 WT",
+  "front": "Jakie urządzenia dopuszcza się dla klatek w budynku W obsługujących strefę PM (od 1.12.2026 także ZL IV)?",
+  "back": "Zapobiegające zadymieniu lub oddymiające, uruchamiane samoczynnie systemem wykrywania dymu. Od 1.12.2026 dotyczy też ZL IV; w WT 2002 (§ 246 ust. 3) tylko PM.",
+  "ref": "§ 260 ust. 3 WT 2026 (dawniej § 246 ust. 3 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
  {
   "id": "T14-11",
   "topic": "U6",
-  "front": "Czy § 245 obejmuje klatkę ze strefy ZL III w budynku niskim?",
-  "back": "Nie, w budynku niskim § 245 obejmuje strefę ZL II (oraz wskazane strefy PM).",
-  "ref": "§ 245 pkt 1 WT",
+  "front": "Czy przepis o klatkach z ochroną przed zadymieniem (§ 259 WT 2026, dawniej § 245) obejmuje klatkę ze strefy ZL III w budynku niskim?",
+  "back": "Nie, w budynku niskim obejmuje ze stref ZL tylko ZL II (oraz PM powyżej 2000 MJ/m² lub z pomieszczeniem zagrożonym wybuchem; w WT 2002 PM powyżej 500 MJ/m²).",
+  "ref": "§ 259 pkt 1–2 i 5 WT 2026 (dawniej § 245 pkt 1 i 3 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
@@ -102,8 +102,8 @@
   "id": "T14-12",
   "topic": "U6",
   "front": "Kiedy strefa garażu zamkniętego wymaga wentylacji oddymiającej od wykrywania dymu?",
-  "back": "Gdy nie ma bezpośredniego wjazdu lub wyjazdu z budynku albo przekracza 1500 m².",
-  "ref": "§ 277 ust. 4 WT",
+  "back": "Gdy nie ma bezpośredniego wjazdu lub wyjazdu z budynku umożliwiającego ekipom usuwanie dymu albo przekracza 1500 m² (w WT 2002 bez warunku dotyczącego usuwania dymu przez wjazd).",
+  "ref": "§ 289 ust. 4 WT 2026 (dawniej § 277 ust. 4 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
@@ -111,17 +111,17 @@
   "id": "T14-13",
   "topic": "U6",
   "front": "Na jaką wysokość wyprowadza się ścianę oddzielenia odległą od klap dymowych o mniej niż 5 m?",
-  "back": "Co najmniej 0,3 m ponad górną krawędź klap.",
-  "ref": "§ 235 ust. 4 WT",
+  "back": "Co najmniej 0,3 m ponad górną krawędź klap (od 1.12.2026 nie dotyczy klap w obudowanych klatkach schodowych).",
+  "ref": "§ 246 ust. 7 WT 2026 (dawniej § 235 ust. 4 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
  {
   "id": "T14-14",
   "topic": "U6",
-  "front": "O ile samoczynne urządzenia oddymiające powiększają dopuszczalną strefę PM (§ 229)?",
-  "back": "O 50%.",
-  "ref": "§ 229 ust. 1 pkt 2 WT",
+  "front": "O ile samoczynne urządzenia oddymiające powiększają dopuszczalną strefę PM?",
+  "back": "Od 1.12.2026: o 100% w budynku jednokondygnacyjnym, o 50% w pozostałych. W WT 2002: o 50% w każdym budynku (§ 229 ust. 1 pkt 2).",
+  "ref": "§ 241 ust. 1 pkt 1 lit. c i pkt 2 lit. c WT 2026 (dawniej § 229 ust. 1 pkt 2 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
@@ -130,7 +130,7 @@
   "topic": "U6",
   "front": "O ile samoczynne oddymianie od wykrywania dymu wydłuża przejście ewakuacyjne?",
   "back": "O 50%.",
-  "ref": "§ 237 ust. 6 pkt 2 WT",
+  "ref": "§ 248 ust. 6 pkt 2 WT 2026 (dawniej § 237 ust. 6 pkt 2 WT 2002)",
   "conf": "wysoka",
   "week": 14
  },
@@ -356,6 +356,33 @@
   "front": "Jakie wyzwalanie klap w pomieszczeniu z urządzeniem gaśniczym CO2?",
   "back": "Wyłącznie ręczne.",
   "ref": "rozdz. 7 PN-B-02877-4:2001 (wycofana; aktualna PN-B-02877-4:2025-07)",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-41",
+  "topic": "U6",
+  "front": "Jaka minimalna powierzchnia czynna klap w strefie dymowej z przestrzenią magazynową w jednokondygnacyjnym budynku PM klasy „E” (WT 2026)?",
+  "back": "Co najmniej 1,5% powierzchni strefy dymowej przy Q ponad 1000 do 2000 MJ/m², co najmniej 3% przy Q ponad 2000 MJ/m² (przepis nowy, WT 2002 go nie miały).",
+  "ref": "§ 226 ust. 1 pkt 2 WT 2026",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-42",
+  "topic": "U6",
+  "front": "Czym można zastąpić instalację wentylacji oddymiającej w strefie garażu do 1500 m² bez wjazdu umożliwiającego usuwanie dymu?",
+  "back": "Samoczynnymi urządzeniami oddymiającymi od SWD (co najmniej 20 wymian/h, nie mniej niż 20 000 m³/h) przy dwóch wyjściach oddalonych o co najmniej 10 m; oddymiania można nie stosować przy tryskaczach albo przy strefie do 300 m², gdy w budynku nie ma innych stref z garażem.",
+  "ref": "§ 289 ust. 5 WT 2026",
+  "conf": "wysoka",
+  "week": 14
+ },
+ {
+  "id": "T14-43",
+  "topic": "U6",
+  "front": "Klatki z których stref w budynku SW wymagają od 1.12.2026 obudowy, drzwi dymoszczelnych i ochrony przed zadymieniem od SWD?",
+  "back": "Ze wszystkich stref ZL (także ZL IV), z PM powyżej 1000 MJ/m² i z PM z pomieszczeniem zagrożonym wybuchem. W WT 2002: ZL I, II, III, V oraz PM powyżej 500 MJ/m² lub z pomieszczeniem zagrożonym wybuchem.",
+  "ref": "§ 259 pkt 3–5 WT 2026 (dawniej § 245 pkt 2–3 WT 2002)",
   "conf": "wysoka",
   "week": 14
  }
