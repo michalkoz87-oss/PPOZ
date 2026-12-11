@@ -111,3 +111,29 @@ def dodaj_dokument_rekord(karta: dict, id: str, rodzaj: str, *, nazwa_zakladu: s
 
 def wyniki_reguly(wyniki: list, regula: str) -> list:
     return [w for w in wyniki if w.regula == regula]
+
+
+@pytest.fixture
+def karta_operat_aktualizacja(katalog_zlecenia) -> dict:
+    """Karta operatu w trybie aktualizacji: dane z poprzedniego opracowania (D01) w stanie „do_potwierdzenia”."""
+    from zlecenia.odczyt import zastosuj_odczyt
+    karta = nowa_karta_operatu(tryb="aktualizacja")
+    zarejestruj(karta, katalog_zlecenia, "operat 2023.pdf", rodzaj="poprzednie_opracowanie")
+    karta["metryka"]["poprzednie_opracowanie"] = {"dokument": "D01", "data": "2023-05-10"}
+    odczyt = {
+        "dokument": "D01", "rodzaj": "poprzednie_opracowanie", "nazwa_zakladu": "Zakład Przykładowy sp. z o.o.",
+        "data_dokumentu": "2023-05-10", "uwagi_jakosci": [],
+        "wartosci": [{"pozycja": "odpady.masa_laczna_chwilowa", "wartosc": 9, "jednostka": "Mg", "strona": 4,
+                      "pewnosc": "wysoka"}],
+        "wiersze": [
+            {"pozycja": "odpady.wykaz", "strona": 5, "pewnosc": "wysoka",
+             "dane": {"kod": "15 01 01", "nazwa": "Opakowania z papieru i tektury", "postac": "stałe", "palne": "P",
+                      "masa_chwilowa": 7, "masa_roczna": 2000, "miejsce": "MM1"}},
+            {"pozycja": "odpady.wykaz", "strona": 5, "pewnosc": "wysoka",
+             "dane": {"kod": "15 01 02", "nazwa": "Opakowania z tworzyw sztucznych", "postac": "stałe", "palne": "P",
+                      "masa_chwilowa": 2, "masa_roczna": 7000, "miejsce": "MM1"}},
+        ],
+    }
+    zastosuj_odczyt(karta, odczyt, teraz=TERAZ)
+    K.zapisz(karta, katalog_zlecenia)
+    return karta
