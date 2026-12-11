@@ -48,7 +48,7 @@ bez zmian.
 
 | Polecenie | Opcje | Działanie |
 |---|---|---|
-| `nowe` | `--rodzaj operat\|ozw --tryb nowe\|aktualizacja --zaklad --adres --kontrahent --kontakt (można powtórzyć) --folder-dropbox` | zakłada katalog i kartę (istniejącej nie nadpisuje) |
+| `nowe` | `--rodzaj operat\|ozw --tryb nowe\|aktualizacja --zaklad --adres --kontrahent --kontakt (można powtórzyć) --folder-dropbox [--link-przesylania]` | zakłada katalog i kartę (istniejącej nie nadpisuje) |
 | `pozycje` | `[--otwarte]` | pozycje wymagane dla zlecenia: id, stan, opis, kolumny tabel |
 | `dokument` | `--plik --skad --data RRRR-MM-DD [--rodzaj]` | rejestruje plik (ten sam plik drugi raz – to samo id) |
 | `przygotuj` | – | tekst i obrazy stron nieprzeczytanych dokumentów do `odczyt/` |
@@ -92,3 +92,8 @@ python -m zlecenia email-szkic $K --draft-id <id szkicu> --watek <id wątku>
 
 W odczycie pozycji typu „dokument” (np. `operat.wniosek`) wpisuje się wartość z nazwą pliku – inaczej
 pozycja zostaje brakiem i e-mail poprosi o dokument, który już jest.
+
+## Prowadzenie zlecenia z Claude
+
+Przebiegi „nowe zlecenie”, „przyszły dokumenty od …”, „status …” i decyzje użytkownika (z Dropboxem i Gmailem)
+opisuje umiejętność `.claude/skills/zlecenia-ppoz/SKILL.md`.

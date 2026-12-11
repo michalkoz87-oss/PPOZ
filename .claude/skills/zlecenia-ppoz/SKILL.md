@@ -1,0 +1,145 @@
+---
+name: zlecenia-ppoz
+description: Prowadzenie zlecenia OZW lub operatu ppoż.: założenie, dokumenty od kontrahenta, kontrole, tabela Excel, szkic e-maila.
+---
+
+# Zlecenie OZW / operatu ppoż. – zbieranie danych
+
+Prowadzisz kartę danych zlecenia programem `python -m zlecenia` (opis poleceń: `opracowania/README.md`).
+Program zbiera dane, sprawdza je i składa treść e-maila; Ty czytasz dokumenty, przenosisz pliki między
+Dropboxem, Gmailem i katalogiem roboczym oraz pokazujesz użytkownikowi, co wymaga jego decyzji.
+
+## Zasady
+
+1. **Nigdy nie wysyłaj e-maili.** Tylko `mcp__Gmail__create_draft`; nie używaj `send_message`, `reply`,
+   `forward`. Wysyła zawsze użytkownik.
+2. **Nie rozstrzygaj sprzeczności ani przekroczeń.** Pokaż je z wartościami i dokumentami; rozstrzyga
+   użytkownik (`decyzja`, `nie-dotyczy`, `ustaw`). Nie zmieniaj danych odczytanych z dokumentu „na oko”.
+3. **Dane klientów tylko w `.work/zlecenia/<zlecenie>/` i w Dropboxie** – nigdy w repozytorium, w commitach
+   ani w plikach testowych. Nazwy plików i ścieżki Dropboxa w NFC.
+4. **Źródła danych:** `I` wizja lokalna, `P` dokumentacja (wniosek, poprzednie opracowanie), `B` badanie,
+   `O` obliczenie własne, `K` informacja Zleceniodawcy (także odpowiedź w e-mailu bez dokumentu), `Z` założenie
+   robocze. Stany pozycji: `brak`, `otrzymano`, `niepewne`, `do_potwierdzenia`, `sprzeczne`, `nie_dotyczy`,
+   `decyzja`.
+5. **Teksty dla kontrahenta** składa program (forma „Państwo”, bez żargonu). Nie przerabiaj ich merytorycznie;
+   poprawki brzmienia – tylko za zgodą użytkownika.
+6. **Każdy zapis do Dropboxa** (folder, plik, link do przesyłania) poprzedź listą tego, co powstanie, i zgodą
+   użytkownika – jedna zgoda na partię zapisów w danym kroku.
+7. Program odpowiada na błąd kodem 2 i komunikatem „Błąd: …” – karta zostaje bez zmian. Popraw przyczynę
+   (np. plik odczytu) i powtórz; nie omijaj programu ręczną edycją `zlecenie.json`.
+
+## Przygotowanie sesji
+
+- Jeżeli `python -c "import zlecenia"` się nie udaje: `cd opracowania && pip install -e .`
+- Katalog roboczy zlecenia: `K=.work/zlecenia/<RRRR>-<kontrahent>-<operat|ozw>` (bez spacji).
+- Sesja jest ulotna: stan zlecenia między sesjami jest w Dropboxie (`karta/`), nie w `.work/`.
+
+## Obieg plików (sprawdzony – `opracowania/docs/obieg-plikow.md`)
+
+| Potrzeba | Narzędzie |
+|---|---|
+| Lista folderu | `mcp__Dropbox__list_folder` (`path`, `recursive: false`) |
+| Pobranie pliku z Dropboxa | `mcp__Dropbox__get_files` (`file_ids: ["id:…"]`, do 10) → kopia w `/mnt/user-data/connector-downloads/<uuid>/…`; nazwę oryginalną podaje wynik. **Nie** `download_link` (proxy blokuje). |
+| Utworzenie folderu | `mcp__Dropbox__create_folder` – każdy poziom osobno, rodzic musi istnieć |
+| Zapis tekstu (JSON, MD) | `mcp__Dropbox__create_file` – **tylko tworzy**, nie nadpisuje; dlatego karta w wersjach z czasem w nazwie |
+| Pliki binarne (xlsx, docx, pdf) | do Dropboxa **nie da się** zapisać z sesji – Excel idzie jako załącznik szkicu; kopię do `02 dla kontrahenta/` robi użytkownik |
+| Wiadomości | `mcp__Gmail__search_threads`, `mcp__Gmail__get_thread` (adresy kopiuj tylko z `get_thread`) |
+| Załącznik z Gmaila | `mcp__Gmail__download_gmail_attachment` (`messageId`, `filename` albo `attachmentIndex`); limit 12 MB |
+| Szkic | `mcp__Gmail__create_draft` – załącznik `{"content": "sha256:<hex>:<ścieżka bezwzględna>", "filename": …, "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}` |
+
+Karta w Dropboxie: `<folder zlecenia>/karta/zlecenie-<RRRRMMDD-HHMMSS>.json` i
+`karta/stan-prac-<RRRRMMDD-HHMMSS>.md`; aktualna = najnowsza nazwa. Po każdym przebiegu zapisz nową parę
+(`create_file`, treść plików z `$K`). Na początku przebiegu w nowej sesji: `list_folder` na `karta/`,
+`get_files` najnowszego `zlecenie-*.json`, skopiuj do `$K/zlecenie.json` (`mkdir -p $K`).
+
+## Przebieg: „nowe zlecenie …”
+
+1. Ustal z użytkownikiem: rodzaj (`operat` / `ozw`), tryb (`nowe` / `aktualizacja`), zakład i adres,
+   kontrahenta, adresy e-mail osób kontaktowych.
+2. Zaproponuj folder `/<RRRR>/<Kontrahent>/<Opracowanie> <miesiąc rzymski> <RRRR>/` (np.
+   `/2026/Przykładowy/Operat ppoż XII 2026/`) – pokaż ścieżkę i zapytaj. Po zgodzie: `create_folder` dla
+   brakujących poziomów oraz podfolderów `01 od kontrahenta`, `02 dla kontrahenta`, `03 podkłady`,
+   `04 wersja robocza`, `05 wizja lokalna`, `karta`.
+3. Zapytaj, czy utworzyć link do przesyłania plików. Tylko po zgodzie:
+   `mcp__Dropbox__create_file_request` (`title`: „<Zakład> – dokumenty do <operatu|OZW>”, `destination`:
+   folder `01 od kontrahenta`, bez terminu). Podaj użytkownikowi `url` i to, że link zamyka się w Dropboxie
+   (https://help.dropbox.com/share/create-file-request).
+4. `python -m zlecenia nowe $K --rodzaj … --tryb … --zaklad "…" --adres "…" --kontrahent "…"
+   --kontakt a@… [--kontakt b@…] --folder-dropbox "<folder>" [--link-przesylania <url>]` – link trafi do
+   zakończenia e-maili („albo przez link: …”).
+5. Poproś o dokumenty startowe – operat: wniosek o zezwolenie, wykaz kodów odpadów z ilościami, opis procesu;
+   OZW: karty charakterystyki, opis procesu, rzuty. W trybie aktualizacji znajdź poprzednie opracowanie w
+   folderze kontrahenta (`mcp__Dropbox__search` / `list_folder`) i **potwierdź z użytkownikiem wydanie**
+   (data, plik) – potem rejestruj je z `--rodzaj poprzednie_opracowanie`.
+6. Gdy dokumenty są – przebieg „przyszły dokumenty”. Jeden kompletny pierwszy e-mail po odczytaniu dokumentów
+   startowych (bez osobnej rundy pytań).
+
+## Przebieg: „przyszły dokumenty od …”
+
+1. Odtwórz `$K/zlecenie.json` z Dropboxa (jak wyżej), jeżeli go nie ma.
+2. **Zbierz pliki:**
+   - `01 od kontrahenta/`: pliki, których nazw nie ma w `dokumenty` karty → `get_files`.
+   - Gmail: `search_threads` z `from:(<kontakt1> OR <kontakt2> OR @<domena kontrahenta>) after:<data założenia>`
+     (domena z adresów kontaktów; pomiń domeny publiczne: gmail.com, wp.pl, o2.pl, onet.pl, interia.pl itp.),
+     potem `get_thread` każdego wątku. Załączniki → `download_gmail_attachment`. Odpowiedź w treści wiadomości
+     (dane bez dokumentu) zapisz jako plik tekstowy `odpowiedz-<RRRR-MM-DD>.txt` i rejestruj z
+     `--rodzaj odpowiedz_email` (źródło `K`).
+   - Linki zewnętrzne (WeTransfer, Google Drive itp.) wypisz użytkownikowi do ręcznego pobrania.
+3. Rejestruj każdy plik: `python -m zlecenia dokument $K --plik <ścieżka> --skad "<e-mail RRRR-MM-DD od …
+   | Dropbox 01 od kontrahenta>" --data <data otrzymania> [--rodzaj <rodzaj>]`. Rodzaje: `wniosek_o_zezwolenie`,
+   `wykaz_odpadow`, `opis_procesu`, `rzut`, `plan_zagospodarowania`, `karta_charakterystyki`, `dtr`, `badanie`,
+   `procedura`, `poprzednie_opracowanie`, `odpowiedz_email`, `tabela_kontrahenta`, `wizja`, `inne`.
+   Tabela Excel zwrócona przez kontrahenta (plik z arkuszem `_mapa`) idzie **nie** przez odczyt, tylko
+   `python -m zlecenia excel-wczytaj $K <plik.xlsx>` (sam ją rejestruje).
+4. **Wysłane szkice:** dla wpisów korespondencji w stanie `szkic` sprawdź `get_thread` wątku
+   (`metryka.watek_gmail`): wiadomość od użytkownika z tym tematem = wysłany →
+   `python -m zlecenia email-wyslany $K --id E0n --data <RRRR-MM-DD>`.
+5. `python -m zlecenia przygotuj $K` – tekst w `$K/odczyt/Dnn.txt`, obrazy stron bez tekstu
+   `$K/odczyt/Dnn-<strona>.jpg`; dokument z „uwagą” (np. DWG) obejrzyj albo poproś o PDF.
+6. `python -m zlecenia pozycje $K --otwarte --json` – lista pozycji z id, kolumnami tabel i warunkami.
+7. **Odczyt każdego dokumentu** – przeczytaj cały tekst i obrazy (Read), zapisz `$K/odczyt/Dnn.json` wg
+   `opracowania/zlecenia/schematy/odczyt.schema.json` i wykonaj `python -m zlecenia odczyt $K $K/odczyt/Dnn.json`:
+   - tylko id z listy `pozycje` (także pozycje już otrzymane – drugi dokument potwierdza albo daje sprzeczność);
+   - każda wartość ze `strona` i `cytat` (dosłowny fragment); liczby tak jak w dokumencie („2 000”, „1,5”),
+     z jednostką z dokumentu – program przeliczy;
+   - wiersze tabel w `wiersze` z kluczami kolumn z `pozycje` (kolumny klucza obowiązkowe, np. `kod` i `miejsce`
+     w `odpady.wykaz`); kod odpadu tak, jak zapisany;
+   - **pozycja typu `dokument`** (np. `operat.wniosek`, `budynki.rzuty`), gdy ten plik nią jest: wpis w
+     `wartosci` z `wartosc` = nazwa pliku, `strona` 1 – inaczej e-mail poprosi o dokument, który już jest;
+   - niepewny odczyt (nieczytelny skan, wartość wywnioskowana) → `pewnosc: "niska"`; transkrypcje nagrań
+     zawsze `niska`;
+   - `nazwa_zakladu` i `data_dokumentu` (karty charakterystyki – data wydania); `uwagi_jakosci` (brak podpisu,
+     nieczytelne strony, skan zamiast PDF z CAD; `do_kontrahenta: true`, gdy kontrahent może to poprawić);
+   - nie wpisuj niczego, czego dokument nie mówi.
+8. `python -m zlecenia kontrole $K`, potem przeczytaj `$K/stan-prac.md`. **Pokaż użytkownikowi** sprzeczności
+   (z numerami wariantów), przekroczenia, braki danych do kontroli – i czekaj na jego decyzje; nie rozstrzygaj.
+   Operat: jeżeli wszystkie odpady są niepalne (kolumna „palne” = N we wszystkich wierszach), zwróć uwagę, że
+   wg art. 41a ust. 8 pkt 2 ustawy o odpadach operat może nie być wymagany – decyzja użytkownika.
+9. `python -m zlecenia excel $K --json`, gdy są otwarte pozycje w formie tabeli Excel (wynik: ścieżka pliku).
+10. `python -m zlecenia email $K [--excel "<plik>"] [--termin RRRR-MM-DD] --json` → `$K/email.json`
+    (`temat`, `tekst`, `html`, `do`, `watek`, `zalaczniki`). Pokaż użytkownikowi temat i treść.
+11. Szkic: `mcp__Gmail__create_draft` z `to` = `do`, `subject` = `temat`, `body` = `tekst`, `htmlBody` = `html`,
+    `includeSignature: true`, załącznik Excel (sha256 pliku: `sha256sum`), a gdy jest wątek – `replyToMessageId`
+    = id ostatniej wiadomości wątku (z `get_thread`). Potem
+    `python -m zlecenia email-szkic $K --draft-id <id> --watek <threadId>`.
+12. Zapisz do Dropboxa (po zgodzie): nową parę `karta/zlecenie-….json` i `karta/stan-prac-….md`. Przypomnij,
+    że tabelę Excel do `02 dla kontrahenta/` trzeba skopiować ręcznie (jest w szkicu jako załącznik).
+13. Podsumuj: co przyszło, co odczytano, co jest sprzeczne lub przekroczone, link do szkicu (`viewUrl`).
+
+## Przebieg: „status …”
+
+Odtwórz kartę (jeżeli trzeba), `python -m zlecenia stan $K` i streść `stan-prac.md`: co przyszło (dokumenty),
+czego brakuje, co sprzeczne / do potwierdzenia, wyniki kontroli, ostatni e-mail (stan, data).
+
+## Decyzje użytkownika
+
+- „przyjmij wartość z wykazu” / „przyjmij 15 Mg” →
+  `python -m zlecenia decyzja $K --pozycja <id> (--wariant N | --wartosc "…" [--jednostka …] [--zrodlo …]) --uzasadnienie "…"`
+- sprzeczny wiersz tabeli → `decyzja … --pozycja odpady.wykaz --wiersz "15 01 01|MM1" --wariant N --uzasadnienie "…"`
+- „nie dotyczy …” → `python -m zlecenia nie-dotyczy $K --pozycja <id> --uzasadnienie "…"`
+- informacja od użytkownika (telefon, wizja, założenie) →
+  `python -m zlecenia ustaw $K --pozycja <id> --wartosc "…" [--jednostka …] --zrodlo K|I|Z|O --uzasadnienie "…"`
+- stan prawny WT, autor, osoba podpisująca – pozycje `uzytkownik.*` przez `ustaw` (`--zrodlo Z`).
+
+Numery wariantów i id pozycji są w `stan-prac.md` (sekcja „Otwarte: sprzeczności”). Po decyzjach zapisz nową
+wersję karty do Dropboxa.

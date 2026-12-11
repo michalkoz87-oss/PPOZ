@@ -149,3 +149,13 @@ def test_blad_ma_kod_wyjscia_i_komunikat(tmp_path, pdf_z_tekstem):
 def test_wymagania_md():
     md = uruchom("wymagania-md", "--rodzaj", "ozw").stdout
     assert md.startswith("# ") and "`ozw.substancje`" in md
+
+
+def test_link_przesylania_w_emailu(tmp_path):
+    katalog = tmp_path / "zlecenie"
+    uruchom("nowe", katalog, "--rodzaj", "ozw", "--tryb", "nowe", "--zaklad", "Zakład Przykładowy sp. z o.o.",
+            "--adres", "ul. Testowa 1", "--kontrahent", "Zakład Przykładowy", "--kontakt", "biuro@example.com",
+            "--folder-dropbox", "/2026/Przykładowy/OZW", "--link-przesylania", "https://www.dropbox.com/request/abc")
+    assert K.wczytaj(katalog)["metryka"]["link_przesylania"] == "https://www.dropbox.com/request/abc"
+    tekst = uruchom_json("email", katalog)["tekst"]
+    assert "albo przez link: https://www.dropbox.com/request/abc" in tekst

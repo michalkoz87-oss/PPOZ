@@ -100,6 +100,7 @@ def p_nowe(a):
         raise BladPolecenia(f"Karta zlecenia już istnieje w {a.katalog} – nie nadpisuję.")
     karta = K.nowa_karta(rodzaj=a.rodzaj, tryb=a.tryb, zaklad=a.zaklad, adres=a.adres, kontrahent=a.kontrahent,
                          kontakty=a.kontakt, folder_dropbox=a.folder_dropbox, teraz=a.teraz)
+    karta["metryka"]["link_przesylania"] = a.link_przesylania
     _zapisz(karta, a.katalog, a.teraz)
     return {"katalog": str(a.katalog)}, f"Założono zlecenie w {a.katalog}."
 
@@ -293,6 +294,7 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--kontrahent", required=True)
     p.add_argument("--kontakt", action="append", default=[], help="adres e-mail (można powtórzyć)")
     p.add_argument("--folder-dropbox", required=True)
+    p.add_argument("--link-przesylania", help="adres linku Dropbox do przesyłania plików (file request)")
 
     p = polecenie("pozycje", p_pozycje, "pozycje wymagane dla zlecenia (dla odczytu dokumentów)")
     p.add_argument("--otwarte", action="store_true", help="tylko pozycje jeszcze nierozstrzygnięte")
