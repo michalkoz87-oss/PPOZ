@@ -1,0 +1,419 @@
+# Dane wymagane do operatu przeciwpożarowego.
+# Podstawy: ustawa o odpadach (t.j. Dz. U. z 2026 r. poz. 1328) i rozporządzenie MSWiA z dnia 19 lutego 2020 r.
+# w sprawie wymagań w zakresie ochrony przeciwpożarowej, jakie mają spełniać obiekty budowlane lub ich części
+# oraz inne miejsca przeznaczone do zbierania, magazynowania lub przetwarzania odpadów (Dz. U. z 2020 r. poz. 296)
+# – w kolumnie „podstawa” skrót „rozp. 2020”.
+# Po zmianie pliku: python -m zlecenia wymagania-md --rodzaj operat > docs/wymagania-operat.md
+rodzaj: operat
+opis: Operat przeciwpożarowy dla zezwolenia na zbieranie lub przetwarzanie odpadów.
+pozycje:
+
+  # --- kwalifikacja --------------------------------------------------------------------------------
+  - id: operat.wniosek
+    nazwa: Wniosek o wydanie (zmianę) zezwolenia
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    podstawa: art. 42 ust. 4b i art. 43 ust. 1 pkt 4 (ust. 2 pkt 5) ustawy o odpadach
+    opis_dla_kontrahenta: >-
+      Wniosek o wydanie (lub zmianę) zezwolenia na zbieranie albo przetwarzanie odpadów, razem z załącznikami –
+      w wersji, która zostanie złożona w urzędzie. Masy odpadów w operacie muszą być zgodne z wnioskiem; jeżeli
+      wniosek jest jeszcze w przygotowaniu, proszę o wersję roboczą z tą informacją.
+
+  - id: operat.rodzaj_zezwolenia
+    nazwa: Rodzaj zezwolenia
+    typ: wybor
+    forma: pytanie
+    obowiazkowa: true
+    opcje: [zbieranie, przetwarzanie, wytwarzanie ze zbieraniem lub przetwarzaniem]
+    podstawa: art. 41 ust. 1 i art. 42 ust. 4b ustawy o odpadach
+    opis_dla_kontrahenta: >-
+      Jakiego zezwolenia dotyczy wniosek: na zbieranie odpadów, na przetwarzanie odpadów, czy pozwolenia
+      na wytwarzanie odpadów uwzględniającego także ich zbieranie lub przetwarzanie.
+
+  - id: operat.organ_wlasciwy
+    nazwa: Organ właściwy do wydania zezwolenia
+    typ: wybor
+    forma: pytanie
+    obowiazkowa: true
+    opcje: [marszałek województwa, regionalny dyrektor ochrony środowiska, starosta]
+    podstawa: art. 42 ust. 4b pkt 1 lit. a i b ustawy o odpadach
+    opis_dla_kontrahenta: >-
+      Do jakiego urzędu zostanie złożony wniosek o zezwolenie: urząd marszałkowski, regionalny dyrektor ochrony
+      środowiska czy starostwo powiatowe (od tego zależy, kto może wykonać operat).
+
+  - id: operat.zzr_zdr
+    nazwa: Zakład o zwiększonym lub dużym ryzyku wystąpienia poważnej awarii (ZZR/ZDR)
+    typ: tak_nie
+    forma: pytanie
+    obowiazkowa: true
+    podstawa: art. 41a ust. 8 pkt 1 ustawy o odpadach
+    opis_dla_kontrahenta: >-
+      Czy zakład jest zakładem o zwiększonym albo dużym ryzyku wystąpienia poważnej awarii przemysłowej
+      (ZZR lub ZDR – zgłoszony do komendanta wojewódzkiego PSP i wojewódzkiego inspektora ochrony środowiska)?
+
+  # --- odpady --------------------------------------------------------------------------------------
+  - id: odpady.wykaz
+    nazwa: Wykaz odpadów
+    typ: tabela
+    forma: excel
+    obowiazkowa: true
+    podstawa: art. 43 ust. 1 pkt 2 i pkt 4 lit. a–b (ust. 2 pkt 2 i pkt 5 lit. a–b) ustawy o odpadach; § 4 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Wykaz wszystkich odpadów objętych wnioskiem – w załączonej tabeli Excel: kod i nazwa odpadu, postać (stałe
+      czy ciekłe), czy odpad jest palny, największa masa magazynowana w tym samym czasie i masa w ciągu roku
+      (w Mg), miejsce i sposób magazynowania (luzem, w kontenerach, big-bagach, beczkach itp.) oraz czy odpad może
+      się samonagrzewać (np. kompost, trociny, szmaty z olejem). Jeżeli ten sam odpad leży w kilku miejscach –
+      osobny wiersz dla każdego miejsca.
+    klucz: [kod, miejsce]
+    kolumny:
+      - {klucz: kod, nazwa: Kod odpadu, typ: tekst, dla_kontrahenta: true}
+      - {klucz: nazwa, nazwa: Nazwa odpadu, typ: tekst, dla_kontrahenta: true}
+      - {klucz: postac, nazwa: Postać, typ: wybor, opcje: [stałe, ciekłe], dla_kontrahenta: true}
+      - {klucz: palne, nazwa: Palny (P) / niepalny (N), typ: wybor, opcje: [P, N], dla_kontrahenta: true}
+      - {klucz: masa_chwilowa, nazwa: Masa magazynowana w tym samym czasie, typ: liczba, jednostka: Mg,
+         dla_kontrahenta: true}
+      - {klucz: masa_roczna, nazwa: Masa w ciągu roku, typ: liczba, jednostka: Mg, dla_kontrahenta: true}
+      - {klucz: miejsce, nazwa: Miejsce magazynowania (oznaczenie), typ: tekst, dla_kontrahenta: true}
+      - {klucz: sposob, nazwa: Sposób magazynowania, typ: tekst, dla_kontrahenta: true}
+      - {klucz: samonagrzewanie, nazwa: Może się samonagrzewać, typ: tak_nie, dla_kontrahenta: true}
+
+  - id: odpady.masa_laczna_chwilowa
+    nazwa: Maksymalna łączna masa odpadów magazynowanych w tym samym czasie
+    typ: wartosc
+    forma: excel
+    obowiazkowa: true
+    jednostka: Mg
+    podstawa: art. 43 ust. 1 pkt 4 lit. b (ust. 2 pkt 5 lit. b) ustawy o odpadach
+    opis_dla_kontrahenta: >-
+      Największa łączna masa wszystkich odpadów, które mogą być magazynowane w tym samym czasie (w Mg) – tak jak
+      we wniosku o zezwolenie.
+
+  - id: odpady.masa_laczna_roczna
+    nazwa: Maksymalna łączna masa odpadów magazynowanych w ciągu roku
+    typ: wartosc
+    forma: excel
+    obowiazkowa: true
+    jednostka: Mg
+    podstawa: art. 43 ust. 1 pkt 4 lit. b (ust. 2 pkt 5 lit. b) ustawy o odpadach
+    opis_dla_kontrahenta: >-
+      Największa łączna masa wszystkich odpadów, które mogą być magazynowane w ciągu roku (w Mg) – tak jak
+      we wniosku o zezwolenie.
+
+  - id: odpady.masa_max_z_wymiarow
+    nazwa: Największa masa odpadów wynikająca z wymiarów miejsc magazynowania
+    typ: wartosc
+    forma: excel
+    obowiazkowa: true
+    jednostka: Mg
+    podstawa: art. 43 ust. 1 pkt 4 lit. c (ust. 2 pkt 5 lit. c) ustawy o odpadach
+    opis_dla_kontrahenta: >-
+      Największa masa odpadów, jaka fizycznie zmieści się w tym samym czasie w miejscach magazynowania
+      (wynikająca z ich wymiarów), w Mg – wartość podana we wniosku o zezwolenie.
+
+  - id: odpady.pojemnosc_calkowita
+    nazwa: Całkowita pojemność miejsc magazynowania
+    typ: wartosc
+    forma: excel
+    obowiazkowa: true
+    jednostka: Mg
+    podstawa: art. 43 ust. 1 pkt 4 lit. d (ust. 2 pkt 5 lit. d) ustawy o odpadach
+    opis_dla_kontrahenta: >-
+      Całkowita pojemność instalacji, budynku lub innego miejsca magazynowania odpadów wyrażona w Mg – wartość
+      podana we wniosku o zezwolenie.
+
+  # --- miejsca magazynowania -----------------------------------------------------------------------
+  - id: miejsca.wykaz
+    nazwa: Miejsca magazynowania odpadów
+    typ: tabela
+    forma: excel
+    obowiazkowa: true
+    podstawa: § 5–19 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Wykaz miejsc magazynowania odpadów – w załączonej tabeli Excel: oznaczenie miejsca (takie samo jak
+      w wykazie odpadów i na planie), czy jest w budynku, czy poza budynkiem (plac, wiata), kondygnacja,
+      powierzchnia w m2, sposób magazynowania, największa wysokość składowania w m i czy miejsce jest chronione
+      urządzeniami gaśniczymi.
+    klucz: [oznaczenie]
+    kolumny:
+      - {klucz: oznaczenie, nazwa: Oznaczenie miejsca, typ: tekst, dla_kontrahenta: true}
+      - {klucz: polozenie, nazwa: Położenie, typ: wybor, opcje: [budynek, poza_budynkiem], dla_kontrahenta: true}
+      - {klucz: kondygnacja, nazwa: Kondygnacja (1 = parter), typ: liczba, dla_kontrahenta: true}
+      - {klucz: powierzchnia, nazwa: Powierzchnia, typ: liczba, jednostka: m2, dla_kontrahenta: true}
+      - {klucz: grupa_tworzywa, nazwa: Odpady z tworzyw sztucznych lub gumy, typ: tak_nie}
+      - {klucz: ochrona, nazwa: Urządzenia gaśnicze, typ: wybor, opcje: [brak, polstale, stale_samoczynne],
+         dla_kontrahenta: true}
+      - {klucz: droga_pozarowa_dwustronna, nazwa: Droga pożarowa z dwóch stron strefy, typ: tak_nie}
+      - {klucz: szerokosc_strefy, nazwa: Szerokość strefy, typ: liczba, jednostka: m}
+      - {klucz: sekcja_max_powierzchnia, nazwa: Największa powierzchnia sekcji magazynowej, typ: liczba,
+         jednostka: m2}
+      - {klucz: droga_wzdluz_zaladunku, nazwa: Droga pożarowa wzdłuż boku załadunku sekcji, typ: tak_nie}
+      - {klucz: dostep_z_dwoch_bokow, nazwa: Dostęp do sekcji z dwóch przeciwległych boków, typ: tak_nie}
+      - {klucz: rozpietosc_sekcji, nazwa: Rozpiętość sekcji w głąb od załadunku, typ: liczba, jednostka: m}
+      - {klucz: oddzielenie, nazwa: Oddzielenie sekcji, typ: wybor, opcje: [sciana, pas]}
+      - {klucz: kontenery_stalowe, nazwa: Odpady w kontenerach stalowych, typ: tak_nie}
+      - {klucz: szerokosc_pasa, nazwa: Szerokość pasa wolnego terenu, typ: liczba, jednostka: m}
+      - {klucz: sposob, nazwa: Sposób magazynowania, typ: wybor, opcje: [stosy, pryzmy, kontenery, big_bag, inne],
+         dla_kontrahenta: true}
+      - {klucz: stabilne_skupisko, nazwa: Stabilne skupisko (zbelowane lub w opakowaniach), typ: tak_nie}
+      - {klucz: wysokosc_skladowania, nazwa: Największa wysokość składowania, typ: liczba, jednostka: m,
+         dla_kontrahenta: true}
+      - {klucz: odleglosc_od_przekrycia, nazwa: Odległość od przekrycia dachu lub sufitu, typ: liczba, jednostka: m}
+      - {klucz: masa_odpadow, nazwa: Masa odpadów palnych w miejscu, typ: liczba, jednostka: Mg}
+      - {klucz: objetosc_odpadow, nazwa: Objętość odpadów palnych w miejscu, typ: liczba, jednostka: m3}
+      - {klucz: odleglosc_granica, nazwa: Odległość od granicy działki, typ: liczba, jednostka: m}
+      - {klucz: sciana_od_granicy, nazwa: Ściana oddzielenia od strony granicy, typ: tak_nie}
+      - {klucz: odleglosc_las, nazwa: Odległość od lasu, typ: liczba, jednostka: m}
+      - {klucz: q, nazwa: Gęstość obciążenia ogniowego strefy, typ: liczba, jednostka: MJ/m2}
+
+  - id: miejsca.sasiedztwo
+    nazwa: Sąsiedztwo stref z odpadami (budynki, strefy, granice)
+    typ: tabela
+    forma: uzytkownik
+    obowiazkowa: true
+    podstawa: § 19 rozp. 2020
+    klucz: [miejsce, obiekt]
+    kolumny:
+      - {klucz: miejsce, nazwa: Miejsce magazynowania, typ: tekst}
+      - {klucz: obiekt, nazwa: Sąsiedni obiekt, typ: tekst}
+      - {klucz: typ, nazwa: Rodzaj sąsiada, typ: wybor, opcje: [ZL, IN, PM, strefa_odpadow]}
+      - {klucz: q, nazwa: Gęstość obciążenia ogniowego sąsiada, typ: liczba, jednostka: MJ/m2}
+      - {klucz: odleglosc, nazwa: Odległość, typ: liczba, jednostka: m}
+
+  # --- budynki i teren -----------------------------------------------------------------------------
+  - id: budynki.wykaz
+    nazwa: Budynki na terenie zakładu
+    typ: tabela
+    forma: excel
+    obowiazkowa: true
+    podstawa: § 5–7 i § 19 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Wykaz budynków na terenie zakładu – w załączonej tabeli Excel: nazwa, powierzchnia zabudowy, wysokość,
+      liczba kondygnacji, konstrukcja (np. stalowa, żelbetowa, murowana), przeznaczenie. Jeżeli są dostępne –
+      dane z projektu budowlanego albo z ostatniego przeglądu budynku.
+    klucz: [nazwa]
+    kolumny:
+      - {klucz: nazwa, nazwa: Nazwa budynku, typ: tekst, dla_kontrahenta: true}
+      - {klucz: powierzchnia, nazwa: Powierzchnia zabudowy, typ: liczba, jednostka: m2, dla_kontrahenta: true}
+      - {klucz: wysokosc, nazwa: Wysokość, typ: liczba, jednostka: m, dla_kontrahenta: true}
+      - {klucz: kondygnacje, nazwa: Liczba kondygnacji nadziemnych, typ: liczba, dla_kontrahenta: true}
+      - {klucz: konstrukcja, nazwa: Konstrukcja, typ: tekst, dla_kontrahenta: true}
+      - {klucz: przeznaczenie, nazwa: Przeznaczenie, typ: tekst, dla_kontrahenta: true}
+      - {klucz: kategoria, nazwa: Kategoria zagrożenia, typ: wybor, opcje: [ZL, PM, IN]}
+      - {klucz: strefy_pozarowe, nazwa: Strefy pożarowe, typ: tekst}
+
+  - id: budynki.rzuty
+    nazwa: Rzuty budynków
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    podstawa: § 5–7 rozp. 2020 (część graficzna operatu)
+    opis_dla_kontrahenta: >-
+      Rzut każdej kondygnacji budynków, w których są magazynowane lub przetwarzane odpady, z wymiarami – najlepiej
+      plik DWG albo PDF wygenerowany z programu CAD (nie skan).
+
+  - id: teren.plan_zagospodarowania
+    nazwa: Plan zagospodarowania terenu
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    podstawa: § 8–19 i § 43 rozp. 2020 (część graficzna operatu)
+    opis_dla_kontrahenta: >-
+      Mapa lub plan zagospodarowania terenu zakładu z zaznaczonymi budynkami, miejscami magazynowania odpadów,
+      drogami i granicami działki – najlepiej DWG albo PDF z programu CAD; jeżeli jest tylko mapa do celów
+      projektowych lub zrzut z geoportalu, też proszę o przesłanie.
+
+  # --- urządzenia przeciwpożarowe i woda -----------------------------------------------------------
+  - id: urzadzenia.ssp
+    nazwa: System sygnalizacji pożarowej
+    typ: wybor
+    forma: pytanie
+    obowiazkowa: true
+    opcje: [brak, jest, jest z monitoringiem do PSP]
+    podstawa: § 34 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Czy w budynkach jest system sygnalizacji pożarowej (czujki, centrala), a jeżeli tak – czy jest połączony
+      z monitoringiem do straży pożarnej? Jeżeli jest, proszę o protokół z ostatniego przeglądu.
+
+  - id: urzadzenia.stale_gasnicze
+    nazwa: Stałe i półstałe urządzenia gaśnicze
+    typ: wybor
+    forma: pytanie
+    obowiazkowa: true
+    opcje: [brak, półstałe, stałe uruchamiane ręcznie, stałe samoczynne]
+    podstawa: § 35–36 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Czy miejsca magazynowania odpadów są chronione urządzeniami gaśniczymi (np. tryskacze, zraszacze, instalacja
+      pianowa, działka wodne)? Jeżeli tak – jakie i które miejsca obejmują; proszę o protokół z ostatniego
+      przeglądu.
+
+  - id: urzadzenia.oddymianie
+    nazwa: Urządzenia oddymiające
+    typ: wybor
+    forma: pytanie
+    obowiazkowa: true
+    gdy: {pochodna: odpady_w_budynku, rowne: true}
+    opcje: [brak, uruchamiane ręcznie, samoczynne]
+    podstawa: § 37 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Czy w budynku, w którym są magazynowane odpady, są klapy dymowe lub inne urządzenia oddymiające – a jeżeli
+      tak, czy otwierają się samoczynnie (od czujek), czy tylko ręcznie?
+
+  - id: urzadzenia.hydranty_wewnetrzne
+    nazwa: Hydranty wewnętrzne
+    typ: tak_nie
+    forma: pytanie
+    obowiazkowa: true
+    gdy: {pochodna: odpady_w_budynku, rowne: true}
+    podstawa: § 19 rozp. MSWiA z dnia 7 czerwca 2010 r. (stosowany na podstawie § 3 rozp. 2020)
+    opis_dla_kontrahenta: >-
+      Czy w budynku z odpadami są hydranty wewnętrzne (szafki hydrantowe z wężem)? Jeżeli tak – ile i jakiej
+      średnicy (25 czy 52).
+
+  - id: woda.zrodla
+    nazwa: Zaopatrzenie w wodę do zewnętrznego gaszenia pożaru
+    typ: tabela
+    forma: excel
+    obowiazkowa: true
+    podstawa: § 41–42 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Źródła wody do gaszenia pożaru – w załączonej tabeli Excel: hydranty zewnętrzne (z wydajnością z ostatniego
+      pomiaru), zbiorniki przeciwpożarowe (pojemność), stawy lub inne źródła oraz ich odległość od miejsc
+      magazynowania odpadów. Proszę też o protokół z ostatniego badania wydajności hydrantów.
+    klucz: [rodzaj, oznaczenie]
+    kolumny:
+      - {klucz: rodzaj, nazwa: Rodzaj źródła, typ: wybor,
+         opcje: [hydrant zewnętrzny, zbiornik przeciwpożarowy, naturalne źródło wody, inne], dla_kontrahenta: true}
+      - {klucz: oznaczenie, nazwa: Oznaczenie lub położenie, typ: tekst, dla_kontrahenta: true}
+      - {klucz: wydajnosc, nazwa: Wydajność, typ: liczba, jednostka: dm3/s, dla_kontrahenta: true}
+      - {klucz: pojemnosc, nazwa: Pojemność, typ: liczba, jednostka: m3, dla_kontrahenta: true}
+      - {klucz: odleglosc, nazwa: Odległość od miejsca magazynowania, typ: liczba, jednostka: m,
+         dla_kontrahenta: true}
+
+  - id: gasnice.wykaz
+    nazwa: Gaśnice i punkty sprzętu gaśniczego
+    typ: tabela
+    forma: excel
+    obowiazkowa: true
+    podstawa: § 38 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Gaśnice i inny sprzęt gaśniczy (koce gaśnicze, gaśnice przewoźne) – w załączonej tabeli Excel: rodzaj
+      (np. GP-6x ABC, GT-5, AF-25), liczba i miejsce. Może być kopia ostatniego protokołu z przeglądu gaśnic.
+    klucz: [rodzaj, miejsce]
+    kolumny:
+      - {klucz: rodzaj, nazwa: Rodzaj gaśnicy lub sprzętu, typ: tekst, dla_kontrahenta: true}
+      - {klucz: liczba, nazwa: Liczba, typ: liczba, jednostka: szt., dla_kontrahenta: true}
+      - {klucz: miejsce, nazwa: Miejsce, typ: tekst, dla_kontrahenta: true}
+
+  - id: dojazd.drogi_pozarowe
+    nazwa: Drogi pożarowe i dojazd
+    typ: dokument
+    forma: pytanie
+    obowiazkowa: true
+    podstawa: § 43 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Którędy straż pożarna dojedzie do miejsc magazynowania odpadów: wjazdy na teren zakładu, utwardzone drogi
+      wewnętrzne (szerokość, nawierzchnia) – najlepiej zaznaczone na planie zagospodarowania terenu.
+
+  # --- odpady ciekłe -------------------------------------------------------------------------------
+  - id: ciekle.sposob_magazynowania
+    nazwa: Sposób magazynowania odpadów ciekłych palnych
+    typ: dokument
+    forma: pytanie
+    obowiazkowa: true
+    gdy: {pochodna: odpady_ciekle_palne, rowne: true}
+    podstawa: § 20–27 rozp. 2020
+    opis_dla_kontrahenta: >-
+      W czym i gdzie są magazynowane odpady ciekłe (np. oleje, emulsje, rozpuszczalniki): beczki, mauzery (IBC),
+      zbiorniki – ich pojemność i liczba, czy są na placu, pod wiatą, w budynku, czy w wydzielonym magazynie.
+
+  - id: ciekle.rozlewisko
+    nazwa: Rozwiązanie ograniczające rozlewisko
+    typ: dokument
+    forma: pytanie
+    obowiazkowa: true
+    gdy: {pochodna: odpady_ciekle_palne, rowne: true}
+    podstawa: § 28–32 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Czym jest zabezpieczony wyciek odpadów ciekłych: wanny wychwytowe, taca, obwałowanie, krawężnik, studzienka
+      – z wymiarami (długość, szerokość, wysokość krawędzi) albo pojemnością.
+
+  # --- samonagrzewanie -----------------------------------------------------------------------------
+  - id: samonagrzewanie.zabezpieczenie
+    nazwa: Zabezpieczenie odpadów samonagrzewających się
+    typ: dokument
+    forma: pytanie
+    obowiazkowa: true
+    gdy: {pochodna: odpady_samonagrzewajace, rowne: true}
+    podstawa: § 40 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Jak zakład zapobiega samonagrzewaniu się odpadów: czy jest mierzona temperatura pryzm (czym i jak często),
+      jak długo odpady leżą na placu, czy są przerzucane, oraz czy jest instrukcja postępowania z takimi odpadami
+      (proszę o kopię).
+
+  # --- organizacja ---------------------------------------------------------------------------------
+  - id: organizacja.ibp
+    nazwa: Instrukcja bezpieczeństwa pożarowego
+    typ: tak_nie
+    forma: pytanie
+    obowiazkowa: true
+    podstawa: § 39 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Czy zakład ma instrukcję bezpieczeństwa pożarowego? Jeżeli tak – proszę o kopię (lub informację, kiedy
+      była ostatnio aktualizowana).
+
+  - id: organizacja.obsada
+    nazwa: Godziny pracy i obsada
+    typ: dokument
+    forma: pytanie
+    obowiazkowa: true
+    podstawa: § 35 ust. 1 rozp. 2020 (stała obsługa urządzeń)
+    opis_dla_kontrahenta: >-
+      W jakich godzinach pracuje zakład (zmiany, weekendy), ile osób jednocześnie przebywa na terenie oraz czy poza
+      godzinami pracy jest ochrona lub dozór.
+
+  # --- tylko dla autora ----------------------------------------------------------------------------
+  - id: uzytkownik.stan_prawny_wt
+    nazwa: Stan prawny warunków technicznych (WT 2026 / WT 2002)
+    typ: wybor
+    forma: uzytkownik
+    obowiazkowa: true
+    opcje: [WT2026, WT2002]
+    podstawa: § 393–394 WT 2026 (Dz. U. z 2026 r. poz. 1579)
+
+  - id: uzytkownik.autor
+    nazwa: Autor opracowania
+    typ: wartosc
+    forma: uzytkownik
+    obowiazkowa: true
+
+  - id: uzytkownik.osoba_podpisujaca
+    nazwa: Osoba podpisująca (tytuł, nr uprawnień)
+    typ: wartosc
+    forma: uzytkownik
+    obowiazkowa: true
+    podstawa: art. 42 ust. 4b pkt 1 ustawy o odpadach
+
+  - id: wizja.zdjecia
+    nazwa: Zdjęcia z wizji lokalnej
+    typ: dokument
+    forma: wizja
+    obowiazkowa: true
+
+  - id: wizja.najblizsza_jrg
+    nazwa: Najbliższa jednostka ratowniczo-gaśnicza i odległość
+    typ: wartosc
+    forma: wizja
+    obowiazkowa: true
+    jednostka: km
+
+  # --- aktualizacja --------------------------------------------------------------------------------
+  - id: aktualizacja.zmiany
+    nazwa: Zmiany od poprzedniego opracowania
+    typ: dokument
+    forma: pytanie
+    obowiazkowa: true
+    gdy: {pochodna: tryb_aktualizacja, rowne: true}
+    opis_dla_kontrahenta: >-
+      Co zmieniło się od poprzedniego operatu: nowe lub usunięte rodzaje odpadów, zmiany mas, nowe miejsca
+      magazynowania, przebudowy budynków, nowe urządzenia przeciwpożarowe, zmiana sposobu magazynowania.

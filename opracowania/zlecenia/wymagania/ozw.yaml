@@ -1,0 +1,222 @@
+# Dane wymagane do oceny zagrożenia wybuchem (OZW) i dokumentu zabezpieczenia przed wybuchem (DZPW).
+# Zakres: karta danych wejściowych standardu ozw-dzpw (Etap 1).
+# Podstawy: § 37 rozporządzenia MSWiA z dnia 7 czerwca 2010 r. (Dz. U. z 2023 r. poz. 822, z późn. zm.) – „rozp. 2010”;
+# PN-EN IEC 60079-10-1:2021-09 (gazy) i PN-EN 60079-10-2:2015-06 (pyły); § 7 rozporządzenia MG z dnia 8 lipca 2010 r.
+# (DZPW).
+# Po zmianie pliku: python -m zlecenia wymagania-md --rodzaj ozw > docs/wymagania-ozw.md
+rodzaj: ozw
+opis: Ocena zagrożenia wybuchem (z dokumentem zabezpieczenia przed wybuchem).
+pozycje:
+
+  # --- substancje ----------------------------------------------------------------------------------
+  - id: ozw.substancje
+    nazwa: Substancje palne
+    typ: tabela
+    forma: excel
+    obowiazkowa: true
+    podstawa: § 37 ust. 1 rozp. 2010; PN-EN IEC 60079-10-1, PN-EN 60079-10-2; standard ozw-dzpw – karta danych
+    opis_dla_kontrahenta: >-
+      Wykaz wszystkich substancji i mieszanin palnych używanych, wytwarzanych lub magazynowanych w zakładzie
+      (gazy, ciecze, pyły – np. rozpuszczalniki, farby, gaz ziemny, LPG, mąka, pył drzewny) – w załączonej tabeli
+      Excel: nazwa handlowa, główny składnik palny, postać, ilość jednorazowo na stanowisku lub w magazynie
+      i ilość w obiegu (np. na dobę), temperatura pracy i magazynowania oraz pomieszczenie.
+    klucz: [nazwa]
+    kolumny:
+      - {klucz: nazwa, nazwa: Nazwa handlowa, typ: tekst, dla_kontrahenta: true}
+      - {klucz: substancja_palna, nazwa: Główny składnik palny, typ: tekst, dla_kontrahenta: true}
+      - {klucz: postac, nazwa: Postać, typ: wybor, opcje: [gaz, ciecz, pył], dla_kontrahenta: true}
+      - {klucz: ilosc_jednorazowa, nazwa: Ilość jednorazowo, typ: liczba, dla_kontrahenta: true}
+      - {klucz: ilosc_w_obiegu, nazwa: Ilość w obiegu, typ: liczba, dla_kontrahenta: true}
+      - {klucz: jednostka, nazwa: Jednostka ilości (kg / dm3 / m3), typ: tekst, dla_kontrahenta: true}
+      - {klucz: temperatura_pracy, nazwa: Temperatura pracy, typ: liczba, jednostka: C, dla_kontrahenta: true}
+      - {klucz: temperatura_magazynowania, nazwa: Temperatura magazynowania, typ: liczba, jednostka: C,
+         dla_kontrahenta: true}
+      - {klucz: pomieszczenie, nazwa: Pomieszczenie lub stanowisko, typ: tekst, dla_kontrahenta: true}
+
+  - id: ozw.karty_charakterystyki
+    nazwa: Karty charakterystyki
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    podstawa: standard ozw-dzpw – karta danych (substancje)
+    opis_dla_kontrahenta: >-
+      Karty charakterystyki wszystkich substancji i mieszanin palnych używanych lub magazynowanych w zakładzie
+      (aktualne wydania, z sekcją 9).
+
+  - id: ozw.badania_pylow
+    nazwa: Wyniki badań parametrów wybuchowości pyłów
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    gdy: {pochodna: pyly_palne, rowne: true}
+    podstawa: PN-EN 60079-10-2; standard ozw-dzpw – karta danych (pyły)
+    opis_dla_kontrahenta: >-
+      Wyniki badań laboratoryjnych pyłów występujących w zakładzie: dolna granica wybuchowości (DGW), maksymalne
+      ciśnienie wybuchu (Pmax), wskaźnik Kst, minimalna energia zapłonu (MEZ), minimalna temperatura zapłonu
+      obłoku i warstwy (MTZ), grupa wybuchowości IIIA/IIIB/IIIC – albo informacja, że takich badań nie ma.
+
+  # --- proces --------------------------------------------------------------------------------------
+  - id: ozw.opis_procesu
+    nazwa: Opis procesu technologicznego
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    podstawa: § 37 ust. 1 rozp. 2010; standard ozw-dzpw – karta danych (proces)
+    opis_dla_kontrahenta: >-
+      Opis procesu technologicznego: co jest produkowane, jakie są etapy, na jakich urządzeniach i w których
+      pomieszczeniach – może być fragment projektu technologicznego, instrukcji lub pozwolenia zintegrowanego.
+
+  - id: ozw.dtr
+    nazwa: Dokumentacja techniczno-ruchowa urządzeń
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    podstawa: standard ozw-dzpw – karta danych (proces)
+    opis_dla_kontrahenta: >-
+      Dokumentacja techniczno-ruchowa (DTR) lub instrukcje producenta urządzeń, w których występują substancje
+      palne (np. kabiny lakiernicze, suszarnie, mieszalniki, silosy, instalacje odpylające) – wystarczą strony
+      z danymi technicznymi i oznaczeniami.
+
+  - id: ozw.miejsca_emisji
+    nazwa: Miejsca uwalniania substancji palnych
+    typ: dokument
+    forma: pytanie
+    obowiazkowa: true
+    podstawa: PN-EN IEC 60079-10-1 i PN-EN 60079-10-2 (źródła emisji)
+    opis_dla_kontrahenta: >-
+      W których miejscach substancje palne wydostają się albo mogą się wydostać na zewnątrz urządzeń: przesypywanie,
+      przelewanie, otwieranie opakowań, napełnianie zbiorników, czyszczenie filtrów, pobieranie próbek – i jak
+      często to się dzieje (ciągle, kilka razy na zmianę, rzadko).
+
+  # --- pomieszczenia -------------------------------------------------------------------------------
+  - id: ozw.pomieszczenia
+    nazwa: Pomieszczenia i wentylacja
+    typ: tabela
+    forma: excel
+    obowiazkowa: true
+    podstawa: PN-EN IEC 60079-10-1 (wentylacja); standard ozw-dzpw – karta danych (pomieszczenia)
+    opis_dla_kontrahenta: >-
+      Pomieszczenia, w których występują substancje palne – w załączonej tabeli Excel: wymiary, kubatura, rodzaj
+      wentylacji (naturalna czy mechaniczna), wydajność wentylacji mechanicznej w m3/h, czy pracuje ciągle czy
+      okresowo oraz czy jest detekcja gazów lub par. Jeżeli jest projekt wentylacji – proszę o jego przesłanie.
+    klucz: [nazwa]
+    kolumny:
+      - {klucz: nazwa, nazwa: Pomieszczenie, typ: tekst, dla_kontrahenta: true}
+      - {klucz: dlugosc, nazwa: Długość, typ: liczba, jednostka: m, dla_kontrahenta: true}
+      - {klucz: szerokosc, nazwa: Szerokość, typ: liczba, jednostka: m, dla_kontrahenta: true}
+      - {klucz: wysokosc, nazwa: Wysokość, typ: liczba, jednostka: m, dla_kontrahenta: true}
+      - {klucz: kubatura, nazwa: Kubatura, typ: liczba, jednostka: m3, dla_kontrahenta: true}
+      - {klucz: wentylacja, nazwa: Wentylacja, typ: wybor, opcje: [naturalna, mechaniczna, brak],
+         dla_kontrahenta: true}
+      - {klucz: wydajnosc, nazwa: Wydajność wentylacji mechanicznej, typ: liczba, jednostka: m3/h,
+         dla_kontrahenta: true}
+      - {klucz: praca, nazwa: Praca wentylacji, typ: wybor, opcje: [ciągła, okresowa], dla_kontrahenta: true}
+      - {klucz: detekcja, nazwa: Detekcja gazów lub par, typ: tak_nie, dla_kontrahenta: true}
+
+  # --- organizacja ---------------------------------------------------------------------------------
+  - id: ozw.procedury
+    nazwa: Procedury i instrukcje
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    podstawa: § 7 rozporządzenia MG z dnia 8 lipca 2010 r. (DZPW); standard ozw-dzpw – karta danych (organizacja)
+    opis_dla_kontrahenta: >-
+      Procedury sprzątania (zwłaszcza usuwania pyłu), instrukcje stanowiskowe dla stanowisk z substancjami palnymi
+      oraz wzór zezwolenia na prace pożarowo niebezpieczne (spawanie, cięcie) – jeżeli takie dokumenty są.
+
+  # --- urządzenia ----------------------------------------------------------------------------------
+  - id: ozw.urzadzenia_ex
+    nazwa: Urządzenia w wykonaniu przeciwwybuchowym
+    typ: tabela
+    forma: excel
+    obowiazkowa: true
+    podstawa: § 7 rozporządzenia MG z dnia 8 lipca 2010 r.; standard ozw-dzpw – karta danych (urządzenia)
+    opis_dla_kontrahenta: >-
+      Urządzenia elektryczne i mechaniczne w pomieszczeniach z substancjami palnymi (silniki, oprawy oświetleniowe,
+      wentylatory, czujniki) – w załączonej tabeli Excel, z oznaczeniem z tabliczki znamionowej (np. „Ex II 2G
+      Ex db IIB T4”). Najprościej zrobić zdjęcia tabliczek znamionowych i przesłać je razem z tabelą.
+    klucz: [urzadzenie, pomieszczenie]
+    kolumny:
+      - {klucz: urzadzenie, nazwa: Urządzenie, typ: tekst, dla_kontrahenta: true}
+      - {klucz: pomieszczenie, nazwa: Pomieszczenie, typ: tekst, dla_kontrahenta: true}
+      - {klucz: oznaczenie_ex, nazwa: Oznaczenie Ex z tabliczki, typ: tekst, dla_kontrahenta: true}
+
+  - id: ozw.filtroodpylacze
+    nazwa: Instalacje odpylające i ich zabezpieczenia
+    typ: dokument
+    forma: pytanie
+    obowiazkowa: true
+    gdy: {pochodna: pyly_palne, rowne: true}
+    podstawa: PN-EN 60079-10-2; standard ozw-dzpw – karta danych (proces)
+    opis_dla_kontrahenta: >-
+      Czy są filtry, cyklony lub odpylacze (wewnątrz czy na zewnątrz budynku) – z DTR – oraz czy mają zabezpieczenia
+      przeciwwybuchowe: membrany odciążające, systemy tłumienia wybuchu, zasuwy lub zawory odcinające.
+
+  - id: ozw.ladowanie_baterii
+    nazwa: Ładowanie akumulatorów
+    typ: wybor
+    forma: pytanie
+    obowiazkowa: true
+    opcje: [brak, kwasowe, Li-Ion]
+    podstawa: PN-EN IEC 60079-10-1 (wodór z ładowania akumulatorów kwasowych)
+    opis_dla_kontrahenta: >-
+      Czy w zakładzie są ładowane akumulatory wózków widłowych lub innych pojazdów – a jeżeli tak, czy są to
+      akumulatory kwasowe (ołowiowe) czy litowo-jonowe, gdzie stoją prostowniki i ile jest stanowisk.
+
+  # --- grafika -------------------------------------------------------------------------------------
+  - id: ozw.rzuty
+    nazwa: Rzuty pomieszczeń
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    podstawa: standard ozw-dzpw – karta danych (grafika)
+    opis_dla_kontrahenta: >-
+      Rzut każdej kondygnacji budynku z wymiarami i rozmieszczeniem urządzeń – najlepiej plik DWG albo PDF
+      wygenerowany z programu CAD (nie skan); jeżeli są wcześniejsze rysunki stref zagrożenia wybuchem – także one.
+
+  # --- tylko dla autora ----------------------------------------------------------------------------
+  - id: uzytkownik.stan_prawny_wt
+    nazwa: Stan prawny warunków technicznych (WT 2026 / WT 2002)
+    typ: wybor
+    forma: uzytkownik
+    obowiazkowa: true
+    opcje: [WT2026, WT2002]
+    podstawa: § 393–394 WT 2026 (Dz. U. z 2026 r. poz. 1579)
+
+  - id: uzytkownik.autor
+    nazwa: Autor opracowania
+    typ: wartosc
+    forma: uzytkownik
+    obowiazkowa: true
+
+  - id: uzytkownik.osoba_podpisujaca
+    nazwa: Osoba podpisująca (tytuł, nr uprawnień)
+    typ: wartosc
+    forma: uzytkownik
+    obowiazkowa: true
+
+  - id: wizja.zdjecia
+    nazwa: Zdjęcia z wizji lokalnej (z opisem miejsca)
+    typ: dokument
+    forma: wizja
+    obowiazkowa: true
+    podstawa: standard ozw-dzpw – karta danych (materiał z wizji)
+
+  - id: wizja.najblizsza_jrg
+    nazwa: Najbliższa jednostka ratowniczo-gaśnicza i odległość
+    typ: wartosc
+    forma: wizja
+    obowiazkowa: true
+    jednostka: km
+
+  # --- aktualizacja --------------------------------------------------------------------------------
+  - id: aktualizacja.zmiany
+    nazwa: Zmiany od poprzedniego opracowania
+    typ: dokument
+    forma: pytanie
+    obowiazkowa: true
+    gdy: {pochodna: tryb_aktualizacja, rowne: true}
+    podstawa: standard ozw-dzpw – Etap 2 (audyt dokumentu bazowego)
+    opis_dla_kontrahenta: >-
+      Co zmieniło się od poprzedniej oceny zagrożenia wybuchem: nowe lub wycofane substancje, nowe urządzenia
+      i stanowiska, przebudowy pomieszczeń, zmiany wentylacji.

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lista danych wymaganych do opracowania",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rodzaj", "pozycje"],
+  "properties": {
+    "rodzaj": {"enum": ["operat", "ozw"]},
+    "opis": {"type": "string"},
+    "pozycje": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/pozycja"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z_]+\\.[a-z0-9_]+$"},
+    "opcje": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+    "gdy": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["pochodna", "rowne"],
+          "properties": {"pochodna": {"type": "string"}, "rowne": {"type": "boolean"}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["pozycja", "rowne"],
+          "properties": {"pozycja": {"$ref": "#/$defs/id"}, "rowne": {}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["wszystkie"],
+          "properties": {"wszystkie": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/gdy"}}}
+        }
+      ]
+    },
+    "kolumna": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["klucz", "nazwa", "typ"],
+      "properties": {
+        "klucz": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "nazwa": {"type": "string", "minLength": 1},
+        "typ": {"enum": ["tekst", "liczba", "tak_nie", "wybor", "data"]},
+        "jednostka": {"type": ["string", "null"]},
+        "opcje": {"$ref": "#/$defs/opcje"},
+        "dla_kontrahenta": {"type": "boolean"}
+      },
+      "allOf": [
+        {"if": {"properties": {"typ": {"const": "wybor"}}}, "then": {"required": ["opcje"]}}
+      ]
+    },
+    "pozycja": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "nazwa", "typ", "forma", "obowiazkowa"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "nazwa": {"type": "string", "minLength": 1},
+        "opis_dla_kontrahenta": {"type": "string"},
+        "typ": {"enum": ["dokument", "wartosc", "tak_nie", "wybor", "tabela"]},
+        "forma": {"enum": ["dokument", "excel", "pytanie", "wizja", "uzytkownik"]},
+        "obowiazkowa": {"type": "boolean"},
+        "gdy": {"$ref": "#/$defs/gdy"},
+        "podstawa": {"type": "string"},
+        "jednostka": {"type": ["string", "null"]},
+        "opcje": {"$ref": "#/$defs/opcje"},
+        "kolumny": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/kolumna"}},
+        "klucz": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"forma": {"enum": ["dokument", "excel", "pytanie"]}}},
+          "then": {"required": ["opis_dla_kontrahenta"],
+                   "properties": {"opis_dla_kontrahenta": {"minLength": 1, "pattern": "\\S"}}}
+        },
+        {"if": {"properties": {"typ": {"const": "tabela"}}}, "then": {"required": ["kolumny", "klucz"]}},
+        {"if": {"properties": {"typ": {"const": "wybor"}}}, "then": {"required": ["opcje"]}}
+      ]
+    }
+  }
+}
