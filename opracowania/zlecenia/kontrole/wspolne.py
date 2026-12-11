@@ -15,7 +15,7 @@ def _w1(karta: dict) -> list[Wynik]:
     grupy: dict[str, list[tuple[str, str]]] = {}
     for d in karta["dokumenty"]:
         if d.get("nazwa_zakladu"):
-            grupy.setdefault(_normalizuj(d["nazwa_zakladu"]), []).append((d["nazwa_zakladu"], d["id"]))
+            grupy.setdefault(_normalizuj(d["nazwa_zakladu"]), []).append((d["nazwa_zakladu"], d["nazwa"]))
     if not grupy:
         return []
     if len(grupy) == 1:
@@ -46,14 +46,14 @@ def _w2(karta: dict, teraz: str) -> list[Wynik]:
             wydanie = None
         if wydanie is None:
             wyniki.append(Wynik(regula="W2", przepis=SPOJNOSC, pozycja="ozw.karty_charakterystyki",
-                                stan="brak_danych", opis=f"{d['id']} {d['nazwa']}: brak daty wydania karty."))
+                                stan="brak_danych", opis=f"{d['nazwa']}: brak daty wydania karty."))
         elif wydanie < granica:
             wyniki.append(Wynik(regula="W2", przepis=SPOJNOSC, pozycja="ozw.karty_charakterystyki", stan="uwaga",
-                                opis=f"{d['id']} {d['nazwa']}: karta charakterystyki z {wydanie:%d.%m.%Y} – starsza niż "
+                                opis=f"{d['nazwa']}: karta charakterystyki z {wydanie:%d.%m.%Y} – starsza niż "
                                      f"{PROG_LAT_KARTY} lat; proszę o aktualne wydanie.", dla_kontrahenta=True))
         else:
             wyniki.append(Wynik(regula="W2", przepis=SPOJNOSC, pozycja="ozw.karty_charakterystyki", stan="zgodne",
-                                opis=f"{d['id']} {d['nazwa']}: karta z {wydanie:%d.%m.%Y}."))
+                                opis=f"{d['nazwa']}: karta z {wydanie:%d.%m.%Y}."))
     return wyniki
 
 

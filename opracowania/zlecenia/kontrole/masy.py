@@ -18,13 +18,15 @@ def _suma(regula: str, odpady, kolumna: str, pozycja: str, karta: dict, nazwa: s
         opis = "; ".join(([problem] if problem else []) +
                          ([f"brak lub sprzeczna {kolumna} dla: {', '.join(map(str, bez_masy))}"] if bez_masy else []))
         return _wynik(regula, pozycja, "brak_danych", opis)
-    suma = sum(liczba(w.dane[kolumna]) for w in odpady)
+    skladniki = [liczba(w.dane[kolumna]) for w in odpady]
+    suma = sum(skladniki)
     if abs(suma - deklarowana) <= TOLERANCJA_MG:
         return _wynik(regula, pozycja, "zgodne", f"Suma {nazwa} z wykazu odpadów: {fmt(suma)} Mg – zgodna.",
                       wartosc=suma, limit=deklarowana)
     return _wynik(regula, pozycja, "niespojnosc",
-                  f"Suma {nazwa} z wykazu odpadów ({fmt(suma)} Mg) różni się od podanej łącznej masy "
-                  f"({fmt(deklarowana)} Mg).", wartosc=suma, limit=deklarowana, dla_kontrahenta=True)
+                  f"Suma {nazwa} z wykazu odpadów: {' + '.join(fmt(x) for x in skladniki)} = {fmt(suma)} Mg, "
+                  f"a podana łączna masa wynosi {fmt(deklarowana)} Mg – proszę o wyjaśnienie różnicy.",
+                  wartosc=suma, limit=deklarowana, dla_kontrahenta=True)
 
 
 def kontrole(karta: dict, *, teraz: str) -> list[Wynik]:

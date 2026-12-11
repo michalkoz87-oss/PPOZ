@@ -341,6 +341,96 @@
           }
         }
       }
+    },
+    "korespondencja": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "stan",
+        "draft_id",
+        "watek",
+        "temat",
+        "data_utworzenia",
+        "data_wyslania",
+        "punkty",
+        "zalaczniki"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^E[0-9]{2,}$"
+        },
+        "stan": {
+          "enum": [
+            "szkic",
+            "wyslany"
+          ]
+        },
+        "draft_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "watek": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "temat": {
+          "type": "string"
+        },
+        "data_utworzenia": {
+          "type": "string"
+        },
+        "data_wyslania": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "punkty": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "nr",
+              "pozycja",
+              "rodzaj",
+              "przypomnienie"
+            ],
+            "properties": {
+              "nr": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "pozycja": {
+                "type": "string"
+              },
+              "rodzaj": {
+                "enum": [
+                  "brak",
+                  "niespojnosc",
+                  "potwierdzenie",
+                  "jakosc"
+                ]
+              },
+              "przypomnienie": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "zalaczniki": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "properties": {
@@ -471,7 +561,7 @@
     "korespondencja": {
       "type": "array",
       "items": {
-        "type": "object"
+        "$ref": "#/$defs/korespondencja"
       }
     },
     "kontrole": {

@@ -1,0 +1,203 @@
+import re
+
+from conftest import TERAZ, odczyt_wniosku
+from zlecenia import karta as K
+from zlecenia.email import oznacz_wyslany, zapisz_szkic, zloz_email
+from zlecenia.kontrole import Wynik, uruchom_kontrole
+from zlecenia.odczyt import dodaj_dokument, zastosuj_odczyt
+
+
+def _email(karta, kontrole=None, **kw):
+    if kontrole is None:
+        kontrole = uruchom_kontrole(karta, teraz=TERAZ)
+    kw.setdefault("zalacznik_excel", None)
+    return zloz_email(karta, kontrole, teraz=TERAZ, **kw)
+
+
+def _pozycje(email):
+    return [p["pozycja"] for p in email["punkty"]]
+
+
+def test_pierwszy_email_operatu(karta_operat_po_wniosku):
+    e = _email(karta_operat_po_wniosku, zalacznik_excel="tabela v1.xlsx")
+    assert e["temat"] == "Operat przeciwpożarowy – Zakład Przykładowy sp. z o.o. – prośba o dane"
+    assert e["tekst"].startswith("Dzień dobry,\n\nw związku z przygotowaniem operatu przeciwpożarowego dla "
+                                 "Zakład Przykładowy sp. z o.o. (ul. Testowa 1, 00-000 Przykładowo) uprzejmie proszę "
+                                 "o przekazanie poniższych informacji i dokumentów.")
+    ids = _pozycje(e)
+    assert "odpady.wykaz" not in ids and "odpady.masa_laczna_chwilowa" not in ids
+    assert "operat.rodzaj_zezwolenia" not in ids
+    assert "budynki.rzuty" in ids and "ciekle.rozlewisko" in ids
+    assert not any(i.startswith(("wizja.", "uzytkownik.", "miejsca.sasiedztwo")) for i in ids)
+    assert "Brakujące informacje i dokumenty" in e["tekst"]
+    assert "Rzut każdej kondygnacji budynków" in e["tekst"]
+    assert e["zalaczniki"] == ["tabela v1.xlsx"]
+    assert e["tekst"].rstrip().endswith("Dokumenty można przesłać w odpowiedzi na tę wiadomość. Dane do tabel proszę "
+                                        "wpisać w załączonym pliku Excel – można dodawać wiersze.\n\nZ poważaniem")
+
+
+def test_numeracja_ciagla_i_rodzaje(karta_operat_po_wniosku):
+    e = _email(karta_operat_po_wniosku)
+    assert [p["nr"] for p in e["punkty"]] == list(range(1, len(e["punkty"]) + 1))
+    assert {p["rodzaj"] for p in e["punkty"]} <= {"brak", "niespojnosc", "potwierdzenie", "jakosc"}
+    numery = [int(n) for n in re.findall(r"^(\d+)\. ", e["tekst"], flags=re.M)]
+    assert numery == [p["nr"] for p in e["punkty"]]
+
+
+def test_link_i_termin(karta_operat_po_wniosku):
+    karta_operat_po_wniosku["metryka"]["link_przesylania"] = "https://www.dropbox.com/request/abc"
+    e = _email(karta_operat_po_wniosku, termin="18.12.2026")
+    assert "Uprzejmie proszę o przesłanie materiałów do 18.12.2026.\n\nDokumenty można przesłać w odpowiedzi na tę " \
+           "wiadomość albo przez link: https://www.dropbox.com/request/abc.\n\nZ poważaniem" in e["tekst"]
+    assert "załączonym pliku Excel" not in e["tekst"]
+
+
+def test_niespojnosc_mas_w_emailu(karta_operat):
+    odczyt = odczyt_wniosku()
+    odczyt["wartosci"][0]["wartosc"] = "12"
+    zastosuj_odczyt(karta_operat, odczyt, teraz=TERAZ)
+    e = _email(karta_operat)
+    tekst = e["tekst"]
+    sekcja = tekst[tekst.index("Niespójności w przekazanych danych"):]
+    assert "7 + 2 + 4 = 13 Mg" in sekcja and "12 Mg" in sekcja
+    assert any(p["rodzaj"] == "niespojnosc" and p["pozycja"].startswith("kontrola:M1") for p in e["punkty"])
+    assert tekst.index("Brakujące informacje i dokumenty") < tekst.index("Niespójności w przekazanych danych")
+
+
+def test_sprzecznosc_dwoch_dokumentow(karta_operat, katalog_zlecenia):
+    zastosuj_odczyt(karta_operat, odczyt_wniosku(), teraz=TERAZ)
+    plik = katalog_zlecenia.parent / "zrodla" / "wykaz.pdf"
+    plik.write_bytes(b"wykaz")
+    d02 = dodaj_dokument(karta_operat, katalog_zlecenia, plik, skad="test", data_otrzymania="2026-12-10")
+    zastosuj_odczyt(karta_operat, {
+        "dokument": d02, "rodzaj": "wykaz_odpadow", "nazwa_zakladu": None, "data_dokumentu": None, "uwagi_jakosci": [],
+        "wartosci": [{"pozycja": "odpady.masa_laczna_chwilowa", "wartosc": 15, "jednostka": "Mg", "strona": 1,
+                      "pewnosc": "wysoka"}],
+        "wiersze": [{"pozycja": "odpady.wykaz", "strona": 1, "pewnosc": "wysoka",
+                     "dane": {"kod": "15 01 01", "nazwa": "Opakowania z papieru i tektury", "postac": "stałe",
+                              "palne": "P", "masa_chwilowa": 8, "masa_roczna": 2000, "miejsce": "MM1"}}]},
+        teraz=TERAZ)
+    e = _email(karta_operat)
+    tekst = e["tekst"]
+    assert re.search(r"13 Mg wg wniosek\.pdf.*15 Mg wg wykaz\.pdf", tekst)
+    assert re.search(r"15 01 01.*7 \(wniosek\.pdf\).*8 \(wykaz\.pdf\)", tekst)
+    assert {"odpady.masa_laczna_chwilowa", "odpady.wykaz#15 01 01|MM1"} <= set(_pozycje(e))
+
+
+def test_przekroczenie_nie_trafia_do_emaila(karta_operat_po_wniosku):
+    wynik = Wynik(regula="§ 12", przepis="§ 12 rozp.", pozycja="miejsca.wykaz", stan="przekroczenie",
+                  opis="MM1: rozpiętość sekcji 12 m > dopuszczalne 10 m.", wartosc=12, limit=10)
+    e = _email(karta_operat_po_wniosku, kontrole=[wynik])
+    assert "rozpiętość sekcji" not in e["tekst"] and "rozpiętość sekcji" not in e["html"]
+
+
+def test_uwaga_dla_kontrahenta_w_uwagach(karta_operat_po_wniosku):
+    wynik = Wynik(regula="W2", przepis="kontrola spójności", pozycja="ozw.karty_charakterystyki", stan="uwaga",
+                  opis="D05 kch.pdf: karta charakterystyki z 10.01.2020 – starsza niż 5 lat; proszę o aktualne wydanie.",
+                  dla_kontrahenta=True)
+    e = _email(karta_operat_po_wniosku, kontrole=[wynik])
+    tekst = e["tekst"]
+    assert tekst.index("Uwagi do przesłanych dokumentów") < tekst.index("starsza niż 5 lat")
+    assert "Brak podpisu i daty na stronie tytułowej wniosku." in tekst
+
+
+def _wyslij_pierwszy(karta):
+    e = _email(karta)
+    id = zapisz_szkic(karta, e, draft_id="r123", watek="t456", teraz=TERAZ)
+    return id, e
+
+
+def test_zapisz_szkic_i_wyslany(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    id, e = _wyslij_pierwszy(k)
+    assert id == "E01"
+    wpis = k["korespondencja"][0]
+    assert (wpis["stan"], wpis["draft_id"], wpis["watek"], wpis["temat"]) == ("szkic", "r123", "t456", e["temat"])
+    assert k["metryka"]["watek_gmail"] == "t456"
+    K.waliduj(k)
+    oznacz_wyslany(k, "E01", data="2026-12-09")
+    assert (wpis["stan"], wpis["data_wyslania"]) == ("wyslany", "2026-12-09")
+    assert zapisz_szkic(k, e, draft_id="r124", watek="t456", teraz=TERAZ) == "E02"
+    K.waliduj(k)
+
+
+def test_przypomnienie(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    _wyslij_pierwszy(k)
+    oznacz_wyslany(k, "E01", data="2026-12-09")
+    e = _email(k)
+    rzuty = next(p for p in e["punkty"] if p["pozycja"] == "budynki.rzuty")
+    assert rzuty["przypomnienie"] is True
+    assert re.search(r"^\d+\. Rzut każdej kondygnacji.*\(przypomnienie\)$", e["tekst"], flags=re.M)
+
+
+def test_szkic_nie_liczy_sie_jako_wyslany(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    _wyslij_pierwszy(k)
+    e = _email(k)
+    assert not any(p["przypomnienie"] for p in e["punkty"])
+    assert "(przypomnienie)" not in e["tekst"]
+    assert e["tekst"].startswith("Dzień dobry,\n\nw związku z przygotowaniem")
+
+
+def test_kolejny_email_dziekuje_za_dokumenty(karta_operat_po_wniosku, katalog_zlecenia):
+    k = karta_operat_po_wniosku
+    _wyslij_pierwszy(k)
+    oznacz_wyslany(k, "E01", data="2026-12-10")
+    plik = katalog_zlecenia.parent / "zrodla" / "Rzut parteru.pdf"
+    plik.write_bytes(b"rzut")
+    dodaj_dokument(k, katalog_zlecenia, plik, skad="e-mail", data_otrzymania="2026-12-11", rodzaj="rzut")
+    e = _email(k)
+    assert e["tekst"].startswith("Dzień dobry,\n\ndziękuję za przesłane materiały: Rzut parteru.pdf. Do przygotowania "
+                                 "opracowania potrzebne są jeszcze:")
+    assert "wniosek.pdf" not in e["tekst"].split("\n\n")[1]
+
+
+def test_kolejny_email_bez_nowych_dokumentow(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    _wyslij_pierwszy(k)
+    oznacz_wyslany(k, "E01", data="2026-12-10")
+    e = _email(k)
+    assert e["tekst"].startswith("Dzień dobry,\n\nuprzejmie przypominam, że do przygotowania opracowania potrzebne są "
+                                 "jeszcze:")
+
+
+def test_aktualizacja_wstep_i_zmiany(karta_operat_aktualizacja):
+    e = _email(karta_operat_aktualizacja, zalacznik_excel="tabela.xlsx")
+    assert e["temat"] == "Aktualizacja – Operat przeciwpożarowy – Zakład Przykładowy sp. z o.o. – prośba o dane"
+    assert e["tekst"].startswith("Dzień dobry,\n\nw związku z aktualizacją operatu przeciwpożarowego z 10.05.2023 r. "
+                                 "dla Zakład Przykładowy sp. z o.o. uprzejmie proszę o informację, co zmieniło się od "
+                                 "tego czasu, oraz o potwierdzenie lub poprawienie danych w załączonej tabeli.")
+    assert "aktualizacja.zmiany" in _pozycje(e)
+    potwierdzenia = [p for p in e["punkty"] if p["rodzaj"] == "potwierdzenie"]
+    assert {p["pozycja"] for p in potwierdzenia} >= {"odpady.wykaz", "odpady.masa_laczna_chwilowa"}
+    assert "Do potwierdzenia" in e["tekst"]
+
+
+def test_warunkowe_jezeli(karta_operat):
+    e = _email(karta_operat)
+    assert re.search(r"^\d+\. Jeżeli w zakładzie są magazynowane odpady ciekłe palne – w czym i gdzie są "
+                     r"magazynowane odpady ciekłe", e["tekst"], flags=re.M)
+    assert "Jeżeli w zakładzie są magazynowane odpady ciekłe palne – w czym" in e["html"]
+
+
+def test_bez_warunku_gdy_dotyczy(karta_operat_po_wniosku):
+    e = _email(karta_operat_po_wniosku)
+    assert "Jeżeli w zakładzie są magazynowane odpady ciekłe palne" not in e["tekst"]
+    assert "W czym i gdzie są magazynowane odpady ciekłe" in e["tekst"]
+
+
+def test_html_i_tekst_te_same_punkty(karta_operat_po_wniosku):
+    e = _email(karta_operat_po_wniosku)
+    li = re.findall(r"<li[^>]*>(.*?)</li>", e["html"], flags=re.S)
+    assert len(li) == len(e["punkty"])
+    starty = [int(s) for s in re.findall(r'<ol start="(\d+)"', e["html"])]
+    assert starty[0] == 1
+    assert "<script" not in e["html"]
+
+
+def test_html_escapuje(karta_operat_po_wniosku):
+    karta_operat_po_wniosku["metryka"]["zaklad"] = "Firma <b>X</b> & S-ka"
+    e = _email(karta_operat_po_wniosku)
+    assert "Firma &lt;b&gt;X&lt;/b&gt; &amp; S-ka" in e["html"]
+    assert "Firma <b>X</b> & S-ka" in e["tekst"]

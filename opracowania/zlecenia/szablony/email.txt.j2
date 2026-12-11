@@ -1,0 +1,15 @@
+{{ wstep }}
+{% for s in sekcje %}
+
+{{ s.tytul }}
+{% for p in s.punkty %}
+{{ p.nr }}. {{ p.tekst }}{% if p.przypomnienie %} (przypomnienie){% endif %}
+
+{% endfor %}
+{% endfor %}
+{% if termin %}
+
+Uprzejmie proszę o przesłanie materiałów do {{ termin }}.
+{% endif %}
+
+{{ zakonczenie }}

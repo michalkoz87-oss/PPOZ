@@ -1,0 +1,19 @@
+<div style="font-family: Calibri, Arial, sans-serif; font-size: 11pt;">
+{% for akapit in wstep_akapity %}
+<p>{{ akapit }}</p>
+{% endfor %}
+{% for s in sekcje %}
+<p><strong>{{ s.tytul }}</strong></p>
+<ol start="{{ s.punkty[0].nr }}">
+{% for p in s.punkty %}
+<li>{{ p.tekst }}{% if p.przypomnienie %} <em>(przypomnienie)</em>{% endif %}</li>
+{% endfor %}
+</ol>
+{% endfor %}
+{% if termin %}
+<p>Uprzejmie proszę o przesłanie materiałów do {{ termin }}.</p>
+{% endif %}
+{% for akapit in zakonczenie_akapity %}
+<p>{{ akapit }}</p>
+{% endfor %}
+</div>
