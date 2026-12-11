@@ -95,3 +95,11 @@ def test_M5_lista_niebezpiecznych():
 def test_brak_wykazu_odpadow():
     wyniki = masy.kontrole(nowa_karta_operatu(), teraz=TERAZ)
     assert {w.regula for w in wyniki if w.stan == "brak_danych"} >= {"M1", "M2"}
+
+
+def test_M2_wiersz_sprzeczny_tylko_w_masie_chwilowej():
+    k = _karta(13, 9010)
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "15 01 01", "miejsce": "MM1", "masa_chwilowa": 9},
+                   klucz=["kod", "miejsce"], zrodlo="P", dokument="D02", strona=1, teraz=TERAZ)
+    (w,) = _regula(k, "M2")
+    assert w.stan == "zgodne"

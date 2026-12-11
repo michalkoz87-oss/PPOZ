@@ -76,11 +76,13 @@ def wiersze(karta: dict, id: str) -> list[Wiersz] | None:
     for w in rec.get("wiersze", []):
         dane, sprzeczne = dict(w["dane"]), set()
         if w["stan"] == "sprzeczne" and w.get("warianty"):
-            for kolumna in {k for war in w["warianty"] for k in war["dane"]}:
-                wartosci = [war["dane"].get(kolumna) for war in w["warianty"]]
-                if any(not K.rowne(wartosci[0], None, v, None) for v in wartosci[1:]):
-                    dane[kolumna] = None
-                    sprzeczne.add(kolumna)
+            sprzeczne = set(K.kolumny_sprzeczne(w))
+            for war in w["warianty"]:
+                for kolumna, v in war["dane"].items():
+                    if dane.get(kolumna) is None and v is not None:
+                        dane[kolumna] = v
+            for kolumna in sprzeczne:
+                dane[kolumna] = None
         wynik.append(Wiersz(dane=dane, sprzeczne=sprzeczne, zrodlo=w))
     return wynik
 

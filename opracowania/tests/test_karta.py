@@ -173,3 +173,55 @@ def test_zapis_odrzuca_nieznane_zrodlo(tmp_path):
     k["pozycje"]["a"]["zrodlo"] = "X"
     with pytest.raises(jsonschema.ValidationError):
         K.zapisz(k, tmp_path)
+
+
+def _sprzeczny_wiersz() -> dict:
+    karta = nowa()
+    for dok, masa in (("D01", 7), ("D02", 8)):
+        K.dodaj_wiersz(karta, "odpady.wykaz", {"kod": "15 01 01", "miejsce": "MM1", "masa_chwilowa": masa},
+                       klucz=["kod", "miejsce"], zrodlo="P", dokument=dok, strona=1, teraz=T)
+    return karta
+
+
+def test_decyzja_wiersza_wybiera_wariant():
+    karta = _sprzeczny_wiersz()
+    K.decyzja_wiersza(karta, "odpady.wykaz", ["15 01 01", "MM1"], wariant=2, uzasadnienie="wykaz jest nowszy",
+                      teraz=T)
+    rec = karta["pozycje"]["odpady.wykaz"]
+    wiersz = rec["wiersze"][0]
+    assert wiersz["stan"] == "decyzja" and wiersz["dane"]["masa_chwilowa"] == 8 and wiersz["dokument"] == "D02"
+    assert wiersz["uzasadnienie"] == "wykaz jest nowszy"
+    assert rec["stan"] == "otrzymano"
+    assert "decyzja" in rec["historia"][-1]["zmiana"]
+    K.waliduj(karta)
+
+
+def test_decyzja_wiersza_bledy():
+    karta = _sprzeczny_wiersz()
+    with pytest.raises(ValueError, match="nie ma wiersza"):
+        K.decyzja_wiersza(karta, "odpady.wykaz", ["15 01 02", "MM1"], wariant=1, uzasadnienie="x", teraz=T)
+    with pytest.raises(ValueError, match="wariantu nr 3"):
+        K.decyzja_wiersza(karta, "odpady.wykaz", ["15 01 01", "MM1"], wariant=3, uzasadnienie="x", teraz=T)
+
+
+def test_wiersz_po_decyzji_nie_wraca_do_sprzecznosci():
+    karta = _sprzeczny_wiersz()
+    K.decyzja_wiersza(karta, "odpady.wykaz", ["15 01 01", "MM1"], wariant=1, uzasadnienie="x", teraz=T)
+    stan = K.dodaj_wiersz(karta, "odpady.wykaz", {"kod": "15 01 01", "miejsce": "MM1", "masa_chwilowa": 9},
+                          klucz=["kod", "miejsce"], zrodlo="K", dokument="D03", strona=None, teraz=T)
+    wiersz = karta["pozycje"]["odpady.wykaz"]["wiersze"][0]
+    assert stan == "decyzja" and wiersz["dane"]["masa_chwilowa"] == 7
+    assert wiersz["warianty"][-1]["dane"]["masa_chwilowa"] == 9
+
+
+def test_kolumny_sprzeczne_pomijaja_puste():
+    karta = nowa()
+    K.dodaj_wiersz(karta, "odpady.wykaz", {"kod": "15 01 01", "miejsce": "MM1", "nazwa": "Papier",
+                                           "masa_chwilowa": 7, "masa_roczna": 2000},
+                   klucz=["kod", "miejsce"], zrodlo="P", dokument="D01", strona=1, teraz=T)
+    K.dodaj_wiersz(karta, "odpady.wykaz", {"kod": "15 01 01", "miejsce": "MM1", "masa_chwilowa": 8.0,
+                                           "masa_roczna": 2000.0},
+                   klucz=["kod", "miejsce"], zrodlo="P", dokument="D02", strona=1, teraz=T)
+    wiersz = karta["pozycje"]["odpady.wykaz"]["wiersze"][0]
+    assert wiersz["stan"] == "sprzeczne"
+    assert K.kolumny_sprzeczne(wiersz) == ["masa_chwilowa"]

@@ -171,6 +171,17 @@ def _stan_tabeli(rec: dict) -> str:
     return "otrzymano" if rec["wiersze"] else "brak"
 
 
+def kolumny_sprzeczne(wiersz: dict) -> list[str]:
+    """Kolumny wiersza, w których co najmniej dwa warianty podają różne (niepuste) wartości."""
+    kolumny = list(dict.fromkeys(k for v in wiersz.get("warianty", []) for k in v["dane"]))
+    wynik = []
+    for k in kolumny:
+        wartosci = [v["dane"][k] for v in wiersz["warianty"] if v["dane"].get(k) is not None]
+        if any(not rowne(wartosci[0], None, x, None) for x in wartosci[1:]):
+            wynik.append(k)
+    return wynik
+
+
 def _dane_rowne(stare: dict, nowe: dict) -> bool:
     return all(rowne(stare[k], None, v, None) for k, v in nowe.items() if k in stare and v is not None
                and stare[k] is not None)
@@ -195,6 +206,9 @@ def dodaj_wiersz(karta: dict, id: str, dane: dict, *, klucz: list[str], zrodlo: 
                   "stan": stan or ("niepewne" if pewnosc == "niska" else "otrzymano")}
         rec["wiersze"].append(wiersz)
         _historia(rec, autor, f"dodano {opis}", teraz)
+    elif wiersz["stan"] == "decyzja":
+        wiersz["warianty"].append({"dane": dict(dane), "zrodlo": zrodlo, "dokument": dokument, "strona": strona})
+        _historia(rec, autor, f"pominięto (wiersz rozstrzygnięty decyzją): {opis}", teraz)
     elif wiersz["stan"] == "sprzeczne":
         for w in wiersz["warianty"]:
             if w["dokument"] == dokument:
@@ -254,6 +268,22 @@ def decyzja(karta: dict, id: str, *, wartosc=None, wariant: int | None = None, u
     rec["stan"] = "decyzja"
     rec["uzasadnienie"] = uzasadnienie
     _historia(rec, "uzytkownik", f"decyzja: {rec['wartosc']!r} – {uzasadnienie}", teraz)
+
+
+def decyzja_wiersza(karta: dict, id: str, klucz: list, *, wariant: int, uzasadnienie: str, teraz: str) -> None:
+    """Rozstrzygnięcie użytkownika dla wiersza tabeli: wybór wariantu (numer od 1); wiersz dostaje stan „decyzja”."""
+    rec = pozycja(karta, id)
+    wiersz = next((w for w in rec.get("wiersze", []) if len(w["klucz"]) == len(klucz)
+                   and all(rowne(a, None, b, None) for a, b in zip(w["klucz"], klucz))), None)
+    if wiersz is None:
+        raise ValueError(f"Pozycja {id} nie ma wiersza {' / '.join(map(str, klucz))}")
+    if not 1 <= wariant <= len(wiersz["warianty"]):
+        raise ValueError(f"Wiersz {' / '.join(map(str, klucz))} pozycji {id} nie ma wariantu nr {wariant}")
+    w = wiersz["warianty"][wariant - 1]
+    wiersz.update(dane=dict(w["dane"]), zrodlo=w["zrodlo"], dokument=w["dokument"], strona=w.get("strona"),
+                  stan="decyzja", uzasadnienie=uzasadnienie)
+    rec["stan"] = _stan_tabeli(rec)
+    _historia(rec, "uzytkownik", f"decyzja dla wiersza {wiersz['klucz']}: wariant {wariant} – {uzasadnienie}", teraz)
 
 
 def nie_dotyczy(karta: dict, id: str, *, uzasadnienie: str, teraz: str) -> None:

@@ -265,3 +265,27 @@ def test_bledny_odczyt_nie_zmienia_karty(karta_operat, zepsuj):
 
 def test_karta_po_wniosku(karta_operat_po_wniosku, katalog_zlecenia):
     assert K.wczytaj(katalog_zlecenia) == karta_operat_po_wniosku
+
+
+def test_tak_nie_zapisywane_jako_bool(karta_operat, katalog_zlecenia):
+    d02 = zarejestruj(karta_operat, katalog_zlecenia, "tabela.xlsx", rodzaj="tabela_kontrahenta")
+    wiersz = _wiersz_odpadu("150101")
+    wiersz["dane"]["samonagrzewanie"] = "Tak"
+    zastosuj_odczyt(karta_operat, _odczyt("D01", "wniosek_o_zezwolenie", wiersze=[wiersz], wartosci=[
+        {"pozycja": "operat.zzr_zdr", "wartosc": False, "jednostka": None, "strona": 1, "pewnosc": "wysoka"}]),
+        teraz=TERAZ)
+    zastosuj_odczyt(karta_operat, _odczyt(d02, "tabela_kontrahenta", wartosci=[
+        {"pozycja": "operat.zzr_zdr", "wartosc": "nie", "jednostka": None, "strona": None, "pewnosc": "wysoka"}]),
+        teraz=TERAZ)
+    poz = karta_operat["pozycje"]
+    assert poz["operat.zzr_zdr"]["wartosc"] is False and poz["operat.zzr_zdr"]["stan"] == "otrzymano"
+    assert poz["operat.zzr_zdr"]["potwierdzenia"] == [d02]
+    assert poz["odpady.wykaz"]["wiersze"][0]["dane"]["samonagrzewanie"] is True
+
+
+def test_tak_nie_nierozpoznane_niska_pewnosc(karta_operat):
+    zastosuj_odczyt(karta_operat, _odczyt("D01", "wniosek_o_zezwolenie", wartosci=[
+        {"pozycja": "operat.zzr_zdr", "wartosc": "chyba nie", "jednostka": None, "strona": 1, "pewnosc": "wysoka"}]),
+        teraz=TERAZ)
+    rec = karta_operat["pozycje"]["operat.zzr_zdr"]
+    assert rec["wartosc"] == "chyba nie" and rec["stan"] == "niepewne"

@@ -201,3 +201,17 @@ def test_html_escapuje(karta_operat_po_wniosku):
     e = _email(karta_operat_po_wniosku)
     assert "Firma &lt;b&gt;X&lt;/b&gt; &amp; S-ka" in e["html"]
     assert "Firma <b>X</b> & S-ka" in e["tekst"]
+
+
+def test_sprzeczny_wiersz_tylko_rozne_kolumny(karta_operat_po_wniosku, katalog_zlecenia):
+    plik = katalog_zlecenia.parent / "zrodla" / "wykaz.pdf"
+    plik.write_bytes(b"wykaz")
+    d02 = dodaj_dokument(karta_operat_po_wniosku, katalog_zlecenia, plik, skad="test", data_otrzymania="2026-12-10")
+    zastosuj_odczyt(karta_operat_po_wniosku, {
+        "dokument": d02, "rodzaj": "wykaz_odpadow", "nazwa_zakladu": None, "data_dokumentu": None,
+        "uwagi_jakosci": [], "wartosci": [],
+        "wiersze": [{"pozycja": "odpady.wykaz", "strona": 1, "pewnosc": "wysoka",
+                     "dane": {"kod": "15 01 01", "miejsce": "MM1", "masa_chwilowa": 8}}]}, teraz=TERAZ)
+    linia = next(l for l in _email(karta_operat_po_wniosku)["tekst"].splitlines() if "15 01 01 / MM1" in l)
+    assert "Masa magazynowana w tym samym czasie (Mg): 7 (wniosek.pdf), 8 (wykaz.pdf)" in linia
+    assert "Nazwa odpadu" not in linia and "brak" not in linia

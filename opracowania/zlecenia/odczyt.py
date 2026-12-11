@@ -202,6 +202,18 @@ def _opcja_poprawna(wartosc, opcje: list[str] | None) -> bool:
     return str(wartosc).strip().lower() in {o.lower() for o in opcje}
 
 
+_TAK_NIE = {"tak": True, "t": True, "nie": False, "n": False}
+
+
+def _tak_nie(wartosc) -> tuple:
+    """(True/False, rozpoznana) dla „tak”/„nie” w dowolnej wielkości liter albo wartości logicznej."""
+    if isinstance(wartosc, bool):
+        return wartosc, True
+    if isinstance(wartosc, str) and wartosc.strip().lower() in _TAK_NIE:
+        return _TAK_NIE[wartosc.strip().lower()], True
+    return wartosc, False
+
+
 def _przygotuj_wartosc(w: dict, wym: dict) -> tuple:
     """Zwraca (wartość, jednostka, pewność) po sprawdzeniu typu, jednostki i listy opcji."""
     gdzie = f"pozycja {w['pozycja']}"
@@ -216,6 +228,10 @@ def _przygotuj_wartosc(w: dict, wym: dict) -> tuple:
                 raise ValueError(f"{gdzie}: {e}") from None
         wartosc, jednostka = liczba, wymagana
         if dwuznaczna:
+            pewnosc = "niska"
+    elif wym["typ"] == "tak_nie" and wartosc is not None:
+        wartosc, rozpoznana = _tak_nie(wartosc)
+        if not rozpoznana:
             pewnosc = "niska"
     elif wym["typ"] == "wybor" and not _opcja_poprawna(wartosc, wym.get("opcje")):
         pewnosc = "niska"
@@ -244,6 +260,10 @@ def _przygotuj_wiersz(w: dict, wym: dict) -> tuple[dict, str]:
             wartosc, dwuznaczna = _liczba(wartosc, f"{gdzie}, kolumna {klucz}")
             if dwuznaczna:
                 pewnosc = "niska"
+        elif kol["typ"] == "tak_nie":
+            wartosc, rozpoznana = _tak_nie(wartosc)
+            if not rozpoznana:
+                pewnosc = "niska"
         elif kol["typ"] == "wybor" and not _opcja_poprawna(wartosc, kol.get("opcje")):
             pewnosc = "niska"
         dane[klucz] = wartosc
@@ -251,6 +271,18 @@ def _przygotuj_wiersz(w: dict, wym: dict) -> tuple[dict, str]:
     if brak_klucza:
         raise ValueError(f"{gdzie}: brak wartości kolumn identyfikujących wiersz {brak_klucza}: {w['dane']}")
     return dane, pewnosc
+
+
+def przygotuj_wartosc(karta: dict, pozycja: str, wartosc, jednostka: str | None) -> tuple:
+    """Sprawdza wartość podaną przez użytkownika tak jak wartość z odczytu; zwraca (wartość, jednostka, pewność)."""
+    rodzaj = karta["metryka"]["rodzaj"]
+    wym = next((w for w in wczytaj_wymagania(rodzaj) if w["id"] == pozycja), None)
+    if wym is None:
+        raise ValueError(f"Pozycja {pozycja!r} nie występuje na liście wymagań {rodzaj}")
+    if wym["typ"] == "tabela":
+        raise ValueError(f"Pozycja {pozycja!r} jest tabelą – wiersze wpisuje się przez odczyt albo tabelę Excel")
+    return _przygotuj_wartosc({"pozycja": pozycja, "wartosc": wartosc, "jednostka": jednostka,
+                               "pewnosc": "wysoka"}, wym)
 
 
 def _bez_historii(rec: dict | None) -> str:

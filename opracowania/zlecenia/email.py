@@ -7,6 +7,7 @@ import functools
 
 from jinja2 import Environment, PackageLoader, select_autoescape
 
+from .karta import kolumny_sprzeczne
 from .kontrole import Wynik, fmt
 from .wymagania import opis_warunku, pozycje_dla
 
@@ -109,13 +110,10 @@ def _punkty_tabeli(karta: dict, w: dict, rec: dict, excel: bool) -> list[dict]:
         klucz = " / ".join(str(k) for k in wiersz["klucz"])
         if wiersz["stan"] == "sprzeczne":
             roznice = []
-            kolumny = list(dict.fromkeys(k for v in wiersz["warianty"] for k in v["dane"]))
-            for kol in kolumny:
-                wartosci = [v["dane"].get(kol) for v in wiersz["warianty"]]
-                if len({repr(x) for x in wartosci}) > 1:
-                    opis = ", ".join(f"{_wartosc(v['dane'].get(kol)) if v['dane'].get(kol) is not None else 'brak'} "
-                                     f"({_zrodlo(karta, v['dokument'], v['zrodlo'])})" for v in wiersz["warianty"])
-                    roznice.append(f"{_etykieta_kolumny(w, kol)}: {opis}")
+            for kol in kolumny_sprzeczne(wiersz):
+                opis = ", ".join(f"{_wartosc(v['dane'][kol])} ({_zrodlo(karta, v['dokument'], v['zrodlo'])})"
+                                 for v in wiersz["warianty"] if v["dane"].get(kol) is not None)
+                roznice.append(f"{_etykieta_kolumny(w, kol)}: {opis}")
             punkty.append(_punkt("niespojnosc", f"{w['id']}#{'|'.join(str(k) for k in wiersz['klucz'])}",
                                  f"{w['nazwa']}, {klucz}: {'; '.join(roznice)} – proszę o wskazanie prawidłowych danych."))
         elif wiersz["stan"] in ("do_potwierdzenia", "niepewne"):

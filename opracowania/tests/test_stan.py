@@ -1,0 +1,134 @@
+from conftest import TERAZ, nowa_karta_operatu, zarejestruj
+from zlecenia import karta as K
+from zlecenia.kontrole import Wynik, uruchom_kontrole
+from zlecenia.odczyt import zastosuj_odczyt
+from zlecenia.stan import SEKCJE, generuj_stan_prac
+
+ROZP = "§ 8 rozp. MSWiA z 19.02.2020 (Dz. U. z 2020 r. poz. 296)"
+
+
+def _stan(karta, kontrole=None):
+    if kontrole is None:
+        kontrole = uruchom_kontrole(karta, teraz=TERAZ)
+    return generuj_stan_prac(karta, kontrole)
+
+
+def _sekcja(md: str, tytul: str) -> str:
+    poczatek = md.index(f"\n## {tytul}\n") + len(f"\n## {tytul}\n")
+    koniec = md.find("\n## ", poczatek)
+    return md[poczatek:] if koniec == -1 else md[poczatek:koniec]
+
+
+def _drugi_dokument(karta, katalog, *, masa_laczna=15, masa_wiersza=8):
+    """Wykaz odpadów (D02) z inną masą łączną i inną masą w wierszu 15 01 01 / MM1 niż wniosek."""
+    zarejestruj(karta, katalog, "wykaz.pdf", rodzaj="wykaz_odpadow")
+    zastosuj_odczyt(karta, {
+        "dokument": "D02", "rodzaj": "wykaz_odpadow", "nazwa_zakladu": None, "data_dokumentu": None,
+        "uwagi_jakosci": [],
+        "wartosci": [{"pozycja": "odpady.masa_laczna_chwilowa", "wartosc": masa_laczna, "jednostka": "Mg",
+                      "strona": 1, "pewnosc": "wysoka"}],
+        "wiersze": [{"pozycja": "odpady.wykaz", "strona": 1, "pewnosc": "wysoka",
+                     "dane": {"kod": "15 01 01", "miejsce": "MM1", "masa_chwilowa": masa_wiersza}}],
+    }, teraz=TERAZ)
+
+
+def test_sekcje_obecne_w_kolejnosci(karta_operat_po_wniosku):
+    md = _stan(karta_operat_po_wniosku)
+    assert md.startswith("# Stan prac – Operat przeciwpożarowy – Zakład Przykładowy sp. z o.o.\n")
+    pozycje = [md.index(f"\n## {s}\n") for s in SEKCJE]
+    assert pozycje == sorted(pozycje)
+    assert SEKCJE == ("Metryka", "Decyzje użytkownika", "Przyjęte dane", "Otwarte: braki", "Otwarte: sprzeczności",
+                      "Otwarte: do potwierdzenia", "Do ustalenia przez autora", "Wyniki kontroli")
+
+
+def test_metryka_z_dokumentami(karta_operat_po_wniosku):
+    sekcja = _sekcja(_stan(karta_operat_po_wniosku), "Metryka")
+    assert "Zakład Przykładowy sp. z o.o." in sekcja and "/2026/Przykładowy/operat" in sekcja
+    assert "| D01 | wniosek.pdf | wniosek_o_zezwolenie | 10.12.2026 |" in sekcja
+
+
+def test_sprzecznosc_pokazuje_obie_wartosci_z_dokumentami(karta_operat_po_wniosku, katalog_zlecenia):
+    _drugi_dokument(karta_operat_po_wniosku, katalog_zlecenia)
+    sekcja = _sekcja(_stan(karta_operat_po_wniosku), "Otwarte: sprzeczności")
+    assert "`odpady.masa_laczna_chwilowa`" in sekcja
+    assert "1. 13 Mg [P] – wniosek.pdf, s. 3" in sekcja
+    assert "2. 15 Mg [P] – wykaz.pdf, s. 1" in sekcja
+
+
+def test_sprzeczny_wiersz_pokazuje_rozne_kolumny(karta_operat_po_wniosku, katalog_zlecenia):
+    _drugi_dokument(karta_operat_po_wniosku, katalog_zlecenia)
+    sekcja = _sekcja(_stan(karta_operat_po_wniosku), "Otwarte: sprzeczności")
+    assert "wiersz 15 01 01 / MM1" in sekcja
+    assert "1. Masa magazynowana w tym samym czasie (Mg): 7 [P] – wniosek.pdf, s. 2" in sekcja
+    assert "2. Masa magazynowana w tym samym czasie (Mg): 8 [P] – wykaz.pdf, s. 1" in sekcja
+    assert "--wiersz" in sekcja
+
+
+def test_przyjete_dane_ze_zrodlem(karta_operat_po_wniosku):
+    sekcja = _sekcja(_stan(karta_operat_po_wniosku), "Przyjęte dane")
+    assert "- Rodzaj zezwolenia (`operat.rodzaj_zezwolenia`): zbieranie [P] – wniosek.pdf, s. 1" in sekcja
+    assert ("- Maksymalna łączna masa odpadów magazynowanych w tym samym czasie (`odpady.masa_laczna_chwilowa`): "
+            "13 Mg [P] – wniosek.pdf, s. 3") in sekcja
+    assert "| 15 01 01 | Opakowania z papieru i tektury |" in sekcja
+    assert "| 2 000 |" in sekcja and "[P] wniosek.pdf, s. 2 |" in sekcja
+
+
+def test_braki_i_do_ustalenia_przez_autora(karta_operat_po_wniosku):
+    md = _stan(karta_operat_po_wniosku)
+    braki, autor = _sekcja(md, "Otwarte: braki"), _sekcja(md, "Do ustalenia przez autora")
+    assert "`budynki.rzuty`" in braki and "`operat.rodzaj_zezwolenia`" not in braki
+    assert "`wizja.najblizsza_jrg`" not in braki and "`uzytkownik.stan_prawny_wt`" not in braki
+    assert "`wizja.najblizsza_jrg`" in autor and "`uzytkownik.stan_prawny_wt`" in autor
+    assert "`miejsca.sasiedztwo`" in autor
+
+
+def test_brak_warunkowy_ma_warunek():
+    md = _stan(nowa_karta_operatu())
+    braki = _sekcja(md, "Otwarte: braki")
+    linia = next(l for l in braki.splitlines() if "`ciekle.rozlewisko`" in l)
+    assert "o ile w zakładzie są magazynowane odpady ciekłe palne" in linia
+
+
+def test_decyzje_uzytkownika(karta_operat_po_wniosku, katalog_zlecenia):
+    karta = karta_operat_po_wniosku
+    _drugi_dokument(karta, katalog_zlecenia)
+    K.decyzja(karta, "odpady.masa_laczna_chwilowa", wariant=2, uzasadnienie="wykaz aktualniejszy", teraz=TERAZ)
+    K.decyzja_wiersza(karta, "odpady.wykaz", ["15 01 01", "MM1"], wariant=1, uzasadnienie="zgodnie z wnioskiem",
+                      teraz=TERAZ)
+    K.nie_dotyczy(karta, "samonagrzewanie.zabezpieczenie", uzasadnienie="brak odpadów samonagrzewających się",
+                  teraz=TERAZ)
+    md = _stan(karta)
+    decyzje = _sekcja(md, "Decyzje użytkownika")
+    assert "`odpady.masa_laczna_chwilowa`): 15 Mg – wykaz aktualniejszy" in decyzje
+    assert "wiersz 15 01 01 / MM1: wariant z wniosek.pdf – zgodnie z wnioskiem" in decyzje
+    assert "`samonagrzewanie.zabezpieczenie`): nie dotyczy – brak odpadów samonagrzewających się" in decyzje
+    assert "(brak)" in _sekcja(md, "Otwarte: sprzeczności")
+    assert "15 Mg [P] – wykaz.pdf, s. 1 (decyzja)" in _sekcja(md, "Przyjęte dane")
+
+
+def test_do_potwierdzenia_w_aktualizacji(karta_operat_aktualizacja):
+    sekcja = _sekcja(_stan(karta_operat_aktualizacja), "Otwarte: do potwierdzenia")
+    assert "`odpady.masa_laczna_chwilowa`): 9 Mg [P] – operat 2023.pdf, s. 4" in sekcja
+    assert "wiersz 15 01 01 / MM1" in sekcja and "wiersz 15 01 02 / MM1" in sekcja
+
+
+def test_wyniki_kontroli_grupowane(karta_operat_po_wniosku):
+    kontrole = [
+        Wynik("§ 8", ROZP, "miejsca.wykaz", "przekroczenie", "MM1: powierzchnia 2500 m2 > 2000 m2", 2500, 2000),
+        Wynik("§ 17", ROZP, "miejsca.wykaz", "brak_danych", "MM1: brak: wysokosc_skladowania"),
+        Wynik("§ 12", ROZP, "miejsca.wykaz", "zgodne", "MM2: rozpiętość 8 m ≤ 10 m"),
+    ]
+    sekcja = _sekcja(_stan(karta_operat_po_wniosku, kontrole), "Wyniki kontroli")
+    assert "Zgodne: 1." in sekcja
+    przekroczenia = sekcja.index("### Przekroczenia")
+    brak = sekcja.index("### Brak danych")
+    assert przekroczenia < sekcja.index("MM1: powierzchnia 2500 m2 > 2000 m2") < brak
+    assert "- § 17 (`miejsca.wykaz`): MM1: brak: wysokosc_skladowania" in sekcja
+    assert "rozpiętość 8 m" not in sekcja
+
+
+def test_puste_sekcje():
+    md = _stan(nowa_karta_operatu(), [])
+    for tytul in ("Decyzje użytkownika", "Przyjęte dane", "Otwarte: sprzeczności", "Otwarte: do potwierdzenia",
+                  "Wyniki kontroli"):
+        assert _sekcja(md, tytul).strip() == "(brak)", tytul
