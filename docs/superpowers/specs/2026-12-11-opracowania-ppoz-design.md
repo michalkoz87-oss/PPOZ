@@ -55,7 +55,8 @@ Użytkownik może w każdej chwili poprawić wartość w karcie („Qd przyjmij 
   opracowania; wyjście DXF (GstarCAD) i PDF z warstwami.
 - Wersja robocza części opisowej w Word, w układzie i stylu wzorca użytkownika.
 
-**Pierwsza wersja obejmuje: OZW i operat przeciwpożarowy** (najczęstsze zlecenia). DZPW, IBP,
+**Pierwsza wersja obejmuje: OZW i operat przeciwpożarowy** (najczęstsze zlecenia), **w obu trybach:
+nowe opracowanie i aktualizacja istniejącego** (aktualizacji jest dużo – pkt 6.12). DZPW, IBP,
 ekspertyza i scenariusz pożarowy – później, na tym samym szkielecie.
 
 **Nie-cele (na teraz)**
@@ -69,11 +70,12 @@ ekspertyza i scenariusz pożarowy – później, na tym samym szkielecie.
 
 - Program wpisuje wiarygodnie brzmiącą wartość tam, gdzie danych nie ma. Brak = `[DO UZUPEŁNIENIA: co]`,
   niepewne = `[DO POTWIERDZENIA]`, założenie = `[Z]` (żółte podświetlenie w Word).
-- Wartość bez źródła. Każda dana ma oznaczenie `[I]` / `[P]` / `[B]` / `[O]` / `[Z]` i wskazanie
+- Wartość bez źródła. Każda dana ma oznaczenie `[I]` / `[P]` / `[B]` / `[O]` / `[K]` / `[Z]` i wskazanie
   dokumentu (plik, strona).
 - Program sam rozstrzyga rozbieżność między dokumentami. Rozbieżność trafia na listę i czeka na decyzję.
 - Wzorzec użytkownika (wcześniejsze opracowanie) staje się źródłem parametrów bieżącego obiektu.
-  Wzorzec to wyłącznie układ i styl.
+  Wzorzec to wyłącznie układ i styl. (Wyjątek: w aktualizacji poprzednie wydanie opracowania dla tego
+  samego obiektu jest źródłem danych do potwierdzenia – pkt 6.12.)
 - E-mail, którego kontrahent bez wiedzy ppoż. nie zrozumie, albo który pyta o coś, co już przysłał.
 - Dane klientów w repozytorium Git.
 
@@ -133,11 +135,12 @@ Użytkownik wybrał wariant A.
 
 ### 6.2 Zlecenie i jego przechowywanie
 
-Folder zlecenia w Dropboxie (katalog główny – do ustalenia z użytkownikiem przy pierwszym uruchomieniu,
-zapisany w konfiguracji):
+Folder zlecenia w Dropboxie zgodnie z dotychczasowym układem użytkownika `/<RRRR>/<Kontrahent>/<opracowanie>/`
+(np. `/2026/Kelvion/operat Sikorskiego IX 2026/`; dokładny wzór nazwy w konfiguracji). Gdy folder
+kontrahenta już istnieje, program pracuje w nim i szuka tam poprzednich opracowań (tryb aktualizacji).
 
 ```
-/<katalog zleceń>/<RRRR-MM> <Kontrahent> – <rodzaj>/
+/<RRRR>/<Kontrahent>/<opracowanie i miesiąc>/
    zlecenie.json              karta danych – jedyne źródło prawdy
    stan-prac.md               generowany: decyzje, parametry, otwarte punkty (format ze standardów)
    01 od kontrahenta/         pliki przesłane linkiem lub zapisane z załączników
@@ -157,7 +160,12 @@ Przy zakładaniu zlecenia program tworzy w Dropboxie link do przesyłania plikó
   identyfikator wątku Gmail, link do przesyłania plików.
 - **Rejestr dokumentów**: każdy otrzymany plik – nazwa, skąd (Dropbox / e-mail z datą), rodzaj
   (rzut, karta charakterystyki, DTR, wniosek o zezwolenie…), data odczytu, uwagi o jakości.
-- **Pozycje danych**: identyfikator z listy wymagań, wartość, jednostka, źródło (`I/P/B/O/Z`),
+- **Oznaczenia źródeł**: `[I]` inwentaryzacja / wizja lokalna, `[P]` dokumentacja (projekt, DTR, karta
+  charakterystyki, wniosek o zezwolenie, poprzednie opracowanie), `[B]` badanie laboratoryjne, `[O]`
+  obliczenie własne, **`[K]` informacja Zleceniodawcy** (tabela Excel, odpowiedź e-mailem – bez
+  dokumentu; w tekście: „Wg informacji uzyskanych od Zleceniodawcy…”), `[Z]` założenie robocze.
+  `[K]` trzeba dopisać do standardów `ozw-dzpw`, `ibp`, `ekspertyza-ppoz` (propozycja zmiany dla użytkownika).
+- **Pozycje danych**: identyfikator z listy wymagań, wartość, jednostka, źródło (`I/P/B/O/K/Z`),
   dokument i strona, stan, historia zmian (kto/co/kiedy – „odczyt”, „kontrahent”, „decyzja użytkownika”).
   Pozycje mogą być wielokrotne (np. lista substancji, lista miejsc magazynowania odpadów, lista pomieszczeń).
 - **Stany pozycji**: `brak`, `otrzymano`, `niepewne`, `do_potwierdzenia`, `sprzeczne` (dwa źródła,
@@ -206,19 +214,25 @@ Listę operatu zatwierdza użytkownik przed pierwszym użyciem (część standar
 
 ### 6.5 Odczyt dokumentów
 
-0. **Skąd brać**: folder `01 od kontrahenta/` w Dropboxie oraz wszystkie wiadomości w Gmailu od
+0. **Dokumenty startowe**: zakładając zlecenie, użytkownik przekazuje to, co już ma – dla operatu
+   zwykle wniosek o zezwolenie, wykaz kodów odpadów z ilościami i opis procesu; w aktualizacji także
+   poprzednie opracowanie. Program czyta je **przed pierwszym e-mailem**, wypełnia kartę i rozstrzyga
+   pozycje warunkowe (odpady ciekłe, niebezpieczne, samonagrzewające, ZZR/ZDR). Dzięki temu pierwszy
+   e-mail jest jeden, kompletny i zawiera tylko pozycje, które dotyczą obiektu; pozycja nierozstrzygnięta
+   zostaje jako pytanie z warunkiem („jeżeli magazynowane są odpady ciekłe – …”).
+1. **Skąd brać**: folder `01 od kontrahenta/` w Dropboxie oraz wszystkie wiadomości w Gmailu od
    osób kontaktowych zlecenia i z domeny kontrahenta od daty założenia zlecenia (nie tylko jeden wątek;
    lista osób kontaktowych w karcie – np. projektant, technolog). Linki do zewnętrznych usług
    (WeTransfer, Google Drive i in.) program wypisuje użytkownikowi do ręcznego pobrania do folderu
    zlecenia. Materiał z wizji lokalnej (zdjęcia, notatki) użytkownik wrzuca do `05 wizja lokalna/`;
    transkrypcje nagrań (np. Plaud) traktowane jako niepewne – nazwy, numery i oznaczenia do weryfikacji.
-1. Skrypt pobiera nowe pliki (Dropbox `01 od kontrahenta/` + załączniki z Gmaila), dopisuje
+2. Skrypt pobiera nowe pliki (Dropbox `01 od kontrahenta/` + załączniki z Gmaila), dopisuje
    je do rejestru, przygotowuje wersje do czytania: tekst (`pdftotext`), strony jako obrazy
    (`pdftoppm -jpeg -r 150`, maks. 2200 × 2200 px), arkusze Excel (w tym zwrócona tabela kontrahenta –
    wczytywana skryptem, bez interpretacji).
-2. Claude czyta i zwraca wartości w ustalonym formacie (pozycja, wartość, jednostka, plik, strona,
+3. Claude czyta i zwraca wartości w ustalonym formacie (pozycja, wartość, jednostka, plik, strona,
    pewność). Skrypt zapisuje je do karty – nie nadpisuje wartości innego źródła, tylko oznacza `sprzeczne`.
-3. Uwagi o jakości dokumentu (np. „rzut bez wymiarów”, „karta charakterystyki bez sekcji 9”,
+4. Uwagi o jakości dokumentu (np. „rzut bez wymiarów”, „karta charakterystyki bez sekcji 9”,
    „skan nieczytelny w części opisowej”) trafiają do rejestru i do e-maila.
 
 ### 6.6 Kontrole jakości (skrypt)
@@ -252,6 +266,10 @@ Wynik kontroli: lista punktów z odnośnikiem do pozycji karty i dokumentu.
 - Punkty listy składa skrypt z karty (1:1 ze stanami pozycji); Claude redaguje wstęp i dopasowuje
   ton. Styl: rzeczowo, uprzejmie, bez żargonu, forma „Państwo”.
 - Pozycje „wizja lokalna” i decyzje należące do użytkownika nie trafiają do e-maila.
+- **Tryb aktualizacji**: e-mail nie pyta o wszystko od nowa. Prosi o wskazanie zmian od poprzedniego
+  opracowania (z datą) i o potwierdzenie stanu z załączonej tabeli, wypełnionej danymi z poprzedniego
+  opracowania; pyta wprost o typowe zmiany (nowe odpady / substancje, zmiana mas, nowe miejsca
+  magazynowania lub stanowiska, przebudowy, zmiana wentylacji).
 
 ### 6.8 Tabela Excel dla kontrahenta
 
@@ -261,6 +279,8 @@ Wynik kontroli: lista punktów z odnośnikiem do pozycji karty i dokumentu.
   i wentylacja, urządzenia w strefach.
 - Wypełniona z góry tym, co już wiadomo; kolumny z listami wyboru i opisem; ukryty arkusz z
   identyfikatorami pozycji, żeby zwrócona tabela wczytywała się skryptem bez zgadywania.
+- W trybie aktualizacji kolumny „wg opracowania z [data]” (wypełnione) i „stan obecny” (do potwierdzenia
+  lub poprawy przez kontrahenta); wiersze można dodawać.
 - Wersjonowana w `02 dla kontrahenta/`.
 
 ### 6.9 Podkłady graficzne
@@ -310,8 +330,19 @@ legenda stref).
 - Treść: dane z karty (tabele generowane skryptem), teksty rozdziałów pisane przez Claude według
   standardu danego opracowania (styl zdań, zasady merytoryczne, oznaczenia źródeł).
 - Znaczniki `[DO UZUPEŁNIENIA: …]`, `[DO POTWIERDZENIA]`; założenia `[Z]` podświetlone na żółto.
-- Obliczenia (ΔP dla pomieszczeń, Qd, wentylacja, masy) w skryptach; tabela dane → wzór → wynik
-  do załącznika.
+- Obliczenia w skryptach; tabela dane → wzór → wynik do załącznika. Metody (ustalenie użytkownika):
+  - **ΔP** – wg załącznika do rozporządzenia MSWiA z dnia 7 czerwca 2010 r. („Wytyczne w zakresie
+    określania przyrostu ciśnienia w pomieszczeniu…”, § 37 ust. 8; Dz. U. z 2023 r. poz. 822);
+  - **zasięgi stref** – wg normy: PN-EN IEC 60079-10-1:2021-09 (gazy, pary), PN-EN 60079-10-2:2015-06
+    (pyły); wydania sprawdzane w rejestrze norm repozytorium (`content/norms_pkn.json`);
+  - **gęstość obciążenia ogniowego** – wg PN-B-02852:2001; układ arkusza jak w plikach użytkownika
+    `Gęstość*.xlsx` (dla każdego miejsca magazynowania: kod, nazwa, masa, udział palny %, wartość
+    opałowa MJ/kg, powierzchnia → Qd MJ/m²; osobno wykaz odpadów: palność P/N, wartość opałowa,
+    Mg/rok, masa w jednym czasie);
+  - **parametry przyjmowane przez użytkownika** (wartości opałowe materiałów i kodów odpadów itp.):
+    baza zbudowana z ok. 20 arkuszy `Gęstość*.xlsx` w Dropboxie (2025–2026), z zaznaczeniem rozrzutu
+    między zleceniami; użytkownik zatwierdza bazę przed użyciem; w dokumencie wartości z bazy mają
+    źródło (norma / karta charakterystyki / przyjęcie autora `[Z]`).
 - Podstawy prawne sprawdzone w API Sejmu przy każdej wersji; WT przywoływane wg pola „stan prawny WT”
   z karty.
 - **Poprawki po ręcznej edycji**: dopóki użytkownik nie edytował wersji roboczej, program może ją
@@ -333,17 +364,38 @@ z pkt 2, kolejność kroków, które skrypty wywołać, kiedy pytać użytkownik
 `ozw-dzpw`, `operat` (nowy) i pozostałych. Umiejętność nie zawiera logiki, którą da się zapisać
 w skrypcie.
 
+### 6.12 Tryb aktualizacji
+
+Aktualizacji OZW i operatów jest dużo, więc tryb wchodzi do pierwszej wersji.
+
+- **Wejście**: poprzednie opracowanie (Word; jeżeli jest tylko PDF – jako źródło danych i wzorzec
+  układu, a nowy plik budowany jak w trybie „nowe”) i jego rysunki. Program szuka ich w folderze
+  kontrahenta w Dropboxie i prosi użytkownika o potwierdzenie, które to wydanie.
+- **Poprzednie opracowanie jest źródłem danych** (wyjątek od zasady „wzorzec to tylko układ”) – wartości
+  z niego dostają źródło `[P]` z odwołaniem do wydania i stan `do_potwierdzenia`, dopóki kontrahent
+  nie potwierdzi, że się nie zmieniły.
+- **Audyt dokumentu bazowego** (etap 2 standardu `ozw-dzpw`), przed jakąkolwiek zmianą: nieaktualne
+  przepisy i normy (w tym WT), niespójności wewnętrzne, rozbieżności tekst ↔ rysunki, literówki
+  w nazwach. Lista do decyzji użytkownika; bez decyzji nic się nie zmienia.
+- **Word w miejscu**: zachowane style, numeracja i układ oryginału; zmiany jako śledzone zmiany Word;
+  karta aktualizacji zaraz po stronie tytułowej (lp., data, zakres zmian z numerami punktów,
+  opracował(a), podpis).
+- **Rysunki**: aktualizacja istniejących arkuszy (DXF, jeżeli jest; inaczej PDF jako podkład);
+  dane tabelki (nazwa, autor, data) poprawiane na wszystkich arkuszach.
+- **E-mail i tabela Excel**: wariant „co się zmieniło” (pkt 6.7, 6.8).
+
 ## 7. Kolejność budowy
 
 0. **Sprawdzenie obiegu plików** (krótki test, przed resztą): pobranie pliku z Dropboxa do kontenera,
    zapis pliku z kontenera do Dropboxa, pobranie załącznika z Gmaila, szkic e-maila z załącznikiem
    Excel. Jeżeli któryś krok nie działa (np. host pobierania z Dropboxa poza listą dozwolonych) –
    zgłosić użytkownikowi, co trzeba zmienić w ustawieniach środowiska.
-1. **Karta, listy wymagań OZW i operatu, e-maile, tabela Excel** – pierwszy użyteczny etap
-   (zlecenie od założenia do szkicu e-maila).
+1. **Karta, listy wymagań OZW i operatu, dokumenty startowe, e-maile, tabela Excel** – pierwszy
+   użyteczny etap (zlecenie od założenia do szkicu e-maila), w obu trybach: nowe i aktualizacja.
 2. **Odczyt dokumentów i kontrole jakości** – obieg „przyszły dokumenty”.
 3. **Podkłady graficzne** – PDF wektorowy, potem DXF, potem skan; warstwy OZW i operatu.
-4. **Wersja robocza** – standard operatu, budowa Word ze wzorca, obliczenia, rysunki z warstwami.
+4. **Wersja robocza** – standard operatu, baza parametrów z arkuszy „Gęstość”, obliczenia, budowa
+   Word ze wzorca (nowe) i edycja w miejscu z kartą aktualizacji (aktualizacja), rysunki z warstwami.
 5. Później: DZPW, IBP, ekspertyza, scenariusz pożarowy; panel stanu zleceń.
 
 Każdy etap kończy się sprawdzeniem na prawdziwym (zanonimizowanym w testach) zleceniu użytkownika.
@@ -357,6 +409,9 @@ Każdy etap kończy się sprawdzeniem na prawdziwym (zanonimizowanym w testach) 
 - Podkład z typowego PDF z projektu nadaje się do dalszego rysowania w GstarCAD bez ręcznego czyszczenia
   większości warstw.
 - Wersja robocza nie zawiera żadnej wartości bez źródła ani parametru przeniesionego ze wzorca.
+- W aktualizacji: e-mail pyta tylko o zmiany, a Word zachowuje układ oryginału, z każdą zmianą widoczną
+  jako śledzona zmiana i opisaną w karcie aktualizacji.
+- Gęstość obciążenia ogniowego z programu = wynik z arkusza użytkownika dla tych samych danych.
 
 ## 9. Ustalenia użytkownika (z rozmowy)
 
@@ -367,6 +422,12 @@ Każdy etap kończy się sprawdzeniem na prawdziwym (zanonimizowanym w testach) 
 - Najczęstsze opracowania: OZW i operat ppoż. – od nich start. Użytkownik robi też scenariusze pożarowe.
 - Gmail i Dropbox jako kanały; folder zlecenia w Dropboxie, link do przesyłania plików, tabela Excel.
 - Wariant A (program z Claude).
+- Aktualizacji jest dużo – tryb aktualizacji w pierwszej wersji.
+- Na starcie zlecenia (operat) użytkownik ma zwykle: wniosek o zezwolenie, wykaz kodów z ilościami,
+  opis procesu.
+- Dane od kontrahenta bez dokumentu oznaczane `[K]`.
+- ΔP wg załącznika do rozporządzenia MSWiA z 7.06.2010 r., zasięgi stref wg normy, Qd wg normy
+  (PN-B-02852); przyjmowane parametry – z arkuszy „Gęstość” użytkownika.
 
 ## 10. Decyzje projektanta (do sprawdzenia przez użytkownika)
 
@@ -382,6 +443,11 @@ Każdy etap kończy się sprawdzeniem na prawdziwym (zanonimizowanym w testach) 
   zewnętrzne do ręcznego pobrania; folder `05 wizja lokalna/`.
 - Pole „stan prawny WT” w karcie, decyzja użytkownika dla każdego zlecenia.
 - Standard operatu jako umiejętność w repozytorium.
+- Jeden kompletny pierwszy e-mail po odczytaniu dokumentów startowych (bez osobnej rundy pytań
+  rozpoznawczych).
+- Folder zlecenia wg dotychczasowego układu `/<RRRR>/<Kontrahent>/<opracowanie>/`.
+- W aktualizacji: poprzednie wydanie jako źródło `[P]` + stan `do_potwierdzenia`; Word edytowany
+  w miejscu ze śledzonymi zmianami.
 
 ## 11. Pozostawione wykonawcy
 
@@ -392,10 +458,11 @@ Każdy etap kończy się sprawdzeniem na prawdziwym (zanonimizowanym w testach) 
 
 ## 12. Potrzebne od użytkownika przed budową
 
-- Wzorce: wcześniejsze OZW i operat w Word (układ i styl).
+- Wskazanie, które wcześniejsze OZW i operat w Word są wzorcem układu i stylu (w Dropboxie są
+  m.in. operaty CEDO, Kelvion, WALDBUD, Polst).
 - Szablon formatki / tabelki rysunkowej (DWG/DXF).
 - Jedno–dwa zakończone zlecenia z dokumentami od kontrahenta (do testów obiegu i kontroli).
-- Ścieżka katalogu zleceń w Dropboxie.
+- Zatwierdzenie bazy parametrów zbudowanej z arkuszy `Gęstość*.xlsx`.
 
 ## 13. Ryzyka
 
