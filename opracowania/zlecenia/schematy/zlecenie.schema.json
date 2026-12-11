@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Karta zlecenia",
+  "type": "object",
+  "required": ["wersja_schematu", "metryka", "dokumenty", "pozycje", "korespondencja"],
+  "additionalProperties": false,
+  "$defs": {
+    "zrodlo": {"enum": ["I", "P", "B", "O", "K", "Z", null]},
+    "stan": {"enum": ["brak", "otrzymano", "niepewne", "do_potwierdzenia", "sprzeczne", "nie_dotyczy", "decyzja"]},
+    "pewnosc": {"enum": ["wysoka", "srednia", "niska", null]},
+    "wariant": {
+      "type": "object",
+      "required": ["wartosc", "zrodlo", "dokument"],
+      "properties": {
+        "wartosc": {},
+        "jednostka": {"type": ["string", "null"]},
+        "zrodlo": {"$ref": "#/$defs/zrodlo"},
+        "dokument": {"type": ["string", "null"]},
+        "strona": {"type": ["integer", "null"]},
+        "pewnosc": {"$ref": "#/$defs/pewnosc"}
+      }
+    },
+    "wpis_historii": {
+      "type": "object",
+      "required": ["czas", "autor", "zmiana"],
+      "properties": {
+        "czas": {"type": "string"},
+        "autor": {"type": "string"},
+        "zmiana": {"type": "string"}
+      }
+    },
+    "wiersz": {
+      "type": "object",
+      "required": ["klucz", "dane", "zrodlo", "dokument", "stan", "warianty"],
+      "properties": {
+        "klucz": {"type": "array"},
+        "dane": {"type": "object"},
+        "zrodlo": {"$ref": "#/$defs/zrodlo"},
+        "dokument": {"type": ["string", "null"]},
+        "strona": {"type": ["integer", "null"]},
+        "pewnosc": {"$ref": "#/$defs/pewnosc"},
+        "stan": {"$ref": "#/$defs/stan"},
+        "potwierdzenia": {"type": "array", "items": {"type": "string"}},
+        "warianty": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["dane", "zrodlo", "dokument"],
+            "properties": {
+              "dane": {"type": "object"},
+              "zrodlo": {"$ref": "#/$defs/zrodlo"},
+              "dokument": {"type": ["string", "null"]},
+              "strona": {"type": ["integer", "null"]}
+            }
+          }
+        }
+      }
+    },
+    "pozycja": {
+      "type": "object",
+      "required": ["stan", "wartosc", "zrodlo", "warianty", "potwierdzenia", "historia"],
+      "properties": {
+        "stan": {"$ref": "#/$defs/stan"},
+        "wartosc": {},
+        "jednostka": {"type": ["string", "null"]},
+        "zrodlo": {"$ref": "#/$defs/zrodlo"},
+        "dokument": {"type": ["string", "null"]},
+        "strona": {"type": ["integer", "null"]},
+        "pewnosc": {"$ref": "#/$defs/pewnosc"},
+        "warianty": {"type": "array", "items": {"$ref": "#/$defs/wariant"}},
+        "potwierdzenia": {"type": "array", "items": {"type": "string"}},
+        "uzasadnienie": {"type": ["string", "null"]},
+        "historia": {"type": "array", "items": {"$ref": "#/$defs/wpis_historii"}},
+        "wiersze": {"type": "array", "items": {"$ref": "#/$defs/wiersz"}}
+      }
+    }
+  },
+  "properties": {
+    "wersja_schematu": {"const": 1},
+    "metryka": {
+      "type": "object",
+      "required": ["rodzaj", "tryb", "zaklad", "adres", "kontrahent", "kontakty", "folder_dropbox", "data_zalozenia"],
+      "properties": {
+        "rodzaj": {"enum": ["operat", "ozw"]},
+        "tryb": {"enum": ["nowe", "aktualizacja"]},
+        "zaklad": {"type": "string", "minLength": 1},
+        "adres": {"type": "string"},
+        "kontrahent": {"type": "string", "minLength": 1},
+        "kontakty": {"type": "array", "items": {"type": "string"}},
+        "folder_dropbox": {"type": "string"},
+        "data_zalozenia": {"type": "string"},
+        "stan_prawny_wt": {"enum": [null, "WT2026", "WT2002"]},
+        "autor": {"type": ["string", "null"]},
+        "osoba_podpisujaca": {"type": ["string", "null"]},
+        "watek_gmail": {"type": ["string", "null"]},
+        "link_przesylania": {"type": ["string", "null"]},
+        "poprzednie_opracowanie": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["dokument", "data"],
+              "properties": {
+                "dokument": {"type": ["string", "null"]},
+                "data": {"type": ["string", "null"]}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "dokumenty": {"type": "array", "items": {"type": "object"}},
+    "pozycje": {"type": "object", "additionalProperties": {"$ref": "#/$defs/pozycja"}},
+    "korespondencja": {"type": "array", "items": {"type": "object"}},
+    "kontrole": {"type": "array"}
+  }
+}

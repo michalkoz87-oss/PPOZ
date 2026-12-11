@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zlecenia"
+version = "0.1.0"
+description = "Zbieranie danych do opracowań ppoż. (OZW, operat przeciwpożarowy)"
+requires-python = ">=3.13"
+dependencies = ["openpyxl", "PyYAML", "jsonschema", "Jinja2", "PyMuPDF", "python-docx"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["zlecenia*"]
+
+[tool.setuptools.package-data]
+zlecenia = ["schematy/*.json", "wymagania/*.yaml", "szablony/*.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
