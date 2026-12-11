@@ -94,8 +94,14 @@ ekspertyza i scenariusz pożarowy – później, na tym samym szkielecie.
 - **Narzędzia w kontenerze**: Python 3.13, python-docx, openpyxl, PyYAML, Pillow, LibreOffice
   (`soffice`, render Word → PDF), poppler (`pdftoppm`, `pdftotext`). Do doinstalowania: PyMuPDF,
   ezdxf, opencv-python-headless. LibreDWG nie jest dostępny w apt.
-- **Stan prawny niestabilny** (WT 2002 utraciły moc 21.09.2026, nowych nie ogłoszono). Przywołania
-  przepisów w dokumentach są sprawdzane w API Sejmu (ELI) przy każdej wersji roboczej; repozytorium
+- **Warunki techniczne**: WT 2002 utraciły moc 21.09.2026; od 1.12.2026 obowiązuje rozporządzenie
+  Ministra Finansów i Gospodarki z dnia 20 listopada 2026 r. (Dz. U. z 2026 r. poz. 1579, „WT 2026”).
+  Przepisy przejściowe § 393–394: dla zamierzeń z wnioskiem, pozwoleniem, zgłoszeniem lub legalizacją
+  sprzed 1.12.2026 stosuje się WT 2002 w brzmieniu z 20.09.2026. Numeracja paragrafów działu VI
+  WT 2026 jest inna niż w WT 2002 – repozytorium ma konkordancję (`content/reference/WT_konkordancja_*.md`).
+  Karta zlecenia ma pole „stan prawny WT” (WT 2026 / WT 2002 wg przepisów przejściowych); program
+  podpowiada wartość, decyduje użytkownik; kontrole i przywołania w dokumencie stosują wybrany stan.
+- **Przywołania przepisów** sprawdzane w API Sejmu (ELI) przy każdej wersji roboczej; repozytorium
   ma już rejestr aktów i narzędzie (`content/acts_eli.json`, `tools/fetch_acts.py`) do ponownego użycia.
 
 ## 5. Warianty
@@ -138,6 +144,7 @@ zapisany w konfiguracji):
    02 dla kontrahenta/        wysłane tabele Excel (wersjonowane)
    03 podkłady/               podkłady oczyszczone (DXF, PDF)
    04 wersja robocza/         Word, PDF podglądu, rysunki DXF/PDF, obliczenia
+   05 wizja lokalna/          zdjęcia, notatki, transkrypcje
 ```
 
 Przy zakładaniu zlecenia program tworzy w Dropboxie link do przesyłania plików (file request) na
@@ -199,7 +206,13 @@ Listę operatu zatwierdza użytkownik przed pierwszym użyciem (część standar
 
 ### 6.5 Odczyt dokumentów
 
-1. Skrypt pobiera nowe pliki (Dropbox `01 od kontrahenta/` + załączniki z wątku w Gmailu), dopisuje
+0. **Skąd brać**: folder `01 od kontrahenta/` w Dropboxie oraz wszystkie wiadomości w Gmailu od
+   osób kontaktowych zlecenia i z domeny kontrahenta od daty założenia zlecenia (nie tylko jeden wątek;
+   lista osób kontaktowych w karcie – np. projektant, technolog). Linki do zewnętrznych usług
+   (WeTransfer, Google Drive i in.) program wypisuje użytkownikowi do ręcznego pobrania do folderu
+   zlecenia. Materiał z wizji lokalnej (zdjęcia, notatki) użytkownik wrzuca do `05 wizja lokalna/`;
+   transkrypcje nagrań (np. Plaud) traktowane jako niepewne – nazwy, numery i oznaczenia do weryfikacji.
+1. Skrypt pobiera nowe pliki (Dropbox `01 od kontrahenta/` + załączniki z Gmaila), dopisuje
    je do rejestru, przygotowuje wersje do czytania: tekst (`pdftotext`), strony jako obrazy
    (`pdftoppm -jpeg -r 150`, maks. 2200 × 2200 px), arkusze Excel (w tym zwrócona tabela kontrahenta –
    wczytywana skryptem, bez interpretacji).
@@ -275,6 +288,15 @@ Program rysuje te elementy, dla których karta ma geometrię lub wymiary (np. za
 wskazanego źródła emisji, sekcja o podanych wymiarach w wskazanym miejscu). Gdzie geometrii brak,
 tworzy pustą warstwę i dopisuje pozycję do listy „do narysowania” – nie zgaduje położenia.
 
+**Wskazywanie położenia**: użytkownik zaznacza w GstarCAD na warstwie `WSKAZANIA` punkty (źródła
+emisji, hydranty) i obrysy (miejsca magazynowania, sekcje) z krótkim opisem tekstowym przy każdym
+obiekcie, który łączy go z pozycją karty (np. „E1”, „MM2”); program odczytuje DXF i zapisuje geometrię
+do karty. Proste przypadki można też podać w rozmowie („strefa wokół wlewu zbiornika w pom. 0.12”).
+
+**Ręczne poprawki rysunków**: program nigdy nie nadpisuje pliku, który użytkownik edytował. Każde
+generowanie tworzy nową wersję pliku; za podstawę bierze ostatnią wersję użytkownika i wymienia
+w niej wyłącznie warstwy programu (lista wyżej), pozostawiając warstwy i obiekty dodane ręcznie.
+
 **Wyjście**: DXF z warstwami (do GstarCAD) i PDF z warstwami (OCG) do poprawek w programie PDF
 i do druku. Formatka i tabelka rysunkowa z szablonu użytkownika; dane tabelki (zakład, temat,
 autor, data, numer rysunku, skala) z karty – jednolicie na wszystkich arkuszach. Graficzne zasady
@@ -290,13 +312,19 @@ legenda stref).
 - Znaczniki `[DO UZUPEŁNIENIA: …]`, `[DO POTWIERDZENIA]`; założenia `[Z]` podświetlone na żółto.
 - Obliczenia (ΔP dla pomieszczeń, Qd, wentylacja, masy) w skryptach; tabela dane → wzór → wynik
   do załącznika.
-- Podstawy prawne sprawdzone w API Sejmu przy każdej wersji; przy WT – pytanie do użytkownika,
-  jak przywoływać.
+- Podstawy prawne sprawdzone w API Sejmu przy każdej wersji; WT przywoływane wg pola „stan prawny WT”
+  z karty.
+- **Poprawki po ręcznej edycji**: dopóki użytkownik nie edytował wersji roboczej, program może ją
+  przebudować z karty. Od pierwszej ręcznej edycji (użytkownik oznacza wersję jako „w edycji”) program
+  nie przebudowuje dokumentu – zmiany z karty wprowadza w miejscu jako śledzone zmiany Word, żeby
+  użytkownik widział i akceptował każdą z nich; wcześniejsze poprawki zostają.
 - Na końcu: aktualizacja spisu treści, render do PDF (LibreOffice), przegląd stron, lista kontroli
   końcowej ze standardu z wynikiem.
 - **Standard operatu** (nowy, wzorowany na pozostałych trzech): metryka i tryb, lista danych (pkt 6.4),
   układ rozdziałów (z wzorca operatu użytkownika), zasady merytoryczne, kontrola końcowa.
-  Przygotowuje go wykonawca jako projekt, zatwierdza użytkownik.
+  Przygotowuje go wykonawca jako projekt, zatwierdza użytkownik. Powstaje jako umiejętność w repozytorium
+  (`.claude/skills/operat-ppoz/SKILL.md`), w tym samym formacie co pozostałe standardy, żeby użytkownik
+  mógł go później przenieść do wtyczek organizacji.
 
 ### 6.11 Umiejętność prowadząca (workflow)
 
@@ -347,6 +375,13 @@ Każdy etap kończy się sprawdzeniem na prawdziwym (zanonimizowanym w testach) 
 - DWG w pierwszej wersji przez zapis do DXF w GstarCAD.
 - Pozycje „wizja lokalna” nie trafiają do e-maili.
 - E-maile w formie „Państwo”, kolejne jako odpowiedź w wątku.
+- Położenie elementów na rysunkach wskazywane na warstwie `WSKAZANIA` w GstarCAD (pkt 6.9);
+  ręczne poprawki rysunków nigdy nie są nadpisywane.
+- Po ręcznej edycji Worda zmiany wprowadzane jako śledzone zmiany, bez przebudowy (pkt 6.10).
+- Dokumenty zbierane ze wszystkich wiadomości od osób kontaktowych i domeny kontrahenta; linki
+  zewnętrzne do ręcznego pobrania; folder `05 wizja lokalna/`.
+- Pole „stan prawny WT” w karcie, decyzja użytkownika dla każdego zlecenia.
+- Standard operatu jako umiejętność w repozytorium.
 
 ## 11. Pozostawione wykonawcy
 
