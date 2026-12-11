@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wynik odczytu jednego dokumentu (przygotowuje Claude, stosuje odczyt.zastosuj_odczyt)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dokument", "rodzaj", "nazwa_zakladu", "data_dokumentu", "wartosci", "wiersze", "uwagi_jakosci"],
+  "properties": {
+    "dokument": {"type": "string", "pattern": "^D[0-9]{2,}$"},
+    "rodzaj": {"enum": ["wniosek_o_zezwolenie", "wykaz_odpadow", "opis_procesu", "rzut", "plan_zagospodarowania",
+                        "karta_charakterystyki", "dtr", "badanie", "procedura", "poprzednie_opracowanie",
+                        "odpowiedz_email", "tabela_kontrahenta", "wizja", "inne"]},
+    "nazwa_zakladu": {"type": ["string", "null"]},
+    "data_dokumentu": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}]},
+    "wartosci": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pozycja", "wartosc", "jednostka", "strona", "pewnosc"],
+        "properties": {
+          "pozycja": {"type": "string"},
+          "wartosc": {"type": ["string", "number", "boolean"]},
+          "jednostka": {"type": ["string", "null"]},
+          "strona": {"type": ["integer", "null"], "minimum": 1},
+          "pewnosc": {"enum": ["wysoka", "srednia", "niska"]},
+          "cytat": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "wiersze": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pozycja", "dane", "strona", "pewnosc"],
+        "properties": {
+          "pozycja": {"type": "string"},
+          "dane": {"type": "object", "minProperties": 1,
+                   "additionalProperties": {"type": ["string", "number", "boolean", "null"]}},
+          "strona": {"type": ["integer", "null"], "minimum": 1},
+          "pewnosc": {"enum": ["wysoka", "srednia", "niska"]}
+        }
+      }
+    },
+    "uwagi_jakosci": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["opis", "do_kontrahenta"],
+        "properties": {"opis": {"type": "string", "minLength": 1}, "do_kontrahenta": {"type": "boolean"}}
+      }
+    }
+  }
+}

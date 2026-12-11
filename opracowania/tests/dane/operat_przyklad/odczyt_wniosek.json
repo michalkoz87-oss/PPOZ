@@ -1,0 +1,26 @@
+{
+  "dokument": "D01",
+  "rodzaj": "wniosek_o_zezwolenie",
+  "nazwa_zakladu": "Zakład Przykładowy sp. z o.o.",
+  "data_dokumentu": "2026-10-15",
+  "wartosci": [
+    {"pozycja": "odpady.masa_laczna_chwilowa", "wartosc": "13", "jednostka": "Mg", "strona": 3,
+     "pewnosc": "wysoka", "cytat": "Maksymalna łączna masa odpadów magazynowanych w tym samym czasie: 13 Mg"},
+    {"pozycja": "operat.rodzaj_zezwolenia", "wartosc": "zbieranie", "jednostka": null, "strona": 1,
+     "pewnosc": "wysoka", "cytat": "Wniosek o wydanie zezwolenia na zbieranie odpadów"}
+  ],
+  "wiersze": [
+    {"pozycja": "odpady.wykaz", "strona": 2, "pewnosc": "wysoka",
+     "dane": {"kod": "150101", "nazwa": "Opakowania z papieru i tektury", "postac": "stałe", "palne": "P",
+              "masa_chwilowa": "7", "masa_roczna": "2 000", "miejsce": "MM1"}},
+    {"pozycja": "odpady.wykaz", "strona": 2, "pewnosc": "wysoka",
+     "dane": {"kod": "15.01.02", "nazwa": "Opakowania z tworzyw sztucznych", "postac": "stałe", "palne": "P",
+              "masa_chwilowa": 2, "masa_roczna": "7000", "miejsce": "MM1"}},
+    {"pozycja": "odpady.wykaz", "strona": 2, "pewnosc": "wysoka",
+     "dane": {"kod": "13 02 05 *", "nazwa": "Mineralne oleje silnikowe, przekładniowe i smarowe",
+              "postac": "ciekłe", "palne": "P", "masa_chwilowa": "4", "masa_roczna": "10", "miejsce": "MM2"}}
+  ],
+  "uwagi_jakosci": [
+    {"opis": "Brak podpisu i daty na stronie tytułowej wniosku.", "do_kontrahenta": true}
+  ]
+}

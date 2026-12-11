@@ -1,0 +1,267 @@
+import copy
+import unicodedata
+
+import jsonschema
+import pymupdf
+import pytest
+
+from conftest import TERAZ, nowa_karta_operatu, odczyt_wniosku, zarejestruj
+from zlecenia import karta as K
+from zlecenia.odczyt import (RODZAJE_DOKUMENTOW, dodaj_dokument, przygotuj_do_odczytu, zastosuj_odczyt,
+                             zrodlo_dla)
+
+
+def _odczyt(dokument, rodzaj, wartosci=(), wiersze=(), uwagi=()):
+    return {"dokument": dokument, "rodzaj": rodzaj, "nazwa_zakladu": None, "data_dokumentu": None,
+            "wartosci": list(wartosci), "wiersze": list(wiersze), "uwagi_jakosci": list(uwagi)}
+
+
+def _wiersz_odpadu(kod, masa="7", miejsce="MM1"):
+    return {"pozycja": "odpady.wykaz", "strona": 1, "pewnosc": "wysoka",
+            "dane": {"kod": kod, "nazwa": "Opakowania z papieru i tektury", "postac": "stałe", "palne": "P",
+                     "masa_chwilowa": masa, "masa_roczna": "2000", "miejsce": miejsce}}
+
+
+# --- rejestr dokumentów ---------------------------------------------------------------------------
+
+def test_dodaj_dokument_nfc(tmp_path):
+    katalog = tmp_path / "zlecenie"
+    karta = nowa_karta_operatu()
+    nazwa_nfd = unicodedata.normalize("NFD", "Wniosek_zezwolenie_Łąkowa_źródło.pdf")
+    assert nazwa_nfd != unicodedata.normalize("NFC", nazwa_nfd)
+    id = zarejestruj(karta, katalog, nazwa_nfd)
+    assert id == "D01"
+    pliki = [p.name for p in (katalog / "pliki").iterdir()]
+    assert pliki == [unicodedata.normalize("NFC", nazwa_nfd)]
+    dok = karta["dokumenty"][0]
+    assert dok["nazwa"] == unicodedata.normalize("NFC", nazwa_nfd)
+    assert dok["przeczytany"] is False and dok["rodzaj"] is None
+    K.waliduj(karta)
+
+
+def test_ten_sam_plik_dwa_razy_jedno_id(tmp_path):
+    katalog = tmp_path / "zlecenie"
+    karta = nowa_karta_operatu()
+    a = zarejestruj(karta, katalog, "rzut.pdf", tresc=b"%PDF rzut")
+    b = zarejestruj(karta, katalog, "rzut-kopia.pdf", tresc=b"%PDF rzut")
+    assert a == b == "D01" and len(karta["dokumenty"]) == 1
+
+
+def test_rozne_pliki_ta_sama_nazwa(tmp_path):
+    katalog = tmp_path / "zlecenie"
+    karta = nowa_karta_operatu()
+    a = zarejestruj(karta, katalog, "rzut.pdf", tresc=b"pierwszy")
+    b = zarejestruj(karta, katalog, "rzut.pdf", tresc=b"drugi")
+    assert (a, b) == ("D01", "D02")
+    assert len(list((katalog / "pliki").iterdir())) == 2
+    assert (katalog / karta["dokumenty"][0]["plik"]).read_bytes() == b"pierwszy"
+    assert (katalog / karta["dokumenty"][1]["plik"]).read_bytes() == b"drugi"
+
+
+def test_zly_rodzaj_dokumentu(tmp_path):
+    with pytest.raises(ValueError):
+        zarejestruj(nowa_karta_operatu(), tmp_path / "zlecenie", "x.pdf", rodzaj="faktura")
+
+
+def test_zrodlo_z_rodzaju():
+    assert [zrodlo_dla(r) for r in ("badanie", "odpowiedz_email", "tabela_kontrahenta", "wizja", "rzut",
+                                     "poprzednie_opracowanie")] == ["B", "K", "K", "I", "P", "P"]
+    assert set(RODZAJE_DOKUMENTOW) >= {"wniosek_o_zezwolenie", "inne"}
+
+
+# --- przygotowanie do odczytu ---------------------------------------------------------------------
+
+def test_przygotuj_pdf_z_tekstem(tmp_path, pdf_z_tekstem):
+    katalog = tmp_path / "zlecenie"
+    karta = nowa_karta_operatu()
+    id = dodaj_dokument(karta, katalog, pdf_z_tekstem, skad="test", data_otrzymania="2026-12-10")
+    wynik = przygotuj_do_odczytu(karta, katalog)
+    assert [w["dokument"] for w in wynik] == [id]
+    assert "Wniosek o wydanie zezwolenia" in wynik[0]["tekst"]
+    assert (katalog / "odczyt" / f"{id}.txt").read_text("utf-8") == wynik[0]["tekst"]
+    assert wynik[0]["obrazy"] == []
+    assert not list((katalog / "odczyt").glob("*.jpg"))
+
+
+def test_przygotuj_skan_daje_obrazy(tmp_path, pdf_bez_tekstu):
+    katalog = tmp_path / "zlecenie"
+    karta = nowa_karta_operatu()
+    dodaj_dokument(karta, katalog, pdf_bez_tekstu, skad="test", data_otrzymania="2026-12-10")
+    wynik = przygotuj_do_odczytu(karta, katalog)
+    obrazy = wynik[0]["obrazy"]
+    assert len(obrazy) >= 1
+    for o in obrazy:
+        pix = pymupdf.Pixmap(o)
+        assert max(pix.width, pix.height) <= 2200
+
+
+def test_przygotuj_pomija_przeczytane(tmp_path, pdf_z_tekstem):
+    katalog = tmp_path / "zlecenie"
+    karta = nowa_karta_operatu()
+    dodaj_dokument(karta, katalog, pdf_z_tekstem, skad="test", data_otrzymania="2026-12-10")
+    karta["dokumenty"][0]["przeczytany"] = True
+    assert przygotuj_do_odczytu(karta, katalog) == []
+
+
+def test_przygotuj_xlsx_jako_tsv(tmp_path):
+    import openpyxl
+    plik = tmp_path / "zrodla" / "odpady.xlsx"
+    plik.parent.mkdir(parents=True)
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Odpady"
+    ws.append(["Kod", "Masa"])
+    ws.append(["15 01 01", 7])
+    wb.save(plik)
+    katalog = tmp_path / "zlecenie"
+    karta = nowa_karta_operatu()
+    dodaj_dokument(karta, katalog, plik, skad="test", data_otrzymania="2026-12-10")
+    tekst = przygotuj_do_odczytu(karta, katalog)[0]["tekst"]
+    assert "Odpady" in tekst and "15 01 01\t7" in tekst
+
+
+def test_przygotuj_docx(tmp_path):
+    import docx
+    plik = tmp_path / "zrodla" / "opis.docx"
+    plik.parent.mkdir(parents=True)
+    d = docx.Document()
+    d.add_paragraph("Opis procesu: rozdrabnianie i belowanie.")
+    t = d.add_table(rows=1, cols=2)
+    t.cell(0, 0).text, t.cell(0, 1).text = "Prasa", "2 szt."
+    d.save(plik)
+    katalog = tmp_path / "zlecenie"
+    karta = nowa_karta_operatu()
+    dodaj_dokument(karta, katalog, plik, skad="test", data_otrzymania="2026-12-10")
+    tekst = przygotuj_do_odczytu(karta, katalog)[0]["tekst"]
+    assert "rozdrabnianie i belowanie" in tekst and "Prasa\t2 szt." in tekst
+
+
+# --- zastosowanie odczytu -------------------------------------------------------------------------
+
+def test_zastosuj_odczyt_wniosku(karta_operat):
+    zmienione = zastosuj_odczyt(karta_operat, odczyt_wniosku(), teraz=TERAZ)
+    assert set(zmienione) == {"odpady.wykaz", "odpady.masa_laczna_chwilowa", "operat.rodzaj_zezwolenia"}
+    wiersze = karta_operat["pozycje"]["odpady.wykaz"]["wiersze"]
+    assert [w["dane"]["kod"] for w in wiersze] == ["15 01 01", "15 01 02", "13 02 05*"]
+    assert all(w["zrodlo"] == "P" and w["dokument"] == "D01" for w in wiersze)
+    assert wiersze[0]["dane"]["masa_roczna"] == 2000.0 and wiersze[1]["dane"]["masa_chwilowa"] == 2.0
+    masa = karta_operat["pozycje"]["odpady.masa_laczna_chwilowa"]
+    assert (masa["wartosc"], masa["jednostka"], masa["stan"]) == (13.0, "Mg", "otrzymano")
+    dok = karta_operat["dokumenty"][0]
+    assert dok["przeczytany"] is True
+    assert (dok["nazwa_zakladu"], dok["data_dokumentu"]) == ("Zakład Przykładowy sp. z o.o.", "2026-10-15")
+    assert dok["uwagi_jakosci"] == [{"opis": "Brak podpisu i daty na stronie tytułowej wniosku.",
+                                     "do_kontrahenta": True}]
+    K.waliduj(karta_operat)
+
+
+def test_odczyt_dwa_razy_bez_zmian(karta_operat):
+    zastosuj_odczyt(karta_operat, odczyt_wniosku(), teraz=TERAZ)
+    zmienione = zastosuj_odczyt(karta_operat, odczyt_wniosku(), teraz=TERAZ)
+    assert zmienione == []
+    poz = karta_operat["pozycje"]
+    assert len(poz["odpady.wykaz"]["wiersze"]) == 3
+    assert all(p["stan"] != "sprzeczne" for p in poz.values())
+    assert all(w["stan"] != "sprzeczne" for w in poz["odpady.wykaz"]["wiersze"])
+
+
+def test_ten_sam_odpad_rozny_zapis_kodu_jeden_wiersz(karta_operat, katalog_zlecenia):
+    d02 = zarejestruj(karta_operat, katalog_zlecenia, "wykaz.pdf", rodzaj="wykaz_odpadow")
+    zastosuj_odczyt(karta_operat, _odczyt("D01", "wniosek_o_zezwolenie", wiersze=[_wiersz_odpadu("150101")]),
+                    teraz=TERAZ)
+    zastosuj_odczyt(karta_operat, _odczyt(d02, "wykaz_odpadow", wiersze=[_wiersz_odpadu("15.01.01")]),
+                    teraz=TERAZ)
+    wiersze = karta_operat["pozycje"]["odpady.wykaz"]["wiersze"]
+    assert len(wiersze) == 1
+    assert wiersze[0]["stan"] == "otrzymano" and wiersze[0]["potwierdzenia"] == [d02]
+
+
+def test_rozna_masa_daje_sprzecznosc(karta_operat, katalog_zlecenia):
+    d02 = zarejestruj(karta_operat, katalog_zlecenia, "wykaz.pdf", rodzaj="wykaz_odpadow")
+    zastosuj_odczyt(karta_operat, _odczyt("D01", "wniosek_o_zezwolenie", wiersze=[_wiersz_odpadu("150101", "7")]),
+                    teraz=TERAZ)
+    zmienione = zastosuj_odczyt(karta_operat, _odczyt(d02, "wykaz_odpadow",
+                                                      wiersze=[_wiersz_odpadu("150101", "9")]), teraz=TERAZ)
+    assert zmienione == ["odpady.wykaz"]
+    assert karta_operat["pozycje"]["odpady.wykaz"]["wiersze"][0]["stan"] == "sprzeczne"
+
+
+def test_poprzednie_opracowanie_do_potwierdzenia(karta_operat, katalog_zlecenia):
+    d02 = zarejestruj(karta_operat, katalog_zlecenia, "operat_2023.pdf", rodzaj="poprzednie_opracowanie")
+    odczyt = _odczyt(d02, "poprzednie_opracowanie", wiersze=[_wiersz_odpadu("150101")],
+                     wartosci=[{"pozycja": "odpady.masa_laczna_chwilowa", "wartosc": 10, "jednostka": "Mg",
+                                "strona": 5, "pewnosc": "wysoka", "cytat": None}])
+    zastosuj_odczyt(karta_operat, odczyt, teraz=TERAZ)
+    poz = karta_operat["pozycje"]
+    assert poz["odpady.masa_laczna_chwilowa"]["stan"] == "do_potwierdzenia"
+    assert poz["odpady.masa_laczna_chwilowa"]["zrodlo"] == "P"
+    assert poz["odpady.wykaz"]["wiersze"][0]["stan"] == "do_potwierdzenia"
+
+
+def test_zrodlo_k_z_odpowiedzi_email(karta_operat, katalog_zlecenia):
+    d02 = zarejestruj(karta_operat, katalog_zlecenia, "odpowiedz.eml", rodzaj="odpowiedz_email")
+    zastosuj_odczyt(karta_operat, _odczyt(d02, "odpowiedz_email", wartosci=[
+        {"pozycja": "operat.zzr_zdr", "wartosc": "nie", "jednostka": None, "strona": None, "pewnosc": "wysoka"}]),
+        teraz=TERAZ)
+    assert karta_operat["pozycje"]["operat.zzr_zdr"]["zrodlo"] == "K"
+
+
+def test_liczba_dwuznaczna_niepewna(karta_operat):
+    odczyt = _odczyt("D01", "wniosek_o_zezwolenie", wartosci=[
+        {"pozycja": "odpady.masa_laczna_chwilowa", "wartosc": "500,000", "jednostka": "Mg", "strona": 3,
+         "pewnosc": "wysoka", "cytat": "500,000 Mg"}])
+    zastosuj_odczyt(karta_operat, odczyt, teraz=TERAZ)
+    rec = karta_operat["pozycje"]["odpady.masa_laczna_chwilowa"]
+    assert rec["stan"] == "niepewne" and rec["pewnosc"] == "niska"
+
+
+def test_liczba_dwuznaczna_w_wierszu_niepewna(karta_operat):
+    zastosuj_odczyt(karta_operat, _odczyt("D01", "wniosek_o_zezwolenie", wiersze=[_wiersz_odpadu("150101", "1.500")]),
+                    teraz=TERAZ)
+    assert karta_operat["pozycje"]["odpady.wykaz"]["wiersze"][0]["stan"] == "niepewne"
+
+
+def test_jednostka_przeliczana_na_wymagana(karta_operat):
+    zastosuj_odczyt(karta_operat, _odczyt("D01", "wniosek_o_zezwolenie", wartosci=[
+        {"pozycja": "odpady.masa_laczna_chwilowa", "wartosc": "13 000", "jednostka": "kg", "strona": 3,
+         "pewnosc": "wysoka"}]), teraz=TERAZ)
+    rec = karta_operat["pozycje"]["odpady.masa_laczna_chwilowa"]
+    assert (rec["wartosc"], rec["jednostka"]) == (13.0, "Mg")
+
+
+def test_opcja_spoza_listy_niepewna(karta_operat):
+    w = _wiersz_odpadu("150101")
+    w["dane"]["postac"] = "półciekłe"
+    zastosuj_odczyt(karta_operat, _odczyt("D01", "wniosek_o_zezwolenie", wiersze=[w]), teraz=TERAZ)
+    assert karta_operat["pozycje"]["odpady.wykaz"]["wiersze"][0]["stan"] == "niepewne"
+
+
+def test_odczyt_zly_format_odrzucony(karta_operat):
+    przed = copy.deepcopy(karta_operat)
+    zly = odczyt_wniosku()
+    zly["wiersze"][0]["pewnosc"] = "pewna"
+    with pytest.raises(jsonschema.ValidationError):
+        zastosuj_odczyt(karta_operat, zly, teraz=TERAZ)
+    assert karta_operat == przed
+
+
+@pytest.mark.parametrize("zepsuj", [
+    lambda o: o["wartosci"].append({"pozycja": "odpady.nie_ma_takiej", "wartosc": 1, "jednostka": None,
+                                    "strona": None, "pewnosc": "wysoka"}),
+    lambda o: o["wiersze"][2]["dane"].update(kolor="zielony"),
+    lambda o: o["wiersze"][2]["dane"].update(masa_chwilowa="dużo"),
+    lambda o: o["wiersze"][2]["dane"].update(kod="13 02"),
+    lambda o: o.update(dokument="D07"),
+    lambda o: o["wartosci"][0].update(jednostka="m3"),
+])
+def test_bledny_odczyt_nie_zmienia_karty(karta_operat, zepsuj):
+    przed = copy.deepcopy(karta_operat)
+    zly = odczyt_wniosku()
+    zepsuj(zly)
+    with pytest.raises(ValueError):
+        zastosuj_odczyt(karta_operat, zly, teraz=TERAZ)
+    assert karta_operat == przed
+
+
+def test_karta_po_wniosku(karta_operat_po_wniosku, katalog_zlecenia):
+    assert K.wczytaj(katalog_zlecenia) == karta_operat_po_wniosku

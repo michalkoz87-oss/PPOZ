@@ -1,0 +1,307 @@
+"""Rejestr dokumentów zlecenia, przygotowanie plików do odczytu i zastosowanie wyniku odczytu w karcie.
+
+Odczyt treści robi Claude (tekst i obrazy z `przygotuj_do_odczytu`); wynik w formacie
+`schematy/odczyt.schema.json` trafia do karty przez `zastosuj_odczyt` – w całości albo wcale.
+"""
+import copy
+import functools
+import hashlib
+import json
+import shutil
+import subprocess
+import unicodedata
+from importlib import resources
+from pathlib import Path
+
+import jsonschema
+import pymupdf
+
+from . import karta as K
+from .kody import normalizuj_kod
+from .liczby import NiezgodnaJednostka, normalizuj_jednostke, parse_liczba, przelicz
+from .wymagania import wczytaj_wymagania
+
+RODZAJE_DOKUMENTOW = ("wniosek_o_zezwolenie", "wykaz_odpadow", "opis_procesu", "rzut", "plan_zagospodarowania",
+                      "karta_charakterystyki", "dtr", "badanie", "procedura", "poprzednie_opracowanie",
+                      "odpowiedz_email", "tabela_kontrahenta", "wizja", "inne")
+
+_ZRODLA = {"badanie": "B", "odpowiedz_email": "K", "tabela_kontrahenta": "K", "wizja": "I"}
+_MIN_ZNAKOW_NA_STRONIE = 200
+_OBRAZY = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".gif", ".webp"}
+_TEKSTOWE = {".txt", ".md", ".eml", ".csv", ".tsv", ".json"}
+_BOK_OBRAZU = 2200
+
+
+def zrodlo_dla(rodzaj: str | None) -> str:
+    """Oznaczenie źródła danych z rodzaju dokumentu: badanie → B, informacja zleceniodawcy → K, wizja → I, reszta → P."""
+    return _ZRODLA.get(rodzaj, "P")
+
+
+# --- rejestr dokumentów ---------------------------------------------------------------------------
+
+def _sha256(plik: Path) -> str:
+    h = hashlib.sha256()
+    with open(plik, "rb") as f:
+        for blok in iter(lambda: f.read(1 << 20), b""):
+            h.update(blok)
+    return h.hexdigest()
+
+
+def _nastepne_id(karta: dict) -> str:
+    numery = [int(d["id"][1:]) for d in karta["dokumenty"]]
+    return f"D{max(numery, default=0) + 1:02d}"
+
+
+def dodaj_dokument(karta: dict, katalog: Path, plik: Path, *, skad: str, data_otrzymania: str,
+                   rodzaj: str | None = None) -> str:
+    """Kopiuje plik do `katalog/pliki/` (nazwa w NFC) i rejestruje go w karcie; zwraca D01, D02…
+
+    Ten sam plik (SHA-256) zarejestrowany drugi raz zwraca istniejące id. Inny plik o tej samej nazwie
+    dostaje w nazwie swoje id, np. „rzut (D02).pdf”.
+    """
+    if rodzaj is not None and rodzaj not in RODZAJE_DOKUMENTOW:
+        raise ValueError(f"Nieznany rodzaj dokumentu: {rodzaj!r} (dozwolone: {', '.join(RODZAJE_DOKUMENTOW)})")
+    plik = Path(plik)
+    skrot = _sha256(plik)
+    for d in karta["dokumenty"]:
+        if d["sha256"] == skrot:
+            return d["id"]
+
+    id = _nastepne_id(karta)
+    nazwa = unicodedata.normalize("NFC", plik.name)
+    pliki = Path(katalog) / "pliki"
+    pliki.mkdir(parents=True, exist_ok=True)
+    cel = pliki / nazwa
+    if cel.exists():
+        cel = pliki / f"{Path(nazwa).stem} ({id}){Path(nazwa).suffix}"
+    shutil.copy2(plik, cel)
+    karta["dokumenty"].append({
+        "id": id, "nazwa": nazwa, "plik": f"pliki/{cel.name}", "sha256": skrot, "skad": skad,
+        "data_otrzymania": data_otrzymania, "rodzaj": rodzaj, "przeczytany": False,
+        "nazwa_zakladu": None, "data_dokumentu": None, "uwagi_jakosci": [],
+    })
+    return id
+
+
+def _dokument(karta: dict, id: str) -> dict:
+    for d in karta["dokumenty"]:
+        if d["id"] == id:
+            return d
+    raise ValueError(f"Dokument {id} nie jest zarejestrowany w karcie")
+
+
+# --- przygotowanie do odczytu ---------------------------------------------------------------------
+
+def _tekst_pdf(plik: Path) -> str:
+    wynik = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(plik), "-"],
+                           capture_output=True, check=True)
+    return wynik.stdout.decode("utf-8", errors="replace")
+
+
+def _strony_bez_tekstu(plik: Path) -> list[int]:
+    with pymupdf.open(plik) as doc:
+        return [i + 1 for i, strona in enumerate(doc) if len(strona.get_text().strip()) < _MIN_ZNAKOW_NA_STRONIE]
+
+
+def _renderuj_strone(plik: Path, nr: int, cel_bez_rozszerzenia: Path) -> Path:
+    subprocess.run(["pdftoppm", "-jpeg", "-r", "150", "-scale-to", str(_BOK_OBRAZU), "-f", str(nr), "-l", str(nr),
+                    "-singlefile", str(plik), str(cel_bez_rozszerzenia)], capture_output=True, check=True)
+    return cel_bez_rozszerzenia.with_suffix(".jpg")
+
+
+def _obraz_pomniejszony(plik: Path, cel: Path) -> Path:
+    pix = pymupdf.Pixmap(str(plik))
+    if pix.alpha:
+        pix = pymupdf.Pixmap(pix, 0)
+    if pix.colorspace and pix.colorspace.n not in (1, 3):
+        pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+    bok = max(pix.width, pix.height)
+    if bok > _BOK_OBRAZU:
+        skala = _BOK_OBRAZU / bok
+        pix = pymupdf.Pixmap(pix, max(1, int(pix.width * skala)), max(1, int(pix.height * skala)), None)
+    pix.save(str(cel), output="jpeg")
+    return cel
+
+
+def _tekst_docx(plik: Path) -> str:
+    import docx
+    d = docx.Document(str(plik))
+    linie = [p.text for p in d.paragraphs]
+    for t in d.tables:
+        linie.append("")
+        for wiersz in t.rows:
+            linie.append("\t".join(c.text.strip() for c in wiersz.cells))
+    return "\n".join(linie)
+
+
+def _tekst_xlsx(plik: Path) -> str:
+    import openpyxl
+    wb = openpyxl.load_workbook(str(plik), data_only=True, read_only=True)
+    linie = []
+    for ws in wb.worksheets:
+        linie.append(f"## Arkusz: {ws.title}")
+        for wiersz in ws.iter_rows(values_only=True):
+            if any(v is not None for v in wiersz):
+                linie.append("\t".join("" if v is None else str(v) for v in wiersz).rstrip("\t"))
+        linie.append("")
+    wb.close()
+    return "\n".join(linie)
+
+
+def przygotuj_do_odczytu(karta: dict, katalog: Path) -> list[dict]:
+    """Dla nieprzeczytanych dokumentów zapisuje `odczyt/<id>.txt` i obrazy stron bez tekstu `odczyt/<id>-<n>.jpg`.
+
+    Zwraca `[{"dokument", "tekst", "obrazy": [ścieżki], "uwaga"}]`; `uwaga` opisuje format, którego program
+    nie umie przygotować (np. DWG) – taki dokument trzeba obejrzeć ręcznie.
+    """
+    katalog = Path(katalog)
+    odczyt = katalog / "odczyt"
+    odczyt.mkdir(parents=True, exist_ok=True)
+    wyniki = []
+    for d in karta["dokumenty"]:
+        if d["przeczytany"]:
+            continue
+        plik = katalog / d["plik"]
+        rozszerzenie = plik.suffix.lower()
+        tekst, obrazy, uwaga = "", [], None
+        if rozszerzenie == ".pdf":
+            tekst = _tekst_pdf(plik)
+            obrazy = [_renderuj_strone(plik, nr, odczyt / f"{d['id']}-{nr}") for nr in _strony_bez_tekstu(plik)]
+        elif rozszerzenie == ".docx":
+            tekst = _tekst_docx(plik)
+        elif rozszerzenie in (".xlsx", ".xlsm"):
+            tekst = _tekst_xlsx(plik)
+        elif rozszerzenie in _OBRAZY:
+            obrazy = [_obraz_pomniejszony(plik, odczyt / f"{d['id']}-1.jpg")]
+        elif rozszerzenie in _TEKSTOWE:
+            tekst = plik.read_text("utf-8", errors="replace")
+        else:
+            uwaga = f"Format {rozszerzenie or 'bez rozszerzenia'} – program nie przygotowuje go do odczytu."
+        (odczyt / f"{d['id']}.txt").write_text(tekst, "utf-8")
+        wyniki.append({"dokument": d["id"], "tekst": tekst, "obrazy": [str(o) for o in obrazy], "uwaga": uwaga})
+    return wyniki
+
+
+# --- zastosowanie odczytu -------------------------------------------------------------------------
+
+@functools.cache
+def _schemat() -> dict:
+    return json.loads(resources.files("zlecenia").joinpath("schematy/odczyt.schema.json").read_text("utf-8"))
+
+
+def _liczba(wartosc, gdzie: str) -> tuple[float, bool]:
+    try:
+        return parse_liczba(wartosc)
+    except ValueError as e:
+        raise ValueError(f"{gdzie}: {e}") from None
+
+
+def _opcja_poprawna(wartosc, opcje: list[str] | None) -> bool:
+    if not opcje or wartosc is None:
+        return True
+    return str(wartosc).strip().lower() in {o.lower() for o in opcje}
+
+
+def _przygotuj_wartosc(w: dict, wym: dict) -> tuple:
+    """Zwraca (wartość, jednostka, pewność) po sprawdzeniu typu, jednostki i listy opcji."""
+    gdzie = f"pozycja {w['pozycja']}"
+    wartosc, jednostka, pewnosc = w["wartosc"], w["jednostka"], w["pewnosc"]
+    wymagana = wym.get("jednostka")
+    if wym["typ"] == "wartosc" and wymagana:
+        liczba, dwuznaczna = _liczba(wartosc, gdzie)
+        if jednostka and normalizuj_jednostke(jednostka) != normalizuj_jednostke(wymagana):
+            try:
+                liczba = przelicz(liczba, jednostka, wymagana)
+            except NiezgodnaJednostka as e:
+                raise ValueError(f"{gdzie}: {e}") from None
+        wartosc, jednostka = liczba, wymagana
+        if dwuznaczna:
+            pewnosc = "niska"
+    elif wym["typ"] == "wybor" and not _opcja_poprawna(wartosc, wym.get("opcje")):
+        pewnosc = "niska"
+    return wartosc, jednostka, pewnosc
+
+
+def _przygotuj_wiersz(w: dict, wym: dict) -> tuple[dict, str]:
+    """Zwraca (dane, pewność) po normalizacji kodów, liczb i sprawdzeniu kolumn."""
+    gdzie = f"wiersz pozycji {w['pozycja']}"
+    kolumny = {c["klucz"]: c for c in wym["kolumny"]}
+    nieznane = sorted(set(w["dane"]) - set(kolumny))
+    if nieznane:
+        raise ValueError(f"{gdzie}: nieznane kolumny {nieznane} (dozwolone: {sorted(kolumny)})")
+    dane, pewnosc = {}, w["pewnosc"]
+    for klucz, wartosc in w["dane"].items():
+        kol = kolumny[klucz]
+        if wartosc is None or (isinstance(wartosc, str) and not wartosc.strip()):
+            dane[klucz] = None
+            continue
+        if klucz == "kod":
+            try:
+                wartosc = normalizuj_kod(str(wartosc))
+            except ValueError as e:
+                raise ValueError(f"{gdzie}: {e}") from None
+        elif kol["typ"] == "liczba":
+            wartosc, dwuznaczna = _liczba(wartosc, f"{gdzie}, kolumna {klucz}")
+            if dwuznaczna:
+                pewnosc = "niska"
+        elif kol["typ"] == "wybor" and not _opcja_poprawna(wartosc, kol.get("opcje")):
+            pewnosc = "niska"
+        dane[klucz] = wartosc
+    brak_klucza = [k for k in wym["klucz"] if dane.get(k) is None]
+    if brak_klucza:
+        raise ValueError(f"{gdzie}: brak wartości kolumn identyfikujących wiersz {brak_klucza}: {w['dane']}")
+    return dane, pewnosc
+
+
+def _bez_historii(rec: dict | None) -> str:
+    if rec is None:
+        return ""
+    return json.dumps({k: v for k, v in rec.items() if k != "historia"}, sort_keys=True, ensure_ascii=False)
+
+
+def zastosuj_odczyt(karta: dict, odczyt: dict, *, teraz: str) -> list[str]:
+    """Wpisuje do karty wartości i wiersze odczytane z dokumentu; zwraca id pozycji, które się zmieniły.
+
+    Najpierw sprawdza całość (schemat, dokument, pozycje, kolumny, liczby, kody, jednostki); przy błędzie
+    rzuca wyjątek i karta zostaje bez zmian.
+    """
+    jsonschema.validate(odczyt, _schemat())
+    _dokument(karta, odczyt["dokument"])
+    wymagania = {w["id"]: w for w in wczytaj_wymagania(karta["metryka"]["rodzaj"])}
+
+    def wymaganie(id: str, typ_tabela: bool) -> dict:
+        if id not in wymagania:
+            raise ValueError(f"Pozycja {id!r} nie występuje na liście wymagań {karta['metryka']['rodzaj']}")
+        if (wymagania[id]["typ"] == "tabela") != typ_tabela:
+            rodzaj = "wiersze" if typ_tabela else "wartości"
+            raise ValueError(f"Pozycja {id!r} nie przyjmuje {rodzaj} (typ {wymagania[id]['typ']})")
+        return wymagania[id]
+
+    wartosci = [(w, *_przygotuj_wartosc(w, wymaganie(w["pozycja"], False))) for w in odczyt["wartosci"]]
+    wiersze = [(w, *_przygotuj_wiersz(w, wymaganie(w["pozycja"], True))) for w in odczyt["wiersze"]]
+
+    nowa = copy.deepcopy(karta)
+    dok_id, rodzaj = odczyt["dokument"], odczyt["rodzaj"]
+    zrodlo = zrodlo_dla(rodzaj)
+    stan = "do_potwierdzenia" if rodzaj == "poprzednie_opracowanie" else None
+    dotkniete = {w["pozycja"] for w in odczyt["wartosci"]} | {w["pozycja"] for w in odczyt["wiersze"]}
+    przed = {id: _bez_historii(nowa["pozycje"].get(id)) for id in dotkniete}
+
+    for w, wartosc, jednostka, pewnosc in wartosci:
+        K.ustaw_wartosc(nowa, w["pozycja"], wartosc, jednostka=jednostka, zrodlo=zrodlo, dokument=dok_id,
+                        strona=w["strona"], pewnosc=pewnosc, stan=stan, teraz=teraz)
+    for w, dane, pewnosc in wiersze:
+        K.dodaj_wiersz(nowa, w["pozycja"], dane, klucz=wymagania[w["pozycja"]]["klucz"], zrodlo=zrodlo,
+                       dokument=dok_id, strona=w["strona"], pewnosc=pewnosc, stan=stan, teraz=teraz)
+
+    dok = _dokument(nowa, dok_id)
+    dok.update(rodzaj=rodzaj, przeczytany=True, uwagi_jakosci=copy.deepcopy(odczyt["uwagi_jakosci"]))
+    if odczyt["nazwa_zakladu"] is not None:
+        dok["nazwa_zakladu"] = odczyt["nazwa_zakladu"]
+    if odczyt["data_dokumentu"] is not None:
+        dok["data_dokumentu"] = odczyt["data_dokumentu"]
+    K.waliduj(nowa)
+
+    karta.clear()
+    karta.update(nowa)
+    return sorted(id for id in dotkniete if _bez_historii(karta["pozycje"].get(id)) != przed[id])
