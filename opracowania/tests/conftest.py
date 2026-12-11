@@ -86,3 +86,28 @@ def karta_operat_po_wniosku(karta_operat, katalog_zlecenia) -> dict:
     zastosuj_odczyt(karta_operat, odczyt_wniosku(), teraz=TERAZ)
     K.zapisz(karta_operat, katalog_zlecenia)
     return karta_operat
+
+
+def dodaj_miejsce(karta: dict, oznaczenie: str = "MM1", **dane) -> None:
+    K.dodaj_wiersz(karta, "miejsca.wykaz", {"oznaczenie": oznaczenie, **dane}, klucz=["oznaczenie"], zrodlo="K",
+                   dokument=None, strona=None, teraz=TERAZ)
+
+
+def dodaj_odpad(karta: dict, kod: str, masa_chwilowa, masa_roczna, *, miejsce: str = "MM1", postac: str = "stałe",
+                palne: str = "P", dokument: str = "D01") -> None:
+    K.dodaj_wiersz(karta, "odpady.wykaz", {"kod": kod, "nazwa": "odpad", "postac": postac, "palne": palne,
+                                           "masa_chwilowa": masa_chwilowa, "masa_roczna": masa_roczna,
+                                           "miejsce": miejsce},
+                   klucz=["kod", "miejsce"], zrodlo="P", dokument=dokument, strona=1, teraz=TERAZ)
+
+
+def dodaj_dokument_rekord(karta: dict, id: str, rodzaj: str, *, nazwa_zakladu: str | None = None,
+                          data_dokumentu: str | None = None) -> None:
+    karta["dokumenty"].append({
+        "id": id, "nazwa": f"{id}.pdf", "plik": f"pliki/{id}.pdf", "sha256": f"{int(id[1:]):064x}", "skad": "test",
+        "data_otrzymania": "2026-12-10", "rodzaj": rodzaj, "przeczytany": True, "nazwa_zakladu": nazwa_zakladu,
+        "data_dokumentu": data_dokumentu, "uwagi_jakosci": []})
+
+
+def wyniki_reguly(wyniki: list, regula: str) -> list:
+    return [w for w in wyniki if w.regula == regula]
