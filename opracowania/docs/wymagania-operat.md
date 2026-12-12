@@ -69,10 +69,12 @@ Wiersz identyfikują kolumny: oznaczenie.
 | `powierzchnia` | Powierzchnia | liczba | m2 |  | tak |
 | `grupa_tworzywa` | Odpady z tworzyw sztucznych lub gumy | tak_nie |  |  | nie |
 | `ochrona` | Urządzenia gaśnicze | wybor |  | brak / polstale / stale_samoczynne | tak |
+| `woda_par41` | Woda do celów ppoż. zgodnie z § 41 ust. 1 i 3 (przy urządzeniu półstałym) | tak_nie |  |  | nie |
 | `droga_pozarowa_dwustronna` | Droga pożarowa z dwóch stron strefy | tak_nie |  |  | nie |
 | `szerokosc_strefy` | Szerokość strefy | liczba | m |  | nie |
 | `sekcja_max_powierzchnia` | Największa powierzchnia sekcji magazynowej | liczba | m2 |  | nie |
 | `droga_wzdluz_zaladunku` | Droga pożarowa wzdłuż boku załadunku sekcji | tak_nie |  |  | nie |
+| `droga_przeciwlegly_bok` | Droga pożarowa także wzdłuż boku przeciwległego do załadunku | tak_nie |  |  | nie |
 | `dostep_z_dwoch_bokow` | Dostęp do sekcji z dwóch przeciwległych boków | tak_nie |  |  | nie |
 | `rozpietosc_sekcji` | Rozpiętość sekcji w głąb od załadunku | liczba | m |  | nie |
 | `oddzielenie` | Oddzielenie sekcji | wybor |  | sciana / pas | nie |

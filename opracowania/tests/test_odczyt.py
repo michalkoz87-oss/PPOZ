@@ -373,3 +373,17 @@ def test_odczyt_poprzedniego_opracowania_ustawia_metryke(karta_operat, katalog_z
     odczyt["data_dokumentu"] = "2020-01-01"
     zastosuj_odczyt(karta_operat, odczyt, teraz=TERAZ)
     assert karta_operat["metryka"]["poprzednie_opracowanie"]["dokument"] == d02
+
+
+@pytest.mark.parametrize("nazwa, tresc", [("uszkodzony.pdf", b"%PDF-1.7 to nie jest PDF"),
+                                          ("uszkodzony.xlsx", b"PK\x03\x04 nie arkusz"),
+                                          ("uszkodzony.docx", b"nie docx"),
+                                          ("uszkodzony.jpg", b"nie obraz")])
+def test_przygotuj_uszkodzony_plik_nie_blokuje_innych(tmp_path, pdf_z_tekstem, nazwa, tresc):
+    katalog = tmp_path / "zlecenie"
+    karta = nowa_karta_operatu()
+    zly = zarejestruj(karta, katalog, nazwa, tresc=tresc)
+    dobry = dodaj_dokument(karta, katalog, pdf_z_tekstem, skad="test", data_otrzymania="2026-12-10")
+    wynik = {w["dokument"]: w for w in przygotuj_do_odczytu(karta, katalog)}
+    assert "Wniosek o wydanie zezwolenia" in wynik[dobry]["tekst"]
+    assert wynik[zly]["tekst"] == "" and "nie da się otworzyć" in wynik[zly]["uwaga"]

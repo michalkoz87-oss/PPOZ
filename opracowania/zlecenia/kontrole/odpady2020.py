@@ -209,12 +209,31 @@ def _par8(m: Wiersz) -> Wynik:
         brakuje.append("ochrona")
         optym.append(baza_o * 2)
     elif ochrona == "polstale":
-        pesym.append(baza_p * 1.5)
-        optym.append(baza_o * 1.5)
+        # § 8 ust. 2 pkt 2: +50 % tylko „jeżeli zostanie zapewniona woda … zgodnie z § 41 ust. 1 i 3”
+        woda = _warunek(m, "woda_par41", brakuje)
+        if woda is True:
+            pesym.append(baza_p * 1.5)
+        if woda is not False:
+            optym.append(baza_o * 1.5)
     elif ochrona == "stale_samoczynne":
         pesym.append(baza_p * 2)
         optym.append(baza_o * 2)
     return _maksimum(regula, "§ 8", m, "powierzchnia strefy", pow_, max(pesym), max(optym), brakuje, "m2")
+
+
+def _droga_par11(m: Wiersz, brakuje: list[str]) -> bool | None:
+    """§ 11 ust. 2 pkt 1 lit. a: droga wzdłuż miejsca załadunku, a przy rozpiętości sekcji w głąb > 10 m
+    także wzdłuż boku przeciwległego."""
+    zaladunek = _warunek(m, "droga_wzdluz_zaladunku", brakuje)
+    if zaladunek is not True:
+        return zaladunek
+    r = liczba(m.dane.get("rozpietosc_sekcji"))
+    if r is None:
+        brakuje.append("rozpietosc_sekcji")
+        return None
+    if r <= 10:
+        return True
+    return _warunek(m, "droga_przeciwlegly_bok", brakuje)
 
 
 def _par11(m: Wiersz) -> Wynik:
@@ -223,16 +242,19 @@ def _par11(m: Wiersz) -> Wynik:
     if pow_ is None:
         return _brak(regula, regula, m, ["sekcja_max_powierzchnia"])
     brakuje: list[str] = []
-    droga = _warunek(m, "droga_wzdluz_zaladunku", brakuje)
+    droga = _droga_par11(m, brakuje)
     q = liczba(m.dane.get("q"))
     if q is None:
         brakuje.append("q")
     ochrona = _ochrona(m.dane.get("ochrona"))
     if ochrona is None:
         brakuje.append("ochrona")
-    pol_p = droga is True or (q is not None and q <= 500) or ochrona == "polstale"
+    # lit. c: urządzenie półstałe i woda wg § 41 ust. 1 i 3
+    polstale = _warunek(m, "woda_par41", brakuje) if ochrona == "polstale" else (None if ochrona is None else False)
+    pol_p = droga is True or (q is not None and q <= 500) or polstale is True
+    pol_o = droga is not False or q is None or q <= 500 or polstale is not False
     pesym = 800 if ochrona == "stale_samoczynne" else 600 if pol_p else 400
-    optym = 800 if ochrona in (None, "stale_samoczynne") else 600 if (pol_p or droga is None or q is None) else 400
+    optym = 800 if ochrona in (None, "stale_samoczynne") else 600 if pol_o else 400
     return _maksimum(regula, "§ 11", m, "powierzchnia sekcji magazynowej", pow_, pesym, optym, brakuje, "m2")
 
 

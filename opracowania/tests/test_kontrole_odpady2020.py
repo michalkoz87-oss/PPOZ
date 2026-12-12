@@ -96,6 +96,14 @@ def test_par8_stale_samoczynne_podwaja():
     assert w.limit == 8000
 
 
+@pytest.mark.parametrize("woda, stan, limit", [(True, "zgodne", 6000), (False, "przekroczenie", 4000),
+                                               (None, "brak_danych", 4000)])
+def test_par8_polstale_tylko_z_woda_par41(woda, stan, limit):
+    dane = {**PELNE_8, "ochrona": "polstale"} | ({"woda_par41": woda} if woda is not None else {})
+    w = _jeden("§ 8", **POZA, **dane, powierzchnia=6000)
+    assert (w.stan, w.limit) == (stan, limit)
+
+
 def test_par8_brak_danych_o_powiekszeniu():
     w = _jeden("§ 8", **POZA, grupa_tworzywa=True, ochrona="brak", powierzchnia=2500)
     assert w.stan == "brak_danych" and "droga_pozarowa_dwustronna" in w.opis
@@ -111,7 +119,22 @@ def test_par8_mala_strefa_zgodna_mimo_brakow():
     ({"sekcja_max_powierzchnia": 400}, "zgodne", 400),
     ({"sekcja_max_powierzchnia": 401, "droga_wzdluz_zaladunku": False, "q": 900, "ochrona": "brak"},
      "przekroczenie", 400),
-    ({"sekcja_max_powierzchnia": 600, "droga_wzdluz_zaladunku": True, "q": 900, "ochrona": "brak"}, "zgodne", 600),
+    ({"sekcja_max_powierzchnia": 600, "droga_wzdluz_zaladunku": True, "rozpietosc_sekcji": 8, "q": 900,
+      "ochrona": "brak"}, "zgodne", 600),
+    # § 11 ust. 2 pkt 1 lit. a: rozpiętość > 10 m – droga także wzdłuż boku przeciwległego
+    ({"sekcja_max_powierzchnia": 600, "droga_wzdluz_zaladunku": True, "rozpietosc_sekcji": 12,
+      "droga_przeciwlegly_bok": False, "q": 900, "ochrona": "brak"}, "przekroczenie", 400),
+    ({"sekcja_max_powierzchnia": 600, "droga_wzdluz_zaladunku": True, "rozpietosc_sekcji": 12,
+      "droga_przeciwlegly_bok": True, "q": 900, "ochrona": "brak"}, "zgodne", 600),
+    ({"sekcja_max_powierzchnia": 600, "droga_wzdluz_zaladunku": True, "q": 900, "ochrona": "brak"},
+     "brak_danych", 400),
+    # § 11 ust. 2 pkt 1 lit. c: urządzenie półstałe tylko z wodą wg § 41 ust. 1 i 3
+    ({"sekcja_max_powierzchnia": 600, "droga_wzdluz_zaladunku": False, "q": 900, "ochrona": "polstale",
+      "woda_par41": True}, "zgodne", 600),
+    ({"sekcja_max_powierzchnia": 600, "droga_wzdluz_zaladunku": False, "q": 900, "ochrona": "polstale",
+      "woda_par41": False}, "przekroczenie", 400),
+    ({"sekcja_max_powierzchnia": 600, "droga_wzdluz_zaladunku": False, "q": 900, "ochrona": "polstale"},
+     "brak_danych", 400),
     ({"sekcja_max_powierzchnia": 601, "droga_wzdluz_zaladunku": False, "q": 500, "ochrona": "brak"},
      "przekroczenie", 600),
     ({"sekcja_max_powierzchnia": 700, "droga_wzdluz_zaladunku": True, "q": 400, "ochrona": "polstale"},

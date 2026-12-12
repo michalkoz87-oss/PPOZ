@@ -143,11 +143,15 @@ pozycje:
       - {klucz: grupa_tworzywa, nazwa: Odpady z tworzyw sztucznych lub gumy, typ: tak_nie}
       - {klucz: ochrona, nazwa: Urządzenia gaśnicze, typ: wybor, opcje: [brak, polstale, stale_samoczynne],
          dla_kontrahenta: true}
+      - {klucz: woda_par41, nazwa: Woda do celów ppoż. zgodnie z § 41 ust. 1 i 3 (przy urządzeniu półstałym),
+         typ: tak_nie}
       - {klucz: droga_pozarowa_dwustronna, nazwa: Droga pożarowa z dwóch stron strefy, typ: tak_nie}
       - {klucz: szerokosc_strefy, nazwa: Szerokość strefy, typ: liczba, jednostka: m}
       - {klucz: sekcja_max_powierzchnia, nazwa: Największa powierzchnia sekcji magazynowej, typ: liczba,
          jednostka: m2}
       - {klucz: droga_wzdluz_zaladunku, nazwa: Droga pożarowa wzdłuż boku załadunku sekcji, typ: tak_nie}
+      - {klucz: droga_przeciwlegly_bok, nazwa: Droga pożarowa także wzdłuż boku przeciwległego do załadunku,
+         typ: tak_nie}
       - {klucz: dostep_z_dwoch_bokow, nazwa: Dostęp do sekcji z dwóch przeciwległych boków, typ: tak_nie}
       - {klucz: rozpietosc_sekcji, nazwa: Rozpiętość sekcji w głąb od załadunku, typ: liczba, jednostka: m}
       - {klucz: oddzielenie, nazwa: Oddzielenie sekcji, typ: wybor, opcje: [sciana, pas]}

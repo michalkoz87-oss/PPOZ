@@ -241,3 +241,12 @@ def test_ciekle_pominiete_gdy_ciekly_wiersz_nie_dotyczy():
     _odpad(k, "13 02 05*", "ciekłe", "P")
     K.nie_dotyczy_wiersza(k, "odpady.wykaz", ["13 02 05*", "M1"], uzasadnienie="nieprzyjmowany", teraz="2026-12-10T10:00")
     assert _ids(pozycje_dla(k), "ciekle.") == []
+
+
+@pytest.mark.parametrize("rodzaj", ["operat", "ozw"])
+def test_dokumentacja_wymagan_aktualna(rodzaj):
+    """docs/wymagania-<rodzaj>.md to wynik `python -m zlecenia wymagania-md` – do akceptacji przez użytkownika."""
+    from pathlib import Path
+    from zlecenia.wymagania import wymagania_md
+    plik = Path(__file__).resolve().parent.parent / "docs" / f"wymagania-{rodzaj}.md"
+    assert plik.read_text("utf-8").rstrip("\n") == wymagania_md(rodzaj).rstrip("\n")

@@ -160,6 +160,25 @@ def _tekst_xlsx(plik: Path) -> str:
     return "\n".join(linie)
 
 
+def _przygotuj_plik(plik: Path, odczyt: Path, id: str) -> tuple[str, list[Path], str | None]:
+    rozszerzenie = plik.suffix.lower()
+    tekst, obrazy, uwaga = "", [], None
+    if rozszerzenie == ".pdf":
+        tekst = _tekst_pdf(plik)
+        obrazy = [_renderuj_strone(plik, nr, odczyt / f"{id}-{nr}") for nr in _strony_bez_tekstu(plik)]
+    elif rozszerzenie == ".docx":
+        tekst = _tekst_docx(plik)
+    elif rozszerzenie in (".xlsx", ".xlsm"):
+        tekst = _tekst_xlsx(plik)
+    elif rozszerzenie in _OBRAZY:
+        obrazy = [_obraz_pomniejszony(plik, odczyt / f"{id}-1.jpg")]
+    elif rozszerzenie in _TEKSTOWE:
+        tekst = plik.read_text("utf-8", errors="replace")
+    else:
+        uwaga = f"Format {rozszerzenie or 'bez rozszerzenia'} – program nie przygotowuje go do odczytu."
+    return tekst, obrazy, uwaga
+
+
 def przygotuj_do_odczytu(karta: dict, katalog: Path) -> list[dict]:
     """Dla nieprzeczytanych dokumentów zapisuje `odczyt/<id>.txt` i obrazy stron bez tekstu `odczyt/<id>-<n>.jpg`.
 
@@ -174,21 +193,12 @@ def przygotuj_do_odczytu(karta: dict, katalog: Path) -> list[dict]:
         if d["przeczytany"]:
             continue
         plik = katalog / d["plik"]
-        rozszerzenie = plik.suffix.lower()
-        tekst, obrazy, uwaga = "", [], None
-        if rozszerzenie == ".pdf":
-            tekst = _tekst_pdf(plik)
-            obrazy = [_renderuj_strone(plik, nr, odczyt / f"{d['id']}-{nr}") for nr in _strony_bez_tekstu(plik)]
-        elif rozszerzenie == ".docx":
-            tekst = _tekst_docx(plik)
-        elif rozszerzenie in (".xlsx", ".xlsm"):
-            tekst = _tekst_xlsx(plik)
-        elif rozszerzenie in _OBRAZY:
-            obrazy = [_obraz_pomniejszony(plik, odczyt / f"{d['id']}-1.jpg")]
-        elif rozszerzenie in _TEKSTOWE:
-            tekst = plik.read_text("utf-8", errors="replace")
-        else:
-            uwaga = f"Format {rozszerzenie or 'bez rozszerzenia'} – program nie przygotowuje go do odczytu."
+        try:
+            tekst, obrazy, uwaga = _przygotuj_plik(plik, odczyt, d["id"])
+        except Exception as e:  # noqa: BLE001 – uszkodzony plik nie może zatrzymać pozostałych dokumentów
+            tekst, obrazy = "", []
+            uwaga = (f"Pliku nie da się otworzyć ({type(e).__name__}: {e}) – trzeba go obejrzeć ręcznie "
+                     "albo poprosić kontrahenta o ponowne przesłanie.")
         (odczyt / f"{d['id']}.txt").write_text(tekst, "utf-8")
         wyniki.append({"dokument": d["id"], "tekst": tekst, "obrazy": [str(o) for o in obrazy], "uwaga": uwaga})
     return wyniki
