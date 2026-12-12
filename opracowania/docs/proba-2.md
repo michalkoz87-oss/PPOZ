@@ -88,3 +88,7 @@ o pracy magazynów. E-mail z przypomnieniem:
 - Reguła odczytu dwóch zakładek z różnymi oznaczeniami miejsc (O1) – na stałe.
 - Różnica sumy mas poszczególnych odpadów i masy łącznej (M1, M2) – w obie strony tylko uwaga dla autora.
 - Lista wymaganych danych operatu (`docs/wymagania-operat.md`) po zmianach z prób 1 i 2 – zatwierdzona.
+- Poprawione po decyzji: O18 – podziękowanie wymienia odpowiedzi e-mail z datą („odpowiedź z 03.07.2026”),
+  a za nowe uznaje dokumenty, których nie znał wysłany e-mail (lista dokumentów zapisana przy szkicu; wpisy
+  sprzed zmiany – po dacie); O19 – uwagi do kontrahenta wracają jako przypomnienie, dopóki użytkownik ich nie
+  zamknie (`uwaga-zamknij`, numery uwag w `stan-prac.md`).

@@ -424,3 +424,19 @@ def test_przygotuj_xlsx_scalone_komorki(tmp_path):
     tekst = przygotuj_do_odczytu(karta, katalog)[0]["tekst"]
     assert "15 01 02\tw kontenerach [scalona z B2]" in tekst
     assert "17 01 01\tluzem" in tekst
+
+
+def test_zamknij_uwage_i_ponowny_odczyt_zachowuje_zamkniecie(karta_operat):
+    import pytest
+    from conftest import odczyt_wniosku
+    from zlecenia.odczyt import zamknij_uwage
+    zastosuj_odczyt(karta_operat, odczyt_wniosku(), teraz=TERAZ)
+    zamknij_uwage(karta_operat, "D01", 1, uzasadnienie="podpisany", teraz=TERAZ)
+    (u,) = karta_operat["dokumenty"][0]["uwagi_jakosci"]
+    assert u["zamknieta"] == {"data": TERAZ, "uzasadnienie": "podpisany"}
+    zastosuj_odczyt(karta_operat, odczyt_wniosku(), teraz=TERAZ)
+    assert karta_operat["dokumenty"][0]["uwagi_jakosci"][0]["zamknieta"]["uzasadnienie"] == "podpisany"
+    with pytest.raises(ValueError, match="D01 nie ma uwagi nr 2"):
+        zamknij_uwage(karta_operat, "D01", 2, uzasadnienie="x", teraz=TERAZ)
+    with pytest.raises(ValueError, match="Dokument D09 nie jest zarejestrowany"):
+        zamknij_uwage(karta_operat, "D09", 1, uzasadnienie="x", teraz=TERAZ)

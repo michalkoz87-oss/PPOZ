@@ -64,6 +64,7 @@ bez zmian.
 | `email` | `[--excel <plik>] [--termin RRRR-MM-DD]` | treść e-maila do kontrahenta → `email.json` |
 | `email-szkic` | `--draft-id [--watek]` | zapisuje w korespondencji szkic utworzony w Gmailu |
 | `email-wyslany` | `--id E01 --data RRRR-MM-DD` | oznacza e-mail jako wysłany (kolejny e-mail dopisze „przypomnienie”) |
+| `uwaga-zamknij` | `--dokument D01 --nr 1 --uzasadnienie` | zamyka uwagę do dokumentu (numer jak w `stan-prac.md`, np. D01/1); uwagi do kontrahenta wracają w przypomnieniach, dopóki nie są zamknięte |
 | `stan` | – | odświeża `stan-prac.md` |
 | `eksport` | – | pakuje kartę do `karta/zlecenie-<RRRRMMDD-HHMMSS>.json.gz.b64` (jedna linia tekstu do zapisu w Dropboxie) |
 | `import` | `<plik>` | odtwarza kartę z `.json.gz.b64` albo `.json` (istniejącej nie nadpisuje) |

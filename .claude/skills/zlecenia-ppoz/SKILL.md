@@ -137,6 +137,10 @@ zaczynaj przebieg od pobrania wszystkich potrzebnych plików; po odmowie poproś
      wiersz miejsca tylko, gdy wynika to z kodów odpadów albo wcześniejszej korespondencji, z `pewnosc: "niska"`
      i uwagą (`do_kontrahenta: false`), skąd przypisanie;
    - XLSX: wartość komórki scalonej jest w każdym wierszu zakresu z dopiskiem „[scalona z B2]”.
+   - **odpowiedź na uwagę do dokumentu** (np. kontrahent potwierdził miejsca albo przesłał pełny plan): pokaż
+     użytkownikowi, której uwagi dotyczy (numer z `stan-prac.md`, np. D01/1); po jego zgodzie
+     `python -m zlecenia uwaga-zamknij $K --dokument D01 --nr 1 --uzasadnienie "…"` – uwagi niezamknięte
+     wracają w kolejnym e-mailu jako przypomnienie.
 8. `python -m zlecenia kontrole $K`, potem przeczytaj `$K/stan-prac.md`. **Pokaż użytkownikowi** sprzeczności
    (z numerami wariantów), przekroczenia, braki danych do kontroli – i czekaj na jego decyzje; nie rozstrzygaj.
    Operat: jeżeli wszystkie odpady są niepalne (kolumna „palne” = N we wszystkich wierszach), zwróć uwagę, że

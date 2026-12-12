@@ -202,7 +202,7 @@ def _zbierz_punkty(karta: dict, kontrole: list[Wynik], excel: bool) -> list[dict
     for d in karta["dokumenty"]:
         for u in d.get("uwagi_jakosci", []):
             klucz = f"jakosc:{d['id']}:{u['opis']}"
-            if u["do_kontrahenta"] and klucz not in wyslane:
+            if u["do_kontrahenta"] and not u.get("zamknieta"):
                 punkty.append(_punkt("jakosc", klucz, f"{d['nazwa']}: {u['opis']}"))
     kolejnosc = {r: i for i, (r, _) in enumerate(SEKCJE)}
     punkty.sort(key=lambda p: kolejnosc[p["rodzaj"]])
@@ -214,17 +214,38 @@ def _zbierz_punkty(karta: dict, kontrole: list[Wynik], excel: bool) -> list[dict
 
 # --- wstęp i zakończenie --------------------------------------------------------------------------
 
+def _nowe_dokumenty(karta: dict, wyslane: list[dict]) -> list[dict]:
+    """Dokumenty, których nie znał żaden wysłany e-mail (lista z chwili składania; starsze wpisy – po dacie)."""
+    znane = {d for k in wyslane for d in k.get("dokumenty", [])}
+    granica = max((k["data_wyslania"] or "" for k in wyslane if "dokumenty" not in k), default="")
+    return [d for d in karta["dokumenty"] if d["id"] not in znane and d.get("rodzaj") != "wizja"
+            and (not granica or (d.get("data_otrzymania") or "") > granica)]
+
+
+def _wyliczenie(elementy: list[str]) -> str:
+    return elementy[0] if len(elementy) == 1 else f"{', '.join(elementy[:-1])} i {elementy[-1]}"
+
+
+def _podziekowanie(dokumenty: list[dict]) -> str:
+    daty = sorted({d.get("data_otrzymania") or "" for d in dokumenty if d.get("rodzaj") == "odpowiedz_email"})
+    daty = [_data_pl(x) or x for x in daty if x]
+    pliki = [d["nazwa"] for d in dokumenty if d.get("rodzaj") != "odpowiedz_email"]
+    czesci = []
+    if daty:
+        czesci.append(f"{'odpowiedź' if len(daty) == 1 else 'odpowiedzi'} z {_wyliczenie(daty)}")
+    if pliki:
+        czesci.append(f"przesłane materiały: {', '.join(pliki)}")
+    return " oraz ".join(czesci)
+
+
 def _wstep(karta: dict, excel: bool) -> str:
     m = karta["metryka"]
     dopelniacz = NAZWY[m["rodzaj"]][1]
     wyslane = [k for k in karta["korespondencja"] if k["stan"] == "wyslany"]
     if wyslane:
-        ostatni = max(k["data_wyslania"] or "" for k in wyslane)
-        nowe = [d["nazwa"] for d in karta["dokumenty"]
-                if (d.get("data_otrzymania") or "") > ostatni and d.get("rodzaj") != "wizja"]
+        nowe = _nowe_dokumenty(karta, wyslane)
         if nowe:
-            return (f"Dzień dobry,\n\ndziękuję za przesłane materiały: {', '.join(nowe)}. Do przygotowania opracowania "
-                    "potrzebne są jeszcze:")
+            return f"Dzień dobry,\n\ndziękuję za {_podziekowanie(nowe)}. Do przygotowania opracowania potrzebne są jeszcze:"
         return "Dzień dobry,\n\nuprzejmie przypominam, że do przygotowania opracowania potrzebne są jeszcze:"
     if m["tryb"] == "aktualizacja":
         data = _data_pl((m.get("poprzednie_opracowanie") or {}).get("data"))
@@ -265,7 +286,7 @@ def zloz_email(karta: dict, kontrole: list[Wynik], *, teraz: str, zalacznik_exce
                                                     zakonczenie_akapity=zakonczenie.split("\n\n"))
     return {"temat": temat, "tekst": tekst, "html": html,
             "punkty": [{k: p[k] for k in ("nr", "pozycja", "rodzaj", "przypomnienie")} for p in punkty],
-            "zalaczniki": [zalacznik_excel] if excel else []}
+            "zalaczniki": [zalacznik_excel] if excel else [], "dokumenty": [d["id"] for d in karta["dokumenty"]]}
 
 
 def zapisz_szkic(karta: dict, email: dict, *, draft_id: str, watek: str | None, teraz: str) -> str:
@@ -276,6 +297,7 @@ def zapisz_szkic(karta: dict, email: dict, *, draft_id: str, watek: str | None, 
         "id": id, "stan": "szkic", "draft_id": draft_id, "watek": watek, "temat": email["temat"],
         "data_utworzenia": teraz, "data_wyslania": None, "punkty": [dict(p) for p in email["punkty"]],
         "zalaczniki": list(email["zalaczniki"]),
+        **({"dokumenty": list(email["dokumenty"])} if "dokumenty" in email else {}),
     })
     if watek and not karta["metryka"].get("watek_gmail"):
         karta["metryka"]["watek_gmail"] = watek

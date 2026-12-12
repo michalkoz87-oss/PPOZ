@@ -95,6 +95,14 @@ def dodaj_dokument(karta: dict, katalog: Path, plik: Path, *, skad: str, data_ot
     return id
 
 
+def zamknij_uwage(karta: dict, dokument: str, nr: int, *, uzasadnienie: str, teraz: str) -> None:
+    """Zamyka uwagę nr (od 1, jak w stan-prac.md) dokumentu – nie wraca już w e-mailach z przypomnieniem."""
+    uwagi = _dokument(karta, dokument).get("uwagi_jakosci", [])
+    if not 1 <= nr <= len(uwagi):
+        raise ValueError(f"Dokument {dokument} nie ma uwagi nr {nr} (uwag: {len(uwagi)}).")
+    uwagi[nr - 1]["zamknieta"] = {"data": teraz, "uzasadnienie": uzasadnienie}
+
+
 def _dokument(karta: dict, id: str) -> dict:
     for d in karta["dokumenty"]:
         if d["id"] == id:
@@ -402,7 +410,12 @@ def zastosuj_odczyt(karta: dict, odczyt: dict, *, teraz: str) -> list[str]:
                        dokument=dok_id, strona=w["strona"], pewnosc=pewnosc, stan=stan, teraz=teraz)
 
     dok = _dokument(nowa, dok_id)
-    dok.update(rodzaj=rodzaj, przeczytany=True, uwagi_jakosci=copy.deepcopy(odczyt["uwagi_jakosci"]))
+    zamkniete = {u["opis"]: u["zamknieta"] for u in dok.get("uwagi_jakosci", []) if u.get("zamknieta")}
+    uwagi = copy.deepcopy(odczyt["uwagi_jakosci"])
+    for u in uwagi:
+        if u["opis"] in zamkniete:
+            u["zamknieta"] = zamkniete[u["opis"]]
+    dok.update(rodzaj=rodzaj, przeczytany=True, uwagi_jakosci=uwagi)
     if odczyt["nazwa_zakladu"] is not None:
         dok["nazwa_zakladu"] = odczyt["nazwa_zakladu"]
     if odczyt["data_dokumentu"] is not None:

@@ -112,8 +112,10 @@ def _metryka(karta: dict) -> list[str]:
                   for d in karta["dokumenty"]]
     else:
         linie.append(_BRAK)
-    uwagi = [f"- {d['nazwa']}: {u['opis']}" + (" (do kontrahenta)" if u.get("do_kontrahenta") else "")
-             for d in karta["dokumenty"] for u in d.get("uwagi_jakosci", [])]
+    uwagi = [f"- {d['id']}/{nr} {d['nazwa']}: {u['opis']}" + (" (do kontrahenta)" if u.get("do_kontrahenta") else "")
+             + (f" – zamknięta {_data(u['zamknieta']['data'])}: {u['zamknieta']['uzasadnienie']}"
+                if u.get("zamknieta") else "")
+             for d in karta["dokumenty"] for nr, u in enumerate(d.get("uwagi_jakosci", []), start=1)]
     if uwagi:
         linie += ["", "### Uwagi do dokumentów", "", *uwagi]
     if karta["korespondencja"]:

@@ -370,3 +370,49 @@ def test_wstep_bez_mianownika_nazwy(karta_operat_po_wniosku):
     tekst = _email(karta_operat_po_wniosku)["tekst"]
     assert "dla Zakład" not in tekst
     assert "operatu przeciwpożarowego (Zakład Przykładowy sp. z o.o., ul. Testowa 1, 00-000 Przykładowo) " in tekst
+
+
+def _dokument_z_data(k, katalog, nazwa, data, rodzaj):
+    plik = katalog.parent / "zrodla" / nazwa
+    plik.parent.mkdir(exist_ok=True)
+    plik.write_bytes(nazwa.encode())
+    return dodaj_dokument(k, katalog, plik, skad="e-mail", data_otrzymania=data, rodzaj=rodzaj)
+
+
+def test_podziekowanie_nazywa_odpowiedzi_data_i_liczy_dzien_wyslania(karta_operat_po_wniosku, katalog_zlecenia):
+    k = karta_operat_po_wniosku
+    _wyslij_pierwszy(k)
+    oznacz_wyslany(k, "E01", data="2026-12-10")
+    _dokument_z_data(k, katalog_zlecenia, "odpowiedz-2026-12-10.txt", "2026-12-10", "odpowiedz_email")
+    _dokument_z_data(k, katalog_zlecenia, "Rzut parteru.pdf", "2026-12-11", "rzut")
+    _dokument_z_data(k, katalog_zlecenia, "odpowiedz-2026-12-11.txt", "2026-12-11", "odpowiedz_email")
+    tekst = _email(k)["tekst"]
+    assert tekst.startswith("Dzień dobry,\n\ndziękuję za odpowiedzi z 10.12.2026 i 11.12.2026 oraz przesłane "
+                            "materiały: Rzut parteru.pdf. Do przygotowania opracowania potrzebne są jeszcze:")
+    assert "odpowiedz-2026" not in tekst
+
+
+def test_dokument_sprzed_szkicu_nie_jest_nowy(karta_operat_po_wniosku, katalog_zlecenia):
+    k = karta_operat_po_wniosku
+    _dokument_z_data(k, katalog_zlecenia, "Rzut parteru.pdf", "2026-12-10", "rzut")
+    _wyslij_pierwszy(k)
+    oznacz_wyslany(k, "E01", data="2026-12-10")
+    assert _email(k)["tekst"].startswith("Dzień dobry,\n\nuprzejmie przypominam")
+
+
+def test_uwaga_do_dokumentu_wraca_w_przypomnieniu(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    _, e = _wyslij_pierwszy(k)
+    assert "Brak podpisu i daty" in e["tekst"]
+    oznacz_wyslany(k, "E01", data="2026-12-10")
+    assert re.search(r"^\d+\. wniosek\.pdf: Brak podpisu i daty.*\(przypomnienie\)$", _email(k)["tekst"], flags=re.M)
+
+
+def test_zamknieta_uwaga_nie_wraca(karta_operat_po_wniosku):
+    from zlecenia.odczyt import zamknij_uwage
+    k = karta_operat_po_wniosku
+    _wyslij_pierwszy(k)
+    oznacz_wyslany(k, "E01", data="2026-12-10")
+    zamknij_uwage(k, "D01", 1, uzasadnienie="przesłano podpisany wniosek", teraz=TERAZ)
+    assert "Brak podpisu i daty" not in _email(k)["tekst"]
+    K.waliduj(k)

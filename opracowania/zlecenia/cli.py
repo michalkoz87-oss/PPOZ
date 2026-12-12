@@ -17,7 +17,7 @@ from .email import oznacz_wyslany, zapisz_szkic, zloz_email
 from .excel import utworz_tabele, wczytaj_tabele
 from .kody import normalizuj_kod
 from .kontrole import uruchom_kontrole
-from .odczyt import (RODZAJE_DOKUMENTOW, dodaj_dokument, przygotuj_do_odczytu, przygotuj_kolumne, przygotuj_wartosc,
+from .odczyt import (RODZAJE_DOKUMENTOW, dodaj_dokument, zamknij_uwage, przygotuj_do_odczytu, przygotuj_kolumne, przygotuj_wartosc,
                      zastosuj_odczyt)
 from .stan import generuj_stan_prac
 from .wymagania import FORMY, opis_warunku, pozycje_dla, wczytaj_wymagania, wymagania_md
@@ -322,6 +322,16 @@ def p_email_wyslany(a):
     return {"id": a.id, "stan": "wyslany"}, f"{a.id}: wysłany {a.data}."
 
 
+def p_uwaga_zamknij(a):
+    karta = _wczytaj(a.katalog)
+    try:
+        zamknij_uwage(karta, a.dokument, a.nr, uzasadnienie=a.uzasadnienie, teraz=a.teraz)
+    except ValueError as e:
+        raise BladPolecenia(str(e)) from e
+    _zapisz(karta, a.katalog, a.teraz)
+    return {"dokument": a.dokument, "nr": a.nr}, f"{a.dokument}/{a.nr}: uwaga zamknięta."
+
+
 def p_stan(a):
     karta = _wczytaj(a.katalog)
     plik = _odswiez_stan(karta, a.katalog, a.teraz)
@@ -446,6 +456,11 @@ def _parser() -> argparse.ArgumentParser:
     p = polecenie("email-wyslany", p_email_wyslany, "oznacz e-mail jako wysłany")
     p.add_argument("--id", required=True, help="id korespondencji, np. E01")
     p.add_argument("--data", required=True, type=_data)
+
+    p = polecenie("uwaga-zamknij", p_uwaga_zamknij, "zamknij uwagę do dokumentu (nie wróci w przypomnieniu)")
+    p.add_argument("--dokument", required=True, help="id dokumentu, np. D01")
+    p.add_argument("--nr", required=True, type=int, help="numer uwagi jak w stan-prac.md (D01/1 → 1)")
+    p.add_argument("--uzasadnienie", required=True)
 
     polecenie("stan", p_stan, "odśwież stan-prac.md")
 

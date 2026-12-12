@@ -1,4 +1,6 @@
 """Polecenia CLI wywoływane w tym samym procesie (szybkie przypadki szczegółowe)."""
+import re
+
 import pytest
 
 from conftest import DANE, TERAZ
@@ -106,3 +108,12 @@ def test_import_uszkodzonego_pliku(tmp_path, capsys):
     _cli("import", tmp_path / "k", plik, kod=2)
     assert "Błąd" in capsys.readouterr().err
     assert not (tmp_path / "k" / "zlecenie.json").exists()
+
+
+def test_uwaga_zamknij(zlecenie, capsys):
+    _cli("uwaga-zamknij", zlecenie, "--dokument", "D01", "--nr", "1", "--uzasadnienie", "podpisany")
+    assert K.wczytaj(zlecenie)["dokumenty"][0]["uwagi_jakosci"][0]["zamknieta"]["uzasadnienie"] == "podpisany"
+    stan = (zlecenie / "stan-prac.md").read_text("utf-8")
+    assert re.search(r"^- D01/1 wniosek\.pdf: .* – zamknięta \d{2}\.\d{2}\.\d{4}: podpisany$", stan, flags=re.M)
+    _cli("uwaga-zamknij", zlecenie, "--dokument", "D01", "--nr", "5", "--uzasadnienie", "x", kod=2)
+    assert "D01 nie ma uwagi nr 5" in capsys.readouterr().err
