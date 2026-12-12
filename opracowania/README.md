@@ -34,7 +34,7 @@ Zawartość katalogu zlecenia:
 | `pliki/` | kopie zarejestrowanych dokumentów |
 | `odczyt/` | tekst dokumentów (`D01.txt`) i obrazy stron bez tekstu (`D01-3.jpg`) do odczytu |
 | `kontrole.json` | wyniki ostatnich kontroli |
-| `email.json` | ostatnio złożony e-mail (temat, tekst, HTML, punkty, odbiorcy, załączniki) |
+| `email.json` | ostatnio złożony e-mail (temat, tekst, HTML, punkty, odbiorcy, załączniki, ostrzeżenia dla autora) |
 | `02 dla kontrahenta/` | tabele Excel dla kontrahenta, wersjonowane (`v1`, `v2`…) |
 
 Oznaczenia źródeł danych: `I` wizja lokalna, `P` dokumentacja (w tym wniosek i poprzednie opracowanie),
@@ -61,7 +61,7 @@ bez zmian.
 | `decyzja` | `--pozycja (--wartosc … --zrodlo \| --wariant N) [--wiersz "15 01 01\|MM1"] --uzasadnienie` | rozstrzygnięcie pozycji albo wiersza tabeli; numery wariantów jak w `stan-prac.md` |
 | `nie-dotyczy` | `--pozycja [--wiersz "15 01 01\|MM1"] --uzasadnienie` | pozycja albo wiersz tabeli nie dotyczy obiektu |
 | `kontrole` | – | kontrole mas, rozporządzenia MSWiA z 19.02.2020 i spójności → `kontrole.json` |
-| `email` | `[--excel <plik>] [--termin RRRR-MM-DD]` | treść e-maila do kontrahenta → `email.json` |
+| `email` | `[--excel <plik>] [--termin RRRR-MM-DD]` | treść e-maila do kontrahenta → `email.json`; „Uwaga: …” dla autora (np. nieustalona palność) |
 | `email-szkic` | `--draft-id [--watek]` | zapisuje w korespondencji szkic utworzony w Gmailu |
 | `email-wyslany` | `--id E01 --data RRRR-MM-DD` | oznacza e-mail jako wysłany (kolejny e-mail dopisze „przypomnienie”) |
 | `uwaga-zamknij` | `--dokument D01 --nr 1 --uzasadnienie` | zamyka uwagę do dokumentu (numer jak w `stan-prac.md`, np. D01/1); uwagi do kontrahenta wracają w przypomnieniach, dopóki nie są zamknięte |
@@ -97,6 +97,12 @@ python -m zlecenia email-szkic $K --draft-id <id szkicu> --watek <id wątku>
 
 W odczycie pozycji typu „dokument” (np. `operat.wniosek`) wpisuje się wartość z nazwą pliku – inaczej
 pozycja zostaje brakiem i e-mail poprosi o dokument, który już jest.
+
+Pytanie o stan i prośba o dokument to osobne pozycje (np. `instalacje.elektryczna` i
+`instalacje.elektryczna_protokol`), żeby częściowa odpowiedź nie zamykała obu. Prośba o dokument zależy od
+odpowiedzi (warunek `{pozycja: …, jedna_z: […]}`): po odpowiedzi „brak” znika, przed odpowiedzią ma postać
+„Jeżeli …”. Warunek `nieznane: false` przy pochodnej wyłącza pozycję, dopóki fakt nie jest znany (np. pytanie
+o urządzenia gaśnicze – dopóki ochrony miejsc nie podała tabela miejsc).
 
 ## Prowadzenie zlecenia z Claude
 

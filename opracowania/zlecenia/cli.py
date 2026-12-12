@@ -318,7 +318,8 @@ def p_email(a):
                        termin=termin)
     email.update(do=list(karta["metryka"]["kontakty"]), watek=karta["metryka"].get("watek_gmail"))
     (a.katalog / PLIK_EMAILA).write_text(json.dumps(email, ensure_ascii=False, indent=2), "utf-8")
-    return email, f"Do: {', '.join(email['do'])}\nTemat: {email['temat']}\n\n{email['tekst']}"
+    uwagi = "".join(f"\nUwaga: {o}" for o in email["ostrzezenia"])
+    return email, f"Do: {', '.join(email['do'])}\nTemat: {email['temat']}\n\n{email['tekst']}{uwagi}"
 
 
 def p_email_szkic(a):

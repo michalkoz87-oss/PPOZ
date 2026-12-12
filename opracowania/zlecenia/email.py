@@ -10,7 +10,7 @@ from jinja2 import Environment, PackageLoader, select_autoescape
 from .karta import kolumny_sprzeczne, opis_klucza, warianty_obecne, wiersze_aktywne, zmiana_wzgledem_poprzedniego
 from .kontrole import Wynik, fmt
 from .kontrole.masy import miejsca_spoza_wykazu
-from .wymagania import opis_warunku, pozycje_dla
+from .wymagania import nieustalone_kolumny_odpadow, opis_warunku, pozycje_dla
 
 NAZWY = {"operat": ("Operat przeciwpożarowy", "operatu przeciwpożarowego"),
          "ozw": ("Ocena zagrożenia wybuchem", "oceny zagrożenia wybuchem")}
@@ -82,7 +82,7 @@ def _punkty_pozycji(karta: dict, w: dict, dotyczy: bool | None, lista: list[dict
     if stan == "brak":
         opis = w["opis_dla_kontrahenta"]
         if dotyczy is None:
-            opis = f"Jeżeli {opis_warunku(w.get('gdy'), lista)} – {_mala(opis)}"
+            opis = f"Jeżeli {opis_warunku(w.get('gdy'), lista, karta)} – {_mala(opis)}"
         return [_punkt("brak", w["id"], opis)]
     if stan in ("nie_dotyczy", "decyzja"):
         return []
@@ -271,6 +271,21 @@ def _zakonczenie(karta: dict, excel: bool) -> str:
 
 # --- API ------------------------------------------------------------------------------------------
 
+_OSTRZEZENIA_KOLUMN = {
+    "palne": "Palność nie jest ustalona w żadnym wierszu wykazu odpadów – punkty zależne od niej (np. o odpadach "
+             "ciekłych palnych) mają postać „Jeżeli …”. Palność ustala autor przed szkicem: ustaw --pozycja "
+             "odpady.wykaz --wiersz … --kolumna palne.",
+    "samonagrzewanie": "Samonagrzewanie nie jest ustalone w żadnym wierszu wykazu odpadów – punkty o odpadach "
+                       "samonagrzewających się mają postać „Jeżeli …”. Ustala je autor przed szkicem: ustaw --pozycja "
+                       "odpady.wykaz --wiersz … --kolumna samonagrzewanie.",
+}
+
+
+def ostrzezenia_autora(karta: dict) -> list[str]:
+    """Uwagi dla autora przed szkicem (nie trafiają do e-maila), np. nieustalona palność odpadów (O16)."""
+    return [_OSTRZEZENIA_KOLUMN[k] for k in nieustalone_kolumny_odpadow(karta)]
+
+
 def zloz_email(karta: dict, kontrole: list[Wynik], *, teraz: str, zalacznik_excel: str | None,
                termin: str | None = None) -> dict:
     """Treść e-maila do kontrahenta: temat, tekst, HTML, ponumerowane punkty i załączniki."""
@@ -290,7 +305,8 @@ def zloz_email(karta: dict, kontrole: list[Wynik], *, teraz: str, zalacznik_exce
                                                     zakonczenie_akapity=zakonczenie.split("\n\n"))
     return {"temat": temat, "tekst": tekst, "html": html,
             "punkty": [{k: p[k] for k in ("nr", "pozycja", "rodzaj", "przypomnienie")} for p in punkty],
-            "zalaczniki": [zalacznik_excel] if excel else [], "dokumenty": [d["id"] for d in karta["dokumenty"]]}
+            "zalaczniki": [zalacznik_excel] if excel else [], "dokumenty": [d["id"] for d in karta["dokumenty"]],
+            "ostrzezenia": ostrzezenia_autora(karta)}
 
 
 def zapisz_szkic(karta: dict, email: dict, *, draft_id: str, watek: str | None, teraz: str) -> str:

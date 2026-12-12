@@ -40,6 +40,8 @@ _POCHODNE_SLOWNIE = {
                               "w zakładzie nie występują gazy ani ciecze palne"),
     "tryb_aktualizacja": ("opracowanie jest aktualizacją poprzedniego",
                           "opracowanie jest nowe"),
+    "hydranty_zewnetrzne": ("są hydranty zewnętrzne",
+                            "nie ma hydrantów zewnętrznych"),
 }
 
 # Wartości kanoniczne kolumn, od których zależą pochodne; inne zapisy → wartość nieznana (None).
@@ -53,6 +55,10 @@ _POLOZENIE = {"budynek": "budynek", "w budynku": "budynek", "poza_budynkiem": "p
 _OCHRONA = {"brak": "brak", "nie": "brak", "polstale": "polstale", "półstałe": "polstale",
             "stale_samoczynne": "stale_samoczynne", "stałe samoczynne": "stale_samoczynne"}
 _POSTAC_SUBSTANCJI = {"gaz": "gaz", "ciecz": "ciecz", "pył": "pyl", "pyl": "pyl"}
+_ZRODLO_WODY = {"hydrant zewnętrzny": "hydrant", "hydrant zewnetrzny": "hydrant", "hydrant": "hydrant",
+                "hydrant nadziemny": "hydrant", "hydrant podziemny": "hydrant",
+                "zbiornik przeciwpożarowy": "zbiornik", "zbiornik": "zbiornik",
+                "naturalne źródło wody": "naturalne", "inne": "inne"}
 
 
 @dataclass
@@ -176,6 +182,7 @@ def pochodne(karta: dict) -> dict[str, bool | None]:
     odpady = _wiersze(karta, "odpady.wykaz")
     miejsca = _wiersze(karta, "miejsca.wykaz")
     substancje = _wiersze(karta, "ozw.substancje")
+    woda = _wiersze(karta, "woda.zrodla")
     return {
         "odpady_ciekle_palne": _ktorykolwiek(odpady, _ciekly_palny),
         "odpady_samonagrzewajace": _ktorykolwiek(odpady, _rowna("samonagrzewanie", _TAK_NIE, True)),
@@ -187,7 +194,22 @@ def pochodne(karta: dict) -> dict[str, bool | None]:
         "gazy_lub_ciecze_palne": _ktorykolwiek(substancje, _jedna_z("postac", _POSTAC_SUBSTANCJI,
                                                                     {"gaz", "ciecz"})),
         "tryb_aktualizacja": karta["metryka"]["tryb"] == "aktualizacja",
+        "hydranty_zewnetrzne": _ktorykolwiek(woda, _rowna("rodzaj", _ZRODLO_WODY, "hydrant")),
     }
+
+
+_KOLUMNY_AUTORA_ODPADOW = (("palne", _PALNOSC), ("samonagrzewanie", _TAK_NIE))
+
+
+def nieustalone_kolumny_odpadow(karta: dict) -> list[str]:
+    """Kolumny wykazu odpadów ustalane przez autora (palne, samonagrzewanie), nieznane w każdym aktywnym wierszu."""
+    if karta["metryka"]["rodzaj"] != "operat":
+        return []
+    wiersze = _wiersze(karta, "odpady.wykaz")
+    if not wiersze:
+        return []
+    return [kolumna for kolumna, slownik in _KOLUMNY_AUTORA_ODPADOW
+            if all(_wartosc_w_wierszu(w, kolumna, slownik) is None for w in wiersze)]
 
 
 # --- warunki --------------------------------------------------------------------------------------
@@ -204,14 +226,17 @@ def _ocen(gdy: dict | None, karta: dict, poch: dict) -> bool | None:
         if gdy["pochodna"] not in poch:
             raise ValueError(f"Nieznana pochodna w warunku: {gdy['pochodna']!r}")
         wartosc = poch[gdy["pochodna"]]
-        return None if wartosc is None else wartosc == gdy["rowne"]
+        if wartosc is None:
+            return gdy.get("nieznane")  # np. nieznane: false – nie pytać, dopóki fakt nie jest znany
+        return wartosc == gdy["rowne"]
     if "pozycja" in gdy:
         rec = karta["pozycje"].get(gdy["pozycja"])
         if rec is None or rec["stan"] in ("brak", "sprzeczne"):
             return None
         if rec["stan"] == "nie_dotyczy":
             return False
-        return K.rowne(rec["wartosc"], None, gdy["rowne"], None)
+        oczekiwane = gdy["jedna_z"] if "jedna_z" in gdy else [gdy["rowne"]]
+        return any(K.rowne(rec["wartosc"], None, o, None) for o in oczekiwane)
     raise ValueError(f"Nieznana postać warunku: {gdy!r}")
 
 
@@ -219,18 +244,27 @@ def ocen_warunek(gdy: dict | None, karta: dict) -> bool | None:
     return _ocen(gdy, karta, pochodne(karta))
 
 
-def opis_warunku(gdy: dict | None, wymagania: list[dict] | None = None) -> str:
-    """Warunek słowami, np. „w zakładzie są magazynowane odpady ciekłe palne”. Pusty, gdy brak warunku."""
+def opis_warunku(gdy: dict | None, wymagania: list[dict] | None = None, karta: dict | None = None) -> str:
+    """Warunek słowami, np. „w zakładzie są magazynowane odpady ciekłe palne”. Pusty, gdy brak warunku.
+    Z kartą pomija części warunku „wszystkie”, które już są spełnione."""
     if not gdy:
         return ""
     if "wszystkie" in gdy:
-        return " i ".join(opis_warunku(g, wymagania) for g in gdy["wszystkie"])
+        czesci = gdy["wszystkie"]
+        if karta is not None:
+            poch = pochodne(karta)
+            czesci = [g for g in czesci if _ocen(g, karta, poch) is not True] or czesci
+        return " i ".join(opis_warunku(g, wymagania) for g in czesci)
     if "pochodna" in gdy:
         prawda, falsz = _POCHODNE_SLOWNIE[gdy["pochodna"]]
         return prawda if gdy["rowne"] else falsz
+    if "opis" in gdy:
+        return gdy["opis"]
     nazwa = next((w["nazwa"] for w in wymagania or [] if w["id"] == gdy["pozycja"]), gdy["pozycja"])
-    r = gdy["rowne"]
-    wartosc = ("tak" if r else "nie") if isinstance(r, bool) else r
+
+    def slownie(r):
+        return ("tak" if r else "nie") if isinstance(r, bool) else str(r)
+    wartosc = " albo ".join(map(slownie, gdy["jedna_z"])) if "jedna_z" in gdy else slownie(gdy["rowne"])
     return f"{nazwa[:1].lower()}{nazwa[1:]}: {wartosc}"
 
 

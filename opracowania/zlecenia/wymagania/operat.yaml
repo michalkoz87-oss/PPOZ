@@ -236,19 +236,42 @@ pozycje:
     podstawa: § 34 rozp. 2020
     opis_dla_kontrahenta: >-
       Czy w budynkach jest system sygnalizacji pożarowej (czujki, centrala), a jeżeli tak – czy jest połączony
-      z monitoringiem do straży pożarnej? Jeżeli jest, proszę o protokół z ostatniego przeglądu.
+      z monitoringiem do straży pożarnej?
+
+  # Pytanie o stan i prośba o dokument – osobno, żeby częściowa odpowiedź nie zamykała obu (O17, 2026-12-12)
+  - id: urzadzenia.ssp_protokol
+    nazwa: Protokół z przeglądu systemu sygnalizacji pożarowej
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    gdy: {pozycja: urzadzenia.ssp, jedna_z: [jest, jest z monitoringiem do PSP],
+          opis: w budynkach jest system sygnalizacji pożarowej}
+    podstawa: § 34 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Proszę o protokół z ostatniego przeglądu systemu sygnalizacji pożarowej.
 
   - id: urzadzenia.stale_gasnicze
     nazwa: Stałe i półstałe urządzenia gaśnicze
     typ: wybor
     forma: pytanie
     obowiazkowa: true
-    gdy: {pochodna: miejsca_chronione, rowne: true}
+    # Dopóki ochrona miejsc jest nieznana, pyta o nią kolumna tabeli miejsc – bez osobnego punktu (O20, 2026-12-12)
+    gdy: {pochodna: miejsca_chronione, rowne: true, nieznane: false}
     opcje: [brak, półstałe, stałe uruchamiane ręcznie, stałe samoczynne]
     podstawa: § 35–36 rozp. 2020
     opis_dla_kontrahenta: >-
       Rodzaj urządzeń gaśniczych chroniących miejsca magazynowania odpadów (np. tryskacze, zraszacze, instalacja
-      pianowa, działka wodne) i protokół z ostatniego przeglądu.
+      pianowa, działka wodne).
+
+  - id: urzadzenia.stale_gasnicze_protokol
+    nazwa: Protokół z przeglądu urządzeń gaśniczych
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    gdy: {pochodna: miejsca_chronione, rowne: true, nieznane: false}
+    podstawa: § 35–36 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Proszę o protokół z ostatniego przeglądu urządzeń gaśniczych chroniących miejsca magazynowania odpadów.
 
   - id: urzadzenia.oddymianie
     nazwa: Urządzenia oddymiające
@@ -270,8 +293,20 @@ pozycje:
     gdy: {pochodna: odpady_w_budynku, rowne: true}
     podstawa: § 19 rozp. MSWiA z dnia 7 czerwca 2010 r. (stosowany na podstawie § 3 rozp. 2020)
     opis_dla_kontrahenta: >-
-      Hydranty wewnętrzne (szafki hydrantowe z wężem) w pomieszczeniach z odpadami: czy są, a jeżeli tak – ile
-      i jakiej średnicy (25 czy 52)?
+      Czy w pomieszczeniach z odpadami są hydranty wewnętrzne (szafki hydrantowe z wężem)?
+
+  - id: urzadzenia.hydranty_wewnetrzne_opis
+    nazwa: Liczba i średnica hydrantów wewnętrznych
+    typ: dokument
+    forma: pytanie
+    obowiazkowa: true
+    gdy:
+      wszystkie:
+        - {pochodna: odpady_w_budynku, rowne: true}
+        - {pozycja: urzadzenia.hydranty_wewnetrzne, rowne: true, opis: są hydranty wewnętrzne}
+    podstawa: § 19 rozp. MSWiA z dnia 7 czerwca 2010 r. (stosowany na podstawie § 3 rozp. 2020)
+    opis_dla_kontrahenta: >-
+      Ile jest hydrantów wewnętrznych i jakiej są średnicy (25 czy 52)?
 
   # --- instalacje w budynkach z odpadami (decyzja użytkownika 2026-12-12, próba 2: O15) ---------------
   - id: instalacje.wylacznik_pradu
@@ -283,10 +318,20 @@ pozycje:
     opcje: [przeciwpożarowy wyłącznik prądu, tylko wyłącznik główny]
     podstawa: § 4 ust. 2 pkt 2 rozp. MSWiA z dnia 7 czerwca 2010 r. (wyłącznik wg warunków technicznych)
     opis_dla_kontrahenta: >-
-      Przeciwpożarowy wyłącznik prądu: czy jest, a jeżeli tak – gdzie się znajduje (proszę zaznaczyć na planie
-      zagospodarowania terenu, może być odręcznie)? Jeżeli go nie ma – którym wyłącznikiem (np. głównym
-      w rozdzielni) można całkowicie odłączyć napięcie w pomieszczeniach z odpadami i gdzie się on znajduje
-      (również na planie)?
+      Czy jest przeciwpożarowy wyłącznik prądu? Jeżeli go nie ma – którym wyłącznikiem (np. głównym w rozdzielni)
+      można całkowicie odłączyć napięcie w pomieszczeniach z odpadami?
+
+  - id: instalacje.wylacznik_pradu_miejsce
+    nazwa: Miejsce wyłącznika prądu na planie
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    gdy: {pochodna: odpady_w_budynku, rowne: true}
+    podstawa: § 4 ust. 2 pkt 2 rozp. MSWiA z dnia 7 czerwca 2010 r. (wyłącznik wg warunków technicznych)
+    opis_dla_kontrahenta: >-
+      Proszę zaznaczyć na planie zagospodarowania terenu (może być odręcznie), gdzie jest przeciwpożarowy
+      wyłącznik prądu, a jeżeli go nie ma – wyłącznik, którym można odłączyć napięcie w pomieszczeniach
+      z odpadami.
 
   - id: instalacje.elektryczna
     nazwa: Instalacja elektryczna w pomieszczeniach z odpadami
@@ -298,6 +343,19 @@ pozycje:
     podstawa: art. 62 ust. 1 pkt 2 Prawa budowlanego (kontrola instalacji elektrycznej co najmniej raz na 5 lat)
     opis_dla_kontrahenta: >-
       Instalacja elektryczna w pomieszczeniach z odpadami: czy jest, a jeżeli tak – czy jest sprawna i używana?
+
+  - id: instalacje.elektryczna_protokol
+    nazwa: Protokół z pomiarów instalacji elektrycznej
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    gdy:
+      wszystkie:
+        - {pochodna: odpady_w_budynku, rowne: true}
+        - {pozycja: instalacje.elektryczna, jedna_z: [sprawna, niesprawna],
+           opis: w pomieszczeniach z odpadami jest instalacja elektryczna}
+    podstawa: art. 62 ust. 1 pkt 2 Prawa budowlanego (kontrola instalacji elektrycznej co najmniej raz na 5 lat)
+    opis_dla_kontrahenta: >-
       Proszę o protokół z ostatnich pomiarów instalacji elektrycznej.
 
   - id: instalacje.odgromowa
@@ -310,7 +368,20 @@ pozycje:
     podstawa: art. 62 ust. 1 pkt 2 Prawa budowlanego (kontrola instalacji piorunochronnej co najmniej raz na 5 lat)
     opis_dla_kontrahenta: >-
       Instalacja odgromowa (piorunochronna) na obiektach z odpadami: czy jest, a jeżeli tak – czy jest sprawna?
-      Proszę o protokół z ostatnich pomiarów.
+
+  - id: instalacje.odgromowa_protokol
+    nazwa: Protokół z pomiarów instalacji odgromowej
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    gdy:
+      wszystkie:
+        - {pochodna: odpady_w_budynku, rowne: true}
+        - {pozycja: instalacje.odgromowa, jedna_z: [sprawna, niesprawna],
+           opis: na obiektach z odpadami jest instalacja odgromowa}
+    podstawa: art. 62 ust. 1 pkt 2 Prawa budowlanego (kontrola instalacji piorunochronnej co najmniej raz na 5 lat)
+    opis_dla_kontrahenta: >-
+      Proszę o protokół z ostatnich pomiarów instalacji odgromowej.
 
   - id: woda.zrodla
     nazwa: Zaopatrzenie w wodę do zewnętrznego gaszenia pożaru
@@ -321,7 +392,7 @@ pozycje:
     opis_dla_kontrahenta: >-
       Źródła wody do gaszenia pożaru – w załączonej tabeli Excel: hydranty zewnętrzne (z wydajnością z ostatniego
       pomiaru), zbiorniki przeciwpożarowe (pojemność), stawy lub inne źródła oraz ich odległość od miejsc
-      magazynowania odpadów. Proszę też o protokół z ostatniego badania wydajności hydrantów.
+      magazynowania odpadów.
     klucz: [rodzaj, oznaczenie]
     kolumny:
       - {klucz: rodzaj, nazwa: Rodzaj źródła, typ: wybor,
@@ -331,6 +402,16 @@ pozycje:
       - {klucz: pojemnosc, nazwa: Pojemność, typ: liczba, jednostka: m3, dla_kontrahenta: true}
       - {klucz: odleglosc, nazwa: Odległość od miejsca magazynowania, typ: liczba, jednostka: m,
          dla_kontrahenta: true}
+
+  - id: woda.protokol_hydrantow
+    nazwa: Protokół z badania wydajności hydrantów zewnętrznych
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    gdy: {pochodna: hydranty_zewnetrzne, rowne: true}
+    podstawa: § 41–42 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Proszę o protokół z ostatniego badania wydajności hydrantów zewnętrznych.
 
   - id: gasnice.wykaz
     nazwa: Gaśnice i punkty sprzętu gaśniczego
@@ -390,8 +471,18 @@ pozycje:
     podstawa: § 40 rozp. 2020
     opis_dla_kontrahenta: >-
       Jak zakład zapobiega samonagrzewaniu się odpadów: czy jest mierzona temperatura pryzm (czym i jak często),
-      jak długo odpady leżą na placu, czy są przerzucane, oraz czy jest instrukcja postępowania z takimi odpadami
-      (proszę o kopię).
+      jak długo odpady leżą na placu, czy są przerzucane?
+
+  - id: samonagrzewanie.instrukcja
+    nazwa: Instrukcja postępowania z odpadami samonagrzewającymi się
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    gdy: {pochodna: odpady_samonagrzewajace, rowne: true}
+    podstawa: § 40 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Proszę o kopię instrukcji postępowania z odpadami samonagrzewającymi się, jeżeli zakład ją ma (a jeżeli
+      nie ma – o informację o tym).
 
   # --- organizacja ---------------------------------------------------------------------------------
   - id: organizacja.ibp
@@ -401,18 +492,45 @@ pozycje:
     obowiazkowa: true
     podstawa: § 39 rozp. 2020
     opis_dla_kontrahenta: >-
-      Czy zakład ma instrukcję bezpieczeństwa pożarowego? Jeżeli tak – proszę o kopię (lub informację, kiedy
-      była ostatnio aktualizowana).
+      Czy zakład ma instrukcję bezpieczeństwa pożarowego?
 
-  - id: organizacja.obsada
-    nazwa: Godziny pracy i obsada
+  - id: organizacja.ibp_kopia
+    nazwa: Kopia instrukcji bezpieczeństwa pożarowego
+    typ: dokument
+    forma: dokument
+    obowiazkowa: true
+    gdy: {pozycja: organizacja.ibp, rowne: true, opis: zakład ma instrukcję bezpieczeństwa pożarowego}
+    podstawa: § 39 rozp. 2020
+    opis_dla_kontrahenta: >-
+      Proszę o kopię instrukcji bezpieczeństwa pożarowego (lub informację, kiedy była ostatnio aktualizowana).
+
+  # „Godziny pracy i obsada” – trzy osobne pytania (O17, 2026-12-12)
+  - id: organizacja.godziny_pracy
+    nazwa: Godziny pracy zakładu
     typ: dokument
     forma: pytanie
     obowiazkowa: true
     podstawa: § 35 ust. 1 rozp. 2020 (stała obsługa urządzeń)
     opis_dla_kontrahenta: >-
-      W jakich godzinach pracuje zakład (zmiany, weekendy), ile osób jednocześnie przebywa na terenie oraz czy poza
-      godzinami pracy jest ochrona lub dozór.
+      W jakich godzinach pracuje zakład (zmiany, weekendy)?
+
+  - id: organizacja.liczba_osob
+    nazwa: Liczba osób przebywających jednocześnie na terenie
+    typ: dokument
+    forma: pytanie
+    obowiazkowa: true
+    podstawa: § 35 ust. 1 rozp. 2020 (stała obsługa urządzeń)
+    opis_dla_kontrahenta: >-
+      Ile osób jednocześnie przebywa na terenie zakładu?
+
+  - id: organizacja.dozor
+    nazwa: Ochrona lub dozór poza godzinami pracy
+    typ: dokument
+    forma: pytanie
+    obowiazkowa: true
+    podstawa: § 35 ust. 1 rozp. 2020 (stała obsługa urządzeń)
+    opis_dla_kontrahenta: >-
+      Czy poza godzinami pracy jest ochrona lub dozór?
 
   # --- tylko dla autora ----------------------------------------------------------------------------
   - id: uzytkownik.stan_prawny_wt

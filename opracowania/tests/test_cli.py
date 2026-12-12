@@ -154,3 +154,9 @@ def test_odczyt_ostrzega_o_usunietym_wpisie_autora(zlecenie, tmp_path, capsys):
     capsys.readouterr()
     _cli("odczyt", zlecenie, plik)
     assert "usunięto go razem z wpisem autora (palne = 'N')" in capsys.readouterr().out
+
+
+def test_email_ostrzega_o_nieustalonym_samonagrzewaniu(zlecenie, capsys):
+    capsys.readouterr()
+    _cli("email", zlecenie)
+    assert "\nUwaga: Samonagrzewanie nie jest ustalone w żadnym wierszu wykazu odpadów" in capsys.readouterr().out

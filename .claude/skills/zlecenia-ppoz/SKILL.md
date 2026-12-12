@@ -116,7 +116,11 @@ zaczynaj przebieg od pobrania wszystkich potrzebnych plików; po odmowie poproś
    - **pozycja typu `dokument`** (np. `budynki.rzuty`): rodzaj dokumentu z kroku 3 zalicza swoją pozycję sam
      (wniosek → `operat.wniosek`, rzut → `budynki.rzuty`/`ozw.rzuty`, plan → `teren.plan_zagospodarowania`,
      karta charakterystyki, opis procesu, DTR, procedura w OZW); gdy plik innego rodzaju (np. `inne`) jest takim
-     dokumentem – wpis w `wartosci` z `wartosc` = nazwa pliku, `strona` 1. Kilka plików to nie sprzeczność;
+     dokumentem – wpis w `wartosci` z `wartosc` = nazwa pliku, `strona` 1. Kilka plików to nie sprzeczność.
+     Tak samo protokoły i kopie, o które e-mail prosi osobnym punktem (np. `instalacje.elektryczna_protokol`,
+     `urzadzenia.ssp_protokol`, `woda.protokol_hydrantow`, `organizacja.ibp_kopia`, plan z zaznaczonym
+     wyłącznikiem → `instalacje.wylacznik_pradu_miejsce`); odpowiedź na pytanie o stan (np. „instalacja
+     sprawna”) nie zalicza prośby o protokół;
    - ponowny odczyt tego samego dokumentu (poprawiony JSON) zastępuje poprzedni – nie trzeba nic usuwać;
      wpisy użytkownika w wierszach zostają; gdy poprawiony odczyt nie ma już wiersza z wpisem, program usuwa
      wiersz i wypisuje „Uwaga: …” – pokaż ją użytkownikowi;
@@ -152,7 +156,9 @@ zaczynaj przebieg od pobrania wszystkich potrzebnych plików; po odmowie poproś
    jego wartości jako propozycję.
 9. `python -m zlecenia excel $K --json`, gdy są otwarte pozycje w formie tabeli Excel (wynik: ścieżka pliku).
 10. `python -m zlecenia email $K [--excel "<plik>"] [--termin RRRR-MM-DD] --json` → `$K/email.json`
-    (`temat`, `tekst`, `html`, `do`, `watek`, `zalaczniki`). Pokaż użytkownikowi temat i treść.
+    (`temat`, `tekst`, `html`, `do`, `watek`, `zalaczniki`, `ostrzezenia`). Pokaż użytkownikowi temat i treść.
+    Ostrzeżenia („Uwaga: …”, np. palność albo samonagrzewanie nieustalone w żadnym wierszu wykazu odpadów)
+    pokaż przed szkicem: użytkownik ustala te kolumny albo świadomie zostawia punkty „Jeżeli …”.
 11. Szkic: `mcp__Gmail__create_draft` z `to` = `do`, `subject` = `temat`, `body` = `tekst`, `htmlBody` = `html`,
     `includeSignature: true`, załącznik Excel (sha256 pliku: `sha256sum`), a gdy jest wątek – `replyToMessageId`
     = id ostatniej wiadomości wątku (z `get_thread`). Potem

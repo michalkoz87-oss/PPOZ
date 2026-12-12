@@ -426,3 +426,37 @@ def test_sprzecznosc_palnosci_nie_trafia_do_kontrahenta(karta_operat_po_wniosku)
     e = _email(k)
     assert not [p for p in e["punkty"] if p["pozycja"].startswith("odpady.wykaz#15 01 01")]
     assert "Palny" not in e["tekst"]
+
+
+def test_prosba_o_protokol_bez_spelnionej_czesci_warunku(karta_operat_po_wniosku):
+    from conftest import dodaj_miejsce
+    k = karta_operat_po_wniosku
+    tekst = " ".join(_email(k)["tekst"].split())
+    assert ("Jeżeli odpady są magazynowane w budynku i w pomieszczeniach z odpadami jest instalacja elektryczna – "
+            "proszę o protokół z ostatnich pomiarów instalacji elektrycznej.") in tekst
+    dodaj_miejsce(k, "MM1", polozenie="budynek")
+    tekst = " ".join(_email(k)["tekst"].split())
+    assert ("Jeżeli w pomieszczeniach z odpadami jest instalacja elektryczna – proszę o protokół z ostatnich "
+            "pomiarów instalacji elektrycznej.") in tekst
+
+
+# --- O16: ostrzeżenie dla autora, gdy palność albo samonagrzewanie nie są ustalone ------------------------
+
+def test_ostrzezenie_gdy_palnosc_nieustalona_we_wszystkich_wierszach(karta_operat):
+    from conftest import dodaj_odpad
+    k = karta_operat
+    dodaj_odpad(k, "13 02 05*", 1, 10, postac="ciekłe", palne=None)
+    dodaj_odpad(k, "15 01 01", 1, 10, palne=None)
+    ostrzezenia = _email(k)["ostrzezenia"]
+    assert any(o.startswith("Palność nie jest ustalona w żadnym wierszu wykazu odpadów") for o in ostrzezenia)
+    assert any(o.startswith("Samonagrzewanie nie jest ustalone w żadnym wierszu wykazu odpadów") for o in ostrzezenia)
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01"], {"samonagrzewanie": "nie"}, zrodlo="O", teraz=TERAZ)
+    assert not any(o.startswith("Samonagrzewanie") for o in _email(k)["ostrzezenia"])
+
+
+def test_bez_ostrzezenia_gdy_palnosc_ustalona(karta_operat_po_wniosku):
+    assert not any(o.startswith("Palność") for o in _email(karta_operat_po_wniosku)["ostrzezenia"])
+
+
+def test_bez_ostrzezen_bez_wykazu_odpadow(karta_operat):
+    assert _email(karta_operat)["ostrzezenia"] == []

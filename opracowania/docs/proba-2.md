@@ -92,3 +92,42 @@ o pracy magazynów. E-mail z przypomnieniem:
   a za nowe uznaje dokumenty, których nie znał wysłany e-mail (lista dokumentów zapisana przy szkicu; wpisy
   sprzed zmiany – po dacie); O19 – uwagi do kontrahenta wracają jako przypomnienie, dopóki użytkownik ich nie
   zamknie (`uwaga-zamknij`, numery uwag w `stan-prac.md`).
+
+## Decyzje użytkownika po przeglądzie końcowym (2026-12-12)
+
+- O16: polecenie `email` ostrzega autora („Uwaga: …”, pole `ostrzezenia` w `email.json`; do e-maila nie trafia),
+  gdy palność albo samonagrzewanie nie są ustalone w żadnym wierszu wykazu odpadów.
+- O17: pozycje złożone rozdzielone, żeby częściowa odpowiedź nie zamykała całego punktu. Pytanie o stan i prośba
+  o dokument osobno: `urzadzenia.ssp` + `urzadzenia.ssp_protokol`, `urzadzenia.stale_gasnicze` +
+  `urzadzenia.stale_gasnicze_protokol`, `urzadzenia.hydranty_wewnetrzne` + `urzadzenia.hydranty_wewnetrzne_opis`
+  (liczba i średnica), `instalacje.wylacznik_pradu` + `instalacje.wylacznik_pradu_miejsce` (plan),
+  `instalacje.elektryczna` + `instalacje.elektryczna_protokol`, `instalacje.odgromowa` +
+  `instalacje.odgromowa_protokol`, `woda.zrodla` + `woda.protokol_hydrantow` (gdy w tabeli jest hydrant
+  zewnętrzny), `samonagrzewanie.zabezpieczenie` + `samonagrzewanie.instrukcja`, `organizacja.ibp` +
+  `organizacja.ibp_kopia`. „Godziny pracy i obsada” → `organizacja.godziny_pracy`, `organizacja.liczba_osob`,
+  `organizacja.dozor`. Prośba o dokument zależy od odpowiedzi: po „brak” znika, przed odpowiedzią ma postać
+  „Jeżeli …” (bez części warunku, która już jest spełniona).
+- O20: pytanie o rodzaj urządzeń gaśniczych i protokół z ich przeglądu – dopiero gdy tabela miejsc wskaże
+  miejsce chronione; dopóki ochrona miejsc jest nieznana, pyta o nią tylko kolumna tabeli miejsc.
+- Lista OZW bez zmian.
+
+## Do poprawy przy pierwszym zleceniu (decyzja użytkownika 2026-12-12)
+
+- Zapisy jednostek „MG” i „MPa” są programowi nieznane – odczyt jest odrzucany z komunikatem (nic nie zapisuje
+  się błędnie).
+- Nierozpoznana wartość kolumny „ochrona” liczy się w kontrolach § 8 i § 11 jak „brak” (surowsze przekroczenie
+  zamiast braku danych); kontrola § 5 przyjmuje inne zapisy palności niż warunki listy wymagań.
+- § 19 ust. 1: przy pustym sąsiedztwie miejsc kontrola nie daje wyniku (powinien być jeden „brak danych”).
+- Teksty dla kontrahenta: „(przypomnienie)” także wtedy, gdy zmienił się rodzaj prośby; nazwy arkuszy Excela
+  ucinane w środku wyrażenia; listy wyboru w Excelu pokazują wartości kodowe (`poza_budynkiem`, `polstale`).
+- Numer wersji tabeli Excel liczony od v1 w każdej nowej sesji i po imporcie karty (z folderu lokalnego, nie
+  z korespondencji w karcie).
+- Nowy dokument dla pozycji albo wiersza w stanie „decyzja” lub „nie dotyczy” trafia tylko do wariantów i historii
+  – `stan-prac.md` go nie pokazuje.
+- `uwaga-zamknij` działa po numerze kolejnym, bez potwierdzenia treści i bez cofnięcia; uwaga zamknięta, a potem
+  inaczej sformułowana w nowym odczycie, wraca jako nowa.
+- Umiejętność ufa lokalnej kopii karty, nawet gdy w Dropboxie jest nowsza.
+- Stan wiersza „niejednoznaczny” nie jest opisany w schemacie karty.
+- Pozycje złożone, które zostały jednym punktem: `samonagrzewanie.zabezpieczenie` (pomiar temperatury, czas
+  składowania, przerzucanie); w OZW `ozw.procedury`, `ozw.filtroodpylacze` (urządzenia, DTR i zabezpieczenia),
+  `ozw.ladowanie_baterii` – podzielić, jeżeli w pierwszym zleceniu odpowiedź będzie częściowa.

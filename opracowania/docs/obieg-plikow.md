@@ -17,5 +17,5 @@ Sprawdzone 11.12.2026 w sesji Claude Code (chmura). Folder testowy: `/2026/_test
 
 1. **Brak zapisu plików binarnych do Dropboxa.** Tabela Excel dla kontrahenta (a w kolejnych etapach Word, DXF, PDF) nie może trafić do Dropboxa z sesji.
    - Tabela Excel idzie jako załącznik szkicu e-maila (to wystarcza do wysłania kontrahentowi).
-   - Kopia do `02 dla kontrahenta/` – ręcznie przez użytkownika albo przez folder komputera użytkownika podłączony do sesji (Remote Control) – obecnie foldery komputera MICHAL-ASUS nie są udostępnione sesjom w chmurze.
+   - Kopia do `02 dla kontrahenta/` – ręcznie przez użytkownika albo przez folder komputera użytkownika podłączony do sesji (Remote Control) – obecnie foldery komputera użytkownika nie są udostępnione sesjom w chmurze.
 2. **Pliki tekstowe tylko tworzone, nie nadpisywane.** Karta zlecenia zapisywana jako kolejne wersje: `karta/zlecenie-<RRRRMMDD-HHMMSS>.json` oraz `stan-prac-<RRRRMMDD-HHMMSS>.md`; program przy starcie bierze najnowszą wersję (sortowanie po nazwie).
