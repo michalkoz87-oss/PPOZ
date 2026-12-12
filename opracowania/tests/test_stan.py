@@ -153,3 +153,35 @@ def test_pozycja_dokumentu_pokazuje_pliki(karta_operat_po_wniosku, katalog_zlece
                             "uwagi_jakosci": [], "wartosci": [], "wiersze": []}, teraz=TERAZ)
     przyjete = _sekcja(_stan(k), "Przyjęte dane")
     assert "- Rzuty budynków (`budynki.rzuty`): rzut parteru.pdf, rzut piętra.pdf" in przyjete
+
+
+def test_aktualizacja_zmiana_oznaczona(karta_operat_aktualizacja, katalog_zlecenia):
+    k = karta_operat_aktualizacja
+    zarejestruj(k, katalog_zlecenia, "odp.txt", rodzaj="odpowiedz_email")
+    zastosuj_odczyt(k, {"dokument": "D02", "rodzaj": "odpowiedz_email", "nazwa_zakladu": None,
+                        "data_dokumentu": None, "uwagi_jakosci": [],
+                        "wartosci": [{"pozycja": "odpady.masa_laczna_chwilowa", "wartosc": 12, "jednostka": "Mg",
+                                      "strona": None, "pewnosc": "wysoka"}], "wiersze": []}, teraz=TERAZ)
+    sekcja = _sekcja(_stan(k), "Otwarte: sprzeczności")
+    assert "(`odpady.masa_laczna_chwilowa`) – zmiana względem poprzedniego opracowania" in sekcja
+
+
+def test_metryka_z_pozycji_uzytkownika(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    K.ustaw_wartosc(k, "uzytkownik.autor", "mgr inż. A. Przykładowy", jednostka=None, zrodlo="Z", dokument=None,
+                    strona=None, autor="uzytkownik", teraz=TERAZ)
+    metryka = _sekcja(_stan(k), "Metryka")
+    assert "Autor: mgr inż. A. Przykładowy;" in metryka
+
+
+def test_poprzednie_opracowanie_bez_pliku():
+    k = nowa_karta_operatu(tryb="aktualizacja")
+    k["metryka"]["poprzednie_opracowanie"] = {"dokument": None, "data": "2023-05-10"}
+    metryka = _sekcja(_stan(k, []), "Metryka")
+    assert "- Poprzednie opracowanie: z 10.05.2023 (plik niezarejestrowany)" in metryka
+
+
+def test_poprzednie_opracowanie_bez_daty(karta_operat_aktualizacja):
+    karta_operat_aktualizacja["metryka"]["poprzednie_opracowanie"]["data"] = None
+    metryka = _sekcja(_stan(karta_operat_aktualizacja, []), "Metryka")
+    assert "- Poprzednie opracowanie: operat 2023.pdf (data nieustalona)" in metryka

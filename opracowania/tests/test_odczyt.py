@@ -358,3 +358,18 @@ def test_kilka_rzutow_nie_jest_sprzecznoscia(karta_operat, katalog_zlecenia):
          "pewnosc": "wysoka"}]), teraz=TERAZ)
     rec = karta_operat["pozycje"]["budynki.rzuty"]
     assert (rec["stan"], rec["dokument"], rec["potwierdzenia"]) == ("otrzymano", d02, [d03])
+
+
+# --- metryka: poprzednie opracowanie (I9) ---------------------------------------------------------
+
+def test_odczyt_poprzedniego_opracowania_ustawia_metryke(karta_operat, katalog_zlecenia):
+    d02 = zarejestruj(karta_operat, katalog_zlecenia, "operat 2023.pdf", rodzaj="poprzednie_opracowanie")
+    odczyt = _odczyt(d02, "poprzednie_opracowanie")
+    odczyt["data_dokumentu"] = "2023-05-10"
+    zastosuj_odczyt(karta_operat, odczyt, teraz=TERAZ)
+    assert karta_operat["metryka"]["poprzednie_opracowanie"] == {"dokument": d02, "data": "2023-05-10"}
+    d03 = zarejestruj(karta_operat, katalog_zlecenia, "operat 2020.pdf", rodzaj="poprzednie_opracowanie")
+    odczyt = _odczyt(d03, "poprzednie_opracowanie")
+    odczyt["data_dokumentu"] = "2020-01-01"
+    zastosuj_odczyt(karta_operat, odczyt, teraz=TERAZ)
+    assert karta_operat["metryka"]["poprzednie_opracowanie"]["dokument"] == d02

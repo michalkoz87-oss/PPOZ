@@ -353,6 +353,8 @@ def zastosuj_odczyt(karta: dict, odczyt: dict, *, teraz: str) -> list[str]:
         dok["nazwa_zakladu"] = odczyt["nazwa_zakladu"]
     if odczyt["data_dokumentu"] is not None:
         dok["data_dokumentu"] = odczyt["data_dokumentu"]
+    if rodzaj == "poprzednie_opracowanie" and not nowa["metryka"].get("poprzednie_opracowanie"):
+        nowa["metryka"]["poprzednie_opracowanie"] = {"dokument": dok_id, "data": odczyt["data_dokumentu"]}
     K.waliduj(nowa)
 
     karta.clear()

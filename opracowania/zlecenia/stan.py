@@ -1,7 +1,7 @@
 """Plik `stan-prac.md`: metryka, decyzje, przyjęte dane, otwarte punkty i wyniki kontroli – do czytania przez autora."""
 import datetime as dt
 
-from .karta import kolumny_sprzeczne, opis_klucza
+from .karta import kolumny_sprzeczne, opis_klucza, zmiana_wzgledem_poprzedniego
 from .kontrole import Wynik, fmt
 from .wymagania import FORMY, NAZWY_RODZAJOW, opis_warunku, pozycje_dla, wczytaj_wymagania
 
@@ -72,6 +72,14 @@ def _lista(linie: list[str]) -> list[str]:
 
 # --- sekcje ---------------------------------------------------------------------------------------
 
+def _z_metryki(karta: dict, pole: str):
+    """Pole metryki albo – gdy puste – przyjęta wartość pozycji `uzytkownik.<pole>` (ustawianej poleceniem ustaw)."""
+    if karta["metryka"].get(pole):
+        return karta["metryka"][pole]
+    rec = karta["pozycje"].get(f"uzytkownik.{pole}")
+    return rec["wartosc"] if rec and rec["stan"] in ("otrzymano", "decyzja") else None
+
+
 def _metryka(karta: dict) -> list[str]:
     m = karta["metryka"]
     tryb = "aktualizacja" if m["tryb"] == "aktualizacja" else "nowe opracowanie"
@@ -81,13 +89,18 @@ def _metryka(karta: dict) -> list[str]:
         f"- Kontrahent: {m['kontrahent']}; kontakty: {', '.join(m['kontakty']) or 'brak'}",
         f"- Folder w Dropboxie: {m['folder_dropbox']}",
         f"- Data założenia: {_data(m['data_zalozenia'])}",
-        f"- Stan prawny WT: {m.get('stan_prawny_wt') or 'nieustalony'}",
-        f"- Autor: {m.get('autor') or 'nieustalony'}; osoba podpisująca: {m.get('osoba_podpisujaca') or 'nieustalona'}",
+        f"- Stan prawny WT: {_z_metryki(karta, 'stan_prawny_wt') or 'nieustalony'}",
+        f"- Autor: {_z_metryki(karta, 'autor') or 'nieustalony'}; "
+        f"osoba podpisująca: {_z_metryki(karta, 'osoba_podpisujaca') or 'nieustalona'}",
     ]
     poprzednie = m.get("poprzednie_opracowanie")
     if poprzednie:
-        linie.append(f"- Poprzednie opracowanie: {_dokument(karta, poprzednie['dokument'])} "
-                     f"z {_data(poprzednie['data'])}")
+        plik = _dokument(karta, poprzednie["dokument"]) if poprzednie.get("dokument") else None
+        czesci = [plik, f"z {_data(poprzednie['data'])}" if poprzednie.get("data") else None]
+        uwagi = [u for u, brak in (("plik niezarejestrowany", not plik), ("data nieustalona", not poprzednie.get("data")))
+                 if brak]
+        linie.append(f"- Poprzednie opracowanie: {' '.join(c for c in czesci if c)}"
+                     + (f" ({', '.join(uwagi)})" if uwagi else ""))
     linie += [f"- Wątek Gmail: {m.get('watek_gmail') or 'brak'}",
               f"- Link do przesyłania plików: {m.get('link_przesylania') or 'brak'}"]
 
@@ -170,6 +183,9 @@ def _przyjete(karta: dict, wymagania: list[dict]) -> list[str]:
     return wartosci + tabele
 
 
+_ZMIANA = " – zmiana względem poprzedniego opracowania (kontrahent nie jest o nią pytany; przyjmij decyzją)"
+
+
 def _sprzecznosci(karta: dict, wymagania: list[dict]) -> list[str]:
     linie = []
     for w in wymagania:
@@ -177,7 +193,7 @@ def _sprzecznosci(karta: dict, wymagania: list[dict]) -> list[str]:
         if rec is None:
             continue
         if w["typ"] != "tabela" and rec["stan"] == "sprzeczne":
-            linie.append(f"- {_naglowek(w)}:")
+            linie.append(f"- {_naglowek(w)}{_ZMIANA if zmiana_wzgledem_poprzedniego(karta, rec) else ''}:")
             linie += [f"  {nr}. {_wartosc(v['wartosc'], v.get('jednostka'))} "
                       f"{_skad(karta, v['zrodlo'], v['dokument'], v.get('strona'))}".rstrip()
                       for nr, v in enumerate(rec["warianty"], 1)]
@@ -186,7 +202,8 @@ def _sprzecznosci(karta: dict, wymagania: list[dict]) -> list[str]:
                 continue
             definicje = {c["klucz"]: c for c in w["kolumny"]}
             rozne = kolumny_sprzeczne(wiersz)
-            linie.append(f"- {_naglowek(w)}, wiersz {_klucz(wiersz)}:")
+            zmiana = _ZMIANA if zmiana_wzgledem_poprzedniego(karta, wiersz) else ""
+            linie.append(f"- {_naglowek(w)}, wiersz {_klucz(wiersz)}{zmiana}:")
             for nr, v in enumerate(wiersz["warianty"], 1):
                 dane = "; ".join(f"{_etykieta(definicje[k]) if k in definicje else k}: "
                                  f"{_wartosc(v['dane'].get(k)) or 'brak'}" for k in rozne)

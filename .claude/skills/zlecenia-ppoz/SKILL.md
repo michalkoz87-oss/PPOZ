@@ -66,7 +66,9 @@ Karta w Dropboxie: `<folder zlecenia>/karta/zlecenie-<RRRRMMDD-HHMMSS>.json` i
    (https://help.dropbox.com/share/create-file-request).
 4. `python -m zlecenia nowe $K --rodzaj … --tryb … --zaklad "…" --adres "…" --kontrahent "…"
    --kontakt a@… [--kontakt b@…] --folder-dropbox "<folder>" [--link-przesylania <url>]` – link trafi do
-   zakończenia e-maili („albo przez link: …”).
+   zakończenia e-maili („albo przez link: …”). Link utworzony później, wątek Gmail albo poprzednie opracowanie
+   bez pliku: `python -m zlecenia metryka $K [--link-przesylania …] [--watek …] [--poprzednie-data RRRR-MM-DD]`
+   (odczyt dokumentu rodzaju `poprzednie_opracowanie` z `data_dokumentu` ustawia je sam).
 5. Poproś o dokumenty startowe – operat: wniosek o zezwolenie, wykaz kodów odpadów z ilościami, opis procesu;
    OZW: karty charakterystyki, opis procesu, rzuty. W trybie aktualizacji znajdź poprzednie opracowanie w
    folderze kontrahenta (`mcp__Dropbox__search` / `list_folder`) i **potwierdź z użytkownikiem wydanie**

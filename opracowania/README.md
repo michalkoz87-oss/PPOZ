@@ -49,6 +49,7 @@ bez zmian.
 | Polecenie | Opcje | Działanie |
 |---|---|---|
 | `nowe` | `--rodzaj operat\|ozw --tryb nowe\|aktualizacja --zaklad --adres --kontrahent --kontakt (można powtórzyć) --folder-dropbox [--link-przesylania]` | zakłada katalog i kartę (istniejącej nie nadpisuje) |
+| `metryka` | `[--link-przesylania] [--watek] [--poprzednie-dokument Dnn] [--poprzednie-data RRRR-MM-DD]` | pokazuje albo zmienia link do przesyłania, wątek Gmail i poprzednie opracowanie (to ostatnie ustawia też odczyt dokumentu rodzaju `poprzednie_opracowanie`) |
 | `pozycje` | `[--otwarte]` | pozycje wymagane dla zlecenia: id, stan, opis, kolumny tabel |
 | `dokument` | `--plik --skad --data RRRR-MM-DD [--rodzaj]` | rejestruje plik (ten sam plik drugi raz – to samo id) |
 | `przygotuj` | – | tekst i obrazy stron nieprzeczytanych dokumentów do `odczyt/` |

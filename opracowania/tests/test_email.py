@@ -239,3 +239,36 @@ def test_nie_prosi_o_otrzymany_wniosek(karta_operat_po_wniosku):
     e = _email(karta_operat_po_wniosku)
     assert "operat.wniosek" not in _pozycje(e)
     assert "Wniosek o wydanie (zmianę) zezwolenia" not in e["tekst"]
+
+
+# --- aktualizacja: zmiana względem poprzedniego opracowania to nie niespójność (I7) ----------------
+
+def _odpowiedz_kontrahenta(karta, katalog, *, masa=12, masa_wiersza=9, rodzaj="odpowiedz_email", nazwa="odp.txt"):
+    from conftest import zarejestruj
+    d = zarejestruj(karta, katalog, nazwa, rodzaj=rodzaj)
+    zastosuj_odczyt(karta, {
+        "dokument": d, "rodzaj": rodzaj, "nazwa_zakladu": None, "data_dokumentu": None, "uwagi_jakosci": [],
+        "wartosci": [{"pozycja": "odpady.masa_laczna_chwilowa", "wartosc": masa, "jednostka": "Mg",
+                      "strona": None, "pewnosc": "wysoka"}],
+        "wiersze": [{"pozycja": "odpady.wykaz", "strona": None, "pewnosc": "wysoka",
+                     "dane": {"kod": "15 01 01", "miejsce": "MM1", "masa_chwilowa": masa_wiersza}}]}, teraz=TERAZ)
+    return d
+
+
+def test_aktualizacja_zmiana_kontrahenta_bez_pytania(karta_operat_aktualizacja, katalog_zlecenia):
+    _odpowiedz_kontrahenta(karta_operat_aktualizacja, katalog_zlecenia)
+    assert karta_operat_aktualizacja["pozycje"]["odpady.masa_laczna_chwilowa"]["stan"] == "sprzeczne"
+    e = _email(karta_operat_aktualizacja)
+    assert not [p for p in e["punkty"] if p["rodzaj"] == "niespojnosc"]
+
+
+def test_aktualizacja_rozne_obecne_wartosci_to_niespojnosc(karta_operat_aktualizacja, katalog_zlecenia):
+    _odpowiedz_kontrahenta(karta_operat_aktualizacja, katalog_zlecenia)
+    _odpowiedz_kontrahenta(karta_operat_aktualizacja, katalog_zlecenia, masa=14, masa_wiersza=8,
+                           rodzaj="wykaz_odpadow", nazwa="wykaz.pdf")
+    e = _email(karta_operat_aktualizacja)
+    (masa,) = [p for p in e["punkty"] if p["pozycja"] == "odpady.masa_laczna_chwilowa"]
+    assert masa["rodzaj"] == "niespojnosc"
+    linia = next(l for l in e["tekst"].splitlines() if "12 Mg wg" in l)
+    assert "14 Mg wg" in linia and "9 Mg" not in linia
+    assert any(p["rodzaj"] == "niespojnosc" and p["pozycja"].startswith("odpady.wykaz#") for p in e["punkty"])

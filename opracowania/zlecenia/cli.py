@@ -108,6 +108,27 @@ def p_nowe(a):
     return {"katalog": str(a.katalog)}, f"Założono zlecenie w {a.katalog}."
 
 
+def p_metryka(a):
+    karta = _wczytaj(a.katalog)
+    m = karta["metryka"]
+    if a.link_przesylania is not None:
+        m["link_przesylania"] = a.link_przesylania
+    if a.watek is not None:
+        m["watek_gmail"] = a.watek
+    if a.poprzednie_dokument is not None or a.poprzednie_data is not None:
+        dokument = a.poprzednie_dokument or (m.get("poprzednie_opracowanie") or {}).get("dokument")
+        if dokument is not None and dokument not in {d["id"] for d in karta["dokumenty"]}:
+            raise BladPolecenia(f"Dokument {dokument} nie jest zarejestrowany w karcie")
+        data = a.poprzednie_data or (m.get("poprzednie_opracowanie") or {}).get("data")
+        m["poprzednie_opracowanie"] = {"dokument": dokument, "data": data}
+    _zapisz(karta, a.katalog, a.teraz)
+    tekst = "\n".join(f"{k}: {v}" for k, v in m.items() if k in _POLA_METRYKI)
+    return {k: m.get(k) for k in _POLA_METRYKI}, tekst
+
+
+_POLA_METRYKI = ("link_przesylania", "watek_gmail", "poprzednie_opracowanie")
+
+
 def p_pozycje(a):
     karta = _wczytaj(a.katalog)
     wymagania = wczytaj_wymagania(karta["metryka"]["rodzaj"])
@@ -306,6 +327,12 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--kontakt", action="append", default=[], help="adres e-mail (można powtórzyć)")
     p.add_argument("--folder-dropbox", required=True)
     p.add_argument("--link-przesylania", help="adres linku Dropbox do przesyłania plików (file request)")
+
+    p = polecenie("metryka", p_metryka, "pokaż albo zmień link do przesyłania, wątek Gmail, poprzednie opracowanie")
+    p.add_argument("--link-przesylania", help="adres linku Dropbox do przesyłania plików (file request)")
+    p.add_argument("--watek", help="id wątku Gmail z kontrahentem")
+    p.add_argument("--poprzednie-dokument", help="id dokumentu z poprzednim opracowaniem, np. D01")
+    p.add_argument("--poprzednie-data", type=_data, help="data poprzedniego opracowania RRRR-MM-DD")
 
     p = polecenie("pozycje", p_pozycje, "pozycje wymagane dla zlecenia (dla odczytu dokumentów)")
     p.add_argument("--otwarte", action="store_true", help="tylko pozycje jeszcze nierozstrzygnięte")

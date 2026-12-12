@@ -50,3 +50,14 @@ def test_ustaw_z_jednostka_w_wartosci(zlecenie):
     _cli("ustaw", zlecenie, "--pozycja", "odpady.masa_laczna_roczna", "--wartosc", "1500 kg", "--zrodlo", "K")
     rec = K.wczytaj(zlecenie)["pozycje"]["odpady.masa_laczna_roczna"]
     assert (rec["wartosc"], rec["jednostka"]) == (1.5, "Mg")
+
+
+def test_metryka(zlecenie, capsys):
+    _cli("metryka", zlecenie, "--link-przesylania", "https://www.dropbox.com/request/abc", "--watek", "t123",
+         "--poprzednie-dokument", "D01", "--poprzednie-data", "2023-05-10")
+    m = K.wczytaj(zlecenie)["metryka"]
+    assert (m["link_przesylania"], m["watek_gmail"]) == ("https://www.dropbox.com/request/abc", "t123")
+    assert m["poprzednie_opracowanie"] == {"dokument": "D01", "data": "2023-05-10"}
+    capsys.readouterr()
+    _cli("metryka", zlecenie, "--poprzednie-dokument", "D09", kod=2)
+    assert "D09" in capsys.readouterr().err

@@ -217,6 +217,31 @@ def kolumny_sprzeczne(wiersz: dict) -> list[str]:
     return wynik
 
 
+def _rozne(warianty: list[dict]) -> bool:
+    if warianty and "dane" in warianty[0]:
+        return bool(kolumny_sprzeczne({"warianty": warianty}))
+    return any(not rowne(warianty[0]["wartosc"], warianty[0].get("jednostka"), v["wartosc"], v.get("jednostka"))
+               for v in warianty[1:])
+
+
+def warianty_obecne(karta: dict, rec: dict) -> list[dict]:
+    """Warianty pozycji albo wiersza bez wariantów z poprzedniego opracowania – gdy zostają co najmniej dwa;
+    inaczej wszystkie (sprzeczność wewnątrz poprzedniego opracowania też trzeba pokazać)."""
+    poprzednie = {d["id"] for d in karta["dokumenty"] if d.get("rodzaj") == "poprzednie_opracowanie"}
+    obecne = [v for v in rec["warianty"] if v["dokument"] not in poprzednie]
+    return obecne if len(obecne) >= 2 else rec["warianty"]
+
+
+def zmiana_wzgledem_poprzedniego(karta: dict, rec: dict) -> bool:
+    """Sprzeczność wynika tylko z tego, że obecne dane (jednakowe) różnią się od poprzedniego opracowania –
+    w aktualizacji to zmiana do przyjęcia przez użytkownika, nie pytanie do kontrahenta."""
+    if rec.get("stan") != "sprzeczne":
+        return False
+    poprzednie = {d["id"] for d in karta["dokumenty"] if d.get("rodzaj") == "poprzednie_opracowanie"}
+    obecne = [v for v in rec["warianty"] if v["dokument"] not in poprzednie]
+    return 0 < len(obecne) < len(rec["warianty"]) and not _rozne(obecne)
+
+
 def _dane_rowne(stare: dict, nowe: dict) -> bool:
     return all(rowne(stare[k], None, v, None) for k, v in nowe.items() if k in stare and v is not None
                and stare[k] is not None)

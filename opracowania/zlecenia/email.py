@@ -7,7 +7,7 @@ import functools
 
 from jinja2 import Environment, PackageLoader, select_autoescape
 
-from .karta import kolumny_sprzeczne, opis_klucza, wiersze_aktywne
+from .karta import kolumny_sprzeczne, opis_klucza, warianty_obecne, wiersze_aktywne, zmiana_wzgledem_poprzedniego
 from .kontrole import Wynik, fmt
 from .wymagania import opis_warunku, pozycje_dla
 
@@ -88,8 +88,10 @@ def _punkty_pozycji(karta: dict, w: dict, dotyczy: bool | None, lista: list[dict
     if w["typ"] == "tabela":
         return _punkty_tabeli(karta, w, rec, excel)
     if stan == "sprzeczne":
+        if zmiana_wzgledem_poprzedniego(karta, rec):
+            return []
         warianty = "; ".join(f"{_wartosc(v['wartosc'], v.get('jednostka'))} wg {_zrodlo(karta, v['dokument'], v['zrodlo'])}"
-                             for v in rec["warianty"])
+                             for v in warianty_obecne(karta, rec))
         return [_punkt("niespojnosc", w["id"], f"{w['nazwa']}: {warianty} – proszę o wskazanie prawidłowej wartości.")]
     if stan in ("do_potwierdzenia", "niepewne"):
         wartosc = _wartosc(rec["wartosc"], rec.get("jednostka"))
@@ -109,10 +111,13 @@ def _punkty_tabeli(karta: dict, w: dict, rec: dict, excel: bool) -> list[dict]:
     for wiersz in wiersze_aktywne(rec):
         klucz = opis_klucza(wiersz["klucz"])
         if wiersz["stan"] == "sprzeczne":
+            if zmiana_wzgledem_poprzedniego(karta, wiersz):
+                continue
+            obecne = {"warianty": warianty_obecne(karta, wiersz)}
             roznice = []
-            for kol in kolumny_sprzeczne(wiersz):
+            for kol in kolumny_sprzeczne(obecne):
                 opis = ", ".join(f"{_wartosc(v['dane'][kol])} ({_zrodlo(karta, v['dokument'], v['zrodlo'])})"
-                                 for v in wiersz["warianty"] if v["dane"].get(kol) is not None)
+                                 for v in obecne["warianty"] if v["dane"].get(kol) is not None)
                 roznice.append(f"{_etykieta_kolumny(w, kol)}: {opis}")
             punkty.append(_punkt("niespojnosc", f"{w['id']}#{'|'.join('' if k is None else str(k) for k in wiersz['klucz'])}",
                                  f"{w['nazwa']}, {klucz}: {'; '.join(roznice)} – proszę o wskazanie prawidłowych danych."))
