@@ -387,3 +387,40 @@ def test_przygotuj_uszkodzony_plik_nie_blokuje_innych(tmp_path, pdf_z_tekstem, n
     wynik = {w["dokument"]: w for w in przygotuj_do_odczytu(karta, katalog)}
     assert "Wniosek o wydanie zezwolenia" in wynik[dobry]["tekst"]
     assert wynik[zly]["tekst"] == "" and "nie da się otworzyć" in wynik[zly]["uwaga"]
+
+
+def test_zrodlo_przy_wartosci_i_wierszu_zastepuje_rodzaj(karta_operat):
+    wartosc = {"pozycja": "odpady.masa_laczna_chwilowa", "wartosc": "13", "jednostka": "Mg", "strona": 1,
+               "pewnosc": "wysoka", "zrodlo": "O"}
+    wiersz = dict(_wiersz_odpadu("15 01 01"), zrodlo="K")
+    zastosuj_odczyt(karta_operat, _odczyt("D01", "odpowiedz_email", [wartosc], [wiersz]), teraz=TERAZ)
+    poz = karta_operat["pozycje"]
+    assert poz["odpady.masa_laczna_chwilowa"]["zrodlo"] == "O"
+    assert poz["odpady.wykaz"]["wiersze"][0]["zrodlo"] == "K"
+
+
+def test_zrodlo_przy_wartosci_spoza_listy_odrzucone(karta_operat):
+    wartosc = {"pozycja": "odpady.masa_laczna_chwilowa", "wartosc": "13", "jednostka": "Mg", "strona": 1,
+               "pewnosc": "wysoka", "zrodlo": "X"}
+    with pytest.raises(jsonschema.ValidationError):
+        zastosuj_odczyt(karta_operat, _odczyt("D01", "odpowiedz_email", [wartosc]), teraz=TERAZ)
+
+
+def test_przygotuj_xlsx_scalone_komorki(tmp_path):
+    import openpyxl
+    plik = tmp_path / "zrodla" / "odpady.xlsx"
+    plik.parent.mkdir(parents=True)
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(["Kod", "Sposób"])
+    ws.append(["15 01 01", "w kontenerach"])
+    ws.append(["15 01 02", None])
+    ws.append(["17 01 01", "luzem"])
+    ws.merge_cells("B2:B3")
+    wb.save(plik)
+    katalog = tmp_path / "zlecenie"
+    karta = nowa_karta_operatu()
+    dodaj_dokument(karta, katalog, plik, skad="test", data_otrzymania="2026-12-10")
+    tekst = przygotuj_do_odczytu(karta, katalog)[0]["tekst"]
+    assert "15 01 02\tw kontenerach [scalona z B2]" in tekst
+    assert "17 01 01\tluzem" in tekst

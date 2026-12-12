@@ -215,6 +215,11 @@ def _sprzecznosci(karta: dict, wymagania: list[dict]) -> list[str]:
             "", *linie]
 
 
+_NIEJEDNOZNACZNY = ("klucz niejednoznaczny – kilka pasujących wierszy (kontrahent nie jest o niego pytany); "
+                    "przypisz dane poleceniem `ustaw … --wiersz \"<kod>|<miejsce>\" --kolumna …` "
+                    "i wyłącz ten wiersz poleceniem `nie-dotyczy … --wiersz`")
+
+
 def _do_potwierdzenia(karta: dict, wymagania: list[dict]) -> list[str]:
     opis = {"do_potwierdzenia": "do potwierdzenia", "niepewne": "niepewny odczyt"}
     linie = []
@@ -229,7 +234,10 @@ def _do_potwierdzenia(karta: dict, wymagania: list[dict]) -> list[str]:
         for wiersz in rec.get("wiersze", []):
             if wiersz["stan"] in opis:
                 skad = _skad(karta, wiersz["zrodlo"], wiersz["dokument"], wiersz.get("strona"))
-                linie.append(f"- {_naglowek(w)}, wiersz {_klucz(wiersz)}: {skad} – {opis[wiersz['stan']]}")
+                stan = opis[wiersz["stan"]]
+                if wiersz.get("niejednoznaczny"):
+                    stan = _NIEJEDNOZNACZNY
+                linie.append(f"- {_naglowek(w)}, wiersz {_klucz(wiersz)}: {skad} – {stan}")
     return _lista(linie)
 
 

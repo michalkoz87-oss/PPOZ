@@ -58,3 +58,13 @@ def test_uruchom_kontrole_wybiera_moduly():
 def test_wynik_ma_stan_ze_slownika():
     with pytest.raises(ValueError):
         Wynik(regula="X", przepis="p", pozycja="a", stan="ok", opis="")
+
+
+@pytest.mark.parametrize("inna", ["Zakład Usług ''Przykład'' Sp. z .o.o.", 'Zakład Usług "Przykład" sp. z o. o.',
+                                  "ZAKŁAD USŁUG PRZYKŁAD SP Z OO"])
+def test_W1_cudzyslowy_kropki_i_odstepy_bez_znaczenia(inna):
+    k = nowa_karta_operatu()
+    dodaj_dokument_rekord(k, "D01", "wniosek_o_zezwolenie", nazwa_zakladu="Zakład Usług „Przykład” Sp. z o.o.")
+    dodaj_dokument_rekord(k, "D02", "rzut", nazwa_zakladu=inna)
+    (w,) = wyniki_reguly(wspolne.kontrole(k, teraz=TERAZ), "W1")
+    assert w.stan == "zgodne"

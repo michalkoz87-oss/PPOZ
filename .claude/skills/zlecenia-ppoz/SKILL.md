@@ -47,13 +47,15 @@ Dropboxem, Gmailem i katalogiem roboczym oraz pokazujesz użytkownikowi, co wyma
 | Załącznik z Gmaila | `mcp__Gmail__download_gmail_attachment` (`messageId`, `filename` albo `attachmentIndex`); limit 12 MB |
 | Szkic | `mcp__Gmail__create_draft` – załącznik `{"content": "sha256:<hex>:<ścieżka bezwzględna>", "filename": …, "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}` |
 
-Karta w Dropboxie: `<folder zlecenia>/karta/zlecenie-<RRRRMMDD-HHMMSS>.json` i
-`karta/stan-prac-<RRRRMMDD-HHMMSS>.md`; aktualna = najnowsza nazwa. Po każdym przebiegu zapisz nową parę
-(`create_file`, treść plików z `$K`). Na początku przebiegu w nowej sesji: `list_folder` na `karta/`,
-`get_files` najnowszego `zlecenie-*.json`, skopiuj do `$K/zlecenie.json` (`mkdir -p $K`).
-Karta za duża na jeden `create_file` (ok. 100 KB i więcej) idzie jako tekst
-`zlecenie-<RRRRMMDD-HHMMSS>.json.gz.b64` (`gzip -9c $K/zlecenie.json | base64 -w0`); odtworzenie:
-`base64 -d <pobrany plik> | gunzip > $K/zlecenie.json`. Po zapisie sprawdź kopię (`get_files`, `cmp`).
+Karta w Dropboxie: `<folder zlecenia>/karta/zlecenie-<RRRRMMDD-HHMMSS>.json.gz.b64` – po każdym przebiegu
+`python -m zlecenia eksport $K` (wynik: ścieżka pliku), potem `create_file` z treścią tego pliku (jedna linia
+tekstu) pod tą samą nazwą w `karta/`; aktualna = najnowsza nazwa. `stan-prac.md` nie zapisuj – powstaje z karty.
+Na początku przebiegu w nowej sesji: `list_folder` na `karta/`, `get_files` najnowszego `zlecenie-*`, potem
+`python -m zlecenia import $K <pobrany plik>` (przyjmuje też starsze `zlecenie-*.json`). Po zapisie sprawdź
+kopię: pobierz ją i porównaj z plikiem lokalnym (`cmp`).
+
+**Okno pobierania z Dropboxa:** `get_files` działa tylko w ciągu 30 minut od ostatniej wiadomości użytkownika –
+zaczynaj przebieg od pobrania wszystkich potrzebnych plików; po odmowie poproś użytkownika o krótką wiadomość.
 
 ## Przebieg: „nowe zlecenie …”
 
@@ -81,7 +83,7 @@ Karta za duża na jeden `create_file` (ok. 100 KB i więcej) idzie jako tekst
 
 ## Przebieg: „przyszły dokumenty od …”
 
-1. Odtwórz `$K/zlecenie.json` z Dropboxa (jak wyżej), jeżeli go nie ma.
+1. Odtwórz kartę z Dropboxa (`import`, jak wyżej), jeżeli `$K/zlecenie.json` nie istnieje.
 2. **Zbierz pliki:**
    - `01 od kontrahenta/`: pliki, których nazw nie ma w `dokumenty` karty → `get_files`.
    - Gmail: `search_threads` z `from:(<kontakt1> OR <kontakt2> OR @<domena kontrahenta>) after:<data założenia>`
@@ -120,11 +122,23 @@ Karta za duża na jeden `create_file` (ok. 100 KB i więcej) idzie jako tekst
      zawsze `niska`;
    - `nazwa_zakladu` i `data_dokumentu` (karty charakterystyki – data wydania); `uwagi_jakosci` (brak podpisu,
      nieczytelne strony, skan zamiast PDF z CAD; `do_kontrahenta: true`, gdy kontrahent może to poprawić);
-   - nie wpisuj niczego, czego dokument nie mówi.
+   - nie wpisuj niczego, czego dokument nie mówi;
+   - **źródło przy wartości:** gdy w dokumencie są dane z różnych źródeł (np. wydruk korespondencji: ustalenia
+     autora i odpowiedzi kontrahenta), dodaj do wartości albo wiersza `"zrodlo"` (`O`, `K`, `Z` …) – inaczej
+     źródło wynika z rodzaju dokumentu;
+   - **dwie części jednego dokumentu z różnymi oznaczeniami miejsc** (np. zakładka z wykazem miejsc i zakładka
+     z masami, w której te same odpady mają inne oznaczenia): wiersze twórz z części zgodnej z wykazem miejsc
+     i planem, masy z drugiej części wpisz tylko tam, gdzie przypisanie jest jednoznaczne; rozbieżność opisz
+     w `uwagi_jakosci` (`do_kontrahenta: true`) – nie zgaduj przypisania (reguła robocza, do potwierdzenia
+     przez użytkownika). Oznaczenie spoza wykazu miejsc pokaże też kontrola M6;
+   - XLSX: wartość komórki scalonej jest w każdym wierszu zakresu z dopiskiem „[scalona z B2]”.
 8. `python -m zlecenia kontrole $K`, potem przeczytaj `$K/stan-prac.md`. **Pokaż użytkownikowi** sprzeczności
    (z numerami wariantów), przekroczenia, braki danych do kontroli – i czekaj na jego decyzje; nie rozstrzygaj.
    Operat: jeżeli wszystkie odpady są niepalne (kolumna „palne” = N we wszystkich wierszach), zwróć uwagę, że
    wg art. 41a ust. 8 pkt 2 ustawy o odpadach operat może nie być wymagany – decyzja użytkownika.
+   Puste kolumny „palne” i „samonagrzewanie” wykazu odpadów: przypomnij, że ustala je użytkownik (polecenie
+   niżej, „Decyzje użytkownika”); nie wpisuj ich sam, także gdy dokument kontrahenta je podaje – wtedy pokaż
+   jego wartości jako propozycję.
 9. `python -m zlecenia excel $K --json`, gdy są otwarte pozycje w formie tabeli Excel (wynik: ścieżka pliku).
 10. `python -m zlecenia email $K [--excel "<plik>"] [--termin RRRR-MM-DD] --json` → `$K/email.json`
     (`temat`, `tekst`, `html`, `do`, `watek`, `zalaczniki`). Pokaż użytkownikowi temat i treść.
@@ -132,7 +146,7 @@ Karta za duża na jeden `create_file` (ok. 100 KB i więcej) idzie jako tekst
     `includeSignature: true`, załącznik Excel (sha256 pliku: `sha256sum`), a gdy jest wątek – `replyToMessageId`
     = id ostatniej wiadomości wątku (z `get_thread`). Potem
     `python -m zlecenia email-szkic $K --draft-id <id> --watek <threadId>`.
-12. Zapisz do Dropboxa (po zgodzie): nową parę `karta/zlecenie-….json` i `karta/stan-prac-….md`. Przypomnij,
+12. Zapisz do Dropboxa (po zgodzie): `eksport` i nowy `karta/zlecenie-….json.gz.b64` (jak wyżej). Przypomnij,
     że tabelę Excel do `02 dla kontrahenta/` trzeba skopiować ręcznie (jest w szkicu jako załącznik).
 13. Podsumuj: co przyszło, co odczytano, co jest sprzeczne lub przekroczone, link do szkicu (`viewUrl`).
 
@@ -152,6 +166,14 @@ czego brakuje, co sprzeczne / do potwierdzenia, wyniki kontroli, ostatni e-mail 
 - informacja od użytkownika (telefon, wizja, założenie) →
   `python -m zlecenia ustaw $K --pozycja <id> --wartosc "…" [--jednostka …] --zrodlo K|I|Z|O --uzasadnienie "…"`
 - stan prawny WT, autor, osoba podpisująca – pozycje `uzytkownik.*` przez `ustaw` (`--zrodlo Z`).
+- **palność i samonagrzewanie odpadów ustala autor** (kontrahent nie jest o nie pytany) – po ustaleniu:
+  `python -m zlecenia ustaw $K --pozycja odpady.wykaz --wiersz "15 01 01" [--wiersz "15 01 02" …]
+  --kolumna palne --wartosc P|N --zrodlo O --uzasadnienie "…"` (tak samo `--kolumna samonagrzewanie --wartosc
+  tak|nie`); `--wiersz` z samym kodem obejmuje wszystkie miejsca tego kodu. Tak samo inne kolumny autora
+  (np. `miejsca.wykaz` – `woda_par41`).
+- wiersz „klucz niejednoznaczny” (dane bez miejsca pasujące do kilku wierszy; kontrahent nie jest o niego
+  pytany): gdy użytkownik wskaże miejsce – `ustaw … --wiersz "<kod>|<miejsce>" --kolumna masa_chwilowa
+  --wartosc "…" --zrodlo …`, potem `nie-dotyczy … --wiersz "<kod>|–"`.
 
 Numery wariantów i id pozycji są w `stan-prac.md` (sekcja „Otwarte: sprzeczności”). Po decyzjach zapisz nową
 wersję karty do Dropboxa.

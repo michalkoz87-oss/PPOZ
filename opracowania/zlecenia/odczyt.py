@@ -147,14 +147,26 @@ def _tekst_docx(plik: Path) -> str:
 
 
 def _tekst_xlsx(plik: Path) -> str:
+    """Arkusze jako tekst rozdzielany tabulatorami. Komórka scalona ma wartość w każdym polu zakresu
+    z dopiskiem „[scalona z B2]” – inaczej wartość wpisana raz dla grupy wierszy widać tylko w pierwszym."""
     import openpyxl
-    wb = openpyxl.load_workbook(str(plik), data_only=True, read_only=True)
+    wb = openpyxl.load_workbook(str(plik), data_only=True)
     linie = []
     for ws in wb.worksheets:
+        scalone = {}
+        for zakres in ws.merged_cells.ranges:
+            lewa_gorna = ws.cell(zakres.min_row, zakres.min_col)
+            if lewa_gorna.value is None:
+                continue
+            for r in range(zakres.min_row, zakres.max_row + 1):
+                for c in range(zakres.min_col, zakres.max_col + 1):
+                    if (r, c) != (zakres.min_row, zakres.min_col):
+                        scalone[(r, c)] = f"{lewa_gorna.value} [scalona z {lewa_gorna.coordinate}]"
         linie.append(f"## Arkusz: {ws.title}")
-        for wiersz in ws.iter_rows(values_only=True):
-            if any(v is not None for v in wiersz):
-                linie.append("\t".join("" if v is None else str(v) for v in wiersz).rstrip("\t"))
+        for r, wiersz in enumerate(ws.iter_rows(values_only=True), start=1):
+            wartosci = [scalone.get((r, c), v) for c, v in enumerate(wiersz, start=1)]
+            if any(v is not None for v in wartosci):
+                linie.append("\t".join("" if v is None else str(v) for v in wartosci).rstrip("\t"))
         linie.append("")
     wb.close()
     return "\n".join(linie)
@@ -304,6 +316,37 @@ def przygotuj_wartosc(karta: dict, pozycja: str, wartosc, jednostka: str | None)
                                "pewnosc": "wysoka"}, wym)
 
 
+def przygotuj_kolumne(karta: dict, pozycja: str, kolumna: str, wartosc, jednostka: str | None):
+    """Sprawdza wartość kolumny wiersza tabeli podaną przez użytkownika; zwraca ją w postaci karty.
+    W odróżnieniu od odczytu wartość niepewna (spoza opcji, dwuznaczna liczba) jest błędem."""
+    rodzaj = karta["metryka"]["rodzaj"]
+    wym = next((w for w in wczytaj_wymagania(rodzaj) if w["id"] == pozycja), None)
+    if wym is None or wym["typ"] != "tabela":
+        raise ValueError(f"Pozycja {pozycja!r} nie jest tabelą na liście wymagań {rodzaj}")
+    kolumny = {c["klucz"]: c for c in wym["kolumny"]}
+    if kolumna not in kolumny:
+        raise ValueError(f"Pozycja {pozycja} nie ma kolumny {kolumna!r} (dozwolone: {', '.join(kolumny)})")
+    if kolumna in wym["klucz"]:
+        raise ValueError(f"Kolumna {kolumna!r} identyfikuje wiersz – nie zmienia się jej poleceniem ustaw")
+    kol, gdzie = kolumny[kolumna], f"pozycja {pozycja}, kolumna {kolumna}"
+    if kol["typ"] == "liczba":
+        liczba, dwuznaczna = _liczba(wartosc, gdzie, kol.get("jednostka"), jednostka)
+        if dwuznaczna:
+            raise ValueError(f"{gdzie}: zapis {wartosc!r} jest dwuznaczny – podaj liczbę bez separatora tysięcy")
+        return liczba
+    if kol["typ"] == "tak_nie":
+        logiczna, rozpoznana = _tak_nie(wartosc)
+        if not rozpoznana:
+            raise ValueError(f"{gdzie}: podaj „tak” albo „nie” (jest {wartosc!r})")
+        return logiczna
+    if kol["typ"] == "wybor":
+        opcja = next((o for o in kol["opcje"] if o.lower() == str(wartosc).strip().lower()), None)
+        if opcja is None:
+            raise ValueError(f"{gdzie}: wartość {wartosc!r} spoza opcji ({', '.join(kol['opcje'])})")
+        return opcja
+    return wartosc
+
+
 def _bez_historii(rec: dict | None) -> str:
     if rec is None:
         return ""
@@ -351,10 +394,11 @@ def zastosuj_odczyt(karta: dict, odczyt: dict, *, teraz: str) -> list[str]:
         K.usun_wklad(nowa, dok_id, teraz=teraz)
 
     for w, wartosc, jednostka, pewnosc in wartosci:
-        K.ustaw_wartosc(nowa, w["pozycja"], wartosc, jednostka=jednostka, zrodlo=zrodlo, dokument=dok_id,
-                        strona=w["strona"], pewnosc=pewnosc, stan=stan, teraz=teraz)
+        K.ustaw_wartosc(nowa, w["pozycja"], wartosc, jednostka=jednostka, zrodlo=w.get("zrodlo") or zrodlo,
+                        dokument=dok_id, strona=w["strona"], pewnosc=pewnosc, stan=stan, teraz=teraz)
     for w, dane, pewnosc in wiersze:
-        K.dodaj_wiersz(nowa, w["pozycja"], dane, klucz=wymagania[w["pozycja"]]["klucz"], zrodlo=zrodlo,
+        K.dodaj_wiersz(nowa, w["pozycja"], dane, klucz=wymagania[w["pozycja"]]["klucz"],
+                       zrodlo=w.get("zrodlo") or zrodlo,
                        dokument=dok_id, strona=w["strona"], pewnosc=pewnosc, stan=stan, teraz=teraz)
 
     dok = _dokument(nowa, dok_id)

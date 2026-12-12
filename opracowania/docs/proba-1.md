@@ -68,4 +68,8 @@ ten plik opisuje wyłącznie działanie programu.
 
 ## Uwagi użytkownika
 
-(do uzupełnienia po przejrzeniu szkicu, tabeli i stanu prac)
+- 2026-12-12: palność i samonagrzewanie odpadów ustala autor – nie są pytaniem do kontrahenta (O5).
+- 2026-12-12: szkice i korespondencja – skrzynka firmowa. Po przełączeniu konta Gmail w ustawieniach łączników
+  skrzynka firmowa była widoczna w tej samej sesji (bez nowej sesji); wątki z kontrahentem są w niej (O13).
+- Otwarte: reguła odczytu dwóch zakładek z różnymi oznaczeniami miejsc (O1) i kierunek kontroli M1/M2 (suma mas
+  poszczególnych odpadów a masa łączna).

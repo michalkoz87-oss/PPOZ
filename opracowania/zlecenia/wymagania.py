@@ -32,6 +32,8 @@ _POCHODNE_SLOWNIE = {
                          "odpady nie są magazynowane w budynku"),
     "odpady_poza_budynkiem": ("odpady są magazynowane poza budynkiem (na placu lub pod wiatą)",
                               "odpady nie są magazynowane poza budynkiem"),
+    "miejsca_chronione": ("miejsca magazynowania odpadów są chronione urządzeniami gaśniczymi",
+                          "żadne miejsce magazynowania odpadów nie jest chronione urządzeniami gaśniczymi"),
     "pyly_palne": ("w zakładzie występują pyły palne",
                    "w zakładzie nie występują pyły palne"),
     "gazy_lub_ciecze_palne": ("w zakładzie występują gazy lub ciecze palne",
@@ -48,6 +50,8 @@ _PALNOSC = {"p": "P", "palne": "P", "palny": "P", "tak": "P", "n": "N", "niepaln
 _TAK_NIE = {"tak": True, "t": True, "nie": False, "n": False}
 _POLOZENIE = {"budynek": "budynek", "w budynku": "budynek", "poza_budynkiem": "poza_budynkiem",
               "poza budynkiem": "poza_budynkiem", "plac": "poza_budynkiem", "wiata": "poza_budynkiem"}
+_OCHRONA = {"brak": "brak", "nie": "brak", "polstale": "polstale", "półstałe": "polstale",
+            "stale_samoczynne": "stale_samoczynne", "stałe samoczynne": "stale_samoczynne"}
 _POSTAC_SUBSTANCJI = {"gaz": "gaz", "ciecz": "ciecz", "pył": "pyl", "pyl": "pyl"}
 
 
@@ -174,6 +178,7 @@ def pochodne(karta: dict) -> dict[str, bool | None]:
         "odpady_wylacznie_niepalne": _kazdy(odpady, _rowna("palne", _PALNOSC, "N")),
         "odpady_w_budynku": _ktorykolwiek(miejsca, _rowna("polozenie", _POLOZENIE, "budynek")),
         "odpady_poza_budynkiem": _ktorykolwiek(miejsca, _rowna("polozenie", _POLOZENIE, "poza_budynkiem")),
+        "miejsca_chronione": _ktorykolwiek(miejsca, _jedna_z("ochrona", _OCHRONA, {"polstale", "stale_samoczynne"})),
         "pyly_palne": _ktorykolwiek(substancje, _rowna("postac", _POSTAC_SUBSTANCJI, "pyl")),
         "gazy_lub_ciecze_palne": _ktorykolwiek(substancje, _jedna_z("postac", _POSTAC_SUBSTANCJI,
                                                                     {"gaz", "ciecz"})),

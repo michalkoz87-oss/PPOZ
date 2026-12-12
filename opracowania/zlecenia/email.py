@@ -9,6 +9,7 @@ from jinja2 import Environment, PackageLoader, select_autoescape
 
 from .karta import kolumny_sprzeczne, opis_klucza, warianty_obecne, wiersze_aktywne, zmiana_wzgledem_poprzedniego
 from .kontrole import Wynik, fmt
+from .kontrole.masy import miejsca_spoza_wykazu
 from .wymagania import opis_warunku, pozycje_dla
 
 NAZWY = {"operat": ("Operat przeciwpożarowy", "operatu przeciwpożarowego"),
@@ -106,10 +107,24 @@ def _punkty_pozycji(karta: dict, w: dict, dotyczy: bool | None, lista: list[dict
     return []
 
 
+def _klucz(klucz: list) -> str:
+    """Klucz wiersza dla kontrahenta: bez pustych części (zamiast „17 01 01 / –” – „17 01 01”)."""
+    return " / ".join(str(v) for v in klucz if v is not None)
+
+
+def _wiersze_do_pytan(karta: dict, w: dict, rec: dict) -> list[dict]:
+    """Wiersze, o które można pytać kontrahenta: bez niejednoznacznych (kilka pasujących wierszy – najpierw
+    przypisuje je użytkownik) i bez wierszy z miejscem spoza wykazu miejsc (o to pyta kontrola M6)."""
+    spoza = {m.casefold() for m in miejsca_spoza_wykazu(karta)} if w["id"] == "odpady.wykaz" else set()
+    return [r for r in wiersze_aktywne(rec) if not r.get("niejednoznaczny")
+            and not (spoza and str(r["dane"].get("miejsce")).casefold() in spoza)]
+
+
 def _punkty_tabeli(karta: dict, w: dict, rec: dict, excel: bool) -> list[dict]:
     punkty, do_potwierdzenia = [], []
-    for wiersz in wiersze_aktywne(rec):
-        klucz = opis_klucza(wiersz["klucz"])
+    wiersze = _wiersze_do_pytan(karta, w, rec)
+    for wiersz in wiersze:
+        klucz = _klucz(wiersz["klucz"])
         if wiersz["stan"] == "sprzeczne":
             if zmiana_wzgledem_poprzedniego(karta, wiersz):
                 continue
@@ -130,10 +145,11 @@ def _punkty_tabeli(karta: dict, w: dict, rec: dict, excel: bool) -> list[dict]:
         else:
             tekst = f"{w['nazwa']}: proszę o potwierdzenie danych dla: {', '.join(do_potwierdzenia)}."
         punkty.append(_punkt("potwierdzenie", w["id"], tekst))
-    braki = _brakujace_kolumny(w, rec)
+    braki = _brakujace_kolumny(w, wiersze)
     if braki:
-        grupy = "; ".join(f"{', '.join(_etykieta_kolumny(w, k) for k in kolumny)} – dla: {', '.join(wiersze)}"
-                          for kolumny, wiersze in braki.items())
+        grupy = "; ".join(f"{', '.join(_etykieta_kolumny(w, k) for k in kolumny)} – "
+                          + ("dla wszystkich wierszy" if klucze is None else f"dla: {', '.join(klucze)}")
+                          for kolumny, klucze in braki)
         gdzie = " w załączonej tabeli" if w["forma"] == "excel" and excel else ""
         punkty.append(_punkt("brak", f"{w['id']}#kolumny",
                              f"{w['nazwa']} – brakujące dane (proszę o uzupełnienie{gdzie}, o ile dotyczy): "
@@ -141,20 +157,29 @@ def _punkty_tabeli(karta: dict, w: dict, rec: dict, excel: bool) -> list[dict]:
     return punkty
 
 
-def _brakujace_kolumny(w: dict, rec: dict) -> dict[tuple, list[str]]:
-    """Kolumny dla kontrahenta puste w otrzymanych wierszach: {(kolumny…): [klucze wierszy]} w kolejności tabeli."""
+def _brakujace_kolumny(w: dict, wiersze: list[dict]) -> list[tuple[tuple, list[str] | None]]:
+    """Kolumny dla kontrahenta puste w otrzymanych wierszach: [(kolumny…, klucze wierszy albo None = wszystkie)].
+    Kolumny z tym samym zbiorem wierszy są łączone; kolejność jak w tabeli."""
     kolumny = [c["klucz"] for c in w["kolumny"] if c.get("dla_kontrahenta")]
-    wynik: dict[tuple, list[str]] = {}
-    for wiersz in wiersze_aktywne(rec):
+    klucze, puste = [], {k: [] for k in kolumny}
+    for wiersz in wiersze:
         dane = dict(wiersz["dane"])
         for v in wiersz.get("warianty", []):
             for k, x in v["dane"].items():
                 if dane.get(k) is None and x is not None:
                     dane[k] = x
-        brak = tuple(k for k in kolumny if dane.get(k) is None)
-        if brak:
-            wynik.setdefault(brak, []).append(opis_klucza(wiersz["klucz"]))
-    return wynik
+        klucz = _klucz(wiersz["klucz"])
+        klucze.append(klucz)
+        for k in kolumny:
+            if dane.get(k) is None:
+                puste[k].append(klucz)
+    grupy: dict[tuple, list[str]] = {}
+    for k in kolumny:
+        if puste[k]:
+            grupy.setdefault(tuple(puste[k]), []).append(k)
+    wszystkie = len(klucze) > 1
+    return [(tuple(kol), None if wszystkie and list(wiersze_grupy) == klucze else list(wiersze_grupy))
+            for wiersze_grupy, kol in grupy.items()]
 
 
 def _wyslane_klucze(karta: dict) -> set[str]:
@@ -205,9 +230,9 @@ def _wstep(karta: dict, excel: bool) -> str:
         data = _data_pl((m.get("poprzednie_opracowanie") or {}).get("data"))
         z_daty = f" z {data} r." if data else ""
         gdzie = "w załączonej tabeli" if excel else "wymienionych poniżej"
-        return (f"Dzień dobry,\n\nw związku z aktualizacją {dopelniacz}{z_daty} dla {m['zaklad']} uprzejmie proszę "
+        return (f"Dzień dobry,\n\nw związku z aktualizacją {dopelniacz}{z_daty} ({m['zaklad']}) uprzejmie proszę "
                 f"o informację, co zmieniło się od tego czasu, oraz o potwierdzenie lub poprawienie danych {gdzie}.")
-    return (f"Dzień dobry,\n\nw związku z przygotowaniem {dopelniacz} dla {m['zaklad']} ({m['adres']}) uprzejmie proszę "
+    return (f"Dzień dobry,\n\nw związku z przygotowaniem {dopelniacz} ({m['zaklad']}, {m['adres']}) uprzejmie proszę "
             "o przekazanie poniższych informacji i dokumentów.")
 
 

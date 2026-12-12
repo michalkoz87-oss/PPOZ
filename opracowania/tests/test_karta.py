@@ -402,3 +402,69 @@ def test_decyzja_wiersza_zachowuje_kolumny_z_innych_wkladow():
     K.decyzja_wiersza(k, "odpady.wykaz", ["15 01 01", "MM1"], wariant=2, uzasadnienie="wg ważenia", teraz=T)
     w = k["pozycje"]["odpady.wykaz"]["wiersze"][0]
     assert (w["stan"], w["dane"]["masa_chwilowa"], w["dane"]["postac"]) == ("decyzja", 8, "stałe")
+
+
+# --- wpis autora w kolumnach wierszy (np. palność ustalana przez autora) ----------------------------
+
+def _z_wierszami(*wiersze):
+    k = nowa()
+    for i, (kod, miejsce, dane) in enumerate(wiersze, start=1):
+        K.dodaj_wiersz(k, "odpady.wykaz", {"kod": kod, "miejsce": miejsce, **dane}, klucz=["kod", "miejsce"],
+                       zrodlo="P", dokument="D01", strona=i, teraz=T)
+    return k
+
+
+def _wiersz_odpadow(k, klucz):
+    return K.znajdz_wiersz(k["pozycje"]["odpady.wykaz"], klucz)
+
+
+def test_ustaw_w_wierszach_wg_kodu():
+    k = _z_wierszami(("15 01 01", "MM1", {}), ("15 01 01", "MM2", {}), ("17 01 01", "MM1", {}))
+    zmienione = K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", None], {"palne": "P"}, zrodlo="O",
+                                    uzasadnienie="ocena autora", teraz=T)
+    assert zmienione == [["15 01 01", "MM1"], ["15 01 01", "MM2"]]
+    assert _wiersz_odpadow(k, ["15 01 01", "MM2"])["dane"]["palne"] == "P"
+    assert _wiersz_odpadow(k, ["17 01 01", "MM1"])["dane"].get("palne") is None
+    assert _wiersz_odpadow(k, ["15 01 01", "MM1"])["stan"] == "otrzymano"
+
+
+def test_wpis_autora_nadpisuje_dokument_bez_sprzecznosci():
+    k = _z_wierszami(("15 01 01", "MM1", {"palne": "N"}))
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", "MM1"], {"palne": "P"}, zrodlo="O", teraz=T)
+    w = _wiersz_odpadow(k, ["15 01 01", "MM1"])
+    assert w["dane"]["palne"] == "P" and w["stan"] == "otrzymano"
+
+
+def test_ponowny_odczyt_zachowuje_wpis_autora():
+    k = _z_wierszami(("15 01 01", "MM1", {"palne": "N", "masa_chwilowa": 2}))
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", None], {"palne": "P"}, zrodlo="O", teraz=T)
+    K.usun_wklad(k, "D01", teraz=T)
+    assert _wiersz_odpadow(k, ["15 01 01", "MM1"]) is None       # wiersz był tylko z dokumentu
+    k = _z_wierszami(("15 01 01", "MM1", {"palne": "N", "masa_chwilowa": 2}))
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", None], {"palne": "P"}, zrodlo="O", teraz=T)
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "15 01 01", "miejsce": "MM1", "palne": "N", "masa_chwilowa": 2},
+                   klucz=["kod", "miejsce"], zrodlo="K", dokument="D02", strona=1, teraz=T)
+    w = _wiersz_odpadow(k, ["15 01 01", "MM1"])
+    assert w["dane"]["palne"] == "P" and w["stan"] == "otrzymano"
+
+
+def test_poprawka_wpisu_autora_zastepuje_poprzedni():
+    k = _z_wierszami(("15 01 01", "MM1", {}))
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", None], {"palne": "P"}, zrodlo="O", teraz=T)
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", None], {"palne": "N"}, zrodlo="O", teraz=T)
+    w = _wiersz_odpadow(k, ["15 01 01", "MM1"])
+    assert w["dane"]["palne"] == "N"
+    assert [c["dane"] for c in w["wklady"] if c["autor"] == "uzytkownik"] == [{"palne": "N"}]
+
+
+def test_pelny_klucz_nie_obejmuje_wiersza_bez_miejsca():
+    k = _z_wierszami(("16 02 13*", "MM1", {}), ("16 02 13*", "MM3", {}), ("16 02 13*", None, {"masa_chwilowa": 1}))
+    assert _wiersz_odpadow(k, ["16 02 13*", None]) is not None
+    zmienione = K.ustaw_w_wierszach(k, "odpady.wykaz", ["16 02 13*", "MM3"], {"palne": "N"}, zrodlo="O", teraz=T)
+    assert zmienione == [["16 02 13*", "MM3"]]
+
+
+def test_ustaw_w_wierszach_bez_pasujacego_wiersza():
+    k = _z_wierszami(("15 01 01", "MM1", {}))
+    with pytest.raises(ValueError, match="nie ma wiersza"):
+        K.ustaw_w_wierszach(k, "odpady.wykaz", ["17 01 01", None], {"palne": "P"}, zrodlo="O", teraz=T)

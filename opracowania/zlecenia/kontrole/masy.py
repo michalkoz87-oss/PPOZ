@@ -1,4 +1,4 @@
-"""Spójność mas odpadów (art. 43 ust. 1 pkt 4 lit. b–c ustawy o odpadach): reguły M1–M5."""
+"""Spójność mas odpadów (art. 43 ust. 1 pkt 4 lit. b–c ustawy o odpadach): reguły M1–M6."""
 from ..kody import czy_niebezpieczny
 from . import SPOJNOSC, Wynik, fmt, liczba, wartosc_pozycji, wiersze
 
@@ -27,6 +27,39 @@ def _suma(regula: str, odpady, kolumna: str, pozycja: str, karta: dict, nazwa: s
                   f"Suma {nazwa} z wykazu odpadów: {' + '.join(fmt(x) for x in skladniki)} = {fmt(suma)} Mg, "
                   f"a podana łączna masa wynosi {fmt(deklarowana)} Mg – proszę o wyjaśnienie różnicy.",
                   wartosc=suma, limit=deklarowana, dla_kontrahenta=True)
+
+
+def _oznaczenie(tekst) -> str:
+    return "".join(str(tekst).split()).casefold()
+
+
+def miejsca_spoza_wykazu(karta: dict) -> dict[str, list[str]]:
+    """Miejsca z wykazu odpadów, których nie ma w wykazie miejsc: {miejsce: [kody]}; pusty bez wykazu miejsc."""
+    odpady, miejsca = wiersze(karta, "odpady.wykaz"), wiersze(karta, "miejsca.wykaz")
+    if not odpady or not miejsca:
+        return {}
+    znane = {_oznaczenie(m.dane["oznaczenie"]) for m in miejsca if m.dane.get("oznaczenie") is not None}
+    wynik: dict[str, list[str]] = {}
+    for w in odpady:
+        miejsce = w.dane.get("miejsce")
+        if miejsce is not None and _oznaczenie(miejsce) not in znane:
+            kody = wynik.setdefault(str(miejsce), [])
+            if w.dane.get("kod") not in kody:
+                kody.append(w.dane.get("kod"))
+    return wynik
+
+
+def _m6(karta: dict) -> list[Wynik]:
+    if not wiersze(karta, "odpady.wykaz") or not wiersze(karta, "miejsca.wykaz"):
+        return []
+    spoza = miejsca_spoza_wykazu(karta)
+    if not spoza:
+        return [_wynik("M6", "odpady.wykaz", "zgodne", "Miejsca z wykazu odpadów są w wykazie miejsc magazynowania.")]
+    opis = "; ".join(f"{m} ({', '.join(map(str, kody))})" for m, kody in spoza.items())
+    return [_wynik("M6", "odpady.wykaz", "niespojnosc",
+                   f"W wykazie odpadów podano miejsca magazynowania, których nie ma w wykazie miejsc: {opis} – "
+                   "proszę o wskazanie, którym miejscom z wykazu (i z planu) odpowiadają, albo o uzupełnienie "
+                   "wykazu miejsc.", dla_kontrahenta=True)]
 
 
 def kontrole(karta: dict, *, teraz: str) -> list[Wynik]:
@@ -72,4 +105,4 @@ def kontrole(karta: dict, *, teraz: str) -> list[Wynik]:
         if niebezpieczne:
             wyniki.append(_wynik("M5", "odpady.wykaz", "uwaga",
                                  f"Odpady niebezpieczne: {', '.join(niebezpieczne)}."))
-    return wyniki
+    return wyniki + _m6(karta)

@@ -185,3 +185,14 @@ def test_poprzednie_opracowanie_bez_daty(karta_operat_aktualizacja):
     karta_operat_aktualizacja["metryka"]["poprzednie_opracowanie"]["data"] = None
     metryka = _sekcja(_stan(karta_operat_aktualizacja, []), "Metryka")
     assert "- Poprzednie opracowanie: operat 2023.pdf (data nieustalona)" in metryka
+
+
+def test_wiersz_niejednoznaczny_z_poleceniem(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "15 01 02", "miejsce": "MM2", "masa_chwilowa": 1},
+                   klucz=["kod", "miejsce"], zrodlo="P", dokument="D01", strona=2, teraz=TERAZ)
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "15 01 02", "miejsce": None, "masa_chwilowa": 3},
+                   klucz=["kod", "miejsce"], zrodlo="K", dokument="D01", strona=3, teraz=TERAZ)
+    sekcja = _sekcja(_stan(k), "Otwarte: do potwierdzenia")
+    linia = next(l for l in sekcja.splitlines() if "15 01 02 / –" in l)
+    assert "kilka pasujących wierszy" in linia and "ustaw" in linia and "nie-dotyczy" in linia

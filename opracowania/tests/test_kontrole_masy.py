@@ -110,3 +110,23 @@ def test_M1_wiersz_nie_dotyczy_pominiety():
     K.nie_dotyczy_wiersza(k, "odpady.wykaz", ["15 01 02", "MM1"], uzasadnienie="nieprzyjmowany", teraz=TERAZ)
     (w,) = _regula(k, "M1")
     assert w.stan == "zgodne"
+
+
+def test_M6_miejsce_spoza_wykazu_miejsc():
+    from conftest import dodaj_miejsce
+    k = _karta(13)
+    dodaj_miejsce(k, "MM1")
+    dodaj_odpad(k, "16 02 14", 1, 1, miejsce="Budynek")
+    (w,) = _regula(k, "M6")
+    assert (w.stan, w.dla_kontrahenta, w.pozycja) == ("niespojnosc", True, "odpady.wykaz")
+    assert "Budynek (16 02 14)" in w.opis and "MM2 (13 02 05*)" in w.opis and "MM1" not in w.opis.split(":")[1]
+
+
+def test_M6_zgodne_i_bez_wykazu_miejsc():
+    from conftest import dodaj_miejsce
+    k = _karta(13)
+    assert _regula(k, "M6") == []               # bez wykazu miejsc nie ma z czym porównać
+    dodaj_miejsce(k, "mm1")
+    dodaj_miejsce(k, "MM 2")
+    (w,) = _regula(k, "M6")
+    assert w.stan == "zgodne"                   # wielkość liter i spacje bez znaczenia

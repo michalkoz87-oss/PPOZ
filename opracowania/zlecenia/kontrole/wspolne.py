@@ -8,7 +8,8 @@ PROG_LAT_KARTY = 5
 
 
 def _normalizuj(nazwa: str) -> str:
-    return " ".join(nazwa.casefold().split())
+    """Nazwa do porównania: same litery i cyfry – cudzysłowy, kropki, odstępy i wielkość liter bez znaczenia."""
+    return "".join(z for z in nazwa.casefold() if z.isalnum())
 
 
 def _w1(karta: dict) -> list[Wynik]:

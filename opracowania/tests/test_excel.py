@@ -61,7 +61,8 @@ def test_naglowki_z_jednostka_i_lista_wyboru(katalog_zlecenia, karta_operat):
     ws = _arkusz(wb, "Wykaz odpadów")
     assert "Masa magazynowana w tym samym czasie (Mg)" in _naglowki(ws)
     listy = [dv.formula1 for dv in ws.data_validations.dataValidation]
-    assert '"stałe,ciekłe"' in listy and '"P,N"' in listy and '"tak,nie"' in listy
+    assert '"stałe,ciekłe"' in listy
+    assert '"P,N"' not in listy and "Palny" not in " ".join(_naglowki(ws))   # palność ustala autor
 
 
 def test_tylko_kolumny_dla_kontrahenta(katalog_zlecenia, karta_operat):
@@ -100,7 +101,7 @@ def test_obieg_zwrotny(katalog_zlecenia, karta_operat):
     ws.cell(_wiersz_z(ws, kod, "15 01 02"), masa).value = "2,5"
     nowy = ws.max_row + 1
     for naglowek, v in (("Kod odpadu", 200139), ("Nazwa odpadu", "Tworzywa sztuczne"), ("Postać", "stałe"),
-                        ("Palny", "P"), ("Masa magazynowana", 1), ("Masa w ciągu roku", 50),
+                        ("Masa magazynowana", 1), ("Masa w ciągu roku", 50),
                         ("Miejsce magazynowania", "MM3")):
         ws.cell(nowy, _kolumna(ws, naglowek)).value = v
     og = _arkusz(wb, "Dane ogólne")

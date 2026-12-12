@@ -4,6 +4,8 @@ Zasady (spec pkt 3, 6.3): każda wartość ma źródło; rozbieżności nie są 
 automatycznie (stan `sprzeczne`); decyzji użytkownika odczyt nie zmienia.
 """
 
+import base64
+import gzip
 import json
 from importlib import resources
 from pathlib import Path
@@ -62,6 +64,23 @@ def zapisz(karta: dict, katalog: Path) -> None:
     tmp = katalog / (PLIK + ".tmp")
     tmp.write_text(json.dumps(karta, ensure_ascii=False, indent=2), "utf-8")
     tmp.replace(katalog / PLIK)
+
+
+def spakuj(karta: dict) -> str:
+    """Karta jako jedna linia tekstu ASCII (JSON → gzip → base64) do zapisu w Dropboxie zwykłym plikiem
+    tekstowym; ok. 8 razy mniejsza niż JSON z wcięciami."""
+    dane = json.dumps(karta, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return base64.b64encode(gzip.compress(dane, mtime=0)).decode("ascii")
+
+
+def rozpakuj(tekst: str) -> dict:
+    """Odwrotność `spakuj`; sprawdza kartę ze schematem."""
+    try:
+        karta = json.loads(gzip.decompress(base64.b64decode("".join(tekst.split()), validate=True)))
+    except (ValueError, OSError, EOFError) as e:
+        raise ValueError(f"Plik nie jest spakowaną kartą zlecenia ({type(e).__name__})") from None
+    waliduj(karta)
+    return karta
 
 
 def pozycja(karta: dict, id: str) -> dict:
@@ -311,14 +330,27 @@ def _dolacz_do_wiersza(wiersz: dict, c: dict, dotychczasowe: list) -> str:
     return "sprzeczność:"
 
 
+def _wpis_autora(c: dict) -> bool:
+    """Wpis użytkownika w kolumnach wiersza (`ustaw_w_wierszach`): nadpisuje kolumny, nie tworzy sprzeczności."""
+    return c.get("autor") == "uzytkownik" and c.get("dokument") is None
+
+
 def _odtworz_wiersz(wiersz: dict) -> None:
-    pierwszy, *reszta = wiersz["wklady"]
+    """Stan wiersza z kolejnych wkładów dokumentów; wpisy autora nakładane na końcu, niezależnie od kolejności."""
+    z_dokumentow = [c for c in wiersz["wklady"] if not _wpis_autora(c)]
+    pierwszy, *reszta = z_dokumentow
     wiersz.update(klucz=list(pierwszy["klucz"]), dane=dict(pierwszy["dane"]), zrodlo=pierwszy["zrodlo"],
                   dokument=pierwszy["dokument"], strona=pierwszy["strona"], pewnosc=pierwszy["pewnosc"],
                   potwierdzenia=[], warianty=[],
                   stan=pierwszy["stan"] or ("niepewne" if pierwszy["pewnosc"] == "niska" else "otrzymano"))
+    wiersz.pop("niejednoznaczny", None)
+    if pierwszy.get("niejednoznaczny"):
+        wiersz["niejednoznaczny"] = True
     for i, c in enumerate(reszta, start=2):
-        _dolacz_do_wiersza(wiersz, c, wiersz["wklady"][:i])
+        _dolacz_do_wiersza(wiersz, c, z_dokumentow[:i])
+    for c in wiersz["wklady"]:
+        if _wpis_autora(c):
+            wiersz["dane"].update(c["dane"])
 
 
 def dodaj_wiersz(karta: dict, id: str, dane: dict, *, klucz: list[str], zrodlo: str, dokument: str | None,
@@ -338,6 +370,8 @@ def dodaj_wiersz(karta: dict, id: str, dane: dict, *, klucz: list[str], zrodlo: 
         pewnosc = "niska"
     c = {"klucz": wartosci_klucza, "dane": dict(dane), "zrodlo": zrodlo, "dokument": dokument, "strona": strona,
          "pewnosc": pewnosc, "stan": stan, "autor": autor}
+    if niejednoznaczny:
+        c["niejednoznaczny"] = True
     opis = (f"wiersz {' / '.join('–' if v is None else str(v) for v in wartosci_klucza)} [{zrodlo}] "
             f"z {dokument or '-'}")
 
@@ -345,6 +379,8 @@ def dodaj_wiersz(karta: dict, id: str, dane: dict, *, klucz: list[str], zrodlo: 
         wiersz = {"klucz": list(wartosci_klucza), "dane": dict(dane), "zrodlo": zrodlo, "dokument": dokument,
                   "strona": strona, "pewnosc": pewnosc, "potwierdzenia": [], "warianty": [],
                   "stan": stan or ("niepewne" if pewnosc == "niska" else "otrzymano"), "wklady": [c]}
+        if niejednoznaczny:
+            wiersz["niejednoznaczny"] = True
         rec["wiersze"].append(wiersz)
         dopisek = " (klucz niejednoznaczny – kilka pasujących wierszy)" if niejednoznaczny else ""
         _historia(rec, autor, f"dodano {opis}{dopisek}", teraz)
@@ -352,6 +388,10 @@ def dodaj_wiersz(karta: dict, id: str, dane: dict, *, klucz: list[str], zrodlo: 
         wiersz.setdefault("wklady", []).append(c)
         wiersz["warianty"].append(_wariant_wiersza(c))
         _historia(rec, autor, f"pominięto (wiersz w stanie {wiersz['stan']}): {opis}", teraz)
+    elif any(_wpis_autora(x) for x in wiersz.get("wklady", [])):
+        wiersz["wklady"].append(c)
+        _odtworz_wiersz(wiersz)
+        _historia(rec, autor, f"dołączono {opis} (wpis autora zachowany)", teraz)
     else:
         wiersz.setdefault("wklady", []).append(c)
         _historia(rec, autor, f"{_dolacz_do_wiersza(wiersz, c, wiersz['wklady'])} {opis}", teraz)
@@ -388,13 +428,50 @@ def usun_wklad(karta: dict, dokument: str, *, teraz: str, autor: str = "odczyt")
                     w["warianty"] = [v for v in w["warianty"] if v["dokument"] != dokument]
                     w["potwierdzenia"] = [d for d in w.get("potwierdzenia", []) if d != dokument]
                     zostaja.append(w)
-                elif w["wklady"]:
+                elif any(not _wpis_autora(c) for c in w["wklady"]):
                     _odtworz_wiersz(w)
                     zostaja.append(w)
             rec["wiersze"] = zostaja
             rec["stan"] = _stan_tabeli(rec)
         if zmiana:
             _historia(rec, autor, f"usunięto wkład dokumentu {dokument} (ponowny odczyt)", teraz)
+
+
+def _klucz_pasuje(wiersz: list, wzorzec: list) -> bool:
+    """Brak wartości we wzorcu oznacza „dowolna”; brak wartości w wierszu pasuje tylko do braku we wzorcu."""
+    return len(wiersz) == len(wzorzec) and all(
+        g is None or (r is not None and rowne(r, None, g, None)) for r, g in zip(wiersz, wzorzec))
+
+
+def ustaw_w_wierszach(karta: dict, id: str, klucz: list, dane: dict, *, zrodlo: str, teraz: str,
+                      uzasadnienie: str | None = None) -> list[list]:
+    """Wpis autora w kolumnach wierszy tabeli (np. palność ustalona przez autora). `klucz` może być niepełny
+    („15 01 01”, bez miejsca) – wtedy obejmuje wszystkie wiersze tego kodu. Wpis nadpisuje wartości
+    z dokumentów bez sprzeczności i zostaje przy ponownym odczycie; kolejny wpis z tym samym źródłem
+    zastępuje poprzedni. Zwraca klucze zmienionych wierszy."""
+    _sprawdz_zrodlo(zrodlo)
+    rec = pozycja(karta, id)
+    wiersze = [w for w in wiersze_aktywne(rec) if _klucz_pasuje(w["klucz"], list(klucz))]
+    if not wiersze:
+        raise ValueError(f"Pozycja {id} nie ma wiersza {opis_klucza(list(klucz))}")
+    for w in wiersze:
+        wklady = w.setdefault("wklady", [])
+        for c in wklady:
+            if _wpis_autora(c) and c["zrodlo"] == zrodlo:
+                for k in dane:
+                    c["dane"].pop(k, None)
+        wklady[:] = [c for c in wklady if not (_wpis_autora(c) and not c["dane"])]
+        wklady.append({"klucz": list(w["klucz"]), "dane": dict(dane), "zrodlo": zrodlo, "dokument": None,
+                       "strona": None, "pewnosc": "wysoka", "stan": None, "autor": "uzytkownik"})
+        if w["stan"] == "decyzja" or not any(not _wpis_autora(c) for c in wklady):
+            w["dane"].update(dane)
+        else:
+            _odtworz_wiersz(w)
+    rec["stan"] = _stan_tabeli(rec)
+    wpis = ", ".join(f"{k} = {v!r}" for k, v in dane.items())
+    _historia(rec, "uzytkownik", f"ustawiono {wpis} [{zrodlo}] w wierszach {opis_klucza(list(klucz))} "
+                                 f"({len(wiersze)})" + (f" – {uzasadnienie}" if uzasadnienie else ""), teraz)
+    return [list(w["klucz"]) for w in wiersze]
 
 
 def decyzja(karta: dict, id: str, *, wartosc=None, wariant: int | None = None, uzasadnienie: str, teraz: str,

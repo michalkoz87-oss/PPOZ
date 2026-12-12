@@ -250,3 +250,23 @@ def test_dokumentacja_wymagan_aktualna(rodzaj):
     from zlecenia.wymagania import wymagania_md
     plik = Path(__file__).resolve().parent.parent / "docs" / f"wymagania-{rodzaj}.md"
     assert plik.read_text("utf-8").rstrip("\n") == wymagania_md(rodzaj).rstrip("\n")
+
+
+def test_palnosc_i_samonagrzewanie_ustala_autor():
+    odpady = next(w for w in wczytaj_wymagania("operat") if w["id"] == "odpady.wykaz")
+    dla = {c["klucz"] for c in odpady["kolumny"] if c.get("dla_kontrahenta")}
+    assert {"palne", "samonagrzewanie"}.isdisjoint(dla)
+    assert "paln" not in odpady["opis_dla_kontrahenta"] and "samonagrzew" not in odpady["opis_dla_kontrahenta"]
+
+
+def test_pytanie_o_urzadzenia_gasnicze_tylko_gdy_miejsca_chronione():
+    from conftest import dodaj_miejsce, nowa_karta_operatu
+    k = nowa_karta_operatu()
+    dodaj_miejsce(k, "MM1", ochrona="brak")
+    assert "urzadzenia.stale_gasnicze" not in [p.wymaganie["id"] for p in pozycje_dla(k)]
+    dodaj_miejsce(k, "MM2")
+    (p,) = [p for p in pozycje_dla(k) if p.wymaganie["id"] == "urzadzenia.stale_gasnicze"]
+    assert p.dotyczy is None
+    dodaj_miejsce(k, "MM3", ochrona="polstale")
+    (p,) = [p for p in pozycje_dla(k) if p.wymaganie["id"] == "urzadzenia.stale_gasnicze"]
+    assert p.dotyczy is True

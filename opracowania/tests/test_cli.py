@@ -61,3 +61,48 @@ def test_metryka(zlecenie, capsys):
     capsys.readouterr()
     _cli("metryka", zlecenie, "--poprzednie-dokument", "D09", kod=2)
     assert "D09" in capsys.readouterr().err
+
+
+def test_ustaw_kolumne_wierszy_wg_kodu(zlecenie):
+    _cli("ustaw", zlecenie, "--pozycja", "odpady.wykaz", "--wiersz", "130205*", "--kolumna", "palne",
+         "--wartosc", "p", "--zrodlo", "O", "--uzasadnienie", "ocena autora")
+    rec = K.wczytaj(zlecenie)["pozycje"]["odpady.wykaz"]
+    assert K.znajdz_wiersz(rec, ["13 02 05*", "MM2"])["dane"]["palne"] == "P"
+
+
+def test_ustaw_kolumne_wiersza_bledna_opcja(zlecenie, capsys):
+    _cli("ustaw", zlecenie, "--pozycja", "odpady.wykaz", "--wiersz", "130205|MM2", "--kolumna", "palne",
+         "--wartosc", "X", "--zrodlo", "O", kod=2)
+    assert "P, N" in capsys.readouterr().err
+
+
+def test_ustaw_tabeli_wymaga_wiersza_i_kolumny(zlecenie, capsys):
+    _cli("ustaw", zlecenie, "--pozycja", "odpady.wykaz", "--wartosc", "P", "--zrodlo", "O", kod=2)
+    assert "--wiersz" in capsys.readouterr().err
+
+
+def test_eksport_i_import_karty(zlecenie, tmp_path, capsys):
+    _cli("eksport", zlecenie, "--json")
+    import json
+    wynik = json.loads(capsys.readouterr().out)
+    plik = zlecenie / "karta" / "zlecenie-20261211-100000.json.gz.b64"
+    assert wynik["plik"] == str(plik) and plik.is_file()
+    assert plik.read_text("ascii").isascii() and "\n" not in plik.read_text("ascii").strip()
+    nowy = tmp_path / "nowa sesja"
+    _cli("import", nowy, plik)
+    assert K.wczytaj(nowy) == K.wczytaj(zlecenie)
+
+
+def test_import_nie_nadpisuje_karty(zlecenie, capsys):
+    _cli("eksport", zlecenie)
+    plik = zlecenie / "karta" / "zlecenie-20261211-100000.json.gz.b64"
+    _cli("import", zlecenie, plik, kod=2)
+    assert "już istnieje" in capsys.readouterr().err
+
+
+def test_import_uszkodzonego_pliku(tmp_path, capsys):
+    plik = tmp_path / "zlecenie-x.json.gz.b64"
+    plik.write_text("to nie jest karta", "ascii")
+    _cli("import", tmp_path / "k", plik, kod=2)
+    assert "Błąd" in capsys.readouterr().err
+    assert not (tmp_path / "k" / "zlecenie.json").exists()

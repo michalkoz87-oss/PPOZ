@@ -17,7 +17,8 @@ from .email import oznacz_wyslany, zapisz_szkic, zloz_email
 from .excel import utworz_tabele, wczytaj_tabele
 from .kody import normalizuj_kod
 from .kontrole import uruchom_kontrole
-from .odczyt import RODZAJE_DOKUMENTOW, dodaj_dokument, przygotuj_do_odczytu, przygotuj_wartosc, zastosuj_odczyt
+from .odczyt import (RODZAJE_DOKUMENTOW, dodaj_dokument, przygotuj_do_odczytu, przygotuj_kolumne, przygotuj_wartosc,
+                     zastosuj_odczyt)
 from .stan import generuj_stan_prac
 from .wymagania import FORMY, opis_warunku, pozycje_dla, wczytaj_wymagania, wymagania_md
 
@@ -198,8 +199,40 @@ def p_excel_wczytaj(a):
     return {"zmienione": zmienione}, f"Zmienione pozycje: {', '.join(zmienione) or 'brak'}."
 
 
+def _wzorzec_wiersza(wymaganie: dict, tekst: str) -> list:
+    """Jak `_klucz_wiersza`, ale pominięte końcowe części oznaczają „dowolna”: „150101” → ["15 01 01", None]."""
+    czesci = [v.strip() for v in tekst.split("|")]
+    if len(czesci) > len(wymaganie["klucz"]):
+        raise BladPolecenia(f"Wiersz pozycji {wymaganie['id']} wskazuje się co najwyżej {len(wymaganie['klucz'])} "
+                            f"wartościami ({', '.join(wymaganie['klucz'])}) rozdzielonymi „|”")
+    czesci += [""] * (len(wymaganie["klucz"]) - len(czesci))
+    return _klucz_wiersza(wymaganie, "|".join(czesci))
+
+
+def _ustaw_w_wierszach(a, karta: dict, wym: dict):
+    if not a.wiersz or not a.kolumna:
+        raise BladPolecenia(f"Pozycja {a.pozycja!r} jest tabelą – wskaż wiersze (--wiersz, np. „150101” albo "
+                            f"„150101|MM1”) i kolumnę (--kolumna)")
+    if a.dokument:
+        raise BladPolecenia("Wpis w kolumnie wiersza jest wpisem autora – bez --dokument")
+    wartosc = przygotuj_kolumne(karta, a.pozycja, a.kolumna, a.wartosc, a.jednostka)
+    zmienione = []
+    for tekst in a.wiersz:
+        zmienione += K.ustaw_w_wierszach(karta, a.pozycja, _wzorzec_wiersza(wym, tekst), {a.kolumna: wartosc},
+                                         zrodlo=a.zrodlo, uzasadnienie=a.uzasadnienie, teraz=a.teraz)
+    _zapisz(karta, a.katalog, a.teraz)
+    return ({"pozycja": a.pozycja, "kolumna": a.kolumna, "wiersze": zmienione},
+            f"{a.pozycja}, {a.kolumna}: ustawiono w {len(zmienione)} wierszach "
+            f"({', '.join(K.opis_klucza(k) for k in zmienione)}).")
+
+
 def p_ustaw(a):
     karta = _wczytaj(a.katalog)
+    wym = _wymaganie(karta, a.pozycja)
+    if wym["typ"] == "tabela":
+        return _ustaw_w_wierszach(a, karta, wym)
+    if a.wiersz or a.kolumna:
+        raise BladPolecenia(f"Pozycja {a.pozycja!r} nie jest tabelą – bez --wiersz i --kolumna")
     if a.dokument and a.dokument not in {d["id"] for d in karta["dokumenty"]}:
         raise BladPolecenia(f"Dokument {a.dokument} nie jest zarejestrowany w karcie")
     wartosc, jednostka, pewnosc = przygotuj_wartosc(karta, a.pozycja, a.wartosc, a.jednostka)
@@ -295,6 +328,28 @@ def p_stan(a):
     return {"plik": str(plik)}, str(plik)
 
 
+def p_eksport(a):
+    karta = _wczytaj(a.katalog)
+    czas = dt.datetime.fromisoformat(a.teraz).strftime("%Y%m%d-%H%M%S")
+    plik = a.katalog / "karta" / f"zlecenie-{czas}.json.gz.b64"
+    plik.parent.mkdir(parents=True, exist_ok=True)
+    plik.write_text(K.spakuj(karta), "ascii")
+    rozmiar = plik.stat().st_size
+    return ({"plik": str(plik), "rozmiar": rozmiar},
+            f"Karta spakowana: {plik} ({rozmiar} B) – do Dropboxa jako {plik.name} (treść pliku, jedna linia).")
+
+
+def p_import(a):
+    if (a.katalog / K.PLIK).exists():
+        raise BladPolecenia(f"Karta zlecenia już istnieje w {a.katalog} – nie nadpisuję.")
+    tekst = a.plik.read_text("utf-8")
+    karta = json.loads(tekst) if a.plik.name.endswith(".json") else K.rozpakuj(tekst)
+    K.waliduj(karta)
+    a.katalog.mkdir(parents=True, exist_ok=True)
+    _zapisz(karta, a.katalog, a.teraz)
+    return {"katalog": str(a.katalog)}, f"Karta odtworzona w {a.katalog / K.PLIK}."
+
+
 def p_wymagania_md(a):
     tekst = wymagania_md(a.rodzaj)
     return {"markdown": tekst}, tekst.rstrip("\n")
@@ -358,6 +413,9 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--jednostka")
     p.add_argument("--zrodlo", required=True, choices=K.ZRODLA)
     p.add_argument("--dokument", help="id dokumentu, np. D03")
+    p.add_argument("--wiersz", action="append", help="tabela: wiersze wg klucza, np. „150101” (wszystkie miejsca "
+                   "tego kodu) albo „150101|MM1”; można powtórzyć")
+    p.add_argument("--kolumna", help="tabela: kolumna wiersza, np. palne")
     p.add_argument("--uzasadnienie")
 
     p = polecenie("decyzja", p_decyzja, "rozstrzygnij pozycję (wariant albo wartość) lub wiersz tabeli (wariant)")
@@ -390,6 +448,11 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--data", required=True, type=_data)
 
     polecenie("stan", p_stan, "odśwież stan-prac.md")
+
+    polecenie("eksport", p_eksport, "spakuj kartę do karta/zlecenie-<czas>.json.gz.b64 (zapis w Dropboxie)")
+
+    p = polecenie("import", p_import, "odtwórz kartę z pliku .json.gz.b64 (albo .json) pobranego z Dropboxa")
+    p.add_argument("plik", type=Path)
 
     p = polecenie("wymagania-md", p_wymagania_md, "lista wymaganych danych w Markdown", katalog=False)
     p.add_argument("--rodzaj", required=True, choices=K.RODZAJE)

@@ -57,6 +57,7 @@ bez zmian.
 | `excel` | – | tabela Excel dla kontrahenta |
 | `excel-wczytaj` | `<plik.xlsx>` | wczytuje tabelę zwróconą przez kontrahenta (dane ze źródłem `K`) |
 | `ustaw` | `--pozycja --wartosc [--jednostka] --zrodlo [--dokument] [--uzasadnienie]` | wartość od użytkownika |
+| `ustaw` (tabela) | `--pozycja --wiersz "15 01 01" [--wiersz …] --kolumna --wartosc --zrodlo [--uzasadnienie]` | wpis autora w kolumnie wierszy (np. `palne`, `samonagrzewanie`); `--wiersz` bez miejsca obejmuje wszystkie wiersze kodu; nadpisuje wartość z dokumentu bez sprzeczności i zostaje przy ponownym odczycie |
 | `decyzja` | `--pozycja (--wartosc … --zrodlo \| --wariant N) [--wiersz "15 01 01\|MM1"] --uzasadnienie` | rozstrzygnięcie pozycji albo wiersza tabeli; numery wariantów jak w `stan-prac.md` |
 | `nie-dotyczy` | `--pozycja [--wiersz "15 01 01\|MM1"] --uzasadnienie` | pozycja albo wiersz tabeli nie dotyczy obiektu |
 | `kontrole` | – | kontrole mas, rozporządzenia MSWiA z 19.02.2020 i spójności → `kontrole.json` |
@@ -64,6 +65,8 @@ bez zmian.
 | `email-szkic` | `--draft-id [--watek]` | zapisuje w korespondencji szkic utworzony w Gmailu |
 | `email-wyslany` | `--id E01 --data RRRR-MM-DD` | oznacza e-mail jako wysłany (kolejny e-mail dopisze „przypomnienie”) |
 | `stan` | – | odświeża `stan-prac.md` |
+| `eksport` | – | pakuje kartę do `karta/zlecenie-<RRRRMMDD-HHMMSS>.json.gz.b64` (jedna linia tekstu do zapisu w Dropboxie) |
+| `import` | `<plik>` | odtwarza kartę z `.json.gz.b64` albo `.json` (istniejącej nie nadpisuje) |
 | `wymagania-md` | `--rodzaj operat\|ozw` | lista wymaganych danych w Markdown (bez katalogu) |
 
 Listy wymaganych danych są w `zlecenia/wymagania/*.yaml`; po zmianie odśwież dokumentację:

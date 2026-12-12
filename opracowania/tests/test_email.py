@@ -21,8 +21,8 @@ def _pozycje(email):
 def test_pierwszy_email_operatu(karta_operat_po_wniosku):
     e = _email(karta_operat_po_wniosku, zalacznik_excel="tabela v1.xlsx")
     assert e["temat"] == "Operat przeciwpożarowy – Zakład Przykładowy sp. z o.o. – prośba o dane"
-    assert e["tekst"].startswith("Dzień dobry,\n\nw związku z przygotowaniem operatu przeciwpożarowego dla "
-                                 "Zakład Przykładowy sp. z o.o. (ul. Testowa 1, 00-000 Przykładowo) uprzejmie proszę "
+    assert e["tekst"].startswith("Dzień dobry,\n\nw związku z przygotowaniem operatu przeciwpożarowego "
+                                 "(Zakład Przykładowy sp. z o.o., ul. Testowa 1, 00-000 Przykładowo) uprzejmie proszę "
                                  "o przekazanie poniższych informacji i dokumentów.")
     ids = _pozycje(e)
     assert "odpady.wykaz" not in ids and "odpady.masa_laczna_chwilowa" not in ids
@@ -166,7 +166,7 @@ def test_aktualizacja_wstep_i_zmiany(karta_operat_aktualizacja):
     e = _email(karta_operat_aktualizacja, zalacznik_excel="tabela.xlsx")
     assert e["temat"] == "Aktualizacja – Operat przeciwpożarowy – Zakład Przykładowy sp. z o.o. – prośba o dane"
     assert e["tekst"].startswith("Dzień dobry,\n\nw związku z aktualizacją operatu przeciwpożarowego z 10.05.2023 r. "
-                                 "dla Zakład Przykładowy sp. z o.o. uprzejmie proszę o informację, co zmieniło się od "
+                                 "(Zakład Przykładowy sp. z o.o.) uprzejmie proszę o informację, co zmieniło się od "
                                  "tego czasu, oraz o potwierdzenie lub poprawienie danych w załączonej tabeli.")
     assert "aktualizacja.zmiany" in _pozycje(e)
     potwierdzenia = [p for p in e["punkty"] if p["rodzaj"] == "potwierdzenie"]
@@ -232,7 +232,7 @@ def test_wiersz_nie_dotyczy_i_klucz_bez_miejsca(karta_operat_po_wniosku, katalog
     K.nie_dotyczy_wiersza(k, "odpady.wykaz", ["15 01 01", "MM1"], uzasadnienie="nieprzyjmowany", teraz=TERAZ)
     tekst = _email(k)["tekst"]
     assert "15 01 01 / MM1" not in tekst
-    assert "17 01 01 / –" in tekst and "None" not in tekst
+    assert "17 01 01" in tekst and "17 01 01 / –" not in tekst and "None" not in tekst
 
 
 def test_nie_prosi_o_otrzymany_wniosek(karta_operat_po_wniosku):
@@ -286,8 +286,8 @@ def test_brakujace_kolumny_wierszy(karta_operat_po_wniosku):
     assert "odpady.wykaz#kolumny" in _pozycje(e)
     linie = [l for l in e["tekst"].splitlines() if "brakujące dane" in l]
     assert len(linie) == 1
-    assert "15 01 01 / MM1, 15 01 02 / MM1, 13 02 05* / MM2" in linie[0]
-    assert "17 01 01 / –" in linie[0] and "Miejsce magazynowania" in linie[0]
+    assert "Sposób magazynowania – dla: 15 01 01 / MM1, 15 01 02 / MM1, 13 02 05* / MM2" in linie[0]
+    assert "Miejsce magazynowania (oznaczenie) – dla: 17 01 01;" in linie[0]
 
 
 def test_bez_brakujacych_kolumn_bez_punktu(karta_operat_po_wniosku):
@@ -295,3 +295,67 @@ def test_bez_brakujacych_kolumn_bez_punktu(karta_operat_po_wniosku):
     for w in k["pozycje"]["odpady.wykaz"]["wiersze"]:
         w["dane"].update(sposob="luzem", samonagrzewanie=False)
     assert "odpady.wykaz#kolumny" not in _pozycje(_email(k))
+
+
+def test_nie_pyta_o_palnosc_ani_samonagrzewanie(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    for w in k["pozycje"]["odpady.wykaz"]["wiersze"]:
+        w["dane"].update(sposob="luzem", palne=None, samonagrzewanie=None)
+    e = _email(k)
+    assert "odpady.wykaz#kolumny" not in _pozycje(e)
+    assert "palny" not in e["tekst"].lower() and "samonagrzew" not in e["tekst"].split("Jeżeli")[0]
+
+
+def test_wiersz_niejednoznaczny_tylko_dla_uzytkownika(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "15 01 02", "miejsce": "MM2", "nazwa": "Tworzywa", "masa_chwilowa": 1},
+                   klucz=["kod", "miejsce"], zrodlo="P", dokument="D01", strona=2, teraz=TERAZ)
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "15 01 02", "miejsce": None, "masa_chwilowa": 3},
+                   klucz=["kod", "miejsce"], zrodlo="K", dokument="D01", strona=3, teraz=TERAZ)
+    wiersz = K.znajdz_wiersz(k["pozycje"]["odpady.wykaz"], ["15 01 02", None])
+    assert wiersz["niejednoznaczny"] is True
+    e = _email(k)
+    assert "15 01 02 / –" not in e["tekst"]
+    assert not [p for p in e["punkty"] if p["rodzaj"] == "potwierdzenie" and p["pozycja"] == "odpady.wykaz"]
+
+
+def test_wiersz_bez_miejsca_w_emailu_bez_kreski(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "17 01 01", "miejsce": None, "nazwa": "Gruz", "postac": "stałe",
+                                       "masa_chwilowa": 1, "masa_roczna": 10, "sposob": "luzem"},
+                   klucz=["kod", "miejsce"], zrodlo="P", dokument="D01", strona=2, teraz=TERAZ)
+    linia = next(l for l in _email(k)["tekst"].splitlines() if "brakujące dane" in l)
+    assert "Miejsce magazynowania (oznaczenie) – dla: 17 01 01" in linia and "17 01 01 / –" not in linia
+
+
+def test_brakujaca_kolumna_wszystkich_wierszy_skrocona(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    linia = next(l for l in _email(k)["tekst"].splitlines() if "brakujące dane" in l)
+    assert "Sposób magazynowania – dla wszystkich wierszy" in linia
+    assert "15 01 01 / MM1" not in linia
+
+
+def test_wiersze_z_miejscem_spoza_wykazu_bez_pytan_o_kolumny(karta_operat_po_wniosku):
+    from conftest import dodaj_miejsce
+    k = karta_operat_po_wniosku
+    for oznaczenie in ("MM1", "MM2"):
+        dodaj_miejsce(k, oznaczenie, polozenie="budynek")
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "16 02 14", "miejsce": "Budynek", "masa_chwilowa": 1},
+                   klucz=["kod", "miejsce"], zrodlo="P", dokument="D01", strona=2, teraz=TERAZ)
+    e = _email(k)
+    linia = next(l for l in e["tekst"].splitlines() if "Wykaz odpadów – brakujące dane" in l)
+    assert "16 02 14" not in linia
+    assert any(p["pozycja"].startswith("kontrola:M6") for p in e["punkty"])
+
+
+def test_teksty_warunkowe_bez_powtorzen():
+    from zlecenia.wymagania import wczytaj_wymagania
+    w = {x["id"]: x for x in wczytaj_wymagania("operat")}
+    for id in ("urzadzenia.oddymianie", "urzadzenia.hydranty_wewnetrzne"):
+        assert "budynk" not in w[id]["opis_dla_kontrahenta"], id
+
+
+def test_wstep_bez_mianownika_nazwy(karta_operat_po_wniosku):
+    tekst = _email(karta_operat_po_wniosku)["tekst"]
+    assert "dla Zakład" not in tekst
+    assert "operatu przeciwpożarowego (Zakład Przykładowy sp. z o.o., ul. Testowa 1, 00-000 Przykładowo) " in tekst

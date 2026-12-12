@@ -61,22 +61,21 @@ pozycje:
     podstawa: art. 43 ust. 1 pkt 2 i pkt 4 lit. a–b (ust. 2 pkt 2 i pkt 5 lit. a–b) ustawy o odpadach; § 4 rozp. 2020
     opis_dla_kontrahenta: >-
       Wykaz wszystkich odpadów objętych wnioskiem – w załączonej tabeli Excel: kod i nazwa odpadu, postać (stałe
-      czy ciekłe), czy odpad jest palny, największa masa magazynowana w tym samym czasie i masa w ciągu roku
-      (w Mg), miejsce i sposób magazynowania (luzem, w kontenerach, big-bagach, beczkach itp.) oraz czy odpad może
-      się samonagrzewać (np. kompost, trociny, szmaty z olejem). Jeżeli ten sam odpad leży w kilku miejscach –
-      osobny wiersz dla każdego miejsca.
+      czy ciekłe), największa masa magazynowana w tym samym czasie i masa w ciągu roku (w Mg) oraz miejsce
+      i sposób magazynowania (luzem, w kontenerach, big-bagach, beczkach itp.). Jeżeli ten sam odpad leży
+      w kilku miejscach – osobny wiersz dla każdego miejsca.
     klucz: [kod, miejsce]
     kolumny:
       - {klucz: kod, nazwa: Kod odpadu, typ: tekst, dla_kontrahenta: true}
       - {klucz: nazwa, nazwa: Nazwa odpadu, typ: tekst, dla_kontrahenta: true}
       - {klucz: postac, nazwa: Postać, typ: wybor, opcje: [stałe, ciekłe], dla_kontrahenta: true}
-      - {klucz: palne, nazwa: Palny (P) / niepalny (N), typ: wybor, opcje: [P, N], dla_kontrahenta: true}
+      - {klucz: palne, nazwa: Palny (P) / niepalny (N), typ: wybor, opcje: [P, N]}   # ustala autor
       - {klucz: masa_chwilowa, nazwa: Masa magazynowana w tym samym czasie, typ: liczba, jednostka: Mg,
          dla_kontrahenta: true}
       - {klucz: masa_roczna, nazwa: Masa w ciągu roku, typ: liczba, jednostka: Mg, dla_kontrahenta: true}
       - {klucz: miejsce, nazwa: Miejsce magazynowania (oznaczenie), typ: tekst, dla_kontrahenta: true}
       - {klucz: sposob, nazwa: Sposób magazynowania, typ: tekst, dla_kontrahenta: true}
-      - {klucz: samonagrzewanie, nazwa: Może się samonagrzewać, typ: tak_nie, dla_kontrahenta: true}
+      - {klucz: samonagrzewanie, nazwa: Może się samonagrzewać, typ: tak_nie}   # ustala autor
 
   - id: odpady.masa_laczna_chwilowa
     nazwa: Maksymalna łączna masa odpadów magazynowanych w tym samym czasie
@@ -244,12 +243,12 @@ pozycje:
     typ: wybor
     forma: pytanie
     obowiazkowa: true
+    gdy: {pochodna: miejsca_chronione, rowne: true}
     opcje: [brak, półstałe, stałe uruchamiane ręcznie, stałe samoczynne]
     podstawa: § 35–36 rozp. 2020
     opis_dla_kontrahenta: >-
-      Czy miejsca magazynowania odpadów są chronione urządzeniami gaśniczymi (np. tryskacze, zraszacze, instalacja
-      pianowa, działka wodne)? Jeżeli tak – jakie i które miejsca obejmują; proszę o protokół z ostatniego
-      przeglądu.
+      Rodzaj urządzeń gaśniczych chroniących miejsca magazynowania odpadów (np. tryskacze, zraszacze, instalacja
+      pianowa, działka wodne) i protokół z ostatniego przeglądu.
 
   - id: urzadzenia.oddymianie
     nazwa: Urządzenia oddymiające
@@ -260,8 +259,8 @@ pozycje:
     opcje: [brak, uruchamiane ręcznie, samoczynne]
     podstawa: § 37 rozp. 2020
     opis_dla_kontrahenta: >-
-      Czy w budynku, w którym są magazynowane odpady, są klapy dymowe lub inne urządzenia oddymiające – a jeżeli
-      tak, czy otwierają się samoczynnie (od czujek), czy tylko ręcznie?
+      Klapy dymowe lub inne urządzenia oddymiające nad miejscami magazynowania odpadów: czy są, a jeżeli tak –
+      czy otwierają się samoczynnie (od czujek), czy tylko ręcznie?
 
   - id: urzadzenia.hydranty_wewnetrzne
     nazwa: Hydranty wewnętrzne
@@ -271,8 +270,8 @@ pozycje:
     gdy: {pochodna: odpady_w_budynku, rowne: true}
     podstawa: § 19 rozp. MSWiA z dnia 7 czerwca 2010 r. (stosowany na podstawie § 3 rozp. 2020)
     opis_dla_kontrahenta: >-
-      Czy w budynku z odpadami są hydranty wewnętrzne (szafki hydrantowe z wężem)? Jeżeli tak – ile i jakiej
-      średnicy (25 czy 52).
+      Hydranty wewnętrzne (szafki hydrantowe z wężem) w pomieszczeniach z odpadami: czy są, a jeżeli tak – ile
+      i jakiej średnicy (25 czy 52)?
 
   - id: woda.zrodla
     nazwa: Zaopatrzenie w wodę do zewnętrznego gaszenia pożaru
