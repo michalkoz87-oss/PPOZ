@@ -212,7 +212,7 @@ def test_sprzeczny_wiersz_tylko_rozne_kolumny(karta_operat_po_wniosku, katalog_z
         "uwagi_jakosci": [], "wartosci": [],
         "wiersze": [{"pozycja": "odpady.wykaz", "strona": 1, "pewnosc": "wysoka",
                      "dane": {"kod": "15 01 01", "miejsce": "MM1", "masa_chwilowa": 8}}]}, teraz=TERAZ)
-    linia = next(l for l in _email(karta_operat_po_wniosku)["tekst"].splitlines() if "15 01 01 / MM1" in l)
+    linia = next(l for l in _email(karta_operat_po_wniosku)["tekst"].splitlines() if "15 01 01 / MM1:" in l)
     assert "Masa magazynowana w tym samym czasie (Mg): 7 (wniosek.pdf), 8 (wykaz.pdf)" in linia
     assert "Nazwa odpadu" not in linia and "brak" not in linia
 
@@ -272,3 +272,26 @@ def test_aktualizacja_rozne_obecne_wartosci_to_niespojnosc(karta_operat_aktualiz
     linia = next(l for l in e["tekst"].splitlines() if "12 Mg wg" in l)
     assert "14 Mg wg" in linia and "9 Mg" not in linia
     assert any(p["rodzaj"] == "niespojnosc" and p["pozycja"].startswith("odpady.wykaz#") for p in e["punkty"])
+
+
+# --- brakujące kolumny w otrzymanych wierszach (I11) ----------------------------------------------
+
+def test_brakujace_kolumny_wierszy(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "17 01 01", "miejsce": None, "nazwa": "Gruz", "postac": "stałe",
+                                       "palne": "N", "masa_chwilowa": 1, "masa_roczna": 10, "sposob": "luzem",
+                                       "samonagrzewanie": False},
+                   klucz=["kod", "miejsce"], zrodlo="P", dokument="D01", strona=2, teraz=TERAZ)
+    e = _email(k)
+    assert "odpady.wykaz#kolumny" in _pozycje(e)
+    linie = [l for l in e["tekst"].splitlines() if "brakujące dane" in l]
+    assert len(linie) == 1
+    assert "15 01 01 / MM1, 15 01 02 / MM1, 13 02 05* / MM2" in linie[0]
+    assert "17 01 01 / –" in linie[0] and "Miejsce magazynowania" in linie[0]
+
+
+def test_bez_brakujacych_kolumn_bez_punktu(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    for w in k["pozycje"]["odpady.wykaz"]["wiersze"]:
+        w["dane"].update(sposob="luzem", samonagrzewanie=False)
+    assert "odpady.wykaz#kolumny" not in _pozycje(_email(k))

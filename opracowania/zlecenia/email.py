@@ -130,7 +130,31 @@ def _punkty_tabeli(karta: dict, w: dict, rec: dict, excel: bool) -> list[dict]:
         else:
             tekst = f"{w['nazwa']}: proszę o potwierdzenie danych dla: {', '.join(do_potwierdzenia)}."
         punkty.append(_punkt("potwierdzenie", w["id"], tekst))
+    braki = _brakujace_kolumny(w, rec)
+    if braki:
+        grupy = "; ".join(f"{', '.join(_etykieta_kolumny(w, k) for k in kolumny)} – dla: {', '.join(wiersze)}"
+                          for kolumny, wiersze in braki.items())
+        gdzie = " w załączonej tabeli" if w["forma"] == "excel" and excel else ""
+        punkty.append(_punkt("brak", f"{w['id']}#kolumny",
+                             f"{w['nazwa']} – brakujące dane (proszę o uzupełnienie{gdzie}, o ile dotyczy): "
+                             f"{grupy}."))
     return punkty
+
+
+def _brakujace_kolumny(w: dict, rec: dict) -> dict[tuple, list[str]]:
+    """Kolumny dla kontrahenta puste w otrzymanych wierszach: {(kolumny…): [klucze wierszy]} w kolejności tabeli."""
+    kolumny = [c["klucz"] for c in w["kolumny"] if c.get("dla_kontrahenta")]
+    wynik: dict[tuple, list[str]] = {}
+    for wiersz in wiersze_aktywne(rec):
+        dane = dict(wiersz["dane"])
+        for v in wiersz.get("warianty", []):
+            for k, x in v["dane"].items():
+                if dane.get(k) is None and x is not None:
+                    dane[k] = x
+        brak = tuple(k for k in kolumny if dane.get(k) is None)
+        if brak:
+            wynik.setdefault(brak, []).append(opis_klucza(wiersz["klucz"]))
+    return wynik
 
 
 def _wyslane_klucze(karta: dict) -> set[str]:
