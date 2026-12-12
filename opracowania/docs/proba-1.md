@@ -73,3 +73,5 @@ ten plik opisuje wyłącznie działanie programu.
   skrzynka firmowa była widoczna w tej samej sesji (bez nowej sesji); wątki z kontrahentem są w niej (O13).
 - Otwarte: reguła odczytu dwóch zakładek z różnymi oznaczeniami miejsc (O1) i kierunek kontroli M1/M2 (suma mas
   poszczególnych odpadów a masa łączna).
+
+Wyniki próby 2 (ten sam materiał po poprawkach, poczta firmowa): `docs/proba-2.md`.
