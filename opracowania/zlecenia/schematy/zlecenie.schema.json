@@ -169,6 +169,18 @@
               }
             }
           }
+        },
+        "wklady": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wklad"
+          }
+        },
+        "uzasadnienie": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       }
     },
@@ -239,6 +251,12 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/wiersz"
+          }
+        },
+        "wklady": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wklad"
           }
         }
       }
@@ -429,6 +447,61 @@
           "items": {
             "type": "string"
           }
+        }
+      }
+    },
+    "wklad": {
+      "description": "Wkład jednego dokumentu lub wpisu użytkownika; z kolejnych wkładów wynika wartość, stan i warianty.",
+      "type": "object",
+      "required": [
+        "zrodlo",
+        "dokument",
+        "autor"
+      ],
+      "properties": {
+        "wartosc": {},
+        "jednostka": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "klucz": {
+          "type": "array"
+        },
+        "dane": {
+          "type": "object"
+        },
+        "zrodlo": {
+          "$ref": "#/$defs/zrodlo"
+        },
+        "dokument": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strona": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pewnosc": {
+          "$ref": "#/$defs/pewnosc"
+        },
+        "stan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/stan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "autor": {
+          "type": "string"
         }
       }
     }

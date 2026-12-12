@@ -103,3 +103,10 @@ def test_M2_wiersz_sprzeczny_tylko_w_masie_chwilowej():
                    klucz=["kod", "miejsce"], zrodlo="P", dokument="D02", strona=1, teraz=TERAZ)
     (w,) = _regula(k, "M2")
     assert w.stan == "zgodne"
+
+
+def test_M1_wiersz_nie_dotyczy_pominiety():
+    k = _karta(11)
+    K.nie_dotyczy_wiersza(k, "odpady.wykaz", ["15 01 02", "MM1"], uzasadnienie="nieprzyjmowany", teraz=TERAZ)
+    (w,) = _regula(k, "M1")
+    assert w.stan == "zgodne"

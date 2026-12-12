@@ -289,3 +289,34 @@ def test_tak_nie_nierozpoznane_niska_pewnosc(karta_operat):
         teraz=TERAZ)
     rec = karta_operat["pozycje"]["operat.zzr_zdr"]
     assert rec["wartosc"] == "chyba nie" and rec["stan"] == "niepewne"
+
+
+# --- ponowny odczyt dokumentu, wykaz bez miejsc ---------------------------------------------------
+
+def test_ponowny_odczyt_poprawia_wartosc_i_usuwa_znikniete_wiersze(karta_operat):
+    zastosuj_odczyt(karta_operat, odczyt_wniosku(), teraz=TERAZ)
+    poprawiony = odczyt_wniosku()
+    poprawiony["wartosci"] = [w for w in poprawiony["wartosci"] if w["pozycja"] == "odpady.masa_laczna_chwilowa"]
+    poprawiony["wartosci"][0]["wartosc"] = 14
+    poprawiony["wiersze"] = poprawiony["wiersze"][:2]
+    zmienione = zastosuj_odczyt(karta_operat, poprawiony, teraz=TERAZ)
+    poz = karta_operat["pozycje"]
+    assert set(zmienione) == {"odpady.masa_laczna_chwilowa", "odpady.wykaz", "operat.rodzaj_zezwolenia"}
+    masa = poz["odpady.masa_laczna_chwilowa"]
+    assert (masa["stan"], masa["wartosc"], masa["warianty"]) == ("otrzymano", 14.0, [])
+    assert [w["dane"]["kod"] for w in poz["odpady.wykaz"]["wiersze"]] == ["15 01 01", "15 01 02"]
+    assert poz["operat.rodzaj_zezwolenia"]["stan"] == "brak"
+    K.waliduj(karta_operat)
+
+
+def test_wykaz_bez_miejsc_przyjety(karta_operat, katalog_zlecenia):
+    d02 = zarejestruj(karta_operat, katalog_zlecenia, "wykaz.pdf", rodzaj="wykaz_odpadow")
+    zastosuj_odczyt(karta_operat, _odczyt("D01", "wniosek_o_zezwolenie", wiersze=[_wiersz_odpadu("150101")]),
+                    teraz=TERAZ)
+    zastosuj_odczyt(karta_operat, _odczyt(d02, "wykaz_odpadow", wiersze=[_wiersz_odpadu("150101", miejsce=None),
+                                                                         _wiersz_odpadu("170101", miejsce="")]),
+                    teraz=TERAZ)
+    wiersze = karta_operat["pozycje"]["odpady.wykaz"]["wiersze"]
+    assert [w["klucz"] for w in wiersze] == [["15 01 01", "MM1"], ["17 01 01", None]]
+    assert wiersze[0]["potwierdzenia"] == [d02]
+    K.waliduj(karta_operat)

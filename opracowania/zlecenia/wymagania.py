@@ -114,7 +114,7 @@ def _wiersze(karta: dict, id: str) -> list[dict] | None:
         return None
     if rec["stan"] == "nie_dotyczy":
         return []
-    return rec.get("wiersze") or []
+    return K.wiersze_aktywne(rec)
 
 
 def _ktorykolwiek(wiersze: list[dict] | None, warunek) -> bool | None:

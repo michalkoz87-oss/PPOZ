@@ -80,11 +80,14 @@ def _wymaganie(karta: dict, id: str) -> dict:
 
 
 def _klucz_wiersza(wymaganie: dict, tekst: str) -> list:
+    """„15 01 01|MM1” → ["15 01 01", "MM1"]; pusta część albo „–” oznacza brak (jak w stan-prac.md)."""
     wartosci = [v.strip() for v in tekst.split("|")]
     if len(wartosci) != len(wymaganie["klucz"]):
         raise BladPolecenia(f"Wiersz pozycji {wymaganie['id']} wskazuje się {len(wymaganie['klucz'])} wartościami "
                             f"({', '.join(wymaganie['klucz'])}) rozdzielonymi „|”, np. „15 01 01|MM1”")
-    return [normalizuj_kod(v) if k == "kod" else v for k, v in zip(wymaganie["klucz"], wartosci)]
+    wartosci = [None if v in ("", "–", "-") else v for v in wartosci]
+    return [normalizuj_kod(v) if k == "kod" and v is not None else v
+            for k, v in zip(wymaganie["klucz"], wartosci)]
 
 
 def _wiersz_listy(p: dict) -> str:
@@ -212,7 +215,15 @@ def p_decyzja(a):
 
 def p_nie_dotyczy(a):
     karta = _wczytaj(a.katalog)
-    _wymaganie(karta, a.pozycja)
+    wym = _wymaganie(karta, a.pozycja)
+    if a.wiersz is not None:
+        if wym["typ"] != "tabela":
+            raise BladPolecenia(f"Pozycja {a.pozycja!r} nie jest tabelą – bez --wiersz")
+        klucz = _klucz_wiersza(wym, a.wiersz)
+        K.nie_dotyczy_wiersza(karta, a.pozycja, klucz, uzasadnienie=a.uzasadnienie, teraz=a.teraz)
+        _zapisz(karta, a.katalog, a.teraz)
+        return ({"pozycja": a.pozycja, "wiersz": klucz, "stan": "nie_dotyczy"},
+                f"{a.pozycja}, wiersz {K.opis_klucza(klucz)}: nie dotyczy.")
     K.nie_dotyczy(karta, a.pozycja, uzasadnienie=a.uzasadnienie, teraz=a.teraz)
     _zapisz(karta, a.katalog, a.teraz)
     return {"pozycja": a.pozycja, "stan": "nie_dotyczy"}, f"{a.pozycja}: nie dotyczy."
@@ -332,8 +343,9 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--zrodlo", choices=K.ZRODLA)
     p.add_argument("--uzasadnienie", required=True)
 
-    p = polecenie("nie-dotyczy", p_nie_dotyczy, "oznacz pozycję jako niedotyczącą obiektu")
+    p = polecenie("nie-dotyczy", p_nie_dotyczy, "oznacz pozycję albo wiersz tabeli jako niedotyczące obiektu")
     p.add_argument("--pozycja", required=True)
+    p.add_argument("--wiersz", help="wartości klucza wiersza rozdzielone „|”, np. „15 01 01|MM1”")
     p.add_argument("--uzasadnienie", required=True)
 
     polecenie("kontrole", p_kontrole, "uruchom kontrole; wyniki do kontrole.json")

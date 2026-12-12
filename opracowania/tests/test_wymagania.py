@@ -233,3 +233,11 @@ def test_wymagania_md_zawiera_wszystkie_id(rodzaj):
     md = wymagania_md(rodzaj)
     for w in wczytaj_wymagania(rodzaj):
         assert f"`{w['id']}`" in md
+
+
+def test_ciekle_pominiete_gdy_ciekly_wiersz_nie_dotyczy():
+    k = _karta()
+    _odpad(k, "15 01 01", "stałe", "P")
+    _odpad(k, "13 02 05*", "ciekłe", "P")
+    K.nie_dotyczy_wiersza(k, "odpady.wykaz", ["13 02 05*", "M1"], uzasadnienie="nieprzyjmowany", teraz="2026-12-10T10:00")
+    assert _ids(pozycje_dla(k), "ciekle.") == []

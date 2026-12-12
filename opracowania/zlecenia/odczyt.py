@@ -267,9 +267,9 @@ def _przygotuj_wiersz(w: dict, wym: dict) -> tuple[dict, str]:
         elif kol["typ"] == "wybor" and not _opcja_poprawna(wartosc, kol.get("opcje")):
             pewnosc = "niska"
         dane[klucz] = wartosc
-    brak_klucza = [k for k in wym["klucz"] if dane.get(k) is None]
-    if brak_klucza:
-        raise ValueError(f"{gdzie}: brak wartości kolumn identyfikujących wiersz {brak_klucza}: {w['dane']}")
+    pierwsza = wym["klucz"][0]
+    if dane.get(pierwsza) is None:
+        raise ValueError(f"{gdzie}: brak wartości kolumny identyfikującej wiersz ({pierwsza}): {w['dane']}")
     return dane, pewnosc
 
 
@@ -289,6 +289,11 @@ def _bez_historii(rec: dict | None) -> str:
     if rec is None:
         return ""
     return json.dumps({k: v for k, v in rec.items() if k != "historia"}, sort_keys=True, ensure_ascii=False)
+
+
+def _ma_wklad(rec: dict, dok_id: str) -> bool:
+    return (any(c["dokument"] == dok_id for c in rec.get("wklady") or [])
+            or any(c["dokument"] == dok_id for w in rec.get("wiersze", []) for c in w.get("wklady") or []))
 
 
 def zastosuj_odczyt(karta: dict, odczyt: dict, *, teraz: str) -> list[str]:
@@ -317,7 +322,11 @@ def zastosuj_odczyt(karta: dict, odczyt: dict, *, teraz: str) -> list[str]:
     zrodlo = zrodlo_dla(rodzaj)
     stan = "do_potwierdzenia" if rodzaj == "poprzednie_opracowanie" else None
     dotkniete = {w["pozycja"] for w in odczyt["wartosci"]} | {w["pozycja"] for w in odczyt["wiersze"]}
+    dotkniete |= {id for id, rec in nowa["pozycje"].items() if _ma_wklad(rec, dok_id)}
     przed = {id: _bez_historii(nowa["pozycje"].get(id)) for id in dotkniete}
+    if _dokument(nowa, dok_id)["przeczytany"]:
+        # Ponowny odczyt zastępuje poprzedni: dokument nie może potwierdzać ani przeczyć sam sobie.
+        K.usun_wklad(nowa, dok_id, teraz=teraz)
 
     for w, wartosc, jednostka, pewnosc in wartosci:
         K.ustaw_wartosc(nowa, w["pozycja"], wartosc, jednostka=jednostka, zrodlo=zrodlo, dokument=dok_id,

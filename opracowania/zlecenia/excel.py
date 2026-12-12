@@ -16,6 +16,7 @@ from openpyxl.styles import Alignment, Font, PatternFill, Protection
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
+from . import karta as K
 from .kody import normalizuj_kod
 from .liczby import parse_liczba
 from .odczyt import dodaj_dokument, zastosuj_odczyt
@@ -213,7 +214,7 @@ def _arkusz_tabeli(ws, w: dict, karta: dict, aktualizacja: bool, etykieta_wg: st
     kolumny = _kolumny_tabeli(w, aktualizacja, etykieta_wg)
     _stylizuj_naglowek(ws, kolumny)
     rec = karta["pozycje"].get(w["id"]) or {}
-    wiersze = rec.get("wiersze", [])
+    wiersze = K.wiersze_aktywne(rec) if rec else []
     for r, wiersz in enumerate(wiersze, start=2):
         z_poprzedniego = aktualizacja and _z_poprzedniego(karta, wiersz)
         for i, k in enumerate(kolumny, start=1):
@@ -386,7 +387,7 @@ def _czytaj_tabele(ws, grupa: _GrupaMapy, wymaganie: dict, bledy: list[str]) -> 
             dwuznaczne |= dwu
             (dane_wg if k["rola"] == "wg" else dane_obecne)[klucz] = v
         dane = {**dane_wg, **{k: v for k, v in dane_obecne.items() if v is not None or k not in dane_wg}}
-        brak = [nazwy[k] for k in wymaganie["klucz"] if dane.get(k) is None]
+        brak = [nazwy[k] for k in wymaganie["klucz"][:1] if dane.get(k) is None]
         if brak:
             bledy.append(f"Arkusz „{ws.title}”, wiersz {r}: brak {', '.join(brak)} – wiersz nie może być wczytany")
             continue

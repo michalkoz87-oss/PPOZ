@@ -68,7 +68,7 @@ def pozycja(karta: dict, id: str) -> dict:
     return karta["pozycje"].setdefault(id, {
         "stan": "brak", "wartosc": None, "jednostka": None, "zrodlo": None, "dokument": None,
         "strona": None, "pewnosc": None, "warianty": [], "potwierdzenia": [], "uzasadnienie": None,
-        "historia": [],
+        "historia": [], "wklady": [],
     })
 
 
@@ -104,71 +104,106 @@ def _sprawdz_zrodlo(zrodlo: str) -> None:
         raise ValueError(f"Nieznane źródło danych: {zrodlo!r} (dozwolone: {', '.join(ZRODLA)})")
 
 
-def ustaw_wartosc(karta: dict, id: str, wartosc, *, jednostka: str | None, zrodlo: str, dokument: str | None,
-                  strona: int | None, pewnosc: str = "wysoka", stan: str | None = None, autor: str = "odczyt",
-                  teraz: str) -> str:
-    _sprawdz_zrodlo(zrodlo)
-    rec = pozycja(karta, id)
-    nowy = _wariant(wartosc, jednostka, zrodlo, dokument, strona, pewnosc)
-    opis = f"{wartosc!r} {jednostka or ''} [{zrodlo}] z {dokument or '-'}".strip()
+def _potwierdza(rec: dict, c: dict) -> bool:
+    """Czy wkład `c` zgodny z wartością rekordu podnosi stan niepewne/do_potwierdzenia do otrzymano.
 
-    if rec["stan"] in ("decyzja", "nie_dotyczy"):
-        rec["warianty"].append(nowy)
-        _historia(rec, autor, f"pominięto (stan {rec['stan']}): {opis}", teraz)
-        return rec["stan"]
+    Dokument nie potwierdza sam siebie (druga strona tego samego dokumentu to nie niezależne źródło)."""
+    inny = c["dokument"] is None or c["dokument"] != rec["dokument"]
+    return (inny and rec["stan"] in ("do_potwierdzenia", "niepewne") and c["zrodlo"] in _ZRODLA_POTWIERDZAJACE
+            and c["pewnosc"] != "niska" and c["stan"] != "do_potwierdzenia")
 
+
+def _dopisz_potwierdzenie(rec: dict, c: dict) -> None:
+    if c["dokument"] and c["dokument"] != rec["dokument"] and c["dokument"] not in rec["potwierdzenia"]:
+        rec["potwierdzenia"].append(c["dokument"])
+
+
+# --- pozycje z jedną wartością ---------------------------------------------------------------------
+# Każdy wkład (odczyt dokumentu, wpis użytkownika) zostaje w `wklady`; pola wartości, stan, warianty
+# i potwierdzenia wynikają z kolejnych wkładów. Ponowny odczyt dokumentu usuwa jego wkłady
+# (`usun_wklad`) i odtwarza pozycję z pozostałych.
+
+def _dolacz_do_pozycji(rec: dict, c: dict) -> str:
+    nowy = _wariant(c["wartosc"], c["jednostka"], c["zrodlo"], c["dokument"], c["strona"], c["pewnosc"])
     if rec["stan"] == "brak" and rec["wartosc"] is None and not rec["warianty"]:
-        rec.update(wartosc=wartosc, jednostka=jednostka, zrodlo=zrodlo, dokument=dokument, strona=strona,
-                   pewnosc=pewnosc)
-        rec["stan"] = stan or ("niepewne" if pewnosc == "niska" else "otrzymano")
-        _historia(rec, autor, f"ustawiono {opis}", teraz)
-        return rec["stan"]
-
+        rec.update(wartosc=c["wartosc"], jednostka=c["jednostka"], zrodlo=c["zrodlo"], dokument=c["dokument"],
+                   strona=c["strona"], pewnosc=c["pewnosc"])
+        rec["stan"] = c["stan"] or ("niepewne" if c["pewnosc"] == "niska" else "otrzymano")
+        return "ustawiono"
     if rec["stan"] == "sprzeczne":
-        for w in rec["warianty"]:
-            if w["dokument"] == dokument:
-                w.update(nowy)
-                break
-        else:
-            rec["warianty"].append(nowy)
-        _historia(rec, autor, f"wariant {opis}", teraz)
-        return rec["stan"]
-
-    if dokument is not None and dokument == rec["dokument"]:
-        rec.update(wartosc=wartosc, jednostka=jednostka, zrodlo=zrodlo, strona=strona, pewnosc=pewnosc)
-        if stan:
-            rec["stan"] = stan
-        elif pewnosc == "niska":
-            rec["stan"] = "niepewne"
-        elif rec["stan"] == "niepewne":
+        rec["warianty"].append(nowy)
+        return "wariant"
+    if rowne(rec["wartosc"], rec["jednostka"], c["wartosc"], c["jednostka"]):
+        if _potwierdza(rec, c):
             rec["stan"] = "otrzymano"
-        _historia(rec, autor, f"zastąpiono {opis}", teraz)
-        return rec["stan"]
-
-    if rowne(rec["wartosc"], rec["jednostka"], wartosc, jednostka):
-        if dokument and dokument not in rec["potwierdzenia"]:
-            rec["potwierdzenia"].append(dokument)
-        if (rec["stan"] in ("do_potwierdzenia", "niepewne") and zrodlo in _ZRODLA_POTWIERDZAJACE
-                and pewnosc != "niska" and stan != "do_potwierdzenia"):
-            rec["stan"] = "otrzymano"
-        _historia(rec, autor, f"potwierdzono {opis}", teraz)
-        return rec["stan"]
-
+        _dopisz_potwierdzenie(rec, c)
+        return "potwierdzono"
     rec["warianty"] = [_wariant(rec["wartosc"], rec["jednostka"], rec["zrodlo"], rec["dokument"], rec["strona"],
                                 rec["pewnosc"]), nowy]
     rec["stan"] = "sprzeczne"
-    _historia(rec, autor, f"sprzeczność: {opis}", teraz)
+    return "sprzeczność:"
+
+
+def _odtworz_pozycje(rec: dict) -> None:
+    rec.update(stan="brak", wartosc=None, jednostka=None, zrodlo=None, dokument=None, strona=None, pewnosc=None,
+               warianty=[], potwierdzenia=[])
+    for c in rec["wklady"]:
+        _dolacz_do_pozycji(rec, c)
+
+
+def ustaw_wartosc(karta: dict, id: str, wartosc, *, jednostka: str | None, zrodlo: str, dokument: str | None,
+                  strona: int | None, pewnosc: str = "wysoka", stan: str | None = None, autor: str = "odczyt",
+                  teraz: str) -> str:
+    """Dopisuje wkład do pozycji. Wpis użytkownika bez dokumentu zastępuje jego wcześniejszy wpis z tym
+    samym źródłem (poprawka), zamiast tworzyć sprzeczność z samym sobą."""
+    _sprawdz_zrodlo(zrodlo)
+    rec = pozycja(karta, id)
+    wklady = rec.setdefault("wklady", [])
+    c = {"wartosc": wartosc, "jednostka": jednostka, "zrodlo": zrodlo, "dokument": dokument, "strona": strona,
+         "pewnosc": pewnosc, "stan": stan, "autor": autor}
+    opis = f"{wartosc!r} {jednostka or ''} [{zrodlo}] z {dokument or '-'}".replace("  ", " ")
+
+    if rec["stan"] in ("decyzja", "nie_dotyczy"):
+        wklady.append(c)
+        rec["warianty"].append(_wariant(wartosc, jednostka, zrodlo, dokument, strona, pewnosc))
+        _historia(rec, autor, f"pominięto (stan {rec['stan']}): {opis}", teraz)
+        return rec["stan"]
+
+    def wlasny(w):
+        return w["autor"] == "uzytkownik" and w["dokument"] is None and w["zrodlo"] == zrodlo
+
+    if autor == "uzytkownik" and dokument is None and any(wlasny(w) for w in wklady):
+        wklady[:] = [w for w in wklady if not wlasny(w)] + [c]
+        _odtworz_pozycje(rec)
+        _historia(rec, autor, f"poprawiono {opis}", teraz)
+        return rec["stan"]
+
+    wklady.append(c)
+    _historia(rec, autor, f"{_dolacz_do_pozycji(rec, c)} {opis}", teraz)
     return rec["stan"]
 
+
+# --- tabele (pozycje z wierszami) ------------------------------------------------------------------
 
 def _stan_tabeli(rec: dict) -> str:
     if rec["stan"] in ("decyzja", "nie_dotyczy"):
         return rec["stan"]
-    stany = {w["stan"] for w in rec["wiersze"]}
+    aktywne = wiersze_aktywne(rec)
+    stany = {w["stan"] for w in aktywne}
     for s in ("sprzeczne", "niepewne", "do_potwierdzenia"):
         if s in stany:
             return s
-    return "otrzymano" if rec["wiersze"] else "brak"
+    return "otrzymano" if aktywne else "brak"
+
+
+def wiersze_aktywne(rec: dict) -> list[dict]:
+    """Wiersze tabeli bez wyłączonych przez użytkownika („nie dotyczy”)."""
+    return [w for w in rec.get("wiersze", []) if w["stan"] != "nie_dotyczy"]
+
+
+def opis_klucza(klucz: list) -> str:
+    """Klucz wiersza do tekstu, np. „15 01 01 / MM1”; brakująca część jako „–”."""
+    return " / ".join("–" if v is None else str(v) for v in klucz)
 
 
 def kolumny_sprzeczne(wiersz: dict) -> list[str]:
@@ -187,66 +222,149 @@ def _dane_rowne(stare: dict, nowe: dict) -> bool:
                and stare[k] is not None)
 
 
+def _uzupelnij(dane: dict, nowe: dict) -> None:
+    for k, v in nowe.items():
+        if dane.get(k) is None and v is not None:
+            dane[k] = v
+
+
+def _klucz_rowny(a: list, b: list) -> bool:
+    return len(a) == len(b) and all((x is None) == (y is None) and (x is None or rowne(x, None, y, None))
+                                    for x, y in zip(a, b))
+
+
+def _klucz_zgodny(a: list, b: list) -> bool:
+    return len(a) == len(b) and all(x is None or y is None or rowne(x, None, y, None) for x, y in zip(a, b))
+
+
+def _dopasuj_wiersz(wiersze: list, klucz: list) -> tuple[dict | None, bool]:
+    """Wiersz o tym samym kluczu; inaczej jedyny wiersz o kluczu zgodnym (brakujące kolumny klucza
+    uzupełniają się wzajemnie). Zwraca też, czy dopasowanie było niejednoznaczne."""
+    for w in wiersze:
+        if _klucz_rowny(w["klucz"], klucz):
+            return w, False
+    zgodne = [w for w in wiersze if _klucz_zgodny(w["klucz"], klucz)]
+    if len(zgodne) == 1:
+        return zgodne[0], False
+    return None, len(zgodne) > 1
+
+
+def _wariant_wiersza(c: dict) -> dict:
+    return {"dane": dict(c["dane"]), "zrodlo": c["zrodlo"], "dokument": c["dokument"], "strona": c["strona"]}
+
+
+def _znajdz_wiersz(rec: dict, id: str, klucz: list) -> dict:
+    for w in rec.get("wiersze", []):
+        if _klucz_rowny(w["klucz"], list(klucz)):
+            return w
+    raise ValueError(f"Pozycja {id} nie ma wiersza {' / '.join('–' if v is None else str(v) for v in klucz)}")
+
+
+def _dolacz_do_wiersza(wiersz: dict, c: dict, dotychczasowe: list) -> str:
+    """Dołącza wkład `c` (ostatni z `dotychczasowe`) do wiersza o stanie innym niż decyzja/nie_dotyczy."""
+    for i, v in enumerate(c["klucz"]):
+        if wiersz["klucz"][i] is None and v is not None:
+            wiersz["klucz"][i] = v
+    if wiersz["stan"] == "sprzeczne":
+        wiersz["warianty"].append(_wariant_wiersza(c))
+        _uzupelnij(wiersz["dane"], c["dane"])
+        return "wariant"
+    if _dane_rowne(wiersz["dane"], c["dane"]):
+        _uzupelnij(wiersz["dane"], c["dane"])
+        if _potwierdza(wiersz, c):
+            wiersz["stan"] = "otrzymano"
+        _dopisz_potwierdzenie(wiersz, c)
+        return "potwierdzono"
+    _uzupelnij(wiersz["dane"], c["dane"])
+    wiersz["warianty"] = [_wariant_wiersza(w) for w in dotychczasowe]
+    wiersz["stan"] = "sprzeczne"
+    return "sprzeczność:"
+
+
+def _odtworz_wiersz(wiersz: dict) -> None:
+    pierwszy, *reszta = wiersz["wklady"]
+    wiersz.update(klucz=list(pierwszy["klucz"]), dane=dict(pierwszy["dane"]), zrodlo=pierwszy["zrodlo"],
+                  dokument=pierwszy["dokument"], strona=pierwszy["strona"], pewnosc=pierwszy["pewnosc"],
+                  potwierdzenia=[], warianty=[],
+                  stan=pierwszy["stan"] or ("niepewne" if pierwszy["pewnosc"] == "niska" else "otrzymano"))
+    for i, c in enumerate(reszta, start=2):
+        _dolacz_do_wiersza(wiersz, c, wiersz["wklady"][:i])
+
+
 def dodaj_wiersz(karta: dict, id: str, dane: dict, *, klucz: list[str], zrodlo: str, dokument: str | None,
                  strona: int | None, pewnosc: str = "wysoka", stan: str | None = None, autor: str = "odczyt",
                  teraz: str) -> str:
+    """Dopisuje wkład wiersza tabeli. Wymagana jest pierwsza kolumna klucza; pozostałe mogą być puste
+    (np. wykaz kodów bez miejsc magazynowania) – wtedy wiersz łączy się z jedynym zgodnym wierszem,
+    a przy kilku zgodnych powstaje osobny wiersz niepewny."""
     _sprawdz_zrodlo(zrodlo)
     rec = pozycja(karta, id)
     rec.setdefault("wiersze", [])
     wartosci_klucza = [dane.get(k) for k in klucz]
-    if any(v is None for v in wartosci_klucza):
-        raise ValueError(f"Wiersz pozycji {id} bez wartości klucza {klucz}: {dane}")
-    opis = f"wiersz {wartosci_klucza} [{zrodlo}] z {dokument or '-'}"
+    if wartosci_klucza[0] is None:
+        raise ValueError(f"Wiersz pozycji {id} bez wartości pierwszej kolumny klucza ({klucz[0]}): {dane}")
+    wiersz, niejednoznaczny = _dopasuj_wiersz(rec["wiersze"], wartosci_klucza)
+    if niejednoznaczny:
+        pewnosc = "niska"
+    c = {"klucz": wartosci_klucza, "dane": dict(dane), "zrodlo": zrodlo, "dokument": dokument, "strona": strona,
+         "pewnosc": pewnosc, "stan": stan, "autor": autor}
+    opis = (f"wiersz {' / '.join('–' if v is None else str(v) for v in wartosci_klucza)} [{zrodlo}] "
+            f"z {dokument or '-'}")
 
-    wiersz = next((w for w in rec["wiersze"] if len(w["klucz"]) == len(wartosci_klucza)
-                   and all(rowne(a, None, b, None) for a, b in zip(w["klucz"], wartosci_klucza))), None)
     if wiersz is None:
-        wiersz = {"klucz": wartosci_klucza, "dane": dict(dane), "zrodlo": zrodlo, "dokument": dokument,
+        wiersz = {"klucz": list(wartosci_klucza), "dane": dict(dane), "zrodlo": zrodlo, "dokument": dokument,
                   "strona": strona, "pewnosc": pewnosc, "potwierdzenia": [], "warianty": [],
-                  "stan": stan or ("niepewne" if pewnosc == "niska" else "otrzymano")}
+                  "stan": stan or ("niepewne" if pewnosc == "niska" else "otrzymano"), "wklady": [c]}
         rec["wiersze"].append(wiersz)
-        _historia(rec, autor, f"dodano {opis}", teraz)
-    elif wiersz["stan"] == "decyzja":
-        wiersz["warianty"].append({"dane": dict(dane), "zrodlo": zrodlo, "dokument": dokument, "strona": strona})
-        _historia(rec, autor, f"pominięto (wiersz rozstrzygnięty decyzją): {opis}", teraz)
-    elif wiersz["stan"] == "sprzeczne":
-        for w in wiersz["warianty"]:
-            if w["dokument"] == dokument:
-                w.update(dane=dict(dane), zrodlo=zrodlo, strona=strona)
-                break
-        else:
-            wiersz["warianty"].append({"dane": dict(dane), "zrodlo": zrodlo, "dokument": dokument, "strona": strona})
-        _historia(rec, autor, f"wariant {opis}", teraz)
-    elif dokument is not None and dokument == wiersz["dokument"]:
-        wiersz.update(dane=dict(dane), zrodlo=zrodlo, strona=strona, pewnosc=pewnosc)
-        if stan:
-            wiersz["stan"] = stan
-        elif pewnosc == "niska":
-            wiersz["stan"] = "niepewne"
-        elif wiersz["stan"] == "niepewne":
-            wiersz["stan"] = "otrzymano"
-        _historia(rec, autor, f"zastąpiono {opis}", teraz)
-    elif _dane_rowne(wiersz["dane"], dane):
-        for k, v in dane.items():
-            if wiersz["dane"].get(k) is None and v is not None:
-                wiersz["dane"][k] = v
-        if dokument and dokument not in wiersz["potwierdzenia"]:
-            wiersz["potwierdzenia"].append(dokument)
-        if (wiersz["stan"] in ("do_potwierdzenia", "niepewne") and zrodlo in _ZRODLA_POTWIERDZAJACE
-                and pewnosc != "niska" and stan != "do_potwierdzenia"):
-            wiersz["stan"] = "otrzymano"
-        _historia(rec, autor, f"potwierdzono {opis}", teraz)
+        dopisek = " (klucz niejednoznaczny – kilka pasujących wierszy)" if niejednoznaczny else ""
+        _historia(rec, autor, f"dodano {opis}{dopisek}", teraz)
+    elif wiersz["stan"] in ("decyzja", "nie_dotyczy"):
+        wiersz.setdefault("wklady", []).append(c)
+        wiersz["warianty"].append(_wariant_wiersza(c))
+        _historia(rec, autor, f"pominięto (wiersz w stanie {wiersz['stan']}): {opis}", teraz)
     else:
-        wiersz["warianty"] = [
-            {"dane": dict(wiersz["dane"]), "zrodlo": wiersz["zrodlo"], "dokument": wiersz["dokument"],
-             "strona": wiersz.get("strona")},
-            {"dane": dict(dane), "zrodlo": zrodlo, "dokument": dokument, "strona": strona},
-        ]
-        wiersz["stan"] = "sprzeczne"
-        _historia(rec, autor, f"sprzeczność: {opis}", teraz)
+        wiersz.setdefault("wklady", []).append(c)
+        _historia(rec, autor, f"{_dolacz_do_wiersza(wiersz, c, wiersz['wklady'])} {opis}", teraz)
 
     rec["stan"] = _stan_tabeli(rec)
     return wiersz["stan"]
+
+
+def usun_wklad(karta: dict, dokument: str, *, teraz: str, autor: str = "odczyt") -> None:
+    """Usuwa z karty wszystko, co wniósł dokument (przed jego ponownym odczytem), i odtwarza pozycje
+    z pozostałych wkładów. Decyzji użytkownika i „nie dotyczy” nie zmienia – odpadają tylko warianty
+    i potwierdzenia z tego dokumentu."""
+    for rec in karta["pozycje"].values():
+        zmiana = False
+        wklady = rec.get("wklady") or []
+        if any(c["dokument"] == dokument for c in wklady):
+            zmiana = True
+            rec["wklady"] = [c for c in wklady if c["dokument"] != dokument]
+            if rec["stan"] in ("decyzja", "nie_dotyczy"):
+                rec["warianty"] = [w for w in rec["warianty"] if w["dokument"] != dokument]
+                rec["potwierdzenia"] = [d for d in rec["potwierdzenia"] if d != dokument]
+            else:
+                _odtworz_pozycje(rec)
+        if "wiersze" in rec:
+            zostaja = []
+            for w in rec["wiersze"]:
+                wk = w.get("wklady")
+                if wk is None or not any(c["dokument"] == dokument for c in wk):
+                    zostaja.append(w)
+                    continue
+                zmiana = True
+                w["wklady"] = [c for c in wk if c["dokument"] != dokument]
+                if w["stan"] in ("decyzja", "nie_dotyczy"):
+                    w["warianty"] = [v for v in w["warianty"] if v["dokument"] != dokument]
+                    w["potwierdzenia"] = [d for d in w.get("potwierdzenia", []) if d != dokument]
+                    zostaja.append(w)
+                elif w["wklady"]:
+                    _odtworz_wiersz(w)
+                    zostaja.append(w)
+            rec["wiersze"] = zostaja
+            rec["stan"] = _stan_tabeli(rec)
+        if zmiana:
+            _historia(rec, autor, f"usunięto wkład dokumentu {dokument} (ponowny odczyt)", teraz)
 
 
 def decyzja(karta: dict, id: str, *, wartosc=None, wariant: int | None = None, uzasadnienie: str, teraz: str,
@@ -260,8 +378,10 @@ def decyzja(karta: dict, id: str, *, wartosc=None, wariant: int | None = None, u
         rec.update(wartosc=w["wartosc"], jednostka=w.get("jednostka"), zrodlo=w["zrodlo"],
                    dokument=w["dokument"], strona=w.get("strona"))
     elif wartosc is not None:
-        if zrodlo is not None:
-            _sprawdz_zrodlo(zrodlo)
+        if zrodlo is None:
+            raise ValueError("Decyzja z wartością podaną wprost wymaga źródła danych (--zrodlo: "
+                             f"{', '.join(ZRODLA)})")
+        _sprawdz_zrodlo(zrodlo)
         rec.update(wartosc=wartosc, jednostka=jednostka, zrodlo=zrodlo, dokument=None, strona=None)
     else:
         raise ValueError("Decyzja wymaga wartości albo numeru wariantu")
@@ -271,19 +391,32 @@ def decyzja(karta: dict, id: str, *, wartosc=None, wariant: int | None = None, u
 
 
 def decyzja_wiersza(karta: dict, id: str, klucz: list, *, wariant: int, uzasadnienie: str, teraz: str) -> None:
-    """Rozstrzygnięcie użytkownika dla wiersza tabeli: wybór wariantu (numer od 1); wiersz dostaje stan „decyzja”."""
+    """Rozstrzygnięcie użytkownika dla wiersza tabeli: wybór wariantu (numer od 1); wiersz dostaje stan „decyzja”.
+
+    Kolumny, których wybrany wariant nie podaje, zostają z pozostałych wkładów."""
     rec = pozycja(karta, id)
-    wiersz = next((w for w in rec.get("wiersze", []) if len(w["klucz"]) == len(klucz)
-                   and all(rowne(a, None, b, None) for a, b in zip(w["klucz"], klucz))), None)
-    if wiersz is None:
-        raise ValueError(f"Pozycja {id} nie ma wiersza {' / '.join(map(str, klucz))}")
+    wiersz = _znajdz_wiersz(rec, id, klucz)
     if not 1 <= wariant <= len(wiersz["warianty"]):
         raise ValueError(f"Wiersz {' / '.join(map(str, klucz))} pozycji {id} nie ma wariantu nr {wariant}")
     w = wiersz["warianty"][wariant - 1]
-    wiersz.update(dane=dict(w["dane"]), zrodlo=w["zrodlo"], dokument=w["dokument"], strona=w.get("strona"),
+    dane = {k: v for k, v in w["dane"].items() if v is not None}
+    for inny in wiersz["warianty"]:
+        _uzupelnij(dane, inny["dane"])
+    for k in w["dane"]:
+        dane.setdefault(k, None)
+    wiersz.update(dane=dane, zrodlo=w["zrodlo"], dokument=w["dokument"], strona=w.get("strona"),
                   stan="decyzja", uzasadnienie=uzasadnienie)
     rec["stan"] = _stan_tabeli(rec)
     _historia(rec, "uzytkownik", f"decyzja dla wiersza {wiersz['klucz']}: wariant {wariant} – {uzasadnienie}", teraz)
+
+
+def nie_dotyczy_wiersza(karta: dict, id: str, klucz: list, *, uzasadnienie: str, teraz: str) -> None:
+    """Użytkownik wyłącza wiersz tabeli (np. kod odpadu już nieprzyjmowany); dalsze odczyty go nie zmieniają."""
+    rec = pozycja(karta, id)
+    wiersz = _znajdz_wiersz(rec, id, klucz)
+    wiersz.update(stan="nie_dotyczy", uzasadnienie=uzasadnienie)
+    rec["stan"] = _stan_tabeli(rec)
+    _historia(rec, "uzytkownik", f"wiersz {wiersz['klucz']} nie dotyczy – {uzasadnienie}", teraz)
 
 
 def nie_dotyczy(karta: dict, id: str, *, uzasadnienie: str, teraz: str) -> None:

@@ -132,3 +132,14 @@ def test_puste_sekcje():
     for tytul in ("Decyzje użytkownika", "Przyjęte dane", "Otwarte: sprzeczności", "Otwarte: do potwierdzenia",
                   "Wyniki kontroli"):
         assert _sekcja(md, tytul).strip() == "(brak)", tytul
+
+
+def test_wiersz_nie_dotyczy_w_decyzjach_i_klucz_bez_miejsca(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    K.nie_dotyczy_wiersza(k, "odpady.wykaz", ["15 01 02", "MM1"], uzasadnienie="nieprzyjmowany", teraz=TERAZ)
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "17 01 01", "miejsce": None, "masa_chwilowa": 1},
+                   klucz=["kod", "miejsce"], zrodlo="P", dokument="D01", strona=2, pewnosc="niska", teraz=TERAZ)
+    md = _stan(k)
+    assert "wiersz 15 01 02 / MM1: nie dotyczy – nieprzyjmowany" in _sekcja(md, "Decyzje użytkownika")
+    assert "15 01 02" not in _sekcja(md, "Przyjęte dane")
+    assert "wiersz 17 01 01 / –" in _sekcja(md, "Otwarte: do potwierdzenia") and "None" not in md

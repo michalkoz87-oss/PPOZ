@@ -252,3 +252,22 @@ def test_aktualizacja_zmiana_daje_sprzeczne(katalog_zlecenia, karta_operat_aktua
     assert wiersze[("15 01 01", "MM1")]["warianty"][1]["dane"]["masa_chwilowa"] == 11
     assert wiersze[("15 01 02", "MM1")]["stan"] == "otrzymano"
     assert k["pozycje"]["odpady.masa_laczna_chwilowa"]["stan"] == "sprzeczne"
+
+
+def test_wiersz_nie_dotyczy_nie_trafia_do_tabeli_a_wiersz_bez_miejsca_wraca(katalog_zlecenia, karta_operat):
+    from zlecenia import karta as K
+    _po_wniosku(karta_operat)
+    K.nie_dotyczy_wiersza(karta_operat, "odpady.wykaz", ["15 01 02", "MM1"], uzasadnienie="x", teraz=TERAZ)
+    plik = utworz_tabele(karta_operat, katalog_zlecenia, teraz=TERAZ)
+    wb = openpyxl.load_workbook(plik)
+    ws = _arkusz(wb, "Wykaz odpadów")
+    kod = _kolumna(ws, "Kod odpadu")
+    kody = [ws.cell(r, kod).value for r in range(2, ws.max_row + 1)]
+    assert [x for x in kody if x] == ["15 01 01", "13 02 05*"]
+    nowy = ws.max_row + 1
+    ws.cell(nowy, kod).value = "170101"
+    ws.cell(nowy, _kolumna(ws, "Masa magazynowana")).value = 1
+    wb.save(plik)
+    wczytaj_tabele(karta_operat, katalog_zlecenia, plik, teraz=TERAZ)
+    klucze = [w["klucz"] for w in karta_operat["pozycje"]["odpady.wykaz"]["wiersze"]]
+    assert ["17 01 01", None] in klucze

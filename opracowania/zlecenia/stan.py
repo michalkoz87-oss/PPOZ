@@ -1,7 +1,7 @@
 """Plik `stan-prac.md`: metryka, decyzje, przyjęte dane, otwarte punkty i wyniki kontroli – do czytania przez autora."""
 import datetime as dt
 
-from .karta import kolumny_sprzeczne
+from .karta import kolumny_sprzeczne, opis_klucza
 from .kontrole import Wynik, fmt
 from .wymagania import FORMY, NAZWY_RODZAJOW, opis_warunku, pozycje_dla, wczytaj_wymagania
 
@@ -63,7 +63,7 @@ def _etykieta(kolumna: dict) -> str:
 
 
 def _klucz(wiersz: dict) -> str:
-    return " / ".join(str(k) for k in wiersz["klucz"])
+    return opis_klucza(wiersz["klucz"])
 
 
 def _lista(linie: list[str]) -> list[str]:
@@ -126,6 +126,9 @@ def _decyzje(karta: dict, wymagania: list[dict]) -> list[str]:
             if wiersz["stan"] == "decyzja":
                 skad = _dokument(karta, wiersz["dokument"]) if wiersz["dokument"] else f"[{wiersz['zrodlo']}]"
                 linie.append(f"- {_naglowek(w)}, wiersz {_klucz(wiersz)}: wariant z {skad} – "
+                             f"{wiersz.get('uzasadnienie') or ''}".rstrip(" –"))
+            elif wiersz["stan"] == "nie_dotyczy":
+                linie.append(f"- {_naglowek(w)}, wiersz {_klucz(wiersz)}: nie dotyczy – "
                              f"{wiersz.get('uzasadnienie') or ''}".rstrip(" –"))
     return _lista(linie)
 

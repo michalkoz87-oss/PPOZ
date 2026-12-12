@@ -73,7 +73,7 @@ def wiersze(karta: dict, id: str) -> list[Wiersz] | None:
     if rec["stan"] == "nie_dotyczy":
         return []
     wynik = []
-    for w in rec.get("wiersze", []):
+    for w in K.wiersze_aktywne(rec):
         dane, sprzeczne = dict(w["dane"]), set()
         if w["stan"] == "sprzeczne" and w.get("warianty"):
             sprzeczne = set(K.kolumny_sprzeczne(w))

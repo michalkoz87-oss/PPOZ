@@ -215,3 +215,21 @@ def test_sprzeczny_wiersz_tylko_rozne_kolumny(karta_operat_po_wniosku, katalog_z
     linia = next(l for l in _email(karta_operat_po_wniosku)["tekst"].splitlines() if "15 01 01 / MM1" in l)
     assert "Masa magazynowana w tym samym czasie (Mg): 7 (wniosek.pdf), 8 (wykaz.pdf)" in linia
     assert "Nazwa odpadu" not in linia and "brak" not in linia
+
+
+def test_wiersz_nie_dotyczy_i_klucz_bez_miejsca(karta_operat_po_wniosku, katalog_zlecenia):
+    k = karta_operat_po_wniosku
+    plik = katalog_zlecenia.parent / "zrodla" / "wykaz.pdf"
+    plik.write_bytes(b"wykaz")
+    d02 = dodaj_dokument(k, katalog_zlecenia, plik, skad="test", data_otrzymania="2026-12-10")
+    zastosuj_odczyt(k, {
+        "dokument": d02, "rodzaj": "wykaz_odpadow", "nazwa_zakladu": None, "data_dokumentu": None,
+        "uwagi_jakosci": [], "wartosci": [],
+        "wiersze": [{"pozycja": "odpady.wykaz", "strona": 1, "pewnosc": "wysoka",
+                     "dane": {"kod": "15 01 01", "miejsce": "MM1", "masa_chwilowa": 8}},
+                    {"pozycja": "odpady.wykaz", "strona": 1, "pewnosc": "niska",
+                     "dane": {"kod": "17 01 01", "miejsce": None, "masa_chwilowa": 1}}]}, teraz=TERAZ)
+    K.nie_dotyczy_wiersza(k, "odpady.wykaz", ["15 01 01", "MM1"], uzasadnienie="nieprzyjmowany", teraz=TERAZ)
+    tekst = _email(k)["tekst"]
+    assert "15 01 01 / MM1" not in tekst
+    assert "17 01 01 / –" in tekst and "None" not in tekst

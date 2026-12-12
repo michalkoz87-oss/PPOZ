@@ -48,12 +48,21 @@ def test_pewnosc_niska_daje_niepewne():
                            pewnosc="niska", teraz=T) == "niepewne"
 
 
-def test_ten_sam_dokument_zastepuje():
+def test_ten_sam_dokument_dwie_rozne_wartosci_sprzeczne():
     k = nowa()
-    K.ustaw_wartosc(k, "a", 12, jednostka="Mg", zrodlo="P", dokument="D01", strona=1, teraz=T)
-    stan = K.ustaw_wartosc(k, "a", 13, jednostka="Mg", zrodlo="P", dokument="D01", strona=1, teraz=T)
+    K.ustaw_wartosc(k, "a", 12, jednostka="Mg", zrodlo="P", dokument="D01", strona=3, teraz=T)
+    stan = K.ustaw_wartosc(k, "a", 13, jednostka="Mg", zrodlo="P", dokument="D01", strona=9, teraz=T)
     p = k["pozycje"]["a"]
-    assert stan == "otrzymano" and p["wartosc"] == 13 and p["warianty"] == []
+    assert stan == "sprzeczne"
+    assert [(w["dokument"], w["strona"], w["wartosc"]) for w in p["warianty"]] == [("D01", 3, 12), ("D01", 9, 13)]
+
+
+def test_ten_sam_dokument_ta_sama_wartosc_nie_potwierdza_sam_siebie():
+    k = nowa()
+    K.ustaw_wartosc(k, "a", 12, jednostka="Mg", zrodlo="P", dokument="D01", strona=3, teraz=T)
+    K.ustaw_wartosc(k, "a", 12, jednostka="Mg", zrodlo="P", dokument="D01", strona=9, teraz=T)
+    p = k["pozycje"]["a"]
+    assert p["stan"] == "otrzymano" and p["potwierdzenia"] == []
 
 
 def test_rowna_wartosc_w_innych_jednostkach_potwierdza():
@@ -148,14 +157,20 @@ def test_wiersz_o_tym_samym_kluczu_z_innego_dokumentu_sprzeczny():
     assert len(p["wiersze"]) == 1 and len(p["wiersze"][0]["warianty"]) == 2
 
 
-def test_wiersz_ten_sam_dokument_zastepuje():
+def test_wiersz_ten_sam_dokument_dwa_razy():
     k = nowa()
     kl = ["kod", "miejsce"]
-    for m in (7, 8):
+    for m, strona in ((7, 2), (8, 8)):
         K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "15 01 01", "miejsce": "MM1", "masa_chwilowa": m},
-                       klucz=kl, zrodlo="P", dokument="D01", strona=1, teraz=T)
+                       klucz=kl, zrodlo="P", dokument="D01", strona=strona, teraz=T)
     w = k["pozycje"]["odpady.wykaz"]["wiersze"]
-    assert len(w) == 1 and w[0]["dane"]["masa_chwilowa"] == 8 and w[0]["stan"] == "otrzymano"
+    assert len(w) == 1 and w[0]["stan"] == "sprzeczne" and K.kolumny_sprzeczne(w[0]) == ["masa_chwilowa"]
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "15 01 02", "miejsce": "MM1", "masa_chwilowa": 2},
+                   klucz=kl, zrodlo="P", dokument="D01", strona=2, teraz=T)
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "15 01 02", "miejsce": "MM1", "postac": "stałe"},
+                   klucz=kl, zrodlo="P", dokument="D01", strona=5, teraz=T)
+    w2 = k["pozycje"]["odpady.wykaz"]["wiersze"][1]
+    assert w2["stan"] == "otrzymano" and w2["dane"]["postac"] == "stałe" and w2["potwierdzenia"] == []
 
 
 def test_zapis_odrzuca_nieznany_stan(tmp_path):
@@ -225,3 +240,165 @@ def test_kolumny_sprzeczne_pomijaja_puste():
     wiersz = karta["pozycje"]["odpady.wykaz"]["wiersze"][0]
     assert wiersz["stan"] == "sprzeczne"
     assert K.kolumny_sprzeczne(wiersz) == ["masa_chwilowa"]
+
+
+# --- wkłady dokumentów: ponowny odczyt, poprawki użytkownika, wiersze bez pełnego klucza -----------
+
+KL = ["kod", "miejsce"]
+
+
+def _wiersz(k, dok, kod="15 01 01", miejsce="MM1", zrodlo="P", **dane):
+    return K.dodaj_wiersz(k, "odpady.wykaz", {"kod": kod, "miejsce": miejsce, **dane}, klucz=KL, zrodlo=zrodlo,
+                          dokument=dok, strona=1, teraz=T)
+
+
+def test_usun_wklad_promuje_potwierdzenie():
+    k = nowa()
+    K.ustaw_wartosc(k, "a", 12, jednostka="Mg", zrodlo="P", dokument="D01", strona=3, teraz=T)
+    K.ustaw_wartosc(k, "a", 12, jednostka="Mg", zrodlo="K", dokument="D02", strona=1, teraz=T)
+    K.usun_wklad(k, "D01", teraz=T)
+    p = k["pozycje"]["a"]
+    assert (p["stan"], p["wartosc"], p["dokument"], p["zrodlo"], p["strona"]) == ("otrzymano", 12, "D02", "K", 1)
+    assert p["potwierdzenia"] == [] and "D01" in p["historia"][-1]["zmiana"]
+
+
+def test_usun_wklad_jedynego_dokumentu_daje_brak():
+    k = nowa()
+    K.ustaw_wartosc(k, "a", 12, jednostka="Mg", zrodlo="P", dokument="D01", strona=3, teraz=T)
+    K.usun_wklad(k, "D01", teraz=T)
+    p = k["pozycje"]["a"]
+    assert (p["stan"], p["wartosc"], p["dokument"]) == ("brak", None, None)
+
+
+def test_usun_wklad_rozwiazuje_sprzecznosc_tylko_gdy_zostaje_jeden_wariant():
+    k = nowa()
+    K.ustaw_wartosc(k, "a", 12, jednostka="Mg", zrodlo="P", dokument="D01", strona=None, teraz=T)
+    K.ustaw_wartosc(k, "a", 15, jednostka="Mg", zrodlo="P", dokument="D02", strona=None, teraz=T)
+    K.usun_wklad(k, "D02", teraz=T)
+    p = k["pozycje"]["a"]
+    assert (p["stan"], p["wartosc"], p["warianty"]) == ("otrzymano", 12, [])
+
+
+def test_usun_wklad_zachowuje_stan_poprzedniego_opracowania():
+    k = nowa()
+    K.ustaw_wartosc(k, "a", 12, jednostka="Mg", zrodlo="P", dokument="D01", strona=None, stan="do_potwierdzenia",
+                    teraz=T)
+    K.ustaw_wartosc(k, "a", 12, jednostka="Mg", zrodlo="K", dokument="D02", strona=None, teraz=T)
+    assert k["pozycje"]["a"]["stan"] == "otrzymano"
+    K.usun_wklad(k, "D02", teraz=T)
+    assert k["pozycje"]["a"]["stan"] == "do_potwierdzenia"
+
+
+def test_usun_wklad_nie_rusza_decyzji():
+    k = nowa()
+    K.ustaw_wartosc(k, "a", 12, jednostka="Mg", zrodlo="P", dokument="D01", strona=None, teraz=T)
+    K.ustaw_wartosc(k, "a", 15, jednostka="Mg", zrodlo="P", dokument="D02", strona=None, teraz=T)
+    K.decyzja(k, "a", wariant=2, uzasadnienie="x", teraz=T)
+    K.usun_wklad(k, "D01", teraz=T)
+    p = k["pozycje"]["a"]
+    assert (p["stan"], p["wartosc"]) == ("decyzja", 15)
+    assert [w["dokument"] for w in p["warianty"]] == ["D02"]
+
+
+def test_usun_wklad_wiersza_usuwa_wiersz_tylko_z_tego_dokumentu():
+    k = nowa()
+    _wiersz(k, "D01", kod="15 01 03", masa_chwilowa=7)
+    _wiersz(k, "D01", kod="15 01 01", masa_chwilowa=7)
+    _wiersz(k, "D02", kod="15 01 01", masa_chwilowa=7)
+    K.usun_wklad(k, "D01", teraz=T)
+    wiersze = k["pozycje"]["odpady.wykaz"]["wiersze"]
+    assert [w["klucz"] for w in wiersze] == [["15 01 01", "MM1"]]
+    assert wiersze[0]["dokument"] == "D02" and wiersze[0]["potwierdzenia"] == []
+    K.usun_wklad(k, "D02", teraz=T)
+    assert k["pozycje"]["odpady.wykaz"]["wiersze"] == [] and k["pozycje"]["odpady.wykaz"]["stan"] == "brak"
+
+
+def test_usun_wklad_wiersza_zostawia_kolumny_innego_dokumentu():
+    k = nowa()
+    _wiersz(k, "D01", masa_chwilowa=7)
+    _wiersz(k, "D02", zrodlo="K", masa_chwilowa=7, postac="stałe", masa_roczna=2000)
+    K.usun_wklad(k, "D01", teraz=T)
+    w = k["pozycje"]["odpady.wykaz"]["wiersze"][0]
+    assert w["dane"] == {"kod": "15 01 01", "miejsce": "MM1", "masa_chwilowa": 7, "postac": "stałe",
+                         "masa_roczna": 2000}
+    assert (w["zrodlo"], w["dokument"]) == ("K", "D02")
+
+
+def test_usun_wklad_wiersza_rozwiazuje_sprzecznosc():
+    k = nowa()
+    _wiersz(k, "D01", masa_chwilowa=7)
+    _wiersz(k, "D02", masa_chwilowa=8)
+    K.usun_wklad(k, "D02", teraz=T)
+    w = k["pozycje"]["odpady.wykaz"]["wiersze"][0]
+    assert (w["stan"], w["dane"]["masa_chwilowa"], w["warianty"]) == ("otrzymano", 7, [])
+    assert k["pozycje"]["odpady.wykaz"]["stan"] == "otrzymano"
+
+
+def test_uzytkownik_poprawia_wlasna_wartosc():
+    k = nowa()
+    K.ustaw_wartosc(k, "a", True, jednostka=None, zrodlo="K", dokument=None, strona=None, autor="uzytkownik", teraz=T)
+    stan = K.ustaw_wartosc(k, "a", False, jednostka=None, zrodlo="K", dokument=None, strona=None,
+                           autor="uzytkownik", teraz=T)
+    p = k["pozycje"]["a"]
+    assert (stan, p["wartosc"], p["warianty"]) == ("otrzymano", False, [])
+
+
+def test_uzytkownik_inne_zrodlo_daje_sprzecznosc():
+    k = nowa()
+    K.ustaw_wartosc(k, "a", 12, jednostka="Mg", zrodlo="P", dokument="D01", strona=None, teraz=T)
+    assert K.ustaw_wartosc(k, "a", 15, jednostka="Mg", zrodlo="K", dokument=None, strona=None, autor="uzytkownik",
+                           teraz=T) == "sprzeczne"
+
+
+def test_wiersz_bez_miejsca_laczy_sie_z_jedynym_wierszem_kodu():
+    k = nowa()
+    _wiersz(k, "D01", masa_chwilowa=7)
+    _wiersz(k, "D02", miejsce=None, masa_chwilowa=7)
+    wiersze = k["pozycje"]["odpady.wykaz"]["wiersze"]
+    assert len(wiersze) == 1 and wiersze[0]["potwierdzenia"] == ["D02"] and wiersze[0]["klucz"] == ["15 01 01", "MM1"]
+
+
+def test_wiersz_bez_miejsca_uzupelniany_pozniej():
+    k = nowa()
+    _wiersz(k, "D01", miejsce=None, masa_chwilowa=7)
+    assert k["pozycje"]["odpady.wykaz"]["wiersze"][0]["klucz"] == ["15 01 01", None]
+    _wiersz(k, "D02", masa_chwilowa=7)
+    (w,) = k["pozycje"]["odpady.wykaz"]["wiersze"]
+    assert w["klucz"] == ["15 01 01", "MM1"] and w["dane"]["miejsce"] == "MM1" and w["stan"] == "otrzymano"
+    K.waliduj(k)
+
+
+def test_wiersz_bez_miejsca_niejednoznaczny_niepewny():
+    k = nowa()
+    _wiersz(k, "D01", miejsce="MM1", masa_chwilowa=7)
+    _wiersz(k, "D01", miejsce="MM2", masa_chwilowa=3)
+    assert _wiersz(k, "D02", miejsce=None, masa_chwilowa=10) == "niepewne"
+    assert len(k["pozycje"]["odpady.wykaz"]["wiersze"]) == 3
+
+
+def test_wiersz_bez_pierwszej_kolumny_klucza_blad():
+    k = nowa()
+    with pytest.raises(ValueError, match="klucza"):
+        _wiersz(k, "D01", kod=None, masa_chwilowa=7)
+
+
+def test_nie_dotyczy_wiersza():
+    k = nowa()
+    _wiersz(k, "D01", masa_chwilowa=7)
+    _wiersz(k, "D01", kod="15 01 03", masa_chwilowa=1)
+    K.nie_dotyczy_wiersza(k, "odpady.wykaz", ["15 01 03", "MM1"], uzasadnienie="odpad już nie przyjmowany", teraz=T)
+    rec = k["pozycje"]["odpady.wykaz"]
+    w = rec["wiersze"][1]
+    assert (w["stan"], w["uzasadnienie"]) == ("nie_dotyczy", "odpad już nie przyjmowany")
+    assert _wiersz(k, "D02", kod="15 01 03", masa_chwilowa=2) == "nie_dotyczy"
+    assert rec["stan"] == "otrzymano"
+    K.waliduj(k)
+
+
+def test_decyzja_wiersza_zachowuje_kolumny_z_innych_wkladow():
+    k = nowa()
+    _wiersz(k, "D01", masa_chwilowa=7, postac="stałe")
+    _wiersz(k, "D02", masa_chwilowa=8)
+    K.decyzja_wiersza(k, "odpady.wykaz", ["15 01 01", "MM1"], wariant=2, uzasadnienie="wg ważenia", teraz=T)
+    w = k["pozycje"]["odpady.wykaz"]["wiersze"][0]
+    assert (w["stan"], w["dane"]["masa_chwilowa"], w["dane"]["postac"]) == ("decyzja", 8, "stałe")

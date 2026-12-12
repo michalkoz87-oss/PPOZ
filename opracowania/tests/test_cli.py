@@ -1,0 +1,46 @@
+"""Polecenia CLI wywoływane w tym samym procesie (szybkie przypadki szczegółowe)."""
+import pytest
+
+from conftest import DANE, TERAZ
+from zlecenia import cli
+from zlecenia import karta as K
+from zlecenia.wymagania import wczytaj_wymagania
+
+
+def _cli(*args, kod=0, capsys=None):
+    wynik = cli.main([*map(str, args), "--teraz", TERAZ])
+    assert wynik == kod
+    return wynik
+
+
+@pytest.fixture
+def zlecenie(tmp_path):
+    katalog = tmp_path / "zlecenie"
+    _cli("nowe", katalog, "--rodzaj", "operat", "--tryb", "nowe", "--zaklad", "Zakład Przykładowy sp. z o.o.",
+         "--adres", "ul. Testowa 1", "--kontrahent", "Zakład Przykładowy", "--kontakt", "biuro@example.com",
+         "--folder-dropbox", "/2026/Przykładowy/operat")
+    plik = tmp_path / "wniosek.pdf"
+    plik.write_bytes(b"%PDF wniosek")
+    _cli("dokument", katalog, "--plik", plik, "--skad", "e-mail", "--data", "2026-12-10",
+         "--rodzaj", "wniosek_o_zezwolenie")
+    _cli("odczyt", katalog, DANE / "operat_przyklad" / "odczyt_wniosek.json")
+    return katalog
+
+
+def test_nie_dotyczy_wiersza(zlecenie):
+    _cli("nie-dotyczy", zlecenie, "--pozycja", "odpady.wykaz", "--wiersz", "150102|MM1", "--uzasadnienie", "x")
+    wiersze = K.wczytaj(zlecenie)["pozycje"]["odpady.wykaz"]["wiersze"]
+    assert [w["stan"] for w in wiersze if w["klucz"] == ["15 01 02", "MM1"]] == ["nie_dotyczy"]
+
+
+@pytest.mark.parametrize("tekst", ["170101|", "170101|–", "170101| - "])
+def test_klucz_wiersza_bez_miejsca(tekst):
+    wym = next(w for w in wczytaj_wymagania("operat") if w["id"] == "odpady.wykaz")
+    assert cli._klucz_wiersza(wym, tekst) == ["17 01 01", None]
+
+
+def test_decyzja_wartoscia_wymaga_zrodla(zlecenie, capsys):
+    _cli("decyzja", zlecenie, "--pozycja", "odpady.masa_laczna_chwilowa", "--wartosc", "13", "--jednostka", "Mg",
+         "--uzasadnienie", "x", kod=2)
+    assert "--zrodlo" in capsys.readouterr().err
+    assert K.wczytaj(zlecenie)["pozycje"]["odpady.masa_laczna_chwilowa"]["stan"] != "decyzja"
