@@ -352,3 +352,56 @@ def test_odpowiedz_na_sprzecznosc_i_zmiana_jednej_kolumny(katalog_zlecenia, kart
     w0102 = wiersze["15 01 02"]
     assert w0102["stan"] == "sprzeczne" and K.kolumny_sprzeczne(w0102) == ["masa_chwilowa"]
     assert w0102["warianty"][-1]["dane"].get("nazwa") is None
+
+
+# --- dane poza mapą tabeli nie mogą przepaść po cichu (I10) ---------------------------------------
+
+def _tabela_po_wniosku(katalog, karta):
+    _po_wniosku(karta)
+    plik = utworz_tabele(karta, katalog, teraz=TERAZ)
+    return plik, openpyxl.load_workbook(plik)
+
+
+def test_dodatkowy_arkusz_z_danymi_blad(katalog_zlecenia, karta_operat):
+    plik, wb = _tabela_po_wniosku(katalog_zlecenia, karta_operat)
+    wb.create_sheet("Pusty")
+    wb.create_sheet("Moje dane")["B3"] = "20 01 39 – 5 Mg"
+    wb.save(plik)
+    przed = copy.deepcopy(karta_operat)
+    with pytest.raises(BladTabeli, match="Moje dane") as e:
+        wczytaj_tabele(karta_operat, katalog_zlecenia, plik, teraz=TERAZ)
+    assert "Pusty" not in str(e.value)
+    assert karta_operat == przed
+
+
+def test_skopiowany_arkusz_blad(katalog_zlecenia, karta_operat):
+    plik, wb = _tabela_po_wniosku(katalog_zlecenia, karta_operat)
+    kopia = wb.copy_worksheet(_arkusz(wb, "Wykaz odpadów"))
+    kopia.title = "Odpady cd"
+    wb.save(plik)
+    with pytest.raises(BladTabeli, match="Odpady cd"):
+        wczytaj_tabele(karta_operat, katalog_zlecenia, plik, teraz=TERAZ)
+
+
+@pytest.mark.parametrize("naglowek", ["Uwagi", None])
+def test_dodatkowa_kolumna_z_danymi_blad(katalog_zlecenia, karta_operat, naglowek):
+    plik, wb = _tabela_po_wniosku(katalog_zlecenia, karta_operat)
+    ws = _arkusz(wb, "Wykaz odpadów")
+    kolumna = ws.max_column + 2
+    ws.cell(1, kolumna).value = naglowek
+    ws.cell(3, kolumna).value = "magazyn zewnętrzny"
+    wb.save(plik)
+    with pytest.raises(BladTabeli, match="magazyn zewnętrzny|spoza tabeli"):
+        wczytaj_tabele(karta_operat, katalog_zlecenia, plik, teraz=TERAZ)
+
+
+def test_zmieniona_jednostka_w_arkuszu_ogolnym(katalog_zlecenia, karta_operat):
+    plik, wb = _tabela_po_wniosku(katalog_zlecenia, karta_operat)
+    og = _arkusz(wb, "Dane ogólne")
+    r = _wiersz_z(og, 1, "odpady.masa_laczna_roczna")
+    og.cell(r, _kolumna(og, "Wartość")).value = 9000
+    og.cell(r, _kolumna(og, "Jednostka")).value = "kg"
+    wb.save(plik)
+    wczytaj_tabele(karta_operat, katalog_zlecenia, plik, teraz=TERAZ)
+    rec = karta_operat["pozycje"]["odpady.masa_laczna_roczna"]
+    assert (rec["wartosc"], rec["jednostka"]) == (9.0, "Mg")

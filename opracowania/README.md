@@ -56,8 +56,8 @@ bez zmian.
 | `excel` | – | tabela Excel dla kontrahenta |
 | `excel-wczytaj` | `<plik.xlsx>` | wczytuje tabelę zwróconą przez kontrahenta (dane ze źródłem `K`) |
 | `ustaw` | `--pozycja --wartosc [--jednostka] --zrodlo [--dokument] [--uzasadnienie]` | wartość od użytkownika |
-| `decyzja` | `--pozycja (--wartosc \| --wariant N) [--wiersz "15 01 01\|MM1"] --uzasadnienie` | rozstrzygnięcie pozycji albo wiersza tabeli; numery wariantów jak w `stan-prac.md` |
-| `nie-dotyczy` | `--pozycja --uzasadnienie` | pozycja nie dotyczy obiektu |
+| `decyzja` | `--pozycja (--wartosc … --zrodlo \| --wariant N) [--wiersz "15 01 01\|MM1"] --uzasadnienie` | rozstrzygnięcie pozycji albo wiersza tabeli; numery wariantów jak w `stan-prac.md` |
+| `nie-dotyczy` | `--pozycja [--wiersz "15 01 01\|MM1"] --uzasadnienie` | pozycja albo wiersz tabeli nie dotyczy obiektu |
 | `kontrole` | – | kontrole mas, rozporządzenia MSWiA z 19.02.2020 i spójności → `kontrole.json` |
 | `email` | `[--excel <plik>] [--termin RRRR-MM-DD]` | treść e-maila do kontrahenta → `email.json` |
 | `email-szkic` | `--draft-id [--watek]` | zapisuje w korespondencji szkic utworzony w Gmailu |

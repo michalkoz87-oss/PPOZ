@@ -167,13 +167,17 @@ def _informacje(ws, karta: dict, aktualizacja: bool, etykieta_wg: str, tabele: l
     ws.column_dimensions["A"].width = 120
 
 
+_NAGLOWEK_JEDNOSTKI = "Jednostka"
+_OPISOWE_OGOLNE = ("Dane", "Opis", _NAGLOWEK_JEDNOSTKI)   # kolumny poza mapą, wypełniane przez program
+
+
 def _arkusz_ogolny(ws, pozycje: list[dict], karta: dict, aktualizacja: bool, etykieta_wg: str) -> list[_Kolumna]:
     kolumny = [_Kolumna("Id", "id"), _Kolumna("Dane", "opis"), _Kolumna("Opis", "opis")]
     if aktualizacja:
         kolumny += [_Kolumna(f"Wartość – {etykieta_wg}", "wg"), _Kolumna("Wartość – stan obecny", "obecny")]
     else:
         kolumny.append(_Kolumna("Wartość", "dane"))
-    kolumny.append(_Kolumna("Jednostka", "opis"))
+    kolumny.append(_Kolumna(_NAGLOWEK_JEDNOSTKI, "opis"))
     _stylizuj_naglowek(ws, kolumny)
     ws.column_dimensions["A"].hidden = True
     ws.column_dimensions["B"].width = 45
@@ -335,17 +339,34 @@ def _naglowki(ws) -> dict[str, int]:
     return wynik
 
 
-def _znajdz_arkusz(wb, grupa: _GrupaMapy):
+def _arkusze_grupy(wb, grupa: _GrupaMapy) -> list:
+    """Arkusze, które mają wszystkie nagłówki grupy z mapy (po nagłówkach, nie po nazwie arkusza)."""
     potrzebne = {str(k["naglowek"]).strip() for k in grupa.kolumny}
-    arkusze = [ws for ws in wb.worksheets if ws.title != ARKUSZ_MAPA]
-    if grupa.nr < len(wb.worksheets):
-        ws = wb.worksheets[grupa.nr]
-        if ws.title != ARKUSZ_MAPA and potrzebne <= set(_naglowki(ws)):
-            return ws
-    for ws in arkusze:
-        if potrzebne <= set(_naglowki(ws)):
-            return ws
-    return None
+    return [ws for ws in wb.worksheets if ws.title != ARKUSZ_MAPA and potrzebne <= set(_naglowki(ws))]
+
+
+def _ma_dane(ws) -> bool:
+    return any(_wartosc_komorki(v) is not None for wiersz in ws.iter_rows(values_only=True) for v in wiersz)
+
+
+def _kolumny_spoza_mapy(ws, grupa: _GrupaMapy) -> list[str]:
+    """Błędy dla kolumn z danymi, których nie ma w mapie (kontrahent dopisał kolumnę)."""
+    znane = {str(k["naglowek"]).strip() for k in grupa.kolumny}
+    if grupa.pozycja == "*":
+        znane |= set(_OPISOWE_OGOLNE)
+    bledy = []
+    for nr in range(1, ws.max_column + 1):
+        naglowek = _wartosc_komorki(ws.cell(1, nr).value)
+        if naglowek is not None and str(naglowek) in znane:
+            continue
+        przyklad = next((v for r in range(2, ws.max_row + 1)
+                         if (v := _wartosc_komorki(ws.cell(r, nr).value)) is not None), None)
+        if przyklad is not None:
+            opis = f" („{naglowek}”)" if naglowek is not None else " (bez nagłówka)"
+            bledy.append(f"Arkusz „{ws.title}”, kolumna {get_column_letter(nr)}{opis}: dane spoza tabeli "
+                         f"(np. „{przyklad}”) nie zostałyby wczytane – proszę wpisać je w kolumny tabeli albo "
+                         "przekazać osobno.")
+    return bledy
 
 
 def _wartosc_komorki(v):
@@ -359,7 +380,7 @@ def _wartosc_komorki(v):
     return v
 
 
-def _normalizuj(v, definicja: dict, gdzie: str, bledy: list[str]) -> tuple:
+def _normalizuj(v, definicja: dict, gdzie: str, bledy: list[str], jednostka: str | None = None) -> tuple:
     """Zwraca (wartość, dwuznaczna)."""
     if v is None:
         return None, False
@@ -372,7 +393,7 @@ def _normalizuj(v, definicja: dict, gdzie: str, bledy: list[str]) -> tuple:
             return None, False
     if definicja.get("typ") == "liczba" or (definicja.get("typ") == "wartosc" and definicja.get("jednostka")):
         try:
-            return liczba_w_jednostce(v, definicja.get("jednostka"))
+            return liczba_w_jednostce(v, definicja.get("jednostka"), jednostka)
         except ValueError as e:
             bledy.append(f"{gdzie}: „{v}” – {e}")
             return None, False
@@ -434,6 +455,7 @@ def _czytaj_tabele(ws, grupa: _GrupaMapy, wymaganie: dict, bledy: list[str], kar
 def _czytaj_ogolne(ws, grupa: _GrupaMapy, wymagania: dict, bledy: list[str], karta: dict) -> list[dict]:
     naglowki = _naglowki(ws)
     po_roli = {k["rola"]: naglowki[str(k["naglowek"]).strip()] for k in grupa.kolumny}
+    kolumna_jednostki = naglowki.get(_NAGLOWEK_JEDNOSTKI)
     wyniki = []
     for r in range(2, ws.max_row + 1):
         id = _wartosc_komorki(ws.cell(r, po_roli["id"]).value)
@@ -453,7 +475,9 @@ def _czytaj_ogolne(ws, grupa: _GrupaMapy, wymagania: dict, bledy: list[str], kar
         if v is None:
             continue
         definicja = {"typ": w["typ"], "jednostka": w.get("jednostka")}
-        v, dwuznaczna = _normalizuj(v, definicja, f"Arkusz „{ws.title}”, wiersz {r} („{w['nazwa']}”)", bledy)
+        jednostka = _wartosc_komorki(ws.cell(r, kolumna_jednostki).value) if kolumna_jednostki else None
+        v, dwuznaczna = _normalizuj(v, definicja, f"Arkusz „{ws.title}”, wiersz {r} („{w['nazwa']}”)", bledy,
+                                    str(jednostka) if jednostka is not None else None)
         if v is None:
             continue
         if wypelniona and K.rowne(_kanon(v, definicja), w.get("jednostka"), rec["wartosc"], rec.get("jednostka")):
@@ -480,17 +504,29 @@ def wczytaj_tabele(karta: dict, katalog: Path, plik: Path, *, teraz: str) -> lis
     wymagania = {p.wymaganie["id"]: p.wymaganie for p in pozycje_dla(karta)}
 
     bledy: list[str] = []
-    wartosci, wiersze = [], []
+    wartosci, wiersze, uzyte = [], [], set()
     for g in grupy:
-        ws = _znajdz_arkusz(wb, g)
-        if ws is None:
+        kandydaci = _arkusze_grupy(wb, g)
+        if not kandydaci:
             bledy.append(f"Nie znaleziono arkusza „{g.arkusz}” – nagłówki kolumn zostały zmienione albo arkusz "
                          "usunięto.")
             continue
+        if len(kandydaci) > 1:
+            bledy.append(f"Dane arkusza „{g.arkusz}” są w kilku arkuszach ({', '.join(f'„{a.title}”' for a in kandydaci)})"
+                         " – proszę przenieść wszystkie wiersze do jednego arkusza.")
+            continue
+        ws = kandydaci[0]
+        uzyte.add(ws.title)
+        bledy += _kolumny_spoza_mapy(ws, g)
         if g.pozycja == "*":
             wartosci += _czytaj_ogolne(ws, g, wymagania, bledy, karta)
         elif g.pozycja in wymagania:
             wiersze += _czytaj_tabele(ws, g, wymagania[g.pozycja], bledy, karta)
+    for nr, ws in enumerate(wb.worksheets):
+        if ws.title in uzyte or ws.title in (ARKUSZ_MAPA, ARKUSZ_INFO) or nr == 0 or not _ma_dane(ws):
+            continue
+        bledy.append(f"Arkusz „{ws.title}” nie należy do tabeli – zawarte w nim dane nie zostałyby wczytane; "
+                     "proszę przenieść je do właściwego arkusza.")
     if bledy:
         raise BladTabeli("Tabela nie została wczytana:\n" + "\n".join(f"– {b}" for b in bledy))
 

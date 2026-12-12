@@ -143,3 +143,13 @@ def test_wiersz_nie_dotyczy_w_decyzjach_i_klucz_bez_miejsca(karta_operat_po_wnio
     assert "wiersz 15 01 02 / MM1: nie dotyczy – nieprzyjmowany" in _sekcja(md, "Decyzje użytkownika")
     assert "15 01 02" not in _sekcja(md, "Przyjęte dane")
     assert "wiersz 17 01 01 / –" in _sekcja(md, "Otwarte: do potwierdzenia") and "None" not in md
+
+
+def test_pozycja_dokumentu_pokazuje_pliki(karta_operat_po_wniosku, katalog_zlecenia):
+    k = karta_operat_po_wniosku
+    for nazwa in ("rzut parteru.pdf", "rzut piętra.pdf"):
+        d = zarejestruj(k, katalog_zlecenia, nazwa, rodzaj="rzut")
+        zastosuj_odczyt(k, {"dokument": d, "rodzaj": "rzut", "nazwa_zakladu": None, "data_dokumentu": None,
+                            "uwagi_jakosci": [], "wartosci": [], "wiersze": []}, teraz=TERAZ)
+    przyjete = _sekcja(_stan(k), "Przyjęte dane")
+    assert "- Rzuty budynków (`budynki.rzuty`): rzut parteru.pdf, rzut piętra.pdf" in przyjete

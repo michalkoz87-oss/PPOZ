@@ -233,3 +233,9 @@ def test_wiersz_nie_dotyczy_i_klucz_bez_miejsca(karta_operat_po_wniosku, katalog
     tekst = _email(k)["tekst"]
     assert "15 01 01 / MM1" not in tekst
     assert "17 01 01 / –" in tekst and "None" not in tekst
+
+
+def test_nie_prosi_o_otrzymany_wniosek(karta_operat_po_wniosku):
+    e = _email(karta_operat_po_wniosku)
+    assert "operat.wniosek" not in _pozycje(e)
+    assert "Wniosek o wydanie (zmianę) zezwolenia" not in e["tekst"]

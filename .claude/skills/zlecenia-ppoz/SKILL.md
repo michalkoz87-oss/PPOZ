@@ -96,16 +96,21 @@ Karta w Dropboxie: `<folder zlecenia>/karta/zlecenie-<RRRRMMDD-HHMMSS>.json` i
    `python -m zlecenia email-wyslany $K --id E0n --data <RRRR-MM-DD>`.
 5. `python -m zlecenia przygotuj $K` – tekst w `$K/odczyt/Dnn.txt`, obrazy stron bez tekstu
    `$K/odczyt/Dnn-<strona>.jpg`; dokument z „uwagą” (np. DWG) obejrzyj albo poproś o PDF.
-6. `python -m zlecenia pozycje $K --otwarte --json` – lista pozycji z id, kolumnami tabel i warunkami.
+6. `python -m zlecenia pozycje $K --json` – **wszystkie** pozycje z id, stanem, kolumnami tabel i warunkami
+   (odczyt wpisuje także pozycje już otrzymane; `--otwarte` służy tylko do przeglądu braków).
 7. **Odczyt każdego dokumentu** – przeczytaj cały tekst i obrazy (Read), zapisz `$K/odczyt/Dnn.json` wg
    `opracowania/zlecenia/schematy/odczyt.schema.json` i wykonaj `python -m zlecenia odczyt $K $K/odczyt/Dnn.json`:
    - tylko id z listy `pozycje` (także pozycje już otrzymane – drugi dokument potwierdza albo daje sprzeczność);
    - każda wartość ze `strona` i `cytat` (dosłowny fragment); liczby tak jak w dokumencie („2 000”, „1,5”),
      z jednostką z dokumentu – program przeliczy;
-   - wiersze tabel w `wiersze` z kluczami kolumn z `pozycje` (kolumny klucza obowiązkowe, np. `kod` i `miejsce`
-     w `odpady.wykaz`); kod odpadu tak, jak zapisany;
-   - **pozycja typu `dokument`** (np. `operat.wniosek`, `budynki.rzuty`), gdy ten plik nią jest: wpis w
-     `wartosci` z `wartosc` = nazwa pliku, `strona` 1 – inaczej e-mail poprosi o dokument, który już jest;
+   - wiersze tabel w `wiersze` z kluczami kolumn z `pozycje`; pierwsza kolumna klucza obowiązkowa (np. `kod`
+     w `odpady.wykaz`), pozostałe tylko gdy dokument je podaje (wykaz bez miejsc → `miejsce: null`, program
+     dopasuje wiersz albo oznaczy go jako niepewny); kod odpadu tak, jak zapisany;
+   - **pozycja typu `dokument`** (np. `budynki.rzuty`): rodzaj dokumentu z kroku 3 zalicza swoją pozycję sam
+     (wniosek → `operat.wniosek`, rzut → `budynki.rzuty`/`ozw.rzuty`, plan → `teren.plan_zagospodarowania`,
+     karta charakterystyki, opis procesu, DTR, procedura w OZW); gdy plik innego rodzaju (np. `inne`) jest takim
+     dokumentem – wpis w `wartosci` z `wartosc` = nazwa pliku, `strona` 1. Kilka plików to nie sprzeczność;
+   - ponowny odczyt tego samego dokumentu (poprawiony JSON) zastępuje poprzedni – nie trzeba nic usuwać;
    - niepewny odczyt (nieczytelny skan, wartość wywnioskowana) → `pewnosc: "niska"`; transkrypcje nagrań
      zawsze `niska`;
    - `nazwa_zakladu` i `data_dokumentu` (karty charakterystyki – data wydania); `uwagi_jakosci` (brak podpisu,
@@ -134,9 +139,11 @@ czego brakuje, co sprzeczne / do potwierdzenia, wyniki kontroli, ostatni e-mail 
 ## Decyzje użytkownika
 
 - „przyjmij wartość z wykazu” / „przyjmij 15 Mg” →
-  `python -m zlecenia decyzja $K --pozycja <id> (--wariant N | --wartosc "…" [--jednostka …] [--zrodlo …]) --uzasadnienie "…"`
+  `python -m zlecenia decyzja $K --pozycja <id> (--wariant N | --wartosc "…" [--jednostka …] --zrodlo …) --uzasadnienie "…"`
 - sprzeczny wiersz tabeli → `decyzja … --pozycja odpady.wykaz --wiersz "15 01 01|MM1" --wariant N --uzasadnienie "…"`
-- „nie dotyczy …” → `python -m zlecenia nie-dotyczy $K --pozycja <id> --uzasadnienie "…"`
+- „nie dotyczy …” → `python -m zlecenia nie-dotyczy $K --pozycja <id> [--wiersz "15 01 01|MM1"] --uzasadnienie "…"`
+  (z `--wiersz` wyłącza jeden wiersz tabeli, np. kod odpadu już nieprzyjmowany albo wiersz z niejednoznacznym
+  miejscem; brakującą część klucza zapisuje się jako `–`, np. `"17 01 01|–"`)
 - informacja od użytkownika (telefon, wizja, założenie) →
   `python -m zlecenia ustaw $K --pozycja <id> --wartosc "…" [--jednostka …] --zrodlo K|I|Z|O --uzasadnienie "…"`
 - stan prawny WT, autor, osoba podpisująca – pozycje `uzytkownik.*` przez `ustaw` (`--zrodlo Z`).

@@ -140,7 +140,8 @@ def test_przygotuj_docx(tmp_path):
 
 def test_zastosuj_odczyt_wniosku(karta_operat):
     zmienione = zastosuj_odczyt(karta_operat, odczyt_wniosku(), teraz=TERAZ)
-    assert set(zmienione) == {"odpady.wykaz", "odpady.masa_laczna_chwilowa", "operat.rodzaj_zezwolenia"}
+    assert set(zmienione) == {"odpady.wykaz", "odpady.masa_laczna_chwilowa", "operat.rodzaj_zezwolenia",
+                              "operat.wniosek"}
     wiersze = karta_operat["pozycje"]["odpady.wykaz"]["wiersze"]
     assert [w["dane"]["kod"] for w in wiersze] == ["15 01 01", "15 01 02", "13 02 05*"]
     assert all(w["zrodlo"] == "P" and w["dokument"] == "D01" for w in wiersze)
@@ -338,3 +339,22 @@ def test_niezgodna_jednostka_w_wierszu_odrzuca_odczyt(karta_operat):
         zastosuj_odczyt(karta_operat, _odczyt("D01", "wniosek_o_zezwolenie",
                                               wiersze=[_wiersz_odpadu("150101", masa="5 m3")]), teraz=TERAZ)
     assert karta_operat == przed
+
+
+# --- dokument startowy zalicza swoją pozycję (I5) -------------------------------------------------
+
+def test_wniosek_zalicza_pozycje_wniosku(karta_operat):
+    zastosuj_odczyt(karta_operat, odczyt_wniosku(), teraz=TERAZ)
+    rec = karta_operat["pozycje"]["operat.wniosek"]
+    assert (rec["stan"], rec["dokument"]) == ("otrzymano", "D01")
+
+
+def test_kilka_rzutow_nie_jest_sprzecznoscia(karta_operat, katalog_zlecenia):
+    d02 = zarejestruj(karta_operat, katalog_zlecenia, "rzut parteru.pdf", rodzaj="rzut")
+    d03 = zarejestruj(karta_operat, katalog_zlecenia, "rzut piętra.pdf", rodzaj="rzut")
+    zastosuj_odczyt(karta_operat, _odczyt(d02, "rzut"), teraz=TERAZ)
+    zastosuj_odczyt(karta_operat, _odczyt(d03, "rzut", wartosci=[
+        {"pozycja": "budynki.rzuty", "wartosc": "rzut piętra.pdf", "jednostka": None, "strona": 1,
+         "pewnosc": "wysoka"}]), teraz=TERAZ)
+    rec = karta_operat["pozycje"]["budynki.rzuty"]
+    assert (rec["stan"], rec["dokument"], rec["potwierdzenia"]) == ("otrzymano", d02, [d03])

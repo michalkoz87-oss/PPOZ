@@ -156,6 +156,9 @@ def _przyjete(karta: dict, wymagania: list[dict]) -> list[str]:
             wiersze = [r for r in rec.get("wiersze", []) if r["stan"] in ("otrzymano", "decyzja")]
             if wiersze and rec["stan"] != "nie_dotyczy":
                 tabele += _tabela_przyjeta(karta, w, wiersze)
+        elif rec["stan"] == "otrzymano" and w["typ"] == "dokument" and w["forma"] == "dokument":
+            pliki = [_dokument(karta, d) for d in [rec.get("dokument"), *rec.get("potwierdzenia", [])] if d]
+            wartosci.append(f"- {_naglowek(w)}: {', '.join(pliki) or _wartosc(rec['wartosc'])}")
         elif rec["stan"] in ("otrzymano", "decyzja"):
             skad = _skad(karta, rec.get("zrodlo"), rec.get("dokument"), rec.get("strona"))
             linia = f"- {_naglowek(w)}: {_wartosc(rec['wartosc'], rec.get('jednostka'))}"

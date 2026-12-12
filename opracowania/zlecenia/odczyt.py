@@ -26,6 +26,18 @@ RODZAJE_DOKUMENTOW = ("wniosek_o_zezwolenie", "wykaz_odpadow", "opis_procesu", "
                       "odpowiedz_email", "tabela_kontrahenta", "wizja", "inne")
 
 _ZRODLA = {"badanie": "B", "odpowiedz_email": "K", "tabela_kontrahenta": "K", "wizja": "I"}
+
+# Dokument danego rodzaju sam jest pozycją typu „dokument” z listy wymagań – odczyt zalicza ją od razu,
+# żeby e-mail nie prosił o plik, który już jest.
+POZYCJA_DOKUMENTU = {
+    "operat": {"wniosek_o_zezwolenie": "operat.wniosek", "rzut": "budynki.rzuty",
+               "plan_zagospodarowania": "teren.plan_zagospodarowania"},
+    "ozw": {"karta_charakterystyki": "ozw.karty_charakterystyki", "opis_procesu": "ozw.opis_procesu",
+            "dtr": "ozw.dtr", "procedura": "ozw.procedury", "rzut": "ozw.rzuty"},
+}
+# Wartość pozycji „dokument” (forma dokument): kilka plików to kilka wkładów tej samej wartości, nie sprzeczność;
+# które pliki – mówią dokument i potwierdzenia pozycji.
+PRZEKAZANO = "przekazano"
 _MIN_ZNAKOW_NA_STRONIE = 200
 _OBRAZY = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp", ".gif", ".webp"}
 _TEKSTOWE = {".txt", ".md", ".eml", ".csv", ".tsv", ".json"}
@@ -230,6 +242,8 @@ def _przygotuj_wartosc(w: dict, wym: dict) -> tuple:
             pewnosc = "niska"
     elif wym["typ"] == "wybor" and not _opcja_poprawna(wartosc, wym.get("opcje")):
         pewnosc = "niska"
+    elif wym["typ"] == "dokument" and wym["forma"] == "dokument":
+        wartosc, jednostka = PRZEKAZANO, None
     return wartosc, jednostka, pewnosc
 
 
@@ -310,13 +324,16 @@ def zastosuj_odczyt(karta: dict, odczyt: dict, *, teraz: str) -> list[str]:
         return wymagania[id]
 
     wartosci = [(w, *_przygotuj_wartosc(w, wymaganie(w["pozycja"], False))) for w in odczyt["wartosci"]]
+    sama = POZYCJA_DOKUMENTU.get(karta["metryka"]["rodzaj"], {}).get(odczyt["rodzaj"])
+    if sama in wymagania and all(w["pozycja"] != sama for w in odczyt["wartosci"]):
+        wartosci.append(({"pozycja": sama, "strona": None}, PRZEKAZANO, None, "wysoka"))
     wiersze = [(w, *_przygotuj_wiersz(w, wymaganie(w["pozycja"], True))) for w in odczyt["wiersze"]]
 
     nowa = copy.deepcopy(karta)
     dok_id, rodzaj = odczyt["dokument"], odczyt["rodzaj"]
     zrodlo = zrodlo_dla(rodzaj)
     stan = "do_potwierdzenia" if rodzaj == "poprzednie_opracowanie" else None
-    dotkniete = {w["pozycja"] for w in odczyt["wartosci"]} | {w["pozycja"] for w in odczyt["wiersze"]}
+    dotkniete = {w["pozycja"] for w, *_ in wartosci} | {w["pozycja"] for w in odczyt["wiersze"]}
     dotkniete |= {id for id, rec in nowa["pozycje"].items() if _ma_wklad(rec, dok_id)}
     przed = {id: _bez_historii(nowa["pozycje"].get(id)) for id in dotkniete}
     if _dokument(nowa, dok_id)["przeczytany"]:
