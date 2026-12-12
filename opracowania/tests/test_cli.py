@@ -44,3 +44,9 @@ def test_decyzja_wartoscia_wymaga_zrodla(zlecenie, capsys):
          "--uzasadnienie", "x", kod=2)
     assert "--zrodlo" in capsys.readouterr().err
     assert K.wczytaj(zlecenie)["pozycje"]["odpady.masa_laczna_chwilowa"]["stan"] != "decyzja"
+
+
+def test_ustaw_z_jednostka_w_wartosci(zlecenie):
+    _cli("ustaw", zlecenie, "--pozycja", "odpady.masa_laczna_roczna", "--wartosc", "1500 kg", "--zrodlo", "K")
+    rec = K.wczytaj(zlecenie)["pozycje"]["odpady.masa_laczna_roczna"]
+    assert (rec["wartosc"], rec["jednostka"]) == (1.5, "Mg")

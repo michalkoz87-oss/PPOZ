@@ -1,6 +1,8 @@
+import re
+
 import pytest
 
-from zlecenia.liczby import NiezgodnaJednostka, normalizuj_jednostke, parse_liczba, przelicz
+from zlecenia.liczby import NiezgodnaJednostka, liczba_w_jednostce, normalizuj_jednostke, parse_liczba, przelicz
 
 
 @pytest.mark.parametrize("tekst,oczek", [
@@ -33,3 +35,44 @@ def test_przelicz():
     assert przelicz(2, "t", "kg") == 2000
     with pytest.raises(NiezgodnaJednostka):
         przelicz(1, "Mg", "m3")
+
+
+# --- liczba z jednostką w tekście (C1) ------------------------------------------------------------
+
+
+
+
+@pytest.mark.parametrize("tekst, docelowa, oczekiwana", [
+    ("1500 kg", "Mg", 1.5),
+    ("13 000 Mg", "Mg", 13000.0),
+    ("2000 Mg/rok", "Mg", 2000.0),
+    ("2000 t/rok", "Mg", 2000.0),
+    ("ok. 15 t", "Mg", 15.0),
+    ("15 Mg.", "Mg", 15.0),
+    ("1,5 m³/h", "m3/h", 1.5),
+    ("2 km", "m", 2000.0),
+    ("150 cm", "m", 1.5),
+    ("2 dm3/s", "dm3/s", 2.0),
+    ("2 l/s", "dm3/s", 2.0),
+    ("12", "Mg", 12.0),
+    (12, "Mg", 12.0),
+])
+def test_liczba_w_jednostce(tekst, docelowa, oczekiwana):
+    assert liczba_w_jednostce(tekst, docelowa) == (pytest.approx(oczekiwana), False)
+
+
+def test_liczba_w_jednostce_osobna_jednostka():
+    assert liczba_w_jednostce("1500", "Mg", "kg")[0] == pytest.approx(1.5)
+    assert liczba_w_jednostce(1500, "Mg", "kg")[0] == pytest.approx(1.5)
+
+
+@pytest.mark.parametrize("tekst, docelowa, jednostka, fragment", [
+    ("5 m3", "Mg", None, "m3"),
+    ("10-15 Mg", "Mg", None, "-15Mg"),
+    ("15 kg", "Mg", "Mg", "dwie"),
+    ("15 Mg (szacunek)", "Mg", None, "szacunek"),
+    ("3 kondygnacje", None, None, "kondygnacje"),
+])
+def test_liczba_w_jednostce_bledy(tekst, docelowa, jednostka, fragment):
+    with pytest.raises(ValueError, match=re.escape(fragment)):
+        liczba_w_jednostce(tekst, docelowa, jednostka)

@@ -253,6 +253,11 @@ def _wariant_wiersza(c: dict) -> dict:
     return {"dane": dict(c["dane"]), "zrodlo": c["zrodlo"], "dokument": c["dokument"], "strona": c["strona"]}
 
 
+def znajdz_wiersz(rec: dict, klucz: list) -> dict | None:
+    """Wiersz tabeli o dokładnie tym kluczu (brakujące części muszą się zgadzać) albo None."""
+    return next((w for w in rec.get("wiersze", []) if _klucz_rowny(w["klucz"], list(klucz))), None)
+
+
 def _znajdz_wiersz(rec: dict, id: str, klucz: list) -> dict:
     for w in rec.get("wiersze", []):
         if _klucz_rowny(w["klucz"], list(klucz)):

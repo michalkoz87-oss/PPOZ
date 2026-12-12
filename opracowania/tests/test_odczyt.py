@@ -320,3 +320,21 @@ def test_wykaz_bez_miejsc_przyjety(karta_operat, katalog_zlecenia):
     assert [w["klucz"] for w in wiersze] == [["15 01 01", "MM1"], ["17 01 01", None]]
     assert wiersze[0]["potwierdzenia"] == [d02]
     K.waliduj(karta_operat)
+
+
+def test_jednostka_w_tekscie_wartosci_i_wiersza(karta_operat):
+    wiersz = _wiersz_odpadu("150101", masa="1500 kg")
+    zastosuj_odczyt(karta_operat, _odczyt("D01", "wniosek_o_zezwolenie", wiersze=[wiersz], wartosci=[
+        {"pozycja": "odpady.masa_laczna_chwilowa", "wartosc": "1500 kg", "jednostka": None, "strona": 3,
+         "pewnosc": "wysoka"}]), teraz=TERAZ)
+    rec = karta_operat["pozycje"]["odpady.masa_laczna_chwilowa"]
+    assert (rec["wartosc"], rec["jednostka"]) == (1.5, "Mg")
+    assert karta_operat["pozycje"]["odpady.wykaz"]["wiersze"][0]["dane"]["masa_chwilowa"] == 1.5
+
+
+def test_niezgodna_jednostka_w_wierszu_odrzuca_odczyt(karta_operat):
+    przed = copy.deepcopy(karta_operat)
+    with pytest.raises(ValueError, match="m3"):
+        zastosuj_odczyt(karta_operat, _odczyt("D01", "wniosek_o_zezwolenie",
+                                              wiersze=[_wiersz_odpadu("150101", masa="5 m3")]), teraz=TERAZ)
+    assert karta_operat == przed

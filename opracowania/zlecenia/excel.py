@@ -18,8 +18,8 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 from . import karta as K
 from .kody import normalizuj_kod
-from .liczby import parse_liczba
-from .odczyt import dodaj_dokument, zastosuj_odczyt
+from .liczby import liczba_w_jednostce
+from .odczyt import _tak_nie, dodaj_dokument, zastosuj_odczyt
 from .wymagania import pozycje_dla
 
 ARKUSZ_INFO = "Informacje"
@@ -92,6 +92,16 @@ def _do_komorki(v):
     if isinstance(v, bool):
         return "tak" if v else "nie"
     return v
+
+
+def _wypelniona(rec: dict | None) -> bool:
+    """Czy pozycja ma wartość wpisywaną do tabeli; sprzecznej nie wpisuje się – kontrahent ma ją podać."""
+    return bool(rec) and rec["stan"] not in ("brak", "sprzeczne") and rec.get("wartosc") is not None
+
+
+def _kanon(v, definicja: dict):
+    """Wartość komórki w postaci porównywalnej z kartą (tak/nie → bool)."""
+    return _tak_nie(v)[0] if definicja.get("typ") == "tak_nie" else v
 
 
 def _z_poprzedniego(karta: dict, rec: dict) -> bool:
@@ -176,7 +186,7 @@ def _arkusz_ogolny(ws, pozycje: list[dict], karta: dict, aktualizacja: bool, ety
         ws.cell(r, len(kolumny), w.get("jednostka"))
         rec = karta["pozycje"].get(w["id"])
         edytowalna = indeks["obecny"] if aktualizacja else indeks["dane"]
-        if rec and rec["stan"] != "brak" and rec.get("wartosc") is not None:
+        if _wypelniona(rec):
             cel = indeks["wg"] if aktualizacja and _z_poprzedniego(karta, rec) else edytowalna
             ws.cell(r, cel, _do_komorki(rec["wartosc"]))
         _lista(ws, edytowalna, r, r, _opcje(w))
@@ -217,8 +227,9 @@ def _arkusz_tabeli(ws, w: dict, karta: dict, aktualizacja: bool, etykieta_wg: st
     wiersze = K.wiersze_aktywne(rec) if rec else []
     for r, wiersz in enumerate(wiersze, start=2):
         z_poprzedniego = aktualizacja and _z_poprzedniego(karta, wiersz)
+        sprzeczne = set(K.kolumny_sprzeczne(wiersz)) if wiersz["stan"] == "sprzeczne" else set()
         for i, k in enumerate(kolumny, start=1):
-            v = wiersz["dane"].get(k.klucz)
+            v = None if k.klucz in sprzeczne else wiersz["dane"].get(k.klucz)
             if k.rola == "klucz" or k.rola == "dane" or (k.rola == "wg" and z_poprzedniego) or \
                     (k.rola == "obecny" and not z_poprzedniego):
                 ws.cell(r, i, _do_komorki(v))
@@ -361,16 +372,37 @@ def _normalizuj(v, definicja: dict, gdzie: str, bledy: list[str]) -> tuple:
             return None, False
     if definicja.get("typ") == "liczba" or (definicja.get("typ") == "wartosc" and definicja.get("jednostka")):
         try:
-            liczba, dwuznaczna = parse_liczba(v)
-            return liczba, dwuznaczna
-        except ValueError:
-            bledy.append(f"{gdzie}: „{v}” nie jest liczbą")
+            return liczba_w_jednostce(v, definicja.get("jednostka"))
+        except ValueError as e:
+            bledy.append(f"{gdzie}: „{v}” – {e}")
             return None, False
     return v, False
 
 
-def _czytaj_tabele(ws, grupa: _GrupaMapy, wymaganie: dict, bledy: list[str]) -> list[dict]:
+def _bez_wypelnienia_wstepnego(karta: dict, wymaganie: dict, dane: dict, aktualizacja: bool) -> dict | None:
+    """Usuwa z wiersza kolumny równe temu, co program wpisał do tabeli (nietknięte przez kontrahenta).
+
+    None, gdy wiersz istnieje w karcie i kontrahent niczego w nim nie zmienił."""
+    rec = karta["pozycje"].get(wymaganie["id"])
+    wiersz = K.znajdz_wiersz(rec, [dane.get(k) for k in wymaganie["klucz"]]) if rec else None
+    if wiersz is None or wiersz["stan"] == "nie_dotyczy" or (aktualizacja and _z_poprzedniego(karta, wiersz)):
+        return dane
+    definicje = {d["klucz"]: d for d in wymaganie["kolumny"]}
+    sprzeczne = set(K.kolumny_sprzeczne(wiersz)) if wiersz["stan"] == "sprzeczne" else set()
+    wynik = dict(dane)
+    for k, v in dane.items():
+        stara = wiersz["dane"].get(k)
+        if (k not in wymaganie["klucz"] and k not in sprzeczne and v is not None and stara is not None
+                and K.rowne(_kanon(v, definicje[k]), None, stara, None)):
+            wynik[k] = None
+    if all(v is None for k, v in wynik.items() if k not in wymaganie["klucz"]):
+        return None
+    return wynik
+
+
+def _czytaj_tabele(ws, grupa: _GrupaMapy, wymaganie: dict, bledy: list[str], karta: dict) -> list[dict]:
     naglowki = _naglowki(ws)
+    aktualizacja = any(k["rola"] == "wg" for k in grupa.kolumny)
     kolumny = [(k, naglowki[str(k["naglowek"]).strip()]) for k in grupa.kolumny]
     definicje = {d["klucz"]: d for d in wymaganie["kolumny"]}
     nazwy = {d["klucz"]: d["nazwa"] for d in wymaganie["kolumny"]}
@@ -391,12 +423,15 @@ def _czytaj_tabele(ws, grupa: _GrupaMapy, wymaganie: dict, bledy: list[str]) -> 
         if brak:
             bledy.append(f"Arkusz „{ws.title}”, wiersz {r}: brak {', '.join(brak)} – wiersz nie może być wczytany")
             continue
+        dane = _bez_wypelnienia_wstepnego(karta, wymaganie, dane, aktualizacja)
+        if dane is None:
+            continue
         wyniki.append({"pozycja": wymaganie["id"], "dane": dane, "strona": None,
                        "pewnosc": "niska" if dwuznaczne else "wysoka"})
     return wyniki
 
 
-def _czytaj_ogolne(ws, grupa: _GrupaMapy, wymagania: dict, bledy: list[str]) -> list[dict]:
+def _czytaj_ogolne(ws, grupa: _GrupaMapy, wymagania: dict, bledy: list[str], karta: dict) -> list[dict]:
     naglowki = _naglowki(ws)
     po_roli = {k["rola"]: naglowki[str(k["naglowek"]).strip()] for k in grupa.kolumny}
     wyniki = []
@@ -405,18 +440,24 @@ def _czytaj_ogolne(ws, grupa: _GrupaMapy, wymagania: dict, bledy: list[str]) -> 
         if id not in wymagania:
             continue
         w = wymagania[id]
+        rec = karta["pozycje"].get(id)
         if "obecny" in po_roli:
             v = _wartosc_komorki(ws.cell(r, po_roli["obecny"]).value)
+            wypelniona = _wypelniona(rec) and not _z_poprzedniego(karta, rec)
             if v is None:
                 v = _wartosc_komorki(ws.cell(r, po_roli["wg"]).value)
+                wypelniona = False
         else:
             v = _wartosc_komorki(ws.cell(r, po_roli["dane"]).value)
+            wypelniona = _wypelniona(rec)
         if v is None:
             continue
-        v, dwuznaczna = _normalizuj(v, {"typ": w["typ"], "jednostka": w.get("jednostka")},
-                                    f"Arkusz „{ws.title}”, wiersz {r} („{w['nazwa']}”)", bledy)
+        definicja = {"typ": w["typ"], "jednostka": w.get("jednostka")}
+        v, dwuznaczna = _normalizuj(v, definicja, f"Arkusz „{ws.title}”, wiersz {r} („{w['nazwa']}”)", bledy)
         if v is None:
             continue
+        if wypelniona and K.rowne(_kanon(v, definicja), w.get("jednostka"), rec["wartosc"], rec.get("jednostka")):
+            continue  # nietknięta wartość wpisana przez program – nie jest odpowiedzią kontrahenta
         wyniki.append({"pozycja": id, "wartosc": v, "jednostka": w.get("jednostka"), "strona": None,
                        "pewnosc": "niska" if dwuznaczna else "wysoka"})
     return wyniki
@@ -447,9 +488,9 @@ def wczytaj_tabele(karta: dict, katalog: Path, plik: Path, *, teraz: str) -> lis
                          "usunięto.")
             continue
         if g.pozycja == "*":
-            wartosci += _czytaj_ogolne(ws, g, wymagania, bledy)
+            wartosci += _czytaj_ogolne(ws, g, wymagania, bledy, karta)
         elif g.pozycja in wymagania:
-            wiersze += _czytaj_tabele(ws, g, wymagania[g.pozycja], bledy)
+            wiersze += _czytaj_tabele(ws, g, wymagania[g.pozycja], bledy, karta)
     if bledy:
         raise BladTabeli("Tabela nie została wczytana:\n" + "\n".join(f"– {b}" for b in bledy))
 

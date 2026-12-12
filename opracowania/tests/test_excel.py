@@ -4,6 +4,7 @@ import openpyxl
 import pytest
 
 from conftest import TERAZ, odczyt_wniosku
+from zlecenia import karta as K
 from zlecenia.excel import BladTabeli, utworz_tabele, wczytaj_tabele
 from zlecenia.odczyt import zastosuj_odczyt
 
@@ -115,7 +116,7 @@ def test_obieg_zwrotny(katalog_zlecenia, karta_operat):
     nowy_w = next(w for w in wiersze if w["klucz"] == ["20 01 39", "MM3"])
     assert nowy_w["zrodlo"] == "K" and nowy_w["stan"] == "otrzymano"
     w0101 = next(w for w in wiersze if w["klucz"] == ["15 01 01", "MM1"])
-    assert w0101["stan"] == "otrzymano" and w0101["potwierdzenia"]
+    assert w0101["stan"] == "otrzymano" and w0101["potwierdzenia"] == []  # nietknięty wiersz nie potwierdza
     roczna = karta_operat["pozycje"]["odpady.masa_laczna_roczna"]
     assert (roczna["wartosc"], roczna["zrodlo"]) == (9010, "K")
     dok = karta_operat["dokumenty"][-1]
@@ -271,3 +272,83 @@ def test_wiersz_nie_dotyczy_nie_trafia_do_tabeli_a_wiersz_bez_miejsca_wraca(kata
     wczytaj_tabele(karta_operat, katalog_zlecenia, plik, teraz=TERAZ)
     klucze = [w["klucz"] for w in karta_operat["pozycje"]["odpady.wykaz"]["wiersze"]]
     assert ["17 01 01", None] in klucze
+
+
+def test_jednostka_w_komorce(katalog_zlecenia, karta_operat):
+    _po_wniosku(karta_operat)
+    plik = utworz_tabele(karta_operat, katalog_zlecenia, teraz=TERAZ)
+    wb = openpyxl.load_workbook(plik)
+    ws = _arkusz(wb, "Wykaz odpadów")
+    kod, masa = _kolumna(ws, "Kod odpadu"), _kolumna(ws, "Masa magazynowana w tym samym czasie")
+    ws.cell(_wiersz_z(ws, kod, "15 01 02"), masa).value = "2500 kg"
+    ws.cell(_wiersz_z(ws, kod, "15 01 01"), masa).value = "7 m3"
+    wb.save(plik)
+    with pytest.raises(BladTabeli, match="m3"):
+        wczytaj_tabele(karta_operat, katalog_zlecenia, plik, teraz=TERAZ)
+    ws.cell(_wiersz_z(ws, kod, "15 01 01"), masa).value = "7 t"
+    wb.save(plik)
+    wczytaj_tabele(karta_operat, katalog_zlecenia, plik, teraz=TERAZ)
+    wiersze = karta_operat["pozycje"]["odpady.wykaz"]["wiersze"]
+    w0102 = next(w for w in wiersze if w["klucz"] == ["15 01 02", "MM1"])
+    assert w0102["warianty"][-1]["dane"]["masa_chwilowa"] == 2.5
+    w0101 = next(w for w in wiersze if w["klucz"] == ["15 01 01", "MM1"])
+    assert w0101["stan"] == "otrzymano"
+
+
+# --- nietknięte komórki wypełnione wstępnie nie są odpowiedzią kontrahenta (I2) --------------------
+
+def _drugi_dokument(karta, katalog):
+    from conftest import zarejestruj
+    d02 = zarejestruj(karta, katalog, "wykaz.pdf", rodzaj="wykaz_odpadow")
+    zastosuj_odczyt(karta, {
+        "dokument": d02, "rodzaj": "wykaz_odpadow", "nazwa_zakladu": None, "data_dokumentu": None,
+        "uwagi_jakosci": [],
+        "wartosci": [{"pozycja": "odpady.masa_laczna_chwilowa", "wartosc": 15, "jednostka": "Mg", "strona": 1,
+                      "pewnosc": "wysoka"},
+                     {"pozycja": "odpady.masa_laczna_roczna", "wartosc": "9.000", "jednostka": "Mg", "strona": 1,
+                      "pewnosc": "wysoka"}],
+        "wiersze": [{"pozycja": "odpady.wykaz", "strona": 1, "pewnosc": "wysoka",
+                     "dane": {"kod": "15 01 01", "miejsce": "MM1", "masa_chwilowa": 8}}]}, teraz=TERAZ)
+
+
+def test_nietknieta_tabela_nie_potwierdza_i_nie_dodaje_wariantow(katalog_zlecenia, karta_operat):
+    _po_wniosku(karta_operat)
+    _drugi_dokument(karta_operat, katalog_zlecenia)
+    przed = copy.deepcopy(karta_operat["pozycje"])
+    plik = utworz_tabele(karta_operat, katalog_zlecenia, teraz=TERAZ)
+    assert wczytaj_tabele(karta_operat, katalog_zlecenia, plik, teraz=TERAZ) == []
+    po = karta_operat["pozycje"]
+    for id in ("odpady.masa_laczna_chwilowa", "odpady.masa_laczna_roczna", "odpady.wykaz"):
+        assert {k: v for k, v in po[id].items() if k != "historia"} == \
+            {k: v for k, v in przed[id].items() if k != "historia"}, id
+    assert po["odpady.masa_laczna_roczna"]["stan"] == "niepewne"
+
+
+def test_sprzeczne_dane_nie_sa_wypelniane(katalog_zlecenia, karta_operat):
+    _po_wniosku(karta_operat)
+    _drugi_dokument(karta_operat, katalog_zlecenia)
+    wb = openpyxl.load_workbook(utworz_tabele(karta_operat, katalog_zlecenia, teraz=TERAZ))
+    og = _arkusz(wb, "Dane ogólne")
+    assert og.cell(_wiersz_z(og, 1, "odpady.masa_laczna_chwilowa"), _kolumna(og, "Wartość")).value is None
+    ws = _arkusz(wb, "Wykaz odpadów")
+    r = _wiersz_z(ws, _kolumna(ws, "Kod odpadu"), "15 01 01")
+    assert ws.cell(r, _kolumna(ws, "Masa magazynowana w tym samym czasie")).value is None
+    assert ws.cell(r, _kolumna(ws, "Masa w ciągu roku")).value == 2000
+
+
+def test_odpowiedz_na_sprzecznosc_i_zmiana_jednej_kolumny(katalog_zlecenia, karta_operat):
+    _po_wniosku(karta_operat)
+    _drugi_dokument(karta_operat, katalog_zlecenia)
+    plik = utworz_tabele(karta_operat, katalog_zlecenia, teraz=TERAZ)
+    wb = openpyxl.load_workbook(plik)
+    ws = _arkusz(wb, "Wykaz odpadów")
+    kod, masa = _kolumna(ws, "Kod odpadu"), _kolumna(ws, "Masa magazynowana w tym samym czasie")
+    ws.cell(_wiersz_z(ws, kod, "15 01 01"), masa).value = 8
+    ws.cell(_wiersz_z(ws, kod, "15 01 02"), masa).value = 2.5
+    wb.save(plik)
+    wczytaj_tabele(karta_operat, katalog_zlecenia, plik, teraz=TERAZ)
+    wiersze = {w["klucz"][0]: w for w in karta_operat["pozycje"]["odpady.wykaz"]["wiersze"]}
+    assert [v["dane"]["masa_chwilowa"] for v in wiersze["15 01 01"]["warianty"]] == [7, 8, 8]
+    w0102 = wiersze["15 01 02"]
+    assert w0102["stan"] == "sprzeczne" and K.kolumny_sprzeczne(w0102) == ["masa_chwilowa"]
+    assert w0102["warianty"][-1]["dane"].get("nazwa") is None

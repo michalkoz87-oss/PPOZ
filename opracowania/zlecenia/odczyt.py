@@ -18,7 +18,7 @@ import pymupdf
 
 from . import karta as K
 from .kody import normalizuj_kod
-from .liczby import NiezgodnaJednostka, normalizuj_jednostke, parse_liczba, przelicz
+from .liczby import liczba_w_jednostce
 from .wymagania import wczytaj_wymagania
 
 RODZAJE_DOKUMENTOW = ("wniosek_o_zezwolenie", "wykaz_odpadow", "opis_procesu", "rzut", "plan_zagospodarowania",
@@ -189,9 +189,9 @@ def _schemat() -> dict:
     return json.loads(resources.files("zlecenia").joinpath("schematy/odczyt.schema.json").read_text("utf-8"))
 
 
-def _liczba(wartosc, gdzie: str) -> tuple[float, bool]:
+def _liczba(wartosc, gdzie: str, docelowa: str | None, jednostka: str | None = None) -> tuple[float, bool]:
     try:
-        return parse_liczba(wartosc)
+        return liczba_w_jednostce(wartosc, docelowa, jednostka)
     except ValueError as e:
         raise ValueError(f"{gdzie}: {e}") from None
 
@@ -220,12 +220,7 @@ def _przygotuj_wartosc(w: dict, wym: dict) -> tuple:
     wartosc, jednostka, pewnosc = w["wartosc"], w["jednostka"], w["pewnosc"]
     wymagana = wym.get("jednostka")
     if wym["typ"] == "wartosc" and wymagana:
-        liczba, dwuznaczna = _liczba(wartosc, gdzie)
-        if jednostka and normalizuj_jednostke(jednostka) != normalizuj_jednostke(wymagana):
-            try:
-                liczba = przelicz(liczba, jednostka, wymagana)
-            except NiezgodnaJednostka as e:
-                raise ValueError(f"{gdzie}: {e}") from None
+        liczba, dwuznaczna = _liczba(wartosc, gdzie, wymagana, jednostka)
         wartosc, jednostka = liczba, wymagana
         if dwuznaczna:
             pewnosc = "niska"
@@ -257,7 +252,7 @@ def _przygotuj_wiersz(w: dict, wym: dict) -> tuple[dict, str]:
             except ValueError as e:
                 raise ValueError(f"{gdzie}: {e}") from None
         elif kol["typ"] == "liczba":
-            wartosc, dwuznaczna = _liczba(wartosc, f"{gdzie}, kolumna {klucz}")
+            wartosc, dwuznaczna = _liczba(wartosc, f"{gdzie}, kolumna {klucz}", kol.get("jednostka"))
             if dwuznaczna:
                 pewnosc = "niska"
         elif kol["typ"] == "tak_nie":
