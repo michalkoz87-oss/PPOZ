@@ -51,6 +51,9 @@ Karta w Dropboxie: `<folder zlecenia>/karta/zlecenie-<RRRRMMDD-HHMMSS>.json` i
 `karta/stan-prac-<RRRRMMDD-HHMMSS>.md`; aktualna = najnowsza nazwa. Po każdym przebiegu zapisz nową parę
 (`create_file`, treść plików z `$K`). Na początku przebiegu w nowej sesji: `list_folder` na `karta/`,
 `get_files` najnowszego `zlecenie-*.json`, skopiuj do `$K/zlecenie.json` (`mkdir -p $K`).
+Karta za duża na jeden `create_file` (ok. 100 KB i więcej) idzie jako tekst
+`zlecenie-<RRRRMMDD-HHMMSS>.json.gz.b64` (`gzip -9c $K/zlecenie.json | base64 -w0`); odtworzenie:
+`base64 -d <pobrany plik> | gunzip > $K/zlecenie.json`. Po zapisie sprawdź kopię (`get_files`, `cmp`).
 
 ## Przebieg: „nowe zlecenie …”
 
