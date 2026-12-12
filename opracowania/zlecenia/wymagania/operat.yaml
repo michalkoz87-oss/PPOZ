@@ -273,6 +273,45 @@ pozycje:
       Hydranty wewnętrzne (szafki hydrantowe z wężem) w pomieszczeniach z odpadami: czy są, a jeżeli tak – ile
       i jakiej średnicy (25 czy 52)?
 
+  # --- instalacje w budynkach z odpadami (decyzja użytkownika 2026-12-12, próba 2: O15) ---------------
+  - id: instalacje.wylacznik_pradu
+    nazwa: Przeciwpożarowy wyłącznik prądu
+    typ: wybor
+    forma: pytanie
+    obowiazkowa: true
+    gdy: {pochodna: odpady_w_budynku, rowne: true}
+    opcje: [przeciwpożarowy wyłącznik prądu, tylko wyłącznik główny]
+    podstawa: § 4 ust. 2 pkt 2 rozp. MSWiA z dnia 7 czerwca 2010 r. (wyłącznik wg warunków technicznych)
+    opis_dla_kontrahenta: >-
+      Przeciwpożarowy wyłącznik prądu: czy jest, a jeżeli tak – gdzie się znajduje (proszę zaznaczyć na planie
+      zagospodarowania terenu, może być odręcznie)? Jeżeli go nie ma – którym wyłącznikiem (np. głównym
+      w rozdzielni) można całkowicie odłączyć napięcie w pomieszczeniach z odpadami i gdzie się on znajduje
+      (również na planie)?
+
+  - id: instalacje.elektryczna
+    nazwa: Instalacja elektryczna w pomieszczeniach z odpadami
+    typ: wybor
+    forma: pytanie
+    obowiazkowa: true
+    gdy: {pochodna: odpady_w_budynku, rowne: true}
+    opcje: [brak, sprawna, niesprawna]
+    podstawa: art. 62 ust. 1 pkt 2 Prawa budowlanego (kontrola instalacji elektrycznej co najmniej raz na 5 lat)
+    opis_dla_kontrahenta: >-
+      Instalacja elektryczna w pomieszczeniach z odpadami: czy jest, a jeżeli tak – czy jest sprawna i używana?
+      Proszę o protokół z ostatnich pomiarów instalacji elektrycznej.
+
+  - id: instalacje.odgromowa
+    nazwa: Instalacja odgromowa
+    typ: wybor
+    forma: pytanie
+    obowiazkowa: true
+    gdy: {pochodna: odpady_w_budynku, rowne: true}
+    opcje: [brak, sprawna, niesprawna]
+    podstawa: art. 62 ust. 1 pkt 2 Prawa budowlanego (kontrola instalacji piorunochronnej co najmniej raz na 5 lat)
+    opis_dla_kontrahenta: >-
+      Instalacja odgromowa (piorunochronna) na obiektach z odpadami: czy jest, a jeżeli tak – czy jest sprawna?
+      Proszę o protokół z ostatnich pomiarów.
+
   - id: woda.zrodla
     nazwa: Zaopatrzenie w wodę do zewnętrznego gaszenia pożaru
     typ: tabela

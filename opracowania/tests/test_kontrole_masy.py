@@ -24,17 +24,24 @@ def test_przepis_kontrola_spojnosci():
     assert w.przepis == "kontrola spójności"
 
 
-def test_M1_suma_mas_niespojnosc():
+def test_M1_roznica_sumy_mas_to_uwaga_dla_autora():
     (w,) = _regula(_karta(12), "M1")
-    assert (w.stan, w.wartosc, w.limit, w.dla_kontrahenta) == ("niespojnosc", 13, 12, True)
+    assert (w.stan, w.wartosc, w.limit, w.dla_kontrahenta) == ("uwaga", 13, 12, False)
     assert w.pozycja == "odpady.masa_laczna_chwilowa"
+    assert "7 + 2 + 4 = 13 Mg" in w.opis and "12 Mg" in w.opis and "różnica 1 Mg" in w.opis
+    assert "proszę" not in w.opis
+
+
+def test_M1_laczna_wieksza_od_sumy_to_tez_uwaga():
+    (w,) = _regula(_karta(15), "M1")
+    assert (w.stan, w.dla_kontrahenta) == ("uwaga", False) and "różnica 2 Mg" in w.opis
 
 
 def test_M1_zgodne_w_tolerancji():
     (w,) = _regula(_karta(13.0009), "M1")
     assert w.stan == "zgodne"
     (w,) = _regula(_karta(13.002), "M1")
-    assert w.stan == "niespojnosc"
+    assert w.stan == "uwaga"
 
 
 def test_M1_jednostka_przeliczana():
@@ -65,7 +72,7 @@ def test_M2_roczna():
     (w,) = _regula(_karta(13, 9010), "M2")
     assert w.stan == "zgodne"
     (w,) = _regula(_karta(13, 9000), "M2")
-    assert (w.stan, w.dla_kontrahenta, w.pozycja) == ("niespojnosc", True, "odpady.masa_laczna_roczna")
+    assert (w.stan, w.dla_kontrahenta, w.pozycja) == ("uwaga", False, "odpady.masa_laczna_roczna")
 
 
 def test_M3_wymiary():

@@ -79,3 +79,12 @@ o pracy magazynów. E-mail z przypomnieniem:
 - Działało: skrzynka firmowa (wyszukiwanie wątków, treść, załącznik PNG 5 MB, szkic z podpisem), źródło przy
   wartości, reguła odczytu dwóch zakładek, scalone komórki w tekście arkusza, krótszy punkt o brakujących
   kolumnach („dla wszystkich wierszy”), wstęp z nazwą w nawiasie, pytania warunkowe bez powtórzeń.
+
+## Decyzje użytkownika (2026-12-12)
+
+- O15: trzy nowe pozycje operatu – przeciwpożarowy wyłącznik prądu (z zaznaczeniem na planie), instalacja
+  elektryczna w pomieszczeniach z odpadami, instalacja odgromowa; pytane, gdy odpady są (albo mogą być)
+  magazynowane w budynku.
+- Reguła odczytu dwóch zakładek z różnymi oznaczeniami miejsc (O1) – na stałe.
+- Różnica sumy mas poszczególnych odpadów i masy łącznej (M1, M2) – w obie strony tylko uwaga dla autora.
+- Lista wymaganych danych operatu (`docs/wymagania-operat.md`) po zmianach z prób 1 i 2 – zatwierdzona.

@@ -23,10 +23,12 @@ def _suma(regula: str, odpady, kolumna: str, pozycja: str, karta: dict, nazwa: s
     if abs(suma - deklarowana) <= TOLERANCJA_MG:
         return _wynik(regula, pozycja, "zgodne", f"Suma {nazwa} z wykazu odpadów: {fmt(suma)} Mg – zgodna.",
                       wartosc=suma, limit=deklarowana)
-    return _wynik(regula, pozycja, "niespojnosc",
+    # Różnica w obie strony to tylko uwaga dla autora (decyzja użytkownika 2026-12-12): we wnioskach masa łączna
+    # bywa mniejsza od sumy, bo nie wszystkie odpady osiągają największą masę w tym samym czasie.
+    return _wynik(regula, pozycja, "uwaga",
                   f"Suma {nazwa} z wykazu odpadów: {' + '.join(fmt(x) for x in skladniki)} = {fmt(suma)} Mg, "
-                  f"a podana łączna masa wynosi {fmt(deklarowana)} Mg – proszę o wyjaśnienie różnicy.",
-                  wartosc=suma, limit=deklarowana, dla_kontrahenta=True)
+                  f"a podana łączna masa wynosi {fmt(deklarowana)} Mg (różnica {fmt(abs(suma - deklarowana))} Mg).",
+                  wartosc=suma, limit=deklarowana)
 
 
 def _oznaczenie(tekst) -> str:

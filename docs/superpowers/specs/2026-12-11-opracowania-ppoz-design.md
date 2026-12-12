@@ -239,7 +239,8 @@ Listę operatu zatwierdza użytkownik przed pierwszym użyciem (część standar
 
 Uruchamiane po każdym odczycie i przed wersją roboczą. Przykłady reguł:
 
-- **Operat**: suma mas poszczególnych rodzajów ≤ masa łączna; masa chwilowa ≤ największa możliwa
+- **Operat**: suma mas poszczególnych rodzajów a masa łączna – każda różnica jako uwaga dla autora (decyzja
+  użytkownika 2026-12-12; we wnioskach masa łączna bywa mniejsza od sumy); masa chwilowa ≤ największa możliwa
   z wymiarów; zgodność mas z wnioskiem o zezwolenie; powierzchnia strefy, wysokość składowania,
   rozpiętość sekcji, odległości – zestawione z limitami z rozporządzenia 2020 (wynik: zgodne / przekroczenie
   o ile / brak danych do oceny); spójność kodów odpadów z kwalifikacją palne/niepalne.

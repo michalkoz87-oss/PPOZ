@@ -54,14 +54,24 @@ def test_link_i_termin(karta_operat_po_wniosku):
 
 def test_niespojnosc_mas_w_emailu(karta_operat):
     odczyt = odczyt_wniosku()
-    odczyt["wartosci"][0]["wartosc"] = "12"
+    odczyt["wartosci"].append({"pozycja": "odpady.masa_max_z_wymiarow", "wartosc": "10", "jednostka": "Mg",
+                               "strona": 1, "pewnosc": "wysoka", "cytat": "10 Mg"})
     zastosuj_odczyt(karta_operat, odczyt, teraz=TERAZ)
     e = _email(karta_operat)
     tekst = e["tekst"]
     sekcja = tekst[tekst.index("Niespójności w przekazanych danych"):]
-    assert "7 + 2 + 4 = 13 Mg" in sekcja and "12 Mg" in sekcja
-    assert any(p["rodzaj"] == "niespojnosc" and p["pozycja"].startswith("kontrola:M1") for p in e["punkty"])
+    assert "13 Mg" in sekcja and "10 Mg" in sekcja
+    assert any(p["rodzaj"] == "niespojnosc" and p["pozycja"].startswith("kontrola:M3") for p in e["punkty"])
     assert tekst.index("Brakujące informacje i dokumenty") < tekst.index("Niespójności w przekazanych danych")
+
+
+def test_roznica_sumy_mas_tylko_dla_autora(karta_operat):
+    odczyt = odczyt_wniosku()
+    odczyt["wartosci"][0]["wartosc"] = "12"
+    zastosuj_odczyt(karta_operat, odczyt, teraz=TERAZ)
+    e = _email(karta_operat)
+    assert "7 + 2 + 4" not in e["tekst"] and "Niespójności w przekazanych danych" not in e["tekst"]
+    assert not any(p["pozycja"].startswith("kontrola:M1") for p in e["punkty"])
 
 
 def test_sprzecznosc_dwoch_dokumentow(karta_operat, katalog_zlecenia):
@@ -351,7 +361,8 @@ def test_wiersze_z_miejscem_spoza_wykazu_bez_pytan_o_kolumny(karta_operat_po_wni
 def test_teksty_warunkowe_bez_powtorzen():
     from zlecenia.wymagania import wczytaj_wymagania
     w = {x["id"]: x for x in wczytaj_wymagania("operat")}
-    for id in ("urzadzenia.oddymianie", "urzadzenia.hydranty_wewnetrzne"):
+    for id in ("urzadzenia.oddymianie", "urzadzenia.hydranty_wewnetrzne", "instalacje.wylacznik_pradu",
+               "instalacje.elektryczna", "instalacje.odgromowa"):
         assert "budynk" not in w[id]["opis_dla_kontrahenta"], id
 
 

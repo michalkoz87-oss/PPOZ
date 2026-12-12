@@ -128,9 +128,14 @@ zaczynaj przebieg od pobrania wszystkich potrzebnych plików; po odmowie poproś
      źródło wynika z rodzaju dokumentu;
    - **dwie części jednego dokumentu z różnymi oznaczeniami miejsc** (np. zakładka z wykazem miejsc i zakładka
      z masami, w której te same odpady mają inne oznaczenia): wiersze twórz z części zgodnej z wykazem miejsc
-     i planem, masy z drugiej części wpisz tylko tam, gdzie przypisanie jest jednoznaczne; rozbieżność opisz
-     w `uwagi_jakosci` (`do_kontrahenta: true`) – nie zgaduj przypisania (reguła robocza, do potwierdzenia
-     przez użytkownika). Oznaczenie spoza wykazu miejsc pokaże też kontrola M6;
+     i planem; masy z drugiej części wpisz po samym kodzie (`miejsce: null`) tylko dla kodów, które w części
+     zgodnej występują raz – program dopasuje jedyny wiersz; kodu z kilku miejsc nie przypisuj. Rozbieżność
+     opisz w `uwagi_jakosci` (`do_kontrahenta: true`): które odpady, jakie oznaczenia w obu częściach,
+     „do czasu Państwa odpowiedzi przyjmuję miejsca z …”. Reguła zatwierdzona przez użytkownika (2026-12-12).
+     Oznaczenie spoza wykazu miejsc pokaże też kontrola M6;
+   - **odpowiedź z nazwami budynków zamiast oznaczeń miejsc** (np. „magazyn olejów” zamiast MMO2): przypisz
+     wiersz miejsca tylko, gdy wynika to z kodów odpadów albo wcześniejszej korespondencji, z `pewnosc: "niska"`
+     i uwagą (`do_kontrahenta: false`), skąd przypisanie;
    - XLSX: wartość komórki scalonej jest w każdym wierszu zakresu z dopiskiem „[scalona z B2]”.
 8. `python -m zlecenia kontrole $K`, potem przeczytaj `$K/stan-prac.md`. **Pokaż użytkownikowi** sprzeczności
    (z numerami wariantów), przekroczenia, braki danych do kontroli – i czekaj na jego decyzje; nie rozstrzygaj.

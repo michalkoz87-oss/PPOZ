@@ -270,3 +270,30 @@ def test_pytanie_o_urzadzenia_gasnicze_tylko_gdy_miejsca_chronione():
     dodaj_miejsce(k, "MM3", ochrona="polstale")
     (p,) = [p for p in pozycje_dla(k) if p.wymaganie["id"] == "urzadzenia.stale_gasnicze"]
     assert p.dotyczy is True
+
+
+INSTALACJE = ("instalacje.wylacznik_pradu", "instalacje.elektryczna", "instalacje.odgromowa")
+
+
+def test_instalacje_pytane_gdy_odpady_w_budynku():
+    from conftest import dodaj_miejsce, nowa_karta_operatu
+    k = nowa_karta_operatu()
+    dodaj_miejsce(k, "MM1", polozenie="poza_budynkiem")
+    assert not set(INSTALACJE) & set(_ids(pozycje_dla(k)))
+    dodaj_miejsce(k, "MM2")
+    assert {p.wymaganie["id"]: p.dotyczy for p in pozycje_dla(k) if p.wymaganie["id"] in INSTALACJE} == \
+        dict.fromkeys(INSTALACJE)
+    dodaj_miejsce(k, "MM3", polozenie="budynek")
+    assert {p.wymaganie["id"]: p.dotyczy for p in pozycje_dla(k) if p.wymaganie["id"] in INSTALACJE} == \
+        dict.fromkeys(INSTALACJE, True)
+
+
+def test_instalacje_pytania_dla_kontrahenta():
+    w = {x["id"]: x for x in wczytaj_wymagania("operat")}
+    assert all(w[i]["forma"] == "pytanie" and w[i]["obowiazkowa"] for i in INSTALACJE)
+    assert "plan" in w["instalacje.wylacznik_pradu"]["opis_dla_kontrahenta"]
+    assert "wyłącznik" in w["instalacje.wylacznik_pradu"]["opis_dla_kontrahenta"]
+    assert "sprawn" in w["instalacje.elektryczna"]["opis_dla_kontrahenta"]
+    assert "odgromow" in w["instalacje.odgromowa"]["opis_dla_kontrahenta"]
+    assert "§ 4 ust. 2 pkt 2" in w["instalacje.wylacznik_pradu"]["podstawa"]
+    assert "art. 62 ust. 1 pkt 2" in w["instalacje.odgromowa"]["podstawa"]
