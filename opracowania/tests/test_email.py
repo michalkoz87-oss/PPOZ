@@ -416,3 +416,13 @@ def test_zamknieta_uwaga_nie_wraca(karta_operat_po_wniosku):
     zamknij_uwage(k, "D01", 1, uzasadnienie="przesłano podpisany wniosek", teraz=TERAZ)
     assert "Brak podpisu i daty" not in _email(k)["tekst"]
     K.waliduj(k)
+
+
+def test_sprzecznosc_palnosci_nie_trafia_do_kontrahenta(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "15 01 01", "miejsce": "MM1", "palne": "N"}, klucz=["kod", "miejsce"],
+                   zrodlo="K", dokument="D02", strona=1, teraz=TERAZ)
+    assert K.znajdz_wiersz(k["pozycje"]["odpady.wykaz"], ["15 01 01", "MM1"])["stan"] == "sprzeczne"
+    e = _email(k)
+    assert not [p for p in e["punkty"] if p["pozycja"].startswith("odpady.wykaz#15 01 01")]
+    assert "Palny" not in e["tekst"]

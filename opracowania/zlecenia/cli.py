@@ -86,6 +86,10 @@ def _klucz_wiersza(wymaganie: dict, tekst: str) -> list:
     if len(wartosci) != len(wymaganie["klucz"]):
         raise BladPolecenia(f"Wiersz pozycji {wymaganie['id']} wskazuje się {len(wymaganie['klucz'])} wartościami "
                             f"({', '.join(wymaganie['klucz'])}) rozdzielonymi „|”, np. „15 01 01|MM1”")
+    return _czesci_klucza(wymaganie, wartosci)
+
+
+def _czesci_klucza(wymaganie: dict, wartosci: list[str]) -> list:
     wartosci = [None if v in ("", "–", "-") else v for v in wartosci]
     return [normalizuj_kod(v) if k == "kod" and v is not None else v
             for k, v in zip(wymaganie["klucz"], wartosci)]
@@ -175,13 +179,20 @@ def p_odczyt(a):
     karta = _wczytaj(a.katalog)
     odczyt = _json_z_pliku(a.plik)
     try:
-        zmienione = zastosuj_odczyt(karta, odczyt, teraz=a.teraz)
+        ostrzezenia = []
+        zmienione = zastosuj_odczyt(karta, odczyt, teraz=a.teraz, ostrzezenia=ostrzezenia)
     except jsonschema.ValidationError as e:
         miejsce = "/".join(str(x) for x in e.absolute_path) or "całość"
         raise BladPolecenia(f"Plik odczytu {a.plik.name} jest niezgodny ze schematem: {e.message} "
                             f"(miejsce: {miejsce})") from None
     _zapisz(karta, a.katalog, a.teraz)
-    return {"zmienione": zmienione}, f"Zmienione pozycje: {', '.join(zmienione) or 'brak'}."
+    return _wynik_odczytu(zmienione, ostrzezenia)
+
+
+def _wynik_odczytu(zmienione: list[str], ostrzezenia: list[str]):
+    tekst = f"Zmienione pozycje: {', '.join(zmienione) or 'brak'}."
+    tekst += "".join(f"\nUwaga: {o}" for o in ostrzezenia)
+    return {"zmienione": zmienione, "ostrzezenia": ostrzezenia}, tekst
 
 
 def p_excel(a):
@@ -194,19 +205,20 @@ def p_excel_wczytaj(a):
     karta = _wczytaj(a.katalog)
     if not a.plik.is_file():
         raise BladPolecenia(f"Nie ma pliku {a.plik}")
-    zmienione = wczytaj_tabele(karta, a.katalog, a.plik, teraz=a.teraz)
+    ostrzezenia = []
+    zmienione = wczytaj_tabele(karta, a.katalog, a.plik, teraz=a.teraz, ostrzezenia=ostrzezenia)
     _zapisz(karta, a.katalog, a.teraz)
-    return {"zmienione": zmienione}, f"Zmienione pozycje: {', '.join(zmienione) or 'brak'}."
+    return _wynik_odczytu(zmienione, ostrzezenia)
 
 
 def _wzorzec_wiersza(wymaganie: dict, tekst: str) -> list:
-    """Jak `_klucz_wiersza`, ale pominięte końcowe części oznaczają „dowolna”: „150101” → ["15 01 01", None]."""
+    """Początek klucza wiersza: pominięte końcowe części oznaczają „dowolna” („150101” → ["15 01 01"] – wszystkie
+    wiersze kodu), a „–” albo pusta część – brak wartości („150101|–” → ["15 01 01", None] – wiersz bez miejsca)."""
     czesci = [v.strip() for v in tekst.split("|")]
     if len(czesci) > len(wymaganie["klucz"]):
         raise BladPolecenia(f"Wiersz pozycji {wymaganie['id']} wskazuje się co najwyżej {len(wymaganie['klucz'])} "
                             f"wartościami ({', '.join(wymaganie['klucz'])}) rozdzielonymi „|”")
-    czesci += [""] * (len(wymaganie["klucz"]) - len(czesci))
-    return _klucz_wiersza(wymaganie, "|".join(czesci))
+    return _czesci_klucza(wymaganie, czesci)
 
 
 def _ustaw_w_wierszach(a, karta: dict, wym: dict):
@@ -216,10 +228,14 @@ def _ustaw_w_wierszach(a, karta: dict, wym: dict):
     if a.dokument:
         raise BladPolecenia("Wpis w kolumnie wiersza jest wpisem autora – bez --dokument")
     wartosc = przygotuj_kolumne(karta, a.pozycja, a.kolumna, a.wartosc, a.jednostka)
+    # Kolumna kontrahenta (np. masa): wpis jest zwykłym wkładem i może dać sprzeczność z dokumentem;
+    # kolumna ustalana przez autora (np. palność) – wpis nadpisuje dokumenty.
+    nadpisuje = not next(c for c in wym["kolumny"] if c["klucz"] == a.kolumna).get("dla_kontrahenta")
     zmienione = []
     for tekst in a.wiersz:
         zmienione += K.ustaw_w_wierszach(karta, a.pozycja, _wzorzec_wiersza(wym, tekst), {a.kolumna: wartosc},
-                                         zrodlo=a.zrodlo, uzasadnienie=a.uzasadnienie, teraz=a.teraz)
+                                         zrodlo=a.zrodlo, uzasadnienie=a.uzasadnienie, nadpisuje=nadpisuje,
+                                         teraz=a.teraz)
     _zapisz(karta, a.katalog, a.teraz)
     return ({"pozycja": a.pozycja, "kolumna": a.kolumna, "wiersze": zmienione},
             f"{a.pozycja}, {a.kolumna}: ustawiono w {len(zmienione)} wierszach "

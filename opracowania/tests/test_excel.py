@@ -406,3 +406,15 @@ def test_zmieniona_jednostka_w_arkuszu_ogolnym(katalog_zlecenia, karta_operat):
     wczytaj_tabele(karta_operat, katalog_zlecenia, plik, teraz=TERAZ)
     rec = karta_operat["pozycje"]["odpady.masa_laczna_roczna"]
     assert (rec["wartosc"], rec["jednostka"]) == (9.0, "Mg")
+
+
+def test_wiersz_niejednoznaczny_nie_trafia_do_tabeli(katalog_zlecenia, karta_operat):
+    _po_wniosku(karta_operat)
+    for miejsce, masa in (("MM3", 3), (None, 10)):
+        K.dodaj_wiersz(karta_operat, "odpady.wykaz", {"kod": "15 01 01", "miejsce": miejsce, "masa_chwilowa": masa},
+                       klucz=["kod", "miejsce"], zrodlo="K", dokument="D01", strona=2, teraz=TERAZ)
+    assert K.znajdz_wiersz(karta_operat["pozycje"]["odpady.wykaz"], ["15 01 01", None]).get("niejednoznaczny")
+    wb = openpyxl.load_workbook(utworz_tabele(karta_operat, katalog_zlecenia, teraz=TERAZ))
+    ws = _arkusz(wb, "Wykaz odpadów")
+    kod = _kolumna(ws, "Kod odpadu")
+    assert [ws.cell(r, kod).value for r in range(2, ws.max_row + 1)].count("15 01 01") == 2

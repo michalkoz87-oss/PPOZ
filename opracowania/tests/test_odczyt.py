@@ -440,3 +440,32 @@ def test_zamknij_uwage_i_ponowny_odczyt_zachowuje_zamkniecie(karta_operat):
         zamknij_uwage(karta_operat, "D01", 2, uzasadnienie="x", teraz=TERAZ)
     with pytest.raises(ValueError, match="Dokument D09 nie jest zarejestrowany"):
         zamknij_uwage(karta_operat, "D09", 1, uzasadnienie="x", teraz=TERAZ)
+
+
+# --- wpis autora w wierszu a ponowny odczyt (przegląd końcowy, C1) ----------------------------------
+
+def _wniosek_z_wierszami(*kody):
+    return _odczyt("D01", "wniosek_o_zezwolenie", wiersze=[_wiersz_odpadu(kod) for kod in kody])
+
+
+def test_ponowny_odczyt_jedynego_dokumentu_zachowuje_wpis_autora(karta_operat):
+    zastosuj_odczyt(karta_operat, _wniosek_z_wierszami("150101"), teraz=TERAZ)
+    K.ustaw_w_wierszach(karta_operat, "odpady.wykaz", ["15 01 01", "MM1"], {"palne": "N"}, zrodlo="O", teraz=TERAZ)
+    for _ in range(2):
+        zastosuj_odczyt(karta_operat, _wniosek_z_wierszami("150101"), teraz=TERAZ)
+    w = K.znajdz_wiersz(karta_operat["pozycje"]["odpady.wykaz"], ["15 01 01", "MM1"])
+    assert w["dane"]["palne"] == "N" and w["stan"] == "otrzymano"
+    assert [c["dane"] for c in w["wklady"] if c["dokument"] is None] == [{"palne": "N"}]
+    K.waliduj(karta_operat)
+
+
+def test_ponowny_odczyt_bez_wiersza_usuwa_wpis_autora_z_ostrzezeniem(karta_operat):
+    zastosuj_odczyt(karta_operat, _wniosek_z_wierszami("150101", "170101"), teraz=TERAZ)
+    K.ustaw_w_wierszach(karta_operat, "odpady.wykaz", ["17 01 01", "MM1"], {"palne": "N"}, zrodlo="O", teraz=TERAZ)
+    ostrzezenia = []
+    zastosuj_odczyt(karta_operat, _wniosek_z_wierszami("150101"), teraz=TERAZ, ostrzezenia=ostrzezenia)
+    rec = karta_operat["pozycje"]["odpady.wykaz"]
+    assert K.znajdz_wiersz(rec, ["17 01 01", "MM1"]) is None
+    assert ostrzezenia == ["odpady.wykaz: D01 nie podaje już wiersza 17 01 01 / MM1 – usunięto go razem z wpisem "
+                           "autora (palne = 'N')."]
+    assert "wpisem autora" in rec["historia"][-1]["zmiana"]

@@ -1,7 +1,7 @@
 """Plik `stan-prac.md`: metryka, decyzje, przyjęte dane, otwarte punkty i wyniki kontroli – do czytania przez autora."""
 import datetime as dt
 
-from .karta import kolumny_sprzeczne, opis_klucza, zmiana_wzgledem_poprzedniego
+from .karta import kolumny_sprzeczne, opis_klucza, wpisy_autora, zmiana_wzgledem_poprzedniego
 from .kontrole import Wynik, fmt
 from .wymagania import FORMY, NAZWY_RODZAJOW, opis_warunku, pozycje_dla, wczytaj_wymagania
 
@@ -145,7 +145,26 @@ def _decyzje(karta: dict, wymagania: list[dict]) -> list[str]:
             elif wiersz["stan"] == "nie_dotyczy":
                 linie.append(f"- {_naglowek(w)}, wiersz {_klucz(wiersz)}: nie dotyczy – "
                              f"{wiersz.get('uzasadnienie') or ''}".rstrip(" –"))
+                continue
+            linie += _wpisy_autora(karta, w, wiersz)
     return _lista(linie)
+
+
+def _wpisy_autora(karta: dict, w: dict, wiersz: dict) -> list[str]:
+    """Kolumny wiersza ustalone przez autora: wartość, źródło, uzasadnienie i zastąpione wartości z dokumentów."""
+    definicje = {c["klucz"]: c for c in w.get("kolumny", [])}
+    linie = []
+    for kolumna, c in wpisy_autora(wiersz).items():
+        etykieta = _etykieta(definicje[kolumna]) if kolumna in definicje else kolumna
+        linia = (f"- {_naglowek(w)}, wiersz {_klucz(wiersz)}: {etykieta} = {_wartosc(c['dane'][kolumna])} "
+                 f"[{c['zrodlo']}] – {c.get('uzasadnienie') or ''}").rstrip(" –")
+        z_dokumentow = [f"{_wartosc(x['dane'][kolumna])} – {_dokument(karta, x['dokument'])}"
+                        for x in wiersz.get("wklady") or []
+                        if x.get("dokument") and x["dane"].get(kolumna) is not None]
+        if z_dokumentow:
+            linia += f" (w dokumentach: {'; '.join(z_dokumentow)})"
+        linie.append(linia)
+    return linie
 
 
 def _tabela_przyjeta(karta: dict, w: dict, wiersze: list[dict]) -> list[str]:
@@ -157,7 +176,11 @@ def _tabela_przyjeta(karta: dict, w: dict, wiersze: list[dict]) -> list[str]:
         skad = _skad(karta, r["zrodlo"], r["dokument"], r.get("strona"), mysl=False)
         if r["stan"] == "decyzja":
             skad += " (decyzja)"
-        linie.append("| " + " | ".join([_komorka(r["dane"].get(c["klucz"])) for c in kolumny] + [skad]) + " |")
+        autora = wpisy_autora(r)
+        # Komórka ustalona przez autora ma swoje źródło w nawiasie – kolumna „Źródło” dotyczy reszty wiersza.
+        komorki = [_komorka(r["dane"].get(c["klucz"])) + (f" [{autora[c['klucz']]['zrodlo']}]" if c["klucz"] in autora
+                                                          else "") for c in kolumny]
+        linie.append("| " + " | ".join(komorki + [skad]) + " |")
     return linie
 
 
@@ -217,7 +240,8 @@ def _sprzecznosci(karta: dict, wymagania: list[dict]) -> list[str]:
             "", *linie]
 
 
-_NIEJEDNOZNACZNY = ("klucz niejednoznaczny – kilka pasujących wierszy (kontrahent nie jest o niego pytany); "
+_NIEJEDNOZNACZNY = ("klucz niejednoznaczny – kilka pasujących wierszy (kontrahent nie jest o niego pytany, "
+                    "nie trafia do tabeli Excel ani do kontroli); "
                     "przypisz dane poleceniem `ustaw … --wiersz \"<kod>|<miejsce>\" --kolumna …` "
                     "i wyłącz ten wiersz poleceniem `nie-dotyczy … --wiersz`")
 

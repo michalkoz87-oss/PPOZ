@@ -123,6 +123,7 @@ def _wiersze_do_pytan(karta: dict, w: dict, rec: dict) -> list[dict]:
 def _punkty_tabeli(karta: dict, w: dict, rec: dict, excel: bool) -> list[dict]:
     punkty, do_potwierdzenia = [], []
     wiersze = _wiersze_do_pytan(karta, w, rec)
+    kontrahenta = {c["klucz"] for c in w["kolumny"] if c.get("dla_kontrahenta")}
     for wiersz in wiersze:
         klucz = _klucz(wiersz["klucz"])
         if wiersz["stan"] == "sprzeczne":
@@ -130,10 +131,13 @@ def _punkty_tabeli(karta: dict, w: dict, rec: dict, excel: bool) -> list[dict]:
                 continue
             obecne = {"warianty": warianty_obecne(karta, wiersz)}
             roznice = []
-            for kol in kolumny_sprzeczne(obecne):
+            # O kolumny ustalane przez autora (np. palność) kontrahenta się nie pyta – rozstrzyga autor.
+            for kol in [k for k in kolumny_sprzeczne(obecne) if k in kontrahenta]:
                 opis = ", ".join(f"{_wartosc(v['dane'][kol])} ({_zrodlo(karta, v['dokument'], v['zrodlo'])})"
                                  for v in obecne["warianty"] if v["dane"].get(kol) is not None)
                 roznice.append(f"{_etykieta_kolumny(w, kol)}: {opis}")
+            if not roznice:
+                continue
             punkty.append(_punkt("niespojnosc", f"{w['id']}#{'|'.join('' if k is None else str(k) for k in wiersz['klucz'])}",
                                  f"{w['nazwa']}, {klucz}: {'; '.join(roznice)} – proszę o wskazanie prawidłowych danych."))
         elif wiersz["stan"] in ("do_potwierdzenia", "niepewne"):

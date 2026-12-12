@@ -297,3 +297,13 @@ def test_instalacje_pytania_dla_kontrahenta():
     assert "odgromow" in w["instalacje.odgromowa"]["opis_dla_kontrahenta"]
     assert "§ 4 ust. 2 pkt 2" in w["instalacje.wylacznik_pradu"]["podstawa"]
     assert "art. 62 ust. 1 pkt 2" in w["instalacje.odgromowa"]["podstawa"]
+
+
+def test_palnosc_autora_rozstrzyga_warunek_w_wierszu_sprzecznym():
+    k = _karta()
+    _odpad(k, "13 02 05*", "ciekłe", "P", dokument="D01")
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "13 02 05*", "miejsce": "M1", "masa_chwilowa": 3.0},
+                   klucz=["kod", "miejsce"], zrodlo="K", dokument="D02", strona=1, teraz=T)
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["13 02 05*", "M1"], {"palne": "N"}, zrodlo="O", teraz=T)
+    assert K.znajdz_wiersz(k["pozycje"]["odpady.wykaz"], ["13 02 05*", "M1"])["stan"] == "sprzeczne"
+    assert pochodne(k)["odpady_ciekle_palne"] is False

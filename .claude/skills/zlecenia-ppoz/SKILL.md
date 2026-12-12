@@ -118,6 +118,8 @@ zaczynaj przebieg od pobrania wszystkich potrzebnych plików; po odmowie poproś
      karta charakterystyki, opis procesu, DTR, procedura w OZW); gdy plik innego rodzaju (np. `inne`) jest takim
      dokumentem – wpis w `wartosci` z `wartosc` = nazwa pliku, `strona` 1. Kilka plików to nie sprzeczność;
    - ponowny odczyt tego samego dokumentu (poprawiony JSON) zastępuje poprzedni – nie trzeba nic usuwać;
+     wpisy użytkownika w wierszach zostają; gdy poprawiony odczyt nie ma już wiersza z wpisem, program usuwa
+     wiersz i wypisuje „Uwaga: …” – pokaż ją użytkownikowi;
    - niepewny odczyt (nieczytelny skan, wartość wywnioskowana) → `pewnosc: "niska"`; transkrypcje nagrań
      zawsze `niska`;
    - `nazwa_zakladu` i `data_dokumentu` (karty charakterystyki – data wydania); `uwagi_jakosci` (brak podpisu,
@@ -178,11 +180,15 @@ czego brakuje, co sprzeczne / do potwierdzenia, wyniki kontroli, ostatni e-mail 
 - **palność i samonagrzewanie odpadów ustala autor** (kontrahent nie jest o nie pytany) – po ustaleniu:
   `python -m zlecenia ustaw $K --pozycja odpady.wykaz --wiersz "15 01 01" [--wiersz "15 01 02" …]
   --kolumna palne --wartosc P|N --zrodlo O --uzasadnienie "…"` (tak samo `--kolumna samonagrzewanie --wartosc
-  tak|nie`); `--wiersz` z samym kodem obejmuje wszystkie miejsca tego kodu. Tak samo inne kolumny autora
-  (np. `miejsca.wykaz` – `woda_par41`).
+  tak|nie`); `--wiersz` z samym kodem obejmuje wszystkie miejsca tego kodu, `"<kod>|–"` – tylko wiersz bez
+  miejsca. Tak samo inne kolumny autora (np. `miejsca.wykaz` – `woda_par41`). Wpis w kolumnie autora zastępuje
+  wartości z dokumentów bez sprzeczności.
+- **kolumny kontrahenta** (np. masa, miejsce, sposób) przez `ustaw … --wiersz … --kolumna …` – tylko informacja
+  od użytkownika (telefon, wizja): wpis jest zwykłym wkładem; inna wartość w dokumencie (także późniejszym)
+  daje sprzeczność do rozstrzygnięcia `decyzja … --wiersz … --wariant N`.
 - wiersz „klucz niejednoznaczny” (dane bez miejsca pasujące do kilku wierszy; kontrahent nie jest o niego
-  pytany): gdy użytkownik wskaże miejsce – `ustaw … --wiersz "<kod>|<miejsce>" --kolumna masa_chwilowa
-  --wartosc "…" --zrodlo …`, potem `nie-dotyczy … --wiersz "<kod>|–"`.
+  pytany, nie trafia do tabeli Excel ani do kontroli): gdy użytkownik wskaże miejsce – `ustaw … --wiersz
+  "<kod>|<miejsce>" --kolumna masa_chwilowa --wartosc "…" --zrodlo …`, potem `nie-dotyczy … --wiersz "<kod>|–"`.
 
 Numery wariantów i id pozycji są w `stan-prac.md` (sekcja „Otwarte: sprzeczności”). Po decyzjach zapisz nową
 wersję karty do Dropboxa.

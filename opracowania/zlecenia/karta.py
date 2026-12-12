@@ -126,9 +126,10 @@ def _sprawdz_zrodlo(zrodlo: str) -> None:
 def _potwierdza(rec: dict, c: dict) -> bool:
     """Czy wkład `c` zgodny z wartością rekordu podnosi stan niepewne/do_potwierdzenia do otrzymano.
 
-    Dokument nie potwierdza sam siebie (druga strona tego samego dokumentu to nie niezależne źródło)."""
+    Dokument nie potwierdza sam siebie (druga strona tego samego dokumentu to nie niezależne źródło). Wiersz
+    niejednoznaczny (kilka pasujących wierszy) zostaje niepewny, dopóki nie przypisze go użytkownik."""
     inny = c["dokument"] is None or c["dokument"] != rec["dokument"]
-    return (inny and rec["stan"] in ("do_potwierdzenia", "niepewne") and c["zrodlo"] in _ZRODLA_POTWIERDZAJACE
+    return (inny and not rec.get("niejednoznaczny") and rec["stan"] in ("do_potwierdzenia", "niepewne") and c["zrodlo"] in _ZRODLA_POTWIERDZAJACE
             and c["pewnosc"] != "niska" and c["stan"] != "do_potwierdzenia")
 
 
@@ -330,27 +331,57 @@ def _dolacz_do_wiersza(wiersz: dict, c: dict, dotychczasowe: list) -> str:
     return "sprzeczność:"
 
 
-def _wpis_autora(c: dict) -> bool:
-    """Wpis użytkownika w kolumnach wiersza (`ustaw_w_wierszach`): nadpisuje kolumny, nie tworzy sprzeczności."""
+def _wpis_uzytkownika(c: dict) -> bool:
+    """Wpis użytkownika w kolumnach wiersza (`ustaw_w_wierszach`), bez dokumentu."""
     return c.get("autor") == "uzytkownik" and c.get("dokument") is None
 
 
-def _odtworz_wiersz(wiersz: dict) -> None:
-    """Stan wiersza z kolejnych wkładów dokumentów; wpisy autora nakładane na końcu, niezależnie od kolejności."""
-    z_dokumentow = [c for c in wiersz["wklady"] if not _wpis_autora(c)]
-    pierwszy, *reszta = z_dokumentow
-    wiersz.update(klucz=list(pierwszy["klucz"]), dane=dict(pierwszy["dane"]), zrodlo=pierwszy["zrodlo"],
-                  dokument=pierwszy["dokument"], strona=pierwszy["strona"], pewnosc=pierwszy["pewnosc"],
-                  potwierdzenia=[], warianty=[],
-                  stan=pierwszy["stan"] or ("niepewne" if pierwszy["pewnosc"] == "niska" else "otrzymano"))
-    wiersz.pop("niejednoznaczny", None)
-    if pierwszy.get("niejednoznaczny"):
-        wiersz["niejednoznaczny"] = True
-    for i, c in enumerate(reszta, start=2):
-        _dolacz_do_wiersza(wiersz, c, z_dokumentow[:i])
-    for c in wiersz["wklady"]:
+def _wpis_autora(c: dict) -> bool:
+    """Wpis użytkownika w kolumnie, którą ustala autor (np. palność): nadpisuje kolumnę, nie tworzy sprzeczności.
+    Wpis w kolumnie kontrahenta (`nadpisuje: false`) jest zwykłym wkładem – może dać sprzeczność z dokumentem."""
+    return _wpis_uzytkownika(c) and c.get("nadpisuje", True)
+
+
+def kolumny_autora(wiersz: dict) -> dict:
+    """Kolumny wiersza ustalone wpisem autora: {kolumna: wartość}; późniejszy wpis zastępuje wcześniejszy."""
+    wynik = {}
+    for c in wiersz.get("wklady") or []:
         if _wpis_autora(c):
+            wynik.update(c["dane"])
+    return wynik
+
+
+def wpisy_autora(wiersz: dict) -> dict:
+    """Obowiązujące wpisy autora w kolumnach wiersza: {kolumna: wkład, z którego pochodzi wartość}."""
+    wynik = {}
+    for c in wiersz.get("wklady") or []:
+        if _wpis_autora(c):
+            wynik.update({k: c for k in c["dane"]})
+    return wynik
+
+
+def _odtworz_wiersz(wiersz: dict) -> None:
+    """Stan wiersza z kolejnych wkładów: najpierw dokumentów, potem wpisów użytkownika w kolumnach kontrahenta.
+    Kolumny ustalone przez autora nie biorą udziału w porównaniu (nie dają sprzeczności ani wariantów) i są
+    nakładane na końcu. Wiersz bez wkładów dokumentów zachowuje dane, a wpisy są na nie nakładane."""
+    autora = kolumny_autora(wiersz)
+    zwykle = sorted((c for c in wiersz["wklady"] if not _wpis_autora(c)), key=_wpis_uzytkownika)
+    kolejne = [dict(c, dane={k: v for k, v in c["dane"].items() if k not in autora}) for c in zwykle]
+    if kolejne and not _wpis_uzytkownika(kolejne[0]):
+        pierwszy, *reszta = kolejne
+        wiersz.update(klucz=list(pierwszy["klucz"]), dane=dict(pierwszy["dane"]), zrodlo=pierwszy["zrodlo"],
+                      dokument=pierwszy["dokument"], strona=pierwszy["strona"], pewnosc=pierwszy["pewnosc"],
+                      potwierdzenia=[], warianty=[],
+                      stan=pierwszy["stan"] or ("niepewne" if pierwszy["pewnosc"] == "niska" else "otrzymano"))
+        wiersz.pop("niejednoznaczny", None)
+        if pierwszy.get("niejednoznaczny"):
+            wiersz["niejednoznaczny"] = True
+        for i, c in enumerate(reszta, start=2):
+            _dolacz_do_wiersza(wiersz, c, kolejne[:i])
+    else:
+        for c in kolejne:
             wiersz["dane"].update(c["dane"])
+    wiersz["dane"].update(autora)
 
 
 def dodaj_wiersz(karta: dict, id: str, dane: dict, *, klucz: list[str], zrodlo: str, dokument: str | None,
@@ -388,10 +419,10 @@ def dodaj_wiersz(karta: dict, id: str, dane: dict, *, klucz: list[str], zrodlo: 
         wiersz.setdefault("wklady", []).append(c)
         wiersz["warianty"].append(_wariant_wiersza(c))
         _historia(rec, autor, f"pominięto (wiersz w stanie {wiersz['stan']}): {opis}", teraz)
-    elif any(_wpis_autora(x) for x in wiersz.get("wklady", [])):
+    elif any(_wpis_uzytkownika(x) for x in wiersz.get("wklady", [])):
         wiersz["wklady"].append(c)
         _odtworz_wiersz(wiersz)
-        _historia(rec, autor, f"dołączono {opis} (wpis autora zachowany)", teraz)
+        _historia(rec, autor, f"dołączono {opis} (wpis użytkownika zachowany)", teraz)
     else:
         wiersz.setdefault("wklady", []).append(c)
         _historia(rec, autor, f"{_dolacz_do_wiersza(wiersz, c, wiersz['wklady'])} {opis}", teraz)
@@ -400,11 +431,15 @@ def dodaj_wiersz(karta: dict, id: str, dane: dict, *, klucz: list[str], zrodlo: 
     return wiersz["stan"]
 
 
-def usun_wklad(karta: dict, dokument: str, *, teraz: str, autor: str = "odczyt") -> None:
+def usun_wklad(karta: dict, dokument: str, *, teraz: str, autor: str = "odczyt") -> list[tuple[str, dict]]:
     """Usuwa z karty wszystko, co wniósł dokument (przed jego ponownym odczytem), i odtwarza pozycje
     z pozostałych wkładów. Decyzji użytkownika i „nie dotyczy” nie zmienia – odpadają tylko warianty
-    i potwierdzenia z tego dokumentu."""
-    for rec in karta["pozycje"].values():
+    i potwierdzenia z tego dokumentu.
+
+    Wiersz, któremu zostały tylko wpisy użytkownika, czeka na ponowny odczyt (wpisy nie giną): zwraca listę
+    takich wierszy [(id pozycji, wiersz)] dla `usun_wiersze_bez_dokumentu`."""
+    zawieszone = []
+    for id, rec in karta["pozycje"].items():
         zmiana = False
         wklady = rec.get("wklady") or []
         if any(c["dokument"] == dokument for c in wklady):
@@ -428,27 +463,53 @@ def usun_wklad(karta: dict, dokument: str, *, teraz: str, autor: str = "odczyt")
                     w["warianty"] = [v for v in w["warianty"] if v["dokument"] != dokument]
                     w["potwierdzenia"] = [d for d in w.get("potwierdzenia", []) if d != dokument]
                     zostaja.append(w)
-                elif any(not _wpis_autora(c) for c in w["wklady"]):
+                elif any(not _wpis_uzytkownika(c) for c in w["wklady"]):
                     _odtworz_wiersz(w)
+                    zostaja.append(w)
+                elif w["wklady"]:
+                    zawieszone.append((id, w))
                     zostaja.append(w)
             rec["wiersze"] = zostaja
             rec["stan"] = _stan_tabeli(rec)
         if zmiana:
             _historia(rec, autor, f"usunięto wkład dokumentu {dokument} (ponowny odczyt)", teraz)
+    return zawieszone
+
+
+def usun_wiersze_bez_dokumentu(karta: dict, zawieszone: list[tuple[str, dict]], dokument: str, *, teraz: str,
+                               autor: str = "odczyt") -> list[str]:
+    """Po ponownym odczycie: wiersze z `usun_wklad`, których dokument już nie podaje, znikają razem z wpisami
+    użytkownika (z wpisem w historii). Zwraca ostrzeżenia do pokazania użytkownikowi."""
+    ostrzezenia = []
+    for id, w in zawieszone:
+        if any(not _wpis_uzytkownika(c) for c in w["wklady"]):
+            continue
+        rec = karta["pozycje"][id]
+        rec["wiersze"] = [x for x in rec["wiersze"] if x is not w]
+        rec["stan"] = _stan_tabeli(rec)
+        wpis = ", ".join(f"{k} = {v!r}" for c in w["wklady"] for k, v in c["dane"].items())
+        _historia(rec, autor, f"usunięto wiersz {opis_klucza(w['klucz'])} z wpisem autora ({wpis}) – {dokument} "
+                              f"go już nie podaje", teraz)
+        ostrzezenia.append(f"{id}: {dokument} nie podaje już wiersza {opis_klucza(w['klucz'])} – usunięto go "
+                           f"razem z wpisem autora ({wpis}).")
+    return ostrzezenia
 
 
 def _klucz_pasuje(wiersz: list, wzorzec: list) -> bool:
-    """Brak wartości we wzorcu oznacza „dowolna”; brak wartości w wierszu pasuje tylko do braku we wzorcu."""
-    return len(wiersz) == len(wzorzec) and all(
-        g is None or (r is not None and rowne(r, None, g, None)) for r, g in zip(wiersz, wzorzec))
+    """Wzorzec to początek klucza: pominięte końcowe części oznaczają „dowolna”, a podane muszą się zgadzać
+    (None we wzorcu – wiersz bez tej wartości, np. bez miejsca)."""
+    return 0 < len(wzorzec) <= len(wiersz) and _klucz_rowny(list(wiersz[:len(wzorzec)]), list(wzorzec))
 
 
 def ustaw_w_wierszach(karta: dict, id: str, klucz: list, dane: dict, *, zrodlo: str, teraz: str,
-                      uzasadnienie: str | None = None) -> list[list]:
-    """Wpis autora w kolumnach wierszy tabeli (np. palność ustalona przez autora). `klucz` może być niepełny
-    („15 01 01”, bez miejsca) – wtedy obejmuje wszystkie wiersze tego kodu. Wpis nadpisuje wartości
-    z dokumentów bez sprzeczności i zostaje przy ponownym odczycie; kolejny wpis z tym samym źródłem
-    zastępuje poprzedni. Zwraca klucze zmienionych wierszy."""
+                      uzasadnienie: str | None = None, nadpisuje: bool = True) -> list[list]:
+    """Wpis użytkownika w kolumnach wierszy tabeli. `klucz` to początek klucza: ["15 01 01"] obejmuje wszystkie
+    wiersze tego kodu, ["15 01 01", None] – tylko wiersz bez miejsca.
+
+    `nadpisuje=True` (kolumny ustalane przez autora, np. palność): wpis zastępuje wartości z dokumentów bez
+    sprzeczności. `nadpisuje=False` (kolumny kontrahenta, np. masa): wpis jest zwykłym wkładem – różnica
+    z dokumentem, także późniejszym, daje sprzeczność do rozstrzygnięcia. Wpisy zostają przy ponownym odczycie;
+    kolejny wpis z tym samym źródłem zastępuje poprzedni. Zwraca klucze zmienionych wierszy."""
     _sprawdz_zrodlo(zrodlo)
     rec = pozycja(karta, id)
     wiersze = [w for w in wiersze_aktywne(rec) if _klucz_pasuje(w["klucz"], list(klucz))]
@@ -457,13 +518,14 @@ def ustaw_w_wierszach(karta: dict, id: str, klucz: list, dane: dict, *, zrodlo: 
     for w in wiersze:
         wklady = w.setdefault("wklady", [])
         for c in wklady:
-            if _wpis_autora(c) and c["zrodlo"] == zrodlo:
+            if _wpis_uzytkownika(c) and c["zrodlo"] == zrodlo:
                 for k in dane:
                     c["dane"].pop(k, None)
-        wklady[:] = [c for c in wklady if not (_wpis_autora(c) and not c["dane"])]
+        wklady[:] = [c for c in wklady if not (_wpis_uzytkownika(c) and not c["dane"])]
         wklady.append({"klucz": list(w["klucz"]), "dane": dict(dane), "zrodlo": zrodlo, "dokument": None,
-                       "strona": None, "pewnosc": "wysoka", "stan": None, "autor": "uzytkownik"})
-        if w["stan"] == "decyzja" or not any(not _wpis_autora(c) for c in wklady):
+                       "strona": None, "pewnosc": "wysoka", "stan": None, "autor": "uzytkownik",
+                       "nadpisuje": nadpisuje, **({"uzasadnienie": uzasadnienie} if uzasadnienie else {})})
+        if w["stan"] == "decyzja" or not any(not _wpis_uzytkownika(c) for c in wklady):
             w["dane"].update(dane)
         else:
             _odtworz_wiersz(w)
@@ -500,7 +562,8 @@ def decyzja(karta: dict, id: str, *, wartosc=None, wariant: int | None = None, u
 def decyzja_wiersza(karta: dict, id: str, klucz: list, *, wariant: int, uzasadnienie: str, teraz: str) -> None:
     """Rozstrzygnięcie użytkownika dla wiersza tabeli: wybór wariantu (numer od 1); wiersz dostaje stan „decyzja”.
 
-    Kolumny, których wybrany wariant nie podaje, zostają z pozostałych wkładów."""
+    Kolumny, których wybrany wariant nie podaje, zostają z pozostałych wkładów; kolumny ustalone przez autora
+    zostają z jego wpisu."""
     rec = pozycja(karta, id)
     wiersz = _znajdz_wiersz(rec, id, klucz)
     if not 1 <= wariant <= len(wiersz["warianty"]):
@@ -511,6 +574,7 @@ def decyzja_wiersza(karta: dict, id: str, klucz: list, *, wariant: int, uzasadni
         _uzupelnij(dane, inny["dane"])
     for k in w["dane"]:
         dane.setdefault(k, None)
+    dane.update(kolumny_autora(wiersz))
     wiersz.update(dane=dane, zrodlo=w["zrodlo"], dokument=w["dokument"], strona=w.get("strona"),
                   stan="decyzja", uzasadnienie=uzasadnienie)
     rec["stan"] = _stan_tabeli(rec)

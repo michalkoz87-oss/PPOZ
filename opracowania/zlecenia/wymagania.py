@@ -104,7 +104,11 @@ def _kanon(wartosc, slownik: dict):
 
 
 def _wartosc_w_wierszu(wiersz: dict, kolumna: str, slownik: dict):
-    """Wartość kanoniczna kolumny; w wierszu sprzecznym tylko wtedy, gdy wszystkie warianty są zgodne."""
+    """Wartość kanoniczna kolumny; wpis autora rozstrzyga; w wierszu sprzecznym poza tym tylko wtedy, gdy
+    wszystkie warianty są zgodne."""
+    autora = K.kolumny_autora(wiersz)
+    if kolumna in autora:
+        return _kanon(autora[kolumna], slownik)
     if wiersz.get("stan") == "sprzeczne" and wiersz.get("warianty"):
         wartosci = {_kanon(w["dane"].get(kolumna), slownik) for w in wiersz["warianty"]}
         return wartosci.pop() if len(wartosci) == 1 else None

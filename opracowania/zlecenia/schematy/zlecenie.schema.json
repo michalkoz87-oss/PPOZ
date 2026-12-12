@@ -526,6 +526,16 @@
         },
         "autor": {
           "type": "string"
+        },
+        "nadpisuje": {
+          "description": "Wpis użytkownika w kolumnie wiersza: true – kolumna ustalana przez autora (nadpisuje dokumenty), false – kolumna kontrahenta (zwykły wkład, może dać sprzeczność); brak = true.",
+          "type": "boolean"
+        },
+        "uzasadnienie": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       }
     }

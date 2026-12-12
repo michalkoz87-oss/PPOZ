@@ -201,3 +201,15 @@ def test_wiersz_niejednoznaczny_z_poleceniem(karta_operat_po_wniosku):
 def test_uwagi_do_dokumentow_z_numerami(karta_operat_po_wniosku):
     tekst = generuj_stan_prac(karta_operat_po_wniosku, uruchom_kontrole(karta_operat_po_wniosku, teraz=TERAZ))
     assert "- D01/1 wniosek.pdf: Brak podpisu i daty na stronie tytułowej wniosku. (do kontrahenta)" in tekst
+
+
+def test_wpis_autora_w_decyzjach_i_oznaczony_w_przyjetych_danych(karta_operat_po_wniosku):
+    k = karta_operat_po_wniosku
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", "MM1"], {"palne": "N"}, zrodlo="O",
+                        uzasadnienie="ocena autora", teraz=TERAZ)
+    md = _stan(k)
+    decyzje = _sekcja(md, "Decyzje użytkownika")
+    assert ("- Wykaz odpadów (`odpady.wykaz`), wiersz 15 01 01 / MM1: Palny (P) / niepalny (N) = N [O] – ocena autora "
+            "(w dokumentach: P – wniosek.pdf)") in decyzje
+    wiersz = next(l for l in _sekcja(md, "Przyjęte dane").splitlines() if l.startswith("| 15 01 01 |"))
+    assert "| N [O] |" in wiersz

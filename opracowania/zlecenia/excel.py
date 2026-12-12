@@ -228,7 +228,8 @@ def _arkusz_tabeli(ws, w: dict, karta: dict, aktualizacja: bool, etykieta_wg: st
     kolumny = _kolumny_tabeli(w, aktualizacja, etykieta_wg)
     _stylizuj_naglowek(ws, kolumny)
     rec = karta["pozycje"].get(w["id"]) or {}
-    wiersze = K.wiersze_aktywne(rec) if rec else []
+    # Bez wierszy niejednoznacznych: o nie kontrahenta się nie pyta (najpierw przypisuje je użytkownik).
+    wiersze = [x for x in K.wiersze_aktywne(rec) if not x.get("niejednoznaczny")] if rec else []
     for r, wiersz in enumerate(wiersze, start=2):
         z_poprzedniego = aktualizacja and _z_poprzedniego(karta, wiersz)
         sprzeczne = set(K.kolumny_sprzeczne(wiersz)) if wiersz["stan"] == "sprzeczne" else set()
@@ -487,7 +488,8 @@ def _czytaj_ogolne(ws, grupa: _GrupaMapy, wymagania: dict, bledy: list[str], kar
     return wyniki
 
 
-def wczytaj_tabele(karta: dict, katalog: Path, plik: Path, *, teraz: str) -> list[str]:
+def wczytaj_tabele(karta: dict, katalog: Path, plik: Path, *, teraz: str,
+                   ostrzezenia: list[str] | None = None) -> list[str]:
     """Wczytuje tabelę od kontrahenta (źródło K); rejestruje plik jako dokument `tabela_kontrahenta`.
 
     Zwraca id zmienionych pozycji. Przy jakimkolwiek błędzie rzuca `BladTabeli` i nie zmienia karty.
@@ -537,7 +539,7 @@ def wczytaj_tabele(karta: dict, katalog: Path, plik: Path, *, teraz: str) -> lis
     odczyt = {"dokument": id, "rodzaj": "tabela_kontrahenta", "nazwa_zakladu": None, "data_dokumentu": None,
               "wartosci": wartosci, "wiersze": wiersze, "uwagi_jakosci": []}
     try:
-        zmienione = zastosuj_odczyt(nowa, odczyt, teraz=teraz)
+        zmienione = zastosuj_odczyt(nowa, odczyt, teraz=teraz, ostrzezenia=ostrzezenia)
     except (ValueError, jsonschema.ValidationError) as e:
         if id not in istniejace:
             nowy = next(d for d in nowa["dokumenty"] if d["id"] == id)

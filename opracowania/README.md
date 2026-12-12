@@ -57,7 +57,7 @@ bez zmian.
 | `excel` | – | tabela Excel dla kontrahenta |
 | `excel-wczytaj` | `<plik.xlsx>` | wczytuje tabelę zwróconą przez kontrahenta (dane ze źródłem `K`) |
 | `ustaw` | `--pozycja --wartosc [--jednostka] --zrodlo [--dokument] [--uzasadnienie]` | wartość od użytkownika |
-| `ustaw` (tabela) | `--pozycja --wiersz "15 01 01" [--wiersz …] --kolumna --wartosc --zrodlo [--uzasadnienie]` | wpis autora w kolumnie wierszy (np. `palne`, `samonagrzewanie`); `--wiersz` bez miejsca obejmuje wszystkie wiersze kodu; nadpisuje wartość z dokumentu bez sprzeczności i zostaje przy ponownym odczycie |
+| `ustaw` (tabela) | `--pozycja --wiersz "15 01 01" [--wiersz …] --kolumna --wartosc --zrodlo [--uzasadnienie]` | wpis w kolumnie wierszy; `--wiersz "15 01 01"` obejmuje wszystkie wiersze kodu, `"15 01 01\|–"` tylko wiersz bez miejsca; w kolumnie autora (np. `palne`, `samonagrzewanie`) nadpisuje wartość z dokumentu bez sprzeczności, w kolumnie kontrahenta (np. `masa_chwilowa`) jest zwykłym wkładem i różnica z dokumentem daje sprzeczność; wpisy zostają przy ponownym odczycie |
 | `decyzja` | `--pozycja (--wartosc … --zrodlo \| --wariant N) [--wiersz "15 01 01\|MM1"] --uzasadnienie` | rozstrzygnięcie pozycji albo wiersza tabeli; numery wariantów jak w `stan-prac.md` |
 | `nie-dotyczy` | `--pozycja [--wiersz "15 01 01\|MM1"] --uzasadnienie` | pozycja albo wiersz tabeli nie dotyczy obiektu |
 | `kontrole` | – | kontrole mas, rozporządzenia MSWiA z 19.02.2020 i spójności → `kontrole.json` |

@@ -420,7 +420,7 @@ def _wiersz_odpadow(k, klucz):
 
 def test_ustaw_w_wierszach_wg_kodu():
     k = _z_wierszami(("15 01 01", "MM1", {}), ("15 01 01", "MM2", {}), ("17 01 01", "MM1", {}))
-    zmienione = K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", None], {"palne": "P"}, zrodlo="O",
+    zmienione = K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01"], {"palne": "P"}, zrodlo="O",
                                     uzasadnienie="ocena autora", teraz=T)
     assert zmienione == [["15 01 01", "MM1"], ["15 01 01", "MM2"]]
     assert _wiersz_odpadow(k, ["15 01 01", "MM2"])["dane"]["palne"] == "P"
@@ -437,11 +437,14 @@ def test_wpis_autora_nadpisuje_dokument_bez_sprzecznosci():
 
 def test_ponowny_odczyt_zachowuje_wpis_autora():
     k = _z_wierszami(("15 01 01", "MM1", {"palne": "N", "masa_chwilowa": 2}))
-    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", None], {"palne": "P"}, zrodlo="O", teraz=T)
-    K.usun_wklad(k, "D01", teraz=T)
-    assert _wiersz_odpadow(k, ["15 01 01", "MM1"]) is None       # wiersz był tylko z dokumentu
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01"], {"palne": "P"}, zrodlo="O", teraz=T)
+    zawieszone = K.usun_wklad(k, "D01", teraz=T)
+    w = _wiersz_odpadow(k, ["15 01 01", "MM1"])                  # wiersz czeka na ponowny odczyt
+    assert zawieszone == [("odpady.wykaz", w)] and w["dane"]["palne"] == "P"
+    assert K.usun_wiersze_bez_dokumentu(k, zawieszone, "D01", teraz=T)
+    assert _wiersz_odpadow(k, ["15 01 01", "MM1"]) is None       # dokument już go nie podaje
     k = _z_wierszami(("15 01 01", "MM1", {"palne": "N", "masa_chwilowa": 2}))
-    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", None], {"palne": "P"}, zrodlo="O", teraz=T)
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01"], {"palne": "P"}, zrodlo="O", teraz=T)
     K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "15 01 01", "miejsce": "MM1", "palne": "N", "masa_chwilowa": 2},
                    klucz=["kod", "miejsce"], zrodlo="K", dokument="D02", strona=1, teraz=T)
     w = _wiersz_odpadow(k, ["15 01 01", "MM1"])
@@ -450,8 +453,8 @@ def test_ponowny_odczyt_zachowuje_wpis_autora():
 
 def test_poprawka_wpisu_autora_zastepuje_poprzedni():
     k = _z_wierszami(("15 01 01", "MM1", {}))
-    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", None], {"palne": "P"}, zrodlo="O", teraz=T)
-    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", None], {"palne": "N"}, zrodlo="O", teraz=T)
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01"], {"palne": "P"}, zrodlo="O", teraz=T)
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01"], {"palne": "N"}, zrodlo="O", teraz=T)
     w = _wiersz_odpadow(k, ["15 01 01", "MM1"])
     assert w["dane"]["palne"] == "N"
     assert [c["dane"] for c in w["wklady"] if c["autor"] == "uzytkownik"] == [{"palne": "N"}]
@@ -467,4 +470,66 @@ def test_pelny_klucz_nie_obejmuje_wiersza_bez_miejsca():
 def test_ustaw_w_wierszach_bez_pasujacego_wiersza():
     k = _z_wierszami(("15 01 01", "MM1", {}))
     with pytest.raises(ValueError, match="nie ma wiersza"):
-        K.ustaw_w_wierszach(k, "odpady.wykaz", ["17 01 01", None], {"palne": "P"}, zrodlo="O", teraz=T)
+        K.ustaw_w_wierszach(k, "odpady.wykaz", ["17 01 01"], {"palne": "P"}, zrodlo="O", teraz=T)
+
+
+# --- wpisy autora: decyzja, kolumny kontrahenta, sprzeczności, wiersze niejednoznaczne (przegląd końcowy) -
+
+def _drugi_wiersz(k, dokument="D02", **dane):
+    K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "15 01 01", "miejsce": "MM1", **dane}, klucz=["kod", "miejsce"],
+                   zrodlo="K", dokument=dokument, strona=1, teraz=T)
+
+
+def test_decyzja_wiersza_zachowuje_wpis_autora():
+    k = _z_wierszami(("15 01 01", "MM1", {"masa_chwilowa": 7, "palne": "P"}))
+    _drugi_wiersz(k, masa_chwilowa=8)
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", "MM1"], {"palne": "N"}, zrodlo="O", teraz=T)
+    K.decyzja_wiersza(k, "odpady.wykaz", ["15 01 01", "MM1"], wariant=2, uzasadnienie="wg ważenia", teraz=T)
+    w = _wiersz_odpadow(k, ["15 01 01", "MM1"])
+    assert (w["stan"], w["dane"]["masa_chwilowa"], w["dane"]["palne"]) == ("decyzja", 8, "N")
+
+
+def test_wpis_w_kolumnie_kontrahenta_jest_zwyklym_wkladem():
+    k = _z_wierszami(("15 01 01", "MM1", {"masa_chwilowa": 7}))
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", "MM1"], {"masa_chwilowa": 5}, zrodlo="K", nadpisuje=False,
+                        teraz=T)
+    w = _wiersz_odpadow(k, ["15 01 01", "MM1"])
+    assert w["stan"] == "sprzeczne" and K.kolumny_sprzeczne(w) == ["masa_chwilowa"]
+
+
+def test_pozniejsza_poprawka_kontrahenta_nie_znika_pod_wpisem_uzytkownika():
+    k = _z_wierszami(("15 01 01", "MM1", {}))
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", "MM1"], {"masa_chwilowa": 5}, zrodlo="K", nadpisuje=False,
+                        teraz=T)
+    assert _wiersz_odpadow(k, ["15 01 01", "MM1"])["stan"] == "otrzymano"
+    _drugi_wiersz(k, masa_chwilowa=6)
+    w = _wiersz_odpadow(k, ["15 01 01", "MM1"])
+    assert w["stan"] == "sprzeczne" and K.kolumny_sprzeczne(w) == ["masa_chwilowa"]
+    assert sorted(v["dane"]["masa_chwilowa"] for v in w["warianty"] if v["dane"].get("masa_chwilowa")) == [5, 6]
+
+
+def test_sprzecznosc_tylko_w_kolumnie_autora_rozstrzyga_wpis_autora():
+    k = _z_wierszami(("15 01 01", "MM1", {"palne": "N", "masa_chwilowa": 7}))
+    _drugi_wiersz(k, palne="P", masa_chwilowa=7)
+    assert _wiersz_odpadow(k, ["15 01 01", "MM1"])["stan"] == "sprzeczne"
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", "MM1"], {"palne": "P"}, zrodlo="O", teraz=T)
+    w = _wiersz_odpadow(k, ["15 01 01", "MM1"])
+    assert (w["stan"], w["dane"]["palne"], K.kolumny_sprzeczne(w)) == ("otrzymano", "P", [])
+    assert k["pozycje"]["odpady.wykaz"]["stan"] == "otrzymano"
+
+
+def test_wiersz_niejednoznaczny_nie_staje_sie_otrzymany():
+    k = _z_wierszami(("15 01 01", "MM1", {}), ("15 01 01", "MM2", {}))
+    for dokument in ("D02", "D03"):
+        K.dodaj_wiersz(k, "odpady.wykaz", {"kod": "15 01 01", "miejsce": None, "masa_chwilowa": 9},
+                       klucz=["kod", "miejsce"], zrodlo="K", dokument=dokument, strona=1, teraz=T)
+    w = _wiersz_odpadow(k, ["15 01 01", None])
+    assert w.get("niejednoznaczny") and w["stan"] == "niepewne"
+
+
+def test_wzorzec_wiersza_z_pusta_czescia_to_wiersz_bez_miejsca():
+    k = _z_wierszami(("16 02 13*", "MM1", {}), ("16 02 13*", "MM3", {}), ("16 02 13*", None, {"masa_chwilowa": 1}))
+    assert K.ustaw_w_wierszach(k, "odpady.wykaz", ["16 02 13*", None], {"palne": "N"}, zrodlo="O",
+                               teraz=T) == [["16 02 13*", None]]
+    assert K.ustaw_w_wierszach(k, "odpady.wykaz", ["16 02 13*"], {"palne": "P"}, zrodlo="O", teraz=T) == [
+        ["16 02 13*", "MM1"], ["16 02 13*", "MM3"], ["16 02 13*", None]]

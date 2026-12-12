@@ -366,11 +366,12 @@ def _ma_wklad(rec: dict, dok_id: str) -> bool:
             or any(c["dokument"] == dok_id for w in rec.get("wiersze", []) for c in w.get("wklady") or []))
 
 
-def zastosuj_odczyt(karta: dict, odczyt: dict, *, teraz: str) -> list[str]:
+def zastosuj_odczyt(karta: dict, odczyt: dict, *, teraz: str, ostrzezenia: list[str] | None = None) -> list[str]:
     """Wpisuje do karty wartości i wiersze odczytane z dokumentu; zwraca id pozycji, które się zmieniły.
 
     Najpierw sprawdza całość (schemat, dokument, pozycje, kolumny, liczby, kody, jednostki); przy błędzie
-    rzuca wyjątek i karta zostaje bez zmian.
+    rzuca wyjątek i karta zostaje bez zmian. Do `ostrzezenia` dopisuje wpisy autora, które zniknęły razem
+    z wierszem, którego dokument po ponownym odczycie już nie podaje.
     """
     jsonschema.validate(odczyt, _schemat())
     _dokument(karta, odczyt["dokument"])
@@ -397,9 +398,10 @@ def zastosuj_odczyt(karta: dict, odczyt: dict, *, teraz: str) -> list[str]:
     dotkniete = {w["pozycja"] for w, *_ in wartosci} | {w["pozycja"] for w in odczyt["wiersze"]}
     dotkniete |= {id for id, rec in nowa["pozycje"].items() if _ma_wklad(rec, dok_id)}
     przed = {id: _bez_historii(nowa["pozycje"].get(id)) for id in dotkniete}
+    zawieszone = []
     if _dokument(nowa, dok_id)["przeczytany"]:
         # Ponowny odczyt zastępuje poprzedni: dokument nie może potwierdzać ani przeczyć sam sobie.
-        K.usun_wklad(nowa, dok_id, teraz=teraz)
+        zawieszone = K.usun_wklad(nowa, dok_id, teraz=teraz)
 
     for w, wartosc, jednostka, pewnosc in wartosci:
         K.ustaw_wartosc(nowa, w["pozycja"], wartosc, jednostka=jednostka, zrodlo=w.get("zrodlo") or zrodlo,
@@ -408,6 +410,7 @@ def zastosuj_odczyt(karta: dict, odczyt: dict, *, teraz: str) -> list[str]:
         K.dodaj_wiersz(nowa, w["pozycja"], dane, klucz=wymagania[w["pozycja"]]["klucz"],
                        zrodlo=w.get("zrodlo") or zrodlo,
                        dokument=dok_id, strona=w["strona"], pewnosc=pewnosc, stan=stan, teraz=teraz)
+    usuniete = K.usun_wiersze_bez_dokumentu(nowa, zawieszone, dok_id, teraz=teraz)
 
     dok = _dokument(nowa, dok_id)
     zamkniete = {u["opis"]: u["zamknieta"] for u in dok.get("uwagi_jakosci", []) if u.get("zamknieta")}
@@ -426,4 +429,6 @@ def zastosuj_odczyt(karta: dict, odczyt: dict, *, teraz: str) -> list[str]:
 
     karta.clear()
     karta.update(nowa)
+    if ostrzezenia is not None:
+        ostrzezenia += usuniete
     return sorted(id for id in dotkniete if _bez_historii(karta["pozycje"].get(id)) != przed[id])

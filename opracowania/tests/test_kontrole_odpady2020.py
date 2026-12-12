@@ -305,3 +305,23 @@ def test_miejsce_tylko_z_odpadami_niepalnymi_pominiete():
 def test_liczby_tekstowe_i_tak_nie_tekstem():
     w = _jeden("§ 12", **POZA, rozpietosc_sekcji="10,5", dostep_z_dwoch_bokow="nie")
     assert (w.stan, w.wartosc, w.limit) == ("przekroczenie", 10.5, 10)
+
+
+def test_par5_ust3_bez_wiersza_niejednoznacznego():
+    k = nowa_karta_operatu()
+    dodaj_odpad(k, "15 01 01", 30, 100, miejsce="MM1")
+    dodaj_odpad(k, "15 01 01", 15, 100, miejsce="MM2")
+    dodaj_odpad(k, "15 01 01", 45, 200, miejsce=None, dokument="D02")
+    assert K.znajdz_wiersz(k["pozycje"]["odpady.wykaz"], ["15 01 01", None]).get("niejednoznaczny")
+    (w,) = wyniki_reguly(odpady2020.kontrole(k, teraz=TERAZ), "§ 5 ust. 3")
+    assert w.stan == "uwaga" and w.wartosc == 45
+
+
+def test_wiersze_do_kontroli_z_palnoscia_autora():
+    from zlecenia.kontrole import wiersze
+    k = nowa_karta_operatu()
+    dodaj_odpad(k, "15 01 01", 7, 100, palne="P")
+    dodaj_odpad(k, "15 01 01", 8, 100, palne="N", dokument="D02")
+    K.ustaw_w_wierszach(k, "odpady.wykaz", ["15 01 01", "MM1"], {"palne": "N"}, zrodlo="O", teraz=TERAZ)
+    (w,) = wiersze(k, "odpady.wykaz")
+    assert (w.dane["palne"], w.dane["masa_chwilowa"], w.sprzeczne) == ("N", None, {"masa_chwilowa"})

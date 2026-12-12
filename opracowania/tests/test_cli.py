@@ -117,3 +117,40 @@ def test_uwaga_zamknij(zlecenie, capsys):
     assert re.search(r"^- D01/1 wniosek\.pdf: .* – zamknięta \d{2}\.\d{2}\.\d{4}: podpisany$", stan, flags=re.M)
     _cli("uwaga-zamknij", zlecenie, "--dokument", "D01", "--nr", "5", "--uzasadnienie", "x", kod=2)
     assert "D01 nie ma uwagi nr 5" in capsys.readouterr().err
+
+
+def _dodaj_wiersze_130205(zlecenie):
+    karta = K.wczytaj(zlecenie)
+    for miejsce in ("MM3", None):
+        K.dodaj_wiersz(karta, "odpady.wykaz", {"kod": "13 02 05*", "miejsce": miejsce}, klucz=["kod", "miejsce"],
+                       zrodlo="P", dokument="D01", strona=2, teraz=TERAZ)
+    K.zapisz(karta, zlecenie)
+
+
+def test_ustaw_wiersz_z_myslnikiem_to_wiersz_bez_miejsca(zlecenie):
+    _dodaj_wiersze_130205(zlecenie)
+    _cli("ustaw", zlecenie, "--pozycja", "odpady.wykaz", "--wiersz", "130205*|–", "--kolumna", "palne",
+         "--wartosc", "N", "--zrodlo", "O")
+    rec = K.wczytaj(zlecenie)["pozycje"]["odpady.wykaz"]
+    assert [K.znajdz_wiersz(rec, ["13 02 05*", m])["dane"].get("palne") for m in ("MM2", "MM3", None)] == \
+        ["P", None, "N"]
+
+
+def test_ustaw_kolumne_kontrahenta_daje_sprzecznosc(zlecenie):
+    _cli("ustaw", zlecenie, "--pozycja", "odpady.wykaz", "--wiersz", "150101|MM1", "--kolumna", "masa_chwilowa",
+         "--wartosc", "9", "--zrodlo", "K", "--uzasadnienie", "telefon")
+    w = K.znajdz_wiersz(K.wczytaj(zlecenie)["pozycje"]["odpady.wykaz"], ["15 01 01", "MM1"])
+    assert w["stan"] == "sprzeczne" and K.kolumny_sprzeczne(w) == ["masa_chwilowa"]
+
+
+def test_odczyt_ostrzega_o_usunietym_wpisie_autora(zlecenie, tmp_path, capsys):
+    import json
+    _cli("ustaw", zlecenie, "--pozycja", "odpady.wykaz", "--wiersz", "130205*|MM2", "--kolumna", "palne",
+         "--wartosc", "N", "--zrodlo", "O")
+    odczyt = json.loads((DANE / "operat_przyklad" / "odczyt_wniosek.json").read_text("utf-8"))
+    odczyt["wiersze"] = [w for w in odczyt["wiersze"] if "13" not in w["dane"]["kod"][:2]]
+    plik = tmp_path / "odczyt.json"
+    plik.write_text(json.dumps(odczyt, ensure_ascii=False), "utf-8")
+    capsys.readouterr()
+    _cli("odczyt", zlecenie, plik)
+    assert "usunięto go razem z wpisem autora (palne = 'N')" in capsys.readouterr().out

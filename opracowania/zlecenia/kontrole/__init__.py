@@ -66,7 +66,10 @@ def tekst(v) -> str | None:
 
 
 def wiersze(karta: dict, id: str) -> list[Wiersz] | None:
-    """Wiersze tabeli; None, gdy tabela nie ma jeszcze danych; [] gdy „nie dotyczy”."""
+    """Wiersze tabeli; None, gdy tabela nie ma jeszcze danych; [] gdy „nie dotyczy”.
+
+    Bez wierszy niejednoznacznych (wykaz bez miejsc pasujący do kilku wierszy) – ich dane powtarzają dane
+    pasujących wierszy (zliczone dwa razy zawyżyłyby sumy mas); przypisuje je użytkownik."""
     rec = karta["pozycje"].get(id)
     if rec is None or rec["stan"] == "brak":
         return None
@@ -74,6 +77,8 @@ def wiersze(karta: dict, id: str) -> list[Wiersz] | None:
         return []
     wynik = []
     for w in K.wiersze_aktywne(rec):
+        if w.get("niejednoznaczny"):
+            continue
         dane, sprzeczne = dict(w["dane"]), set()
         if w["stan"] == "sprzeczne" and w.get("warianty"):
             sprzeczne = set(K.kolumny_sprzeczne(w))
