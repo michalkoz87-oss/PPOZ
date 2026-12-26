@@ -1,0 +1,73 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17130f);--ink:light-dark(#1d1a19,#f3eeea);--cichy:light-dark(#625a57,#b7ada7);--linia:light-dark(#d9d3d0,#453d39);--pole:light-dark(#fff,#221d1a);--tlo:light-dark(#f6f3f2,#211b18);--czerw:#c4122f;--akcent:light-dark(#b00f29,#ff8d9b);--dobrze:light-dark(#17693a,#7fd6a0);--uwaga:light-dark(#7d5200,#f0c266);--zolte:light-dark(#fff0a8,#5a4a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-height:1.15;margin:0}
+h2{font-size:32px;font-weight:700}h3{font-size:21px;font-weight:600}
+p{margin:0}
+header{background:var(--czerw);color:#fff}
+.gora{max-width:1480px;margin:auto;padding:10px 20px;min-height:60px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+header h1{font-size:23px;font-weight:600;flex:1 1 200px;overflow-wrap:anywhere}
+header button{background:transparent;color:#fff;border-color:#fff}
+header button:hover{background:#9d0d25}
+#zapis{font-size:15px}
+#kroki{border-bottom:1px solid var(--linia);background:var(--tlo);overflow-x:auto}
+#kroki ol{display:flex;gap:4px;list-style:none;margin:auto;padding:0 12px;max-width:1480px}
+#kroki li{flex:none}
+#kroki button{white-space:nowrap;border:0;border-bottom:4px solid transparent;border-radius:0;background:none;padding:0 10px;font-weight:500}
+#kroki button[aria-current]{border-color:var(--czerw);font-weight:700}
+main{max-width:1480px;margin:auto;padding:28px 20px 72px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+section{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.cichy{color:var(--cichy)}.waski{max-width:70ch}
+button,.plik{font:600 16px/1.2 Barlow,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:1px solid var(--linia);border-radius:4px;background:var(--pole);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:hover,.plik:hover{border-color:var(--ink)}
+button.glowny{background:var(--czerw);border-color:var(--czerw);color:#fff}button.glowny:hover{background:#9d0d25}
+button.maly{padding:4px 10px;font-weight:500;font-size:15px}
+button:disabled{opacity:.5;cursor:default}
+.plik input{position:absolute;width:1px;height:1px;opacity:0}
+:focus-visible,.plik:focus-within{outline:3px solid light-dark(#1a5fb4,#8ec1ff);outline-offset:2px}
+.rzad{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rozstrzal{justify-content:space-between}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--pole);border:1px solid light-dark(#8d8582,#7a706a);border-radius:4px;padding:8px 10px;min-height:44px;width:100%}
+textarea{line-height:1.5;resize:vertical}
+input[aria-invalid=true]{border-color:var(--akcent);border-width:2px}
+.pola{display:grid;gap:14px 16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));align-items:end}
+.pola label,.lab{display:grid;gap:4px;font-size:15px;font-weight:500}
+.pola .dlugi{grid-column:span 2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-size:14px;font-weight:600;text-align:left;vertical-align:bottom;padding:6px 6px;border-bottom:2px solid var(--ink);line-height:1.2}
+td{padding:4px 3px;border-bottom:1px solid var(--linia);vertical-align:middle}
+.wynik td,.podglad td{padding:8px 6px;vertical-align:top;overflow-wrap:anywhere}
+.edycja input,.edycja select{padding:6px;border-color:var(--linia)}
+.liczba{text-align:right;font-variant-numeric:tabular-nums}
+th{overflow-wrap:break-word;hyphens:auto}
+.odpady{min-width:1400px;table-layout:fixed}
+.usun{width:44px;padding:0;border-color:transparent;font-size:20px;background:none}
+.karta{border:1px solid var(--linia);border-radius:6px;padding:16px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.karta>.rzad h4{font:600 19px/1.2 "Barlow Semi Condensed",Barlow,sans-serif;margin:0}
+.karta h5{margin:4px 0 0;font:600 16px/1.2 Barlow,sans-serif}
+.lista{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--linia)}
+.lista>li{border-bottom:1px solid var(--linia);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.lista .opis{flex:1 1 300px}
+.lista .opis strong{display:block;overflow-wrap:anywhere}
+.stan{font-weight:700;flex:0 0 128px}
+.zgodne{color:var(--dobrze)}.przekroczenie{color:var(--akcent)}.uwaga,.brak{color:var(--uwaga)}
+.licznik{display:flex;flex-wrap:wrap;gap:10px 28px;border-block:1px solid var(--linia);padding:12px 0}
+.licznik b{font:700 30px/1 "Barlow Semi Condensed",Barlow,sans-serif;margin-right:6px}
+.kom{border:1px solid var(--uwaga);border-radius:4px;padding:12px 14px;display:grid;gap:8px}
+.kom ul{margin:0;padding-left:20px}
+.qd{font:700 38px/1 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.podglad{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);max-width:80ch}.podglad h4{margin:8px 0 0;font-size:17px}.podglad ul,.podglad ol{margin:0;padding-left:24px}
+.podglad table{font-size:15px}.podglad .grupa{font-weight:600;background:var(--tlo)}
+mark{background:var(--zolte);color:inherit;padding:0 2px}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--linia);border-radius:8px;padding:22px;width:min(900px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog[open]{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}dialog::backdrop{background:#0009}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}details summary::before{content:"+";width:22px}details[open] summary::before{content:"–"}
+@media(max-width:700px){
+main{padding:20px 14px 60px}h2{font-size:27px}.pola .dlugi{grid-column:auto}
+.edycja,.edycja tbody{display:block;min-width:0}.edycja thead,.edycja colgroup{display:none}.edycja tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:14px 0;border-bottom:2px solid var(--linia)}.edycja td{border:0;padding:0;display:grid;align-content:end}.edycja td::before{content:attr(data-l);font-size:14px;font-weight:500}.edycja td.dlugi{grid-column:1/-1}.edycja td.liczba{text-align:left}
+.edycja .usun{justify-self:start;border-color:var(--linia)}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
