@@ -1,0 +1,9 @@
+{
+  "name": "kreator-operatow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test testy/*.test.mjs",
+    "ekran": "node testy/ekran.mjs"
+  }
+}
