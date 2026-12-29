@@ -7,6 +7,9 @@ import { naOdpady, rozpoznaj } from './wklejka.js';
 import { odczytajPlik, zKarty } from './karta.js';
 import { otworzMagazyn } from './magazyn.js';
 import { docx, nazwaPliku } from './docx.js';
+import { czytajDokument, podziel, zakres } from './dokumenty.js';
+import { TABELE, cel, polecenie, przyjmij, sprawdz, sprzeczne, stan, zrodla } from './odczyt.js';
+import { wiadomosc as szkicWiadomosci } from './wiadomosc.js';
 
 const $ = id => document.getElementById(id);
 // Tekst zawsze trafia do strony jako tekst, nigdy jako HTML.
@@ -22,7 +25,7 @@ function h(tag, atr = {}, ...dzieci) {
   e.append(...dzieci.flat(Infinity).filter(d => d != null && d !== false));
   return e;
 }
-const KROKI = [['zlecenie', 'Zlecenie'], ['odpady', 'Odpady'], ['miejsca', 'Miejsca i strefy'], ['qd', 'Obciążenie ogniowe'], ['kontrole', 'Kontrole'], ['ochrona', 'Warunki ochrony'], ['operat', 'Operat']];
+const KROKI = [['zlecenie', 'Zlecenie'], ['dokumenty', 'Dokumenty klienta'], ['odpady', 'Odpady'], ['miejsca', 'Miejsca i strefy'], ['qd', 'Obciążenie ogniowe'], ['kontrole', 'Kontrole'], ['ochrona', 'Warunki ochrony'], ['operat', 'Operat']];
 const STANY = { zgodne: 'Zgodne', przekroczenie: 'Przekroczenie', uwaga: 'Uwaga', brak: 'Brak danych' };
 
 let magazyn = null, operaty = [], op = null, krok = 'zlecenie', zegar = null, brudny = false, edytowany = null;
@@ -105,7 +108,7 @@ const zywy = f => { const e = h('div'); const r = () => e.replaceChildren(...[f(
 const odswiez = () => zywe.forEach(f => f());
 
 const naglowek = (t, opis) => h('div', {}, h('h2', {}, t), opis && h('p', { class: 'cichy waski', style: 'margin-top:8px' }, opis));
-const wiadomosc = (t, xs) => xs.length ? h('div', { class: 'kom' }, h('strong', {}, t), h('ul', {}, xs.map(x => h('li', {}, x)))) : null;
+const uwagi = (t, xs) => xs.length ? h('div', { class: 'kom' }, h('strong', {}, t), h('ul', {}, xs.map(x => h('li', {}, x)))) : null;
 
 // ---------- kroki ----------
 const EKRANY = {
@@ -118,6 +121,7 @@ const EKRANY = {
       op.poprzedni && h('p', { class: 'cichy' }, `Dane przeniesiono z operatu ${op.poprzedni.numer || 'bez numeru'} (${op.poprzedni.data || 'bez daty'}). Zmiany w wykazie odpadów trafią do rozdziału 1.`),
       edytor('karta', { dodaj: 'Dodaj wpis' })),
   ],
+  dokumenty: ekranDokumentow,
   odpady: () => [
     naglowek('Odpady', 'Wklej wykaz z Excela albo dodaj wiersze ręcznie. Palność i samonagrzewanie ustala autor.'),
     h('div', { class: 'rzad' }, przycisk('Wklej z Excela', wklejanie, 'glowny'), op.odpady.length > 0 && przycisk('Uzupełnij puste pola', uzupelnianie), op.odpady.length > 0 && operaty.length > 1 && przycisk('Przenieś ustalenia z wcześniejszych operatów', () => {
@@ -161,7 +165,7 @@ const EKRANY = {
       const q = qdStrefy(op, s), sk = q.grupy.flatMap(g => g.skladniki.map(x => [g.miejsce.ozn, x])).concat(q.inne.skladniki.map(x => ['inne', x]));
       return h('section', { style: 'margin-bottom:32px' }, h('h3', {}, `${s.ozn || 'Strefa bez oznaczenia'}${s.nazwa ? `, ${s.nazwa}` : ''}`),
         h('p', {}, h('span', { class: 'qd' }, q.q == null ? '–' : fmt(q.q, 0)), ' MJ/m²', q.reczne ? ` (przyjęte przez autora${q.obliczone != null ? `, obliczone ${fmt(q.obliczone, 0)}` : ''})` : q.q != null ? ` = ${fmt(q.mj, 0)} MJ / ${fmt(q.pow)} m²` : ''),
-        q.obliczone == null && wiadomosc('Do obliczenia brakuje:', q.braki),
+        q.obliczone == null && uwagi('Do obliczenia brakuje:', q.braki),
         sk.length > 0 && h('div', { class: 'scroll' }, h('table', { class: 'wynik' }, h('thead', {}, h('tr', {}, ['Miejsce', 'Odpad lub materiał', 'Masa [kg]', 'Część palna', 'Ciepło [MJ/kg]', 'Energia [MJ]'].map((t, i) => h('th', { class: i > 1 ? 'liczba' : '' }, t)))),
           h('tbody', {}, sk.map(([m, x]) => h('tr', {}, h('td', {}, m), h('td', {}, x.nazwa + (x.material ? `, ${x.material}` : '')), [fmt(x.kg), fmt(x.udzial), fmt(x.hc), fmt(x.mj, 0)].map(v => h('td', { class: 'liczba' }, v))))))),
         q.grupy.length > 1 && h('p', { class: 'cichy' }, `W poszczególnych miejscach: ${q.grupy.map(g => { const a = qdMiejsca(op, g.miejsce).q; return `${g.miejsce.ozn} ${a == null ? 'brak danych' : `${fmt(a, 0)} MJ/m²`}`; }).join(', ')}.`));
@@ -252,7 +256,7 @@ function wklejanie() {
     const w = naOdpady(r);
     if (zastap) op.odpady = w.odpady; else op.odpady.push(...w.odpady);
     zmiana(); rysuj();
-    informuj('Wykaz wklejony', `Dodano odpadów: ${w.odpady.length}.`, ...[wiadomosc('Pominięte wiersze bez kodu odpadu', w.pominiete), wiadomosc('Wartości, których nie odczytano (pola zostały puste)', w.nieodczytane)].filter(Boolean));
+    informuj('Wykaz wklejony', `Dodano odpadów: ${w.odpady.length}.`, ...[uwagi('Pominięte wiersze bez kodu odpadu', w.pominiete), uwagi('Wartości, których nie odczytano (pola zostały puste)', w.nieodczytane)].filter(Boolean));
   };
   pole.addEventListener('input', pokaz);
   okno('Wklej wykaz z Excela', pole, wyn, h('div', {}, przycisk('Anuluj', zamknij)));
@@ -268,6 +272,115 @@ function uzupelnianie() {
   ustaw();
   okno('Uzupełnij puste pola', h('p', {}, 'Ta sama wartość trafi do wszystkich pustych pól wybranej kolumny. Wypełnionych pól to nie zmieni.'), h('label', { class: 'lab' }, 'Kolumna', s), miejsce, ile,
     h('div', { class: 'rzad' }, przycisk('Uzupełnij', () => { const v = pole.value.trim(); if (!v) return pole.focus(); puste().forEach(o => { o[s.value] = v; }); zmiana(); zamknij(); rysuj(); }, 'glowny'), przycisk('Anuluj', zamknij)));
+}
+
+// ---------- dokumenty klienta ----------
+let pytaj = null; // funkcja pytająca Claude albo null, gdy w tym widoku jej nie ma
+let obrazow = 0;
+globalThis.claude?.use?.('sample').then(async f => {
+  pytaj = f;
+  if (f) obrazow = Math.min(4, (await f.limits().catch(() => null))?.images?.maxCount ?? 0);
+  if (op && krok === 'dokumenty') rysuj();
+}, () => {});
+
+// Propozycje czekają tylko do zamknięcia strony; w operacie zapisują się dopiero przyjęte wartości.
+let odczyt = null;
+const nowyOdczyt = () => ({ op: op.id, dok: null, czesci: [], pominiete: [], nr: 0, prop: [], odrzucone: [], wybrane: new Set(), trwa: null, blad: '' });
+const BLEDY = {
+  not_granted: 'Claude nie ma zgody na działanie w tej aplikacji. Odśwież stronę i zezwól, żeby czytać dokumenty.', rate_limited: 'Limit zapytań do Claude został wyczerpany. Spróbuj później.',
+  invalid_json: 'Odpowiedź była niepełna. Podzieliłem tę część na mniejsze, spróbuj ponownie.', refused: 'Claude nie odczytał tej części dokumentu.', session_expired: 'Zaloguj się ponownie do Claude.',
+  image_rejected: 'Nie udało się odczytać obrazu strony.', images_unavailable: 'W tym widoku nie można czytać skanów.', sampling_disabled: 'Claude jest niedostępny na tym koncie.', prompt_too_large: 'Ta część dokumentu jest za długa.',
+};
+
+async function wybierzDokument(e) {
+  const f = e.target.files[0], o = odczyt;
+  e.target.value = '';
+  if (!f) return;
+  o.blad = ''; o.trwa = { opis: `Otwieram ${f.name}…` }; rysuj();
+  try {
+    const dok = await czytajDokument(f), p = podziel(dok.strony, { obrazow });
+    o.dok = dok; o.czesci = p.czesci; o.pominiete = p.pominiete; o.nr = 0;
+  } catch (x) { o.dok = null; o.czesci = []; o.blad = `${f.name}: ${x.message}`; }
+  o.trwa = null;
+  if (odczyt === o && op?.id === o.op && krok === 'dokumenty') rysuj();
+}
+
+async function czytajCzesc() {
+  const o = odczyt, c = o.czesci[o.nr], ctl = new AbortController();
+  o.blad = ''; o.trwa = { opis: `Claude czyta: ${o.dok.nazwa}, ${zakres(c)}…`, ctl }; rysuj();
+  try {
+    const images = c.rodzaj === 'obraz' ? await Promise.all(c.strony.map(s => s.obraz())) : undefined;
+    const odp = await pytaj.json(polecenie(c), { signal: ctl.signal, modelTier: 'default', ...(images && { images }) });
+    const w = sprawdz(odp, c, o.dok.nazwa);
+    for (const p of w.propozycje) if (!o.prop.some(x => cel(x) === cel(p) && x.wartosc === p.wartosc)) o.prop.push(p);
+    o.odrzucone.push(...w.odrzucone);
+    o.nr++;
+    o.puste = !w.propozycje.length && !w.odrzucone.length;
+  } catch (x) {
+    if (x?.code !== 'cancelled') o.blad = BLEDY[x?.code] ?? (x instanceof Error ? x.message : 'Połączenie z Claude zostało przerwane. Spróbuj ponownie.');
+    if (x?.code === 'invalid_json') {
+      const pol = c.rodzaj === 'obraz' ? null : podziel(c.strony.map(({ calosc, ...s }) => s), { limit: Math.ceil(c.ile / 2) + 1 }).czesci.map(k => ({ ...k, strony: k.strony.map(s => ({ ...s, calosc: c.strony.find(z => z.nr === s.nr).calosc })) }));
+      if (pol?.length > 1) o.czesci.splice(o.nr, 1, ...pol); else o.blad = 'Odpowiedź była niepełna. Spróbuj ponownie.';
+    }
+  }
+  o.trwa = null;
+  if (odczyt === o && op?.id === o.op && krok === 'dokumenty') rysuj();
+}
+
+function propozycjeWidok(o) {
+  const oceny = o.prop.map(p => ({ p, ...stan(op, p), spor: sprzeczne(p, o.prop) })), widoczne = oceny.filter(x => x.stan === 'nowe' || x.stan === 'rozne'), zgodne = oceny.filter(x => x.stan === 'zgodne').length;
+  const wiele = oceny.filter(x => x.stan === 'wiele');
+  const pewne = x => x.stan === 'nowe' && !x.spor && !x.p.uwagi.length;
+  const zaznacz1 = (p, tak) => { if (!tak) return o.wybrane.delete(p.id); for (const x of o.prop) if (x !== p && cel(x) === cel(p)) o.wybrane.delete(x.id); o.wybrane.add(p.id); };
+  const grupy = new Map();
+  for (const x of widoczne) { const k = `${x.p.tabela ?? 'met'}|${x.p.grupa}`; grupy.set(k, [...(grupy.get(k) ?? []), x]); }
+  const ile = widoczne.filter(x => o.wybrane.has(x.p.id)).length;
+  const przyjecie = () => {
+    const d = new Date().toLocaleDateString('pl-PL'), n = przyjmij(op, widoczne.filter(x => o.wybrane.has(x.p.id)).map(x => x.p), d);
+    o.wybrane.clear(); zmiana(); rysuj(); stanZapisu(`Przyjęto wartości: ${n}. Zapisuję…`);
+  };
+  return h('section', {}, h('h3', {}, 'Propozycje do zatwierdzenia'),
+    h('p', { class: 'cichy waski' }, 'Cytaty z tekstu program odszukał w dokumencie, a cytaty ze skanów trzeba porównać samemu. Do operatu trafi tylko to, co zaznaczysz.', zgodne > 0 && ` Zgodnych z operatem i pominiętych: ${zgodne}.`),
+    widoczne.length > 0 && h('div', { class: 'rzad' }, przycisk(`Przyjmij zaznaczone (${ile})`, przyjecie, 'glowny', { id: 'przyjmij', disabled: !ile }),
+      widoczne.some(pewne) && przycisk('Zaznacz nowe bez uwag', () => { widoczne.filter(pewne).forEach(x => zaznacz1(x.p, true)); rysuj(); }, '', { id: 'zaznacz-nowe' }), ile > 0 && przycisk('Odznacz', () => { o.wybrane.clear(); rysuj(); }, '', { id: 'odznacz' })),
+    !widoczne.length && h('p', {}, 'Nie ma nowych propozycji.'),
+    h('ul', { class: 'lista' }, [...grupy.values()].map(xs => {
+      const { p, nowyWiersz: nowy } = xs[0], cytaty = [...new Map(xs.map(x => [`${x.p.dok}|${x.p.cytat}`, x.p])).values()];
+      return h('li', {}, h('div', { class: 'opis prop' }, h('strong', {}, p.tabela ? `${TABELE[p.tabela]}: ${p.nazwaGrupy}${nowy ? ' (nowy wiersz)' : ''}` : 'Dane zakładu i opracowania'),
+        h('div', { class: 'wartosci' }, xs.map(x => h('label', { class: x.stan === 'rozne' || x.spor ? 'inna' : '' }, h('input', { type: 'checkbox', id: x.p.id, checked: o.wybrane.has(x.p.id), onchange: e => { zaznacz1(x.p, e.target.checked); rysuj(); } }),
+          h('span', {}, `${x.p.etykieta}: `, h('b', {}, x.p.tekst), h('small', {}, [x.stan === 'rozne' && `w operacie jest: ${x.obecna}`, x.spor && 'dokumenty podają różne wartości', ...x.p.uwagi].filter(Boolean).join('; ')))))),
+        cytaty.map(c => h('p', { class: 'cichy cytat' }, `„${c.cytat}” – ${c.dok}, ${c.strona}`))));
+    })),
+    uwagi('Ten kod jest w kilku miejscach, a dokument nie podaje miejsca. Wpisz te wartości ręcznie:', wiele.map(x => `${x.p.nazwaGrupy}, ${x.p.etykieta}: ${x.p.tekst} („${x.p.cytat}”)`)),
+    o.odrzucone.length > 0 && h('details', {}, h('summary', {}, `Odrzucone odczyty: ${o.odrzucone.length}`), h('ul', {}, o.odrzucone.map(x => h('li', {}, `${x.co}. Powód: ${x.powod}. `, x.cytat && h('span', { class: 'cichy' }, `„${x.cytat}” – ${x.dok}`))))));
+}
+
+function ekranDokumentow() {
+  if (odczyt?.op !== op.id) { odczyt?.trwa?.ctl?.abort(); odczyt = nowyOdczyt(); }
+  const o = odczyt, c = o.czesci[o.nr], skad = zrodla(op);
+  return [
+    naglowek('Dokumenty klienta', 'Claude odczytuje dane z wniosku, wykazu odpadów albo poprzedniego operatu. Każda wartość ma cytat i czeka na Twoje zatwierdzenie.'),
+    h('section', {}, h('h3', {}, 'Odczyt danych'),
+      pytaj ? h('p', { class: 'cichy waski' }, 'PDF, DOCX, XLSX, TXT albo zdjęcie. Treść dokumentu trafia do Claude na Twoim koncie. Aplikacja nie zapisuje pliku, a odczyt zużywa Twój limit.') : h('p', { class: 'waski' }, 'Odczyt dokumentów działa tylko po otwarciu aplikacji w Claude. Wykaz odpadów można wkleić z Excela w kroku „Odpady”.'),
+      pytaj && !o.trwa && h('div', { class: 'rzad' }, h('label', { class: 'plik' }, o.dok ? 'Wybierz inny dokument' : 'Wybierz dokument', h('input', { type: 'file', id: 'dokument', accept: '.pdf,.docx,.xlsx,.xlsm,.txt,.csv,.jpg,.jpeg,.png,.webp', onchange: wybierzDokument })),
+        c && przycisk(o.czesci.length > 1 ? `Czytaj część ${o.nr + 1} z ${o.czesci.length}` : 'Odczytaj dane', czytajCzesc, 'glowny', { id: 'czytaj' })),
+      o.trwa && h('div', { class: 'rzad', role: 'status' }, h('p', {}, o.trwa.opis), o.trwa.ctl && przycisk('Zatrzymaj', () => o.trwa?.ctl.abort(), '', { id: 'zatrzymaj' })),
+      o.dok && !o.trwa && h('p', {}, `${o.dok.nazwa}: `, c ? `do odczytania ${zakres(c)}.` : o.czesci.length ? `odczytano ${o.czesci.length > 1 ? 'wszystkie części' : 'cały dokument'}.` : 'nie ma stron, które można odczytać.', o.puste && ' W ostatniej części nie znaleziono danych do operatu.'),
+      o.blad && h('p', { class: 'przekroczenie', role: 'alert' }, o.blad),
+      !o.trwa && uwagi('Strony bez tekstu, których nie odczytam:', o.pominiete)),
+    (o.prop.length > 0 || o.odrzucone.length > 0) && propozycjeWidok(o),
+    skad.length > 0 && h('details', {}, h('summary', {}, `Skąd pochodzą przyjęte dane: ${skad.length}`), h('ul', {}, skad.map(z => h('li', {}, `${z.co}. `, h('span', { class: 'cichy' }, `„${z.cytat}” – ${z.dok}, ${z.strona}, przyjęto ${z.kiedy}`))))),
+    h('section', {}, h('h3', {}, 'Wiadomość do klienta o brakach'), h('p', { class: 'cichy waski' }, 'Szkic powstaje z pustych pól. Aplikacja go nie wysyła. O palność i samonagrzewanie klient nie jest pytany, bo ustala je autor.'), h('div', {}, przycisk('Przygotuj wiadomość', oknoWiadomosci))),
+  ];
+}
+
+function oknoWiadomosci() {
+  const w = szkicWiadomosci(op), info = h('p', { role: 'status', class: 'cichy' });
+  if (!w.ile) return informuj('Wiadomość do klienta', 'Nie ma pustych pól, o które trzeba zapytać klienta.');
+  const temat = h('input', { id: 'w-temat', value: w.temat }), tresc = h('textarea', { id: 'w-tresc', rows: 16 }, w.tresc);
+  const kopiuj = async (pole, co) => { try { await navigator.clipboard.writeText(pole.value); info.textContent = `Skopiowano ${co}.`; } catch { pole.focus(); pole.select(); info.textContent = 'Tekst jest zaznaczony. Skopiuj go skrótem Ctrl+C.'; } };
+  okno('Wiadomość do klienta', h('p', {}, 'Popraw treść, skopiuj ją i wyślij ze swojej poczty. Szkic nie jest zapisywany w operacie.'), h('label', { class: 'lab' }, 'Temat', temat), h('label', { class: 'lab' }, 'Treść', tresc), info,
+    h('div', { class: 'rzad' }, przycisk('Kopiuj treść', () => kopiuj(tresc, 'treść'), 'glowny'), przycisk('Kopiuj temat', () => kopiuj(temat, 'temat')), przycisk('Zamknij', zamknij)));
 }
 
 // ---------- pliki ----------
@@ -291,7 +404,7 @@ async function wczytaj(e) {
   if (!f) return;
   try {
     const d = await odczytajPlik(await f.text());
-    if (d.metryka) { const { op: nowy, uwagi } = zKarty(d); await otworz(nowy, true); if (uwagi.length) informuj('Karta zlecenia wczytana', wiadomosc('Do sprawdzenia', uwagi)); }
+    if (d.metryka) { const k = zKarty(d); await otworz(k.op, true); if (k.uwagi.length) informuj('Karta zlecenia wczytana', uwagi('Do sprawdzenia', k.uwagi)); }
     else {
       const n = dopasuj(d);
       if (operaty.some(o => o.id === n.id)) n.id = nowyOperat().id; // kopia nie nadpisuje istniejącego operatu
@@ -309,7 +422,7 @@ function lista() {
   const p = operaty.slice().sort((a, b) => String(b.zmieniono).localeCompare(String(a.zmieniono)));
   $('tresc').replaceChildren(naglowek('Operaty przeciwpożarowe', 'Od wykazu odpadów, przez obliczenia i kontrole, do dokumentu Word.'),
     h('div', { class: 'rzad' }, przycisk('Nowy operat', () => otworz(nowyOperat(), true), 'glowny'), h('label', { class: 'plik' }, 'Wczytaj kartę zlecenia lub kopię', h('input', { type: 'file', id: 'plik', accept: '.json,.b64,.txt', onchange: wczytaj }))),
-    ...[uszkodzone.length > 0 && wiadomosc('Nie udało się odczytać zapisanych operatów', uszkodzone)].filter(Boolean),
+    ...[uszkodzone.length > 0 && uwagi('Nie udało się odczytać zapisanych operatów', uszkodzone)].filter(Boolean),
     p.length ? h('ul', { class: 'lista' }, p.map(o => h('li', {}, h('div', { class: 'opis' }, h('strong', {}, nazwaOperatu(o)), h('span', { class: 'cichy' }, [o.met.numer, o.met.data, o.tryb === 'aktualizacja' && 'aktualizacja', o.zmieniono && `zmieniono ${new Date(o.zmieniono).toLocaleString('pl-PL', { dateStyle: 'medium', timeStyle: 'short' })}`].filter(Boolean).join(', '))),
       przycisk('Otwórz', () => otworz(o), 'glowny'), przycisk('Utwórz aktualizację', () => { const d = new Date(); otworz(utworzAktualizacje(o, `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`), true); }),
       przycisk('Usuń', () => potwierdz(`Usunąć operat ${nazwaOperatu(o)}?`, 'Usuniętego operatu nie da się przywrócić.', 'Usuń operat', async () => { try { await magazyn.usun(o.id); operaty = operaty.filter(x => x !== o); lista(); } catch (e) { informuj('Nie usunięto operatu', e.message); } })))))

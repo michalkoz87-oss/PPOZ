@@ -68,13 +68,69 @@ await s.locator('#do-listy').click();
 await s.getByRole('listitem').filter({ hasText: 'Przykładowy' }).getByRole('button', { name: 'Utwórz aktualizację' }).click();
 assert.match(await s.locator('main').innerText(), /Dane przeniesiono z operatu TEST\/1/);
 await s.setViewportSize({ width: 360, height: 760 });
-for (const n of ['Zlecenie', 'Odpady', 'Miejsca i strefy', 'Obciążenie ogniowe', 'Kontrole', 'Warunki ochrony', 'Operat']) {
+for (const n of ['Zlecenie', 'Dokumenty klienta', 'Odpady', 'Miejsca i strefy', 'Obciążenie ogniowe', 'Kontrole', 'Warunki ochrony', 'Operat']) {
   await krok(n);
   assert.ok(await s.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${n}: strona szersza niż telefon`);
   if (n === 'Odpady') await zrzut('telefon');
 }
 await s.locator('#do-listy').click();
 await s.setViewportSize({ width: 1280, height: 860 }); await s.emulateMedia({ colorScheme: 'dark' }); await zrzut('lista-ciemna');
+
+// Dokumenty klienta: prawdziwy PDF i skan, a odpowiedzi Claude podstawione.
+await s.emulateMedia({ colorScheme: 'light' });
+const pomoc = await k.newPage();
+await pomoc.setContent('<h1>Wniosek</h1><p>NIP: 000-000-00-00</p><p>Zażółć gęślą jaźń</p><table><tr><td>15 01 02</td><td>Opakowania z tworzyw</td><td>12,5 Mg</td></tr></table>');
+const pdf = await pomoc.pdf();
+await pomoc.setContent(`<img style="width:600px" src="data:image/png;base64,${(await pomoc.screenshot()).toString('base64')}">`);
+const skan = await pomoc.pdf();
+await pomoc.close();
+await s.addInitScript(() => {
+  const f = {}; window.pytania = [];
+  f.json = async (p, o) => {
+    window.pytania.push({ p, obrazy: (o.images ?? []).map(b => [b.type, b.size]) });
+    if (p.includes('Lista bez końca')) return new Promise((_, z) => o.signal.addEventListener('abort', () => z({ code: 'cancelled' })));
+    if (o.images) return { pola: [{ id: 'nip', wartosc: '111-111-11-11', strona: 1, cytat: 'NIP: 111-111-11-11' }] };
+    return { pola: [{ id: 'nip', wartosc: '000-000-00-00', strona: 1, cytat: 'NIP: 000-000-00-00' }, { id: 'regon', wartosc: '9', strona: 1, cytat: 'REGON 9' }],
+      wiersze: [{ tabela: 'odpady', dane: { kod: '15 01 02', nazwa: 'Opakowania z tworzyw', chw: '12,5' }, jednostki: { chw: 'Mg' }, strona: 1, cytat: '15 01 02 Opakowania z tworzyw 12,5 Mg' }] };
+  };
+  const pytaj = Object.assign(async () => ({ text: '' }), { json: f.json, limits: async () => ({ images: { maxCount: 5 } }) });
+  window.claude = { use: async n => (n === 'sample' ? pytaj : null) };
+});
+await s.goto(url);
+await s.getByRole('button', { name: 'Nowy operat' }).click();
+await krok('Dokumenty klienta');
+const wczytaj = (name, buffer, mimeType = 'application/pdf') => s.locator('#dokument').setInputFiles({ name, mimeType, buffer });
+await wczytaj('wniosek.pdf', pdf);
+await s.locator('#czytaj').click();
+await s.locator('#przyjmij').waitFor();
+const pyt = await s.evaluate(() => window.pytania[0].p);
+assert.match(pyt, /Zażółć gęślą jaźń/); assert.match(pyt, /strona nr 1/);
+assert.match(await s.locator('main').innerText(), /Odrzucone odczyty: 1/);
+assert.ok(await s.locator('#przyjmij').isDisabled());
+await s.locator('#zaznacz-nowe').click();
+await zrzut('dokumenty');
+await s.locator('#przyjmij').click();
+await krok('Odpady');
+assert.equal(await s.locator('.odpady tbody tr').count(), 1);
+assert.equal(await s.locator('.odpady').getByLabel('Masa w jednym czasie').inputValue(), '12,5');
+await krok('Dokumenty klienta');
+await wczytaj('skan.pdf', skan);
+await s.locator('#czytaj').click();
+await s.getByText('w operacie jest: 000-000-00-00').waitFor();
+assert.deepEqual(await s.evaluate(() => { const [t, r] = window.pytania[1].obrazy[0]; return [t, r > 5000]; }), ['image/jpeg', true]);
+await s.setViewportSize({ width: 360, height: 760 });
+assert.ok(await s.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Dokumenty: strona szersza niż telefon');
+await zrzut('dokumenty-telefon');
+await s.setViewportSize({ width: 1280, height: 860 });
+await wczytaj('lista.txt', Buffer.from('Lista bez końca'), 'text/plain');
+await s.locator('#czytaj').click();
+await s.locator('#zatrzymaj').click();
+await s.locator('#czytaj').waitFor();
+await wczytaj('stary.doc', Buffer.from('x'));
+await s.getByText('trzeba najpierw zapisać jako .docx').waitFor();
+await s.getByRole('button', { name: 'Przygotuj wiadomość' }).click();
+assert.match(await s.locator('#w-tresc').inputValue(), /Szanowni Państwo[\s\S]*mapa lub plan/);
+await zrzut('wiadomosc');
 assert.deepEqual(bledy, []);
 await b.close(); serwer.close();
 console.log('Przejście przez aplikację: bez błędów.');

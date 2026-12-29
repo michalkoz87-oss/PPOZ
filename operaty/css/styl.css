@@ -54,6 +54,8 @@ th{overflow-wrap:break-word;hyphens:auto}
 .lista .opis strong{display:block;overflow-wrap:anywhere}
 .stan{font-weight:700;flex:0 0 128px}
 .zgodne{color:var(--dobrze)}.przekroczenie{color:var(--akcent)}.uwaga,.brak{color:var(--uwaga)}
+.prop{display:grid;gap:6px}.wartosci{display:flex;flex-wrap:wrap;gap:4px 20px}.wartosci label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;overflow-wrap:anywhere}.wartosci input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--czerw)}.wartosci small{display:block;font-size:14px;color:var(--cichy)}.inna small{color:var(--uwaga);font-weight:600}
+.cytat{font-size:15px;overflow-wrap:anywhere}
 .licznik{display:flex;flex-wrap:wrap;gap:10px 28px;border-block:1px solid var(--linia);padding:12px 0}
 .licznik b{font:700 30px/1 "Barlow Semi Condensed",Barlow,sans-serif;margin-right:6px}
 .kom{border:1px solid var(--uwaga);border-radius:4px;padding:12px 14px;display:grid;gap:8px}

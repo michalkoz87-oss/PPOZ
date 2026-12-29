@@ -96,7 +96,7 @@ export const POLA = {
 };
 
 export function nowyOperat() {
-  const op = { id: nowyId(), wersja: WERSJA, tryb: 'nowy', zmieniono: '', met: {}, teksty: {}, decyzje: {}, poprzedni: null };
+  const op = { id: nowyId(), wersja: WERSJA, tryb: 'nowy', zmieniono: '', met: {}, teksty: {}, decyzje: {}, zrodla: {}, poprzedni: null };
   for (const t of Object.keys(KOLUMNY)) op[t] = [];
   return op;
 }
@@ -120,7 +120,7 @@ export function dopasuj(surowy) {
       return n;
     });
   }
-  for (const p of ['met', 'teksty', 'decyzje']) if (!op[p] || typeof op[p] !== 'object') op[p] = {};
+  for (const p of ['met', 'teksty', 'decyzje', 'zrodla']) if (!op[p] || typeof op[p] !== 'object') op[p] = {};
   return op;
 }
 
@@ -139,6 +139,7 @@ export function utworzAktualizacje(stary, dzis) {
   op.met.data = '';
   op.teksty = {};
   op.decyzje = {};
+  op.zrodla = {};
   op.karta.push(nowyWiersz('karta', { data: dzis, opis: '' }));
   return op;
 }
